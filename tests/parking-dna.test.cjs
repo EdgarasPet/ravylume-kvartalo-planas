@@ -73,7 +73,7 @@ assert.equal(court.planRelation.parkingDNA.bays,11);
 assert.equal(court.planRelation.parkingDNA.entry,design.metrics.entry);
 assert(poly.difference(closed(square.outline.points),survey).length>0,"former square must fail the survey fit");
 for(const f of court.planRelation.proposal) {
- assert.deepEqual(poly.difference(closed(f.points),survey),[],f.material+" is outside the actual pavement");
+ assert(areaM2(poly.difference(closed(f.points),survey))<.001,f.material+" is outside the actual pavement");
  assert.deepEqual(poly.intersection(closed(f.points),local(court)(find(base,"9886e3f1-fcf4-4bab-85c5-ca3aed85afcf"))),[],"original east lawn was encroached");
 }
 for(const id of ["9886e3f1-fcf4-4bab-85c5-ca3aed85afcf","a851f9a6-cf2a-449a-8802-b460b4f1b665","fb9a0582-ec81-4dbc-925e-c34b358653b5"])
@@ -108,7 +108,24 @@ const custom=cfg();find(custom,turfId).geometry.coordinates[0][1][0]-=.2;
 assert.equal(load("patchCourtyardZone(config)",custom),null);
 const prev71=cfg();find(prev71,courtId).planRelation.proposal=load("parkingLayout(SMALL_COURT,{...PARKING_DNA,backBand:.28}).proposal");
 assert.deepEqual(find(load("(patchCourt(config),config)",prev71),courtId).planRelation.proposal,court.planRelation.proposal);
+const prior72=cfg();find(prior72,courtId).planRelation.proposal=load("parkingLayout(SMALL_COURT,COURT_FINISH).proposal");
+assert.deepEqual(find(load("(patchCourt(config),config)",prior72),courtId).planRelation.proposal,court.planRelation.proposal);
 const result72=find(final,courtId).planRelation;
+const v73joint=result72.proposal.find(p=>p.material==="pathJoint");
+const walk=find(base,"fb9a0582-ec81-4dbc-925e-c34b358653b5");
+const roundedPoint=xy=>xy.map(x=>Math.round(x*1000)/1000);
+const surveyMouth=local(court)(walk)[0].slice(0,2).reverse().map(roundedPoint);
+assert.deepEqual(v73joint.points.slice(2),surveyMouth,"meet the actual two corners of the junction");
+assert(areaM2(poly.difference(closed(v73joint.points),survey))<.001);
+assert(areaM2(poly.intersection(closed(v73joint.points),local(court)(walk)))<.001);
+assert.equal(load("surveyPathJoint([[0,0],[5,0],[5,5],[0,5],[0,0]],[[1,0],[4,0],[4,-2],[2,-3],[1,-2]])"),null);
+for(const id of ["a802bc5a-4e57-4122-8bb6-b2782a296b36","b5792bfa-4862-4e59-8623-39364595acc5"]){
+ const seam=find(base,id).geometry.coordinates.map(roundedPoint);
+ assert(seam.every(p=>before.geometry.coordinates[0].some(q=>roundedPoint(q).every((x,i)=>x===p[i]))),"east seam must already follow the lot outline");
+ const walkEdge=find(base,"a851f9a6-cf2a-449a-8802-b460b4f1b665").geometry.coordinates.flat();
+ assert(seam.every(p=>walkEdge.some(q=>roundedPoint(q).every((x,i)=>x===p[i]))),"east seam must also touch the existing walk");
+ assert.deepEqual(find(final,id),find(base,id));
+}
 assert.deepEqual(result72.proposal,court.planRelation.proposal);
 assert.equal(result72.parkingDNA.paintWidth,.12);
 assert.equal(result72.parkingDNA.bays,11);

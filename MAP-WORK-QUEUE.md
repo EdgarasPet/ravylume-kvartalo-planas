@@ -4,8 +4,8 @@ Gyvas puslapis: [esamas planas](https://edgaraspet.github.io/ravylume-kvartalo-p
 
 | ID | Būsena | Vieta ir užduotis |
 | --- | --- | --- |
-| K1 | KITA | Kretingos g. kiemo jungtys. Tame pačiame vaizde sutikrinti įvažos kraštą, pietinio įstrižo tako žiotis ir rytinio šaligatvio sujungimus. Patvirtintą dangos tarpą ar dvigubą bortą taisyti minimaliai. Jei šios jungtys tvarkingos, užrašyti įrodymą ir pereiti prie K2. |
-| K2 | LAUKIA | Konteinerių pusė ir techninio pastato prieiga. Patikrinti, kaip gretinasi plokštė, bortas, veja ir kieta danga. Išlaikyti tikrus konteinerių centrus bei techninių durų žymą. |
+| K1 | PATIKRINTA | Kretingos g. kiemo jungtys. Tame pačiame vaizde sutikrinti įvažos kraštą, pietinio įstrižo tako žiotis ir rytinio šaligatvio sujungimus. Patvirtintą dangos tarpą ar dvigubą bortą taisyti minimaliai. Jei šios jungtys tvarkingos, užrašyti įrodymą ir pereiti prie K2. |
+| K2 | KITA | Konteinerių pusė ir techninio pastato prieiga. Patikrinti, kaip gretinasi plokštė, bortas, veja ir kieta danga. Išlaikyti tikrus konteinerių centrus bei techninių durų žymą. |
 | K3 | LAUKIA | Kretingos g. 51 rytinis šaligatvis, fasado trinkelės ir vejos kraštai. Ieškoti trūkstamų jungčių, nekeisti pastato ar želdyno formos vien dėl simetrijos. |
 | K4 | DALINAI BLOKUOTA | Kretingos g. 49/51 laiptinės ir galimas praėjimas. Ieškoti patikimai susiejamo fasado ar pirmo aukšto plano; be šaltinio nebraižyti. Neužlaikyti kitų zonų. |
 | K5 | LAUKIA | „Maximos“ gretima pėsčiųjų prieiga. Palyginti pakartotinai naudojamas dangas ir patikrinti, ar pataisytas bendras DNR gerai veikia ant kitos formos, nekeičiant patikrintų vietų. |
@@ -17,3 +17,10 @@ Po kiekvieno reikšmingo etapo šioje byloje įrašyti, kas tikrai patikrinta, �
 ## Paskutinis patvirtintas taškas
 
 V72 paskelbta ir 2D vaizdas išbandytas. Dešinė veja bei pagrindiniai takai išlaikyti; pagal atlasą atskirta kieta danga greta techninio pastato. Toliau K1.
+
+
+### K1: kiemo jungtys, V73
+
+Sulyginus V72 braižinį su vietinio atlaso trasuotu taku, pietinio tako šviesios juostos kraštai baigėsi ≈6–8 cm iki tikrųjų žiočių kampų, palikdami siaurą tamsią siūlę ir netolygų perėjimą. V73 ima tuos pačius du taškus kaip pats takas ir pratęsia jo kryptį 34 cm į jau esamą aikštelės dangą. Naujo tako ar borto nėra. Abu rytinio šaligatvio sujungimai jau turi bendrus aikštelės ir tako galus, todėl jų nekeičiam. Įvaža palikta dėl sėkmingos 301 padėties 2D pravažiavimo patikros.
+
+V73 patikra prieš publikavimą: palyginti V72/V73 tame pačiame naršyklės kadre; sutampa abi pietinio tako kraštinės ir bendra trinkelių faktūra. Paslepiamas per „Mano linijas“, veikia atlaso palyginimas. Geometrijos testai praėjo. Kitas paleidimas pradeda nuo K2 (prieš kitą pakeitimą gali patikrinti, kad Pages rodo šio pakeitimo versiją).

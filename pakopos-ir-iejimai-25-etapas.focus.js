@@ -1,4 +1,4 @@
-window.latestPlanChange={"revision":"court-v72-20261206-courtyard-audit","pose":[85.5,283.5,77]};
+window.latestPlanChange={"revision":"court-v73-20261206-path-seam","pose":[85.5,283.5,77]};
 // Targeted bootstrap data migration until the monolithic index is split.
 // Reuse existing world-space court patterns and marking palette, without changing survey geometry or saved local edits.
 (()=>{
@@ -210,6 +210,23 @@ function fitParkingToSurvey(site,ring,dna=PARKING_DNA){
   }
   throw new RangeError("Parking design does not fit the surveyed boundary");
 }
+// The mouth is the shared pair of survey vertices, not a separately
+// rounded rectangle. Continue both sides along the path heading, into the
+// existing parking surface only. Reject incompatible manual geometry.
+function surveyPathJoint(courtRing,walkRing,depth=.34){
+  if(!(depth>0)||!Array.isArray(courtRing)||!Array.isArray(walkRing)||walkRing.length!==5)return null;
+  const [a,b,c,,e]=walkRing;
+  const equal=(p,q)=>p.every((x,i)=>Math.abs(x-q[i])<1e-8);
+  if(!courtRing.slice(0,-1).some((p,i)=>(equal(p,a)&&equal(courtRing[i+1],b))||
+      (equal(p,b)&&equal(courtRing[i+1],a))))return null;
+  const extended=(p,q)=>{
+    const dx=p[0]-q[0],dy=p[1]-q[1],len=Math.hypot(dx,dy);
+    return len>depth?[p[0]+depth*dx/len,p[1]+depth*dy/len].map(rounded):null;
+  };
+  const ai=extended(a,e),bi=extended(b,c);
+  if(!ai||!bi||!polygonWithin([a,b,bi,ai],courtRing))return null;
+  return {material:"pathJoint",points:[ai,bi,b,a].map(p=>p.map(rounded))};
+}
 function patchCourt(config, onUpdated){
   const item=config.personalSeed?.find(r=>r.id==="f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0");
   if(!item||item.kind!=="parking"||item.planRelation?.role!=="courtyardSurvey")return false;
@@ -283,13 +300,21 @@ function patchCourt(config, onUpdated){
   const stock69=parkingLayout(SMALL_COURT).proposal;
   const stock70=squareCourtDesign().proposal;
   const stock71=parkingLayout(SMALL_COURT,{...PARKING_DNA,backBand:.28}).proposal;
-  if(!legacy && ![v63,proposal,v65,markings,stock67,stock68,stock69,stock70,stock71].some(stock=>same(previous,stock)))return false;
+  const stock72=parkingLayout(SMALL_COURT,COURT_FINISH).proposal;
+  if(!legacy && ![v63,proposal,v65,markings,stock67,stock68,stock69,stock70,stock71,stock72].some(stock=>same(previous,stock)))return false;
   const [e,n]=boundary[0];
   const ring=boundary.map(([x,y])=>[x-e,n-y]);
   const design=fitParkingToSurvey(SMALL_COURT,ring,COURT_FINISH);
+  const sourceWalk=config.personalSeed.find(r=>r.id==="fb9a0582-ec81-4dbc-925e-c34b358653b5");
+  const walkRing=sourceWalk?.kind==="walk"&&sourceWalk.geometry?.type==="Polygon"?sourceWalk.geometry.coordinates[0]:null;
+  const joint=walkRing?surveyPathJoint(ring,walkRing.slice(0,-1).map(([x,y])=>[x-e,n-y])):null;
+  if(joint){
+    const i=design.proposal.findIndex(f=>f.material==="pathJoint");
+    if(i>=0)design.proposal[i]=joint;
+  }
   item.planRelation.proposal=design.proposal;
   item.planRelation.parkingDNA={schema:"ravylume.parking-dna.v1",source:"atlas-traced-boundary",geometry:"fitted-proposal",profile:design.profile,...design.metrics};
-  if(onUpdated)onUpdated(item,[previous,v63,proposal,v65,markings,stock67,stock68,stock69,stock70,stock71],config.origin,false,design);
+  if(onUpdated)onUpdated(item,[previous,v63,proposal,v65,markings,stock67,stock68,stock69,stock70,stock71,stock72],config.origin,false,design);
   item.note="Projektas esamose ribose: bendros pilkos dangos ir baltas ženklinimas, dvi eilės nuo vienos ašies, atviri esami sujungimai. Dešinysis želdynas ir jo takai išlaikyti." ;
   return true;
 }
