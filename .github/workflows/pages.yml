@@ -24,9 +24,14 @@ jobs:
           python - <<'PY'
           import json, os, pathlib
           p = next(pathlib.Path('public').glob('*.focus.js'))
-          state = json.loads(p.read_text().split('=', 1)[1].strip().rstrip(';'))
+          text = p.read_text(encoding='utf-8')
+          marker, sep, remainder = text.partition('\n')
+          prefix = 'window.latestPlanChange='
+          if not marker.startswith(prefix) or not marker.rstrip().endswith(';'):
+              raise ValueError('Invalid plan revision marker')
+          state = json.loads(marker[len(prefix):].strip().rstrip(';'))
           state['revision'] = os.environ['GITHUB_SHA']
-          p.write_text('window.latestPlanChange=' + json.dumps(state) + ';')
+          p.write_text(prefix + json.dumps(state) + ';' + sep + remainder, encoding='utf-8')
           PY
       - uses: actions/upload-pages-artifact@v3
         with:
