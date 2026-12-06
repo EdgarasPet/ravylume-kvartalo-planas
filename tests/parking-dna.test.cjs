@@ -26,8 +26,6 @@ assert.equal(design.metrics.bays,11);
 assert(Math.abs(design.metrics.aisle-8.38)<.01);
 assert(Math.abs(design.metrics.entry-2.85)<.01);
 assert(Math.abs(design.metrics.service-2.31)<.01);
-assert.deepEqual(court.planRelation.proposal.map(x=>x.material),["bayZone","bayZone","entryJoint","pathJoint","backBand","backBand",...Array(26).fill("paint")]);
-assert.deepEqual(court.planRelation.proposal,design.proposal);
 const local=(r)=>{const[e,n]=r.geometry.coordinates[0][0];return k=>k.geometry.coordinates.map(ring=>ring.map(([p,q])=>[p-e,n-q]));};
 const closed=(pts)=>[[...pts,pts[0]]];
 for(const f of design.proposal){
@@ -65,6 +63,50 @@ const toEdge=(p,a,b)=>{
 };
 for (const p of edge)assert(Math.min(...courtBorder.slice(1).map((b,i)=>toEdge(p,courtBorder[i],b)))<.04);
 assert.deepEqual(poly.difference(landing,local(court)(court)),[]);
+const square=load("squareCourtDesign()");
+assert.deepEqual(court.planRelation.proposal,square.proposal);
+assert.equal(court.planRelation.parkingDNA.geometry,"architectural-proposal");
+assert.equal(square.metrics.side,24);
+assert.equal(square.metrics.area,576);
+assert.equal(square.metrics.bays,12);
+assert.equal(square.metrics.westCount,square.metrics.eastCount);
+assert(Math.abs(square.metrics.aisle-7.20)<.01);
+const outline=closed(square.outline.points);
+const sides=square.outline.points.map((a,i)=>{
+  const b=square.outline.points[(i+1)%4];
+  return [b[0]-a[0],b[1]-a[1]];
+});
+for(let i=0;i<4;i++){
+ const a=sides[i],b=sides[(i+1)%4];
+ assert(Math.abs(Math.hypot(...a)-24)<.002,"square side must be exactly 24m");
+ assert(Math.abs(a[0]*b[0]+a[1]*b[1])<.05,"square corner must be right angled");
+}
+const islands=square.proposal.filter(x=>x.material==="kerbTrim");
+assert.equal(islands.length,4); // east lawn, container rim and two twin grass blocks
+const serviceSolid=closed(islands[1].points);
+for(const f of square.proposal.filter(x=>["bayZone","paint","containerPad","containerRim"].includes(x.material)))
+  assert.deepEqual(poly.difference(closed(f.points),outline),[],f.material+" is outside square");
+const zoneBoxes=square.proposal.filter(p=>p.material==="bayZone").map(p=>closed(p.points));
+const [westZone,eastZone]=zoneBoxes;
+assert.deepEqual(poly.intersection(westZone,serviceSolid),[]);
+assert.deepEqual(poly.intersection(westZone,eastZone),[]);
+assert.equal(square.containers.length,6);
+for(let i=1;i<6;i++)assert(Math.abs(Math.hypot(...square.containers[i].map((p,j)=>p-square.containers[i-1][j]))-square.metrics.containerPitch)<.002);
+const active=poly.union(outline,local(court)(road),closed(square.proposal.find(f=>f.material==="entryApron").points));
+assert.equal(square.vehicle.poses.length,301);
+for(const [i,p] of square.vehicle.poses.entries()){
+  assert(areaM2(poly.difference(closed(p.corners),i<130?active:outline))<.003,`new proposal pose ${i} outside driving surface`);
+  for(const z of [serviceSolid,...zoneBoxes])
+    assert.deepEqual(poly.intersection(closed(p.corners),z),[],`new proposal pose ${i} overlaps occupied area`);
+}
+const eastApron=closed(square.proposal.find(f=>f.material==="walkSurface").points);
+for(const b of base.personalSeed.filter(r=>r.kind==="building"&&r.geometry.type==="Polygon")){
+ assert.deepEqual(poly.intersection(outline,local(court)(b)),[],"square reaches a building");
+ assert.deepEqual(poly.intersection(eastApron,local(court)(b)),[],"east apron reaches a building");
+}
+const currentPath=find(base,"fb9a0582-ec81-4dbc-925e-c34b358653b5");
+const pathJoint=closed(square.proposal.filter(f=>f.material==="walkSurface")[1].points);
+assert(areaM2(poly.intersection(pathJoint,local(court)(currentPath)))>.7,"southern connection must match the path");
 // Independent profile: the very same template must scale, rotate and reject bad widths.
 const other=load("parkingLayout({rotation:31,start:0,backWest:1,backEast:21,westCount:3,eastCount:4})");
 assert.equal(other.metrics.bays,7);
@@ -72,4 +114,4 @@ assert.equal(other.metrics.aisle,10);
 assert.equal(other.metrics.entry,null);
 assert.equal(other.proposal.length,22);
 assert.throws(()=>load("parkingLayout({rotation:31,start:0,backWest:1,backEast:16,westCount:3,eastCount:4})"),/does not fit/);
-console.log("Parking DNA: 11-position site, reserves, no overlaps, untouched survey, and independent rotated profile passed.");
+console.log("Parking DNA: 24m square, mirrored 6+6 rows, six centered containers, connected path, full vehicle approach, and original survey passed.");

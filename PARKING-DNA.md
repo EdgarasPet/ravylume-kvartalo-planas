@@ -21,3 +21,8 @@ Pirmas objektas: mažasis kiemas, Liepojos g. 10. Projektas aplink atlaso kontū
 V69 rodo skirtingą trinkelių klojimo kryptį vietose ir pravažiavime. Šviesios juostos yra lygūs paviršių sujungimai. Pietinis sujungimas yra esamo įstrižo tako gale, ne naujas takas per aikštelę. Konteinerių salos bortelis eina tik gatvės ir pietiniu kraštu; prieiga nuo aikštelės lieka atvira.
 
 Paspaudus „Matmenys“, punktyru rodoma **4,60 × 1,85 m** automobilio trajektorija iš gatvės per įvažą į aikštelės vidurį. Testas tikrina 301 padėtį pagal 2D kelią, kontūrą, stovėjimo eiles ir aptarnavimo salą. Tai nėra didesnių transporto priemonių, 3D nuolydžio ar visų parkavimo manevrų patvirtinimas.
+
+## V70: projektuojama, ne kopijuojama
+Mažojo kiemo projektas yra **24,00 × 24,00 m**, su dviem vienodomis **6 + 6** eilėmis, 7,20 m juosta manevrui, 3,80 m įvaža ir šešiais vienodo žingsnio konteineriais. Želdynų kraštai, salos borteliai, dangų siūlės ir ženklinimas išvedami ta pačia vietine ašimi. Pietinis 2,28 m platus dangos sujungimas jungiasi prie esamo įstrižo tako. Sena projekcija ir automobiliai saugomi peržiūrai; naujoji geometrija išsaugoma kaip projektuojami poligonai, ne kaip pakoreguotas atlasas.
+
+Testas tikrina keturias 24 m kraštines ir statmenumą, naują planą prieš gretimų pastatų kontūrus, konteinerių salos ribas, vienodą konteinerių žingsnį bei 301 automobilio padėtį nuo gatvės. Tai 2D projektas žaidimui, ne 3D ar statybinė patikra.
