@@ -26,7 +26,7 @@ assert.equal(design.metrics.bays,11);
 assert(Math.abs(design.metrics.aisle-8.38)<.01);
 assert(Math.abs(design.metrics.entry-2.85)<.01);
 assert(Math.abs(design.metrics.service-2.31)<.01);
-assert.deepEqual(court.planRelation.proposal.map(x=>x.material),["bayZone","bayZone","entryJoint","backBand","backBand",...Array(26).fill("paint")]);
+assert.deepEqual(court.planRelation.proposal.map(x=>x.material),["bayZone","bayZone","entryJoint","pathJoint","backBand","backBand",...Array(26).fill("paint")]);
 assert.deepEqual(court.planRelation.proposal,design.proposal);
 const local=(r)=>{const[e,n]=r.geometry.coordinates[0][0];return k=>k.geometry.coordinates.map(ring=>ring.map(([p,q])=>[p-e,n-q]));};
 const closed=(pts)=>[[...pts,pts[0]]];
@@ -42,12 +42,29 @@ const rect=load("[[13.47,-15.95],[21.85,-15.95],[21.85,-.95],[13.47,-.95]].map(p
 assert.deepEqual(poly.difference(closed(rect),local(court)(court)),[]);
 assert.deepEqual(poly.intersection(closed(rect),local(court)(service)),[]);
 const vehicle=design.vehicle;
-assert.equal(vehicle.poses.length,171);
+const road=find(base,"267159c3-5fa7-4ecb-9237-4b5a52f8a1cf");
+const throughRoad=poly.union(local(court)(road),local(court)(court));
+// Rounding to millimetres can create a sub-centimetre shared-boundary sliver.
+function areaM2(result){
+  return result.flat().reduce((sum,r)=>sum+Math.abs(r.slice(1).reduce((a,p,i)=>a+(r[i][0]*p[1]-p[0]*r[i][1])/2,0)),0);
+}
+assert.equal(vehicle.poses.length,301);
 for (const [i,p] of vehicle.poses.entries()){
-  assert.deepEqual(poly.difference(closed(p.corners),local(court)(court)),[],`vehicle pose ${i} outside court`);
+  assert(areaM2(poly.difference(closed(p.corners),i<130?throughRoad:local(court)(court)))<.003,`vehicle pose ${i} outside driving surface`);
   for(const z of [local(court)(service),...design.proposal.slice(0,2).map(p=>closed(p.points))])
     assert.deepEqual(poly.intersection(closed(p.corners),z),[],`vehicle pose ${i} overlaps occupied area`);
 }
+assert.throws(()=>load("parkingApproach(SMALL_COURT,4.6,2.7)"),/does not fit/);
+const landing=closed(design.proposal.find(f=>f.material==="pathJoint").points);
+const edge=design.proposal.find(f=>f.material==="pathJoint").points.slice(2);
+const courtBorder=local(court)(court)[0];
+const toEdge=(p,a,b)=>{
+  const d=[b[0]-a[0],b[1]-a[1]];
+  const t=Math.max(0,Math.min(1,((p[0]-a[0])*d[0]+(p[1]-a[1])*d[1])/(d[0]**2+d[1]**2)));
+  return Math.hypot(p[0]-a[0]-t*d[0],p[1]-a[1]-t*d[1]);
+};
+for (const p of edge)assert(Math.min(...courtBorder.slice(1).map((b,i)=>toEdge(p,courtBorder[i],b)))<.04);
+assert.deepEqual(poly.difference(landing,local(court)(court)),[]);
 // Independent profile: the very same template must scale, rotate and reject bad widths.
 const other=load("parkingLayout({rotation:31,start:0,backWest:1,backEast:21,westCount:3,eastCount:4})");
 assert.equal(other.metrics.bays,7);

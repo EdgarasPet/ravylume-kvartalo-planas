@@ -18,4 +18,6 @@ Pirmas objektas: mažasis kiemas, Liepojos g. 10. Projektas aplink atlaso kontū
 `node tests/parking-dna.test.cjs` patikrina mažąjį kiemą, nepriklausomą pasuktą profilį ir atmetamą per siaurą profilį.
 
 ## Įvažos ir manevro patikra
-V68 pažymi dangos sujungimą ir kiekvienos stovėjimo eilės galinę juostą kaip lygius, o ne pakeltus paviršius. Konteinerių salos bortelis eina tik gatvės ir pietiniu kraštu; prieiga nuo aikštelės lieka atvira. Paspaudus „Matmenys“, punktyru rodoma patikrinta **4,60 × 1,85 m** automobilio trajektorija nuo įvažos iki vidurio. Testas tikrina 171 padėtį pagal 2D kontūrą, aikštelę ir aptarnavimo salą. Tai nėra didesnių transporto priemonių, 3D nuolydžio ar visų parkavimo manevrų patvirtinimas.
+V69 rodo skirtingą trinkelių klojimo kryptį vietose ir pravažiavime. Šviesios juostos yra lygūs paviršių sujungimai. Pietinis sujungimas yra esamo įstrižo tako gale, ne naujas takas per aikštelę. Konteinerių salos bortelis eina tik gatvės ir pietiniu kraštu; prieiga nuo aikštelės lieka atvira.
+
+Paspaudus „Matmenys“, punktyru rodoma **4,60 × 1,85 m** automobilio trajektorija iš gatvės per įvažą į aikštelės vidurį. Testas tikrina 301 padėtį pagal 2D kelią, kontūrą, stovėjimo eiles ir aptarnavimo salą. Tai nėra didesnių transporto priemonių, 3D nuolydžio ar visų parkavimo manevrų patvirtinimas.
