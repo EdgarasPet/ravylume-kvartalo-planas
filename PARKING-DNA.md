@@ -26,3 +26,6 @@ Paspaudus „Matmenys“, punktyru rodoma **4,60 × 1,85 m** automobilio trajekt
 Mažojo kiemo projektas yra **24,00 × 24,00 m**, su dviem vienodomis **6 + 6** eilėmis, 7,20 m juosta manevrui, 3,80 m įvaža ir šešiais vienodo žingsnio konteineriais. Želdynų kraštai, salos borteliai, dangų siūlės ir ženklinimas išvedami ta pačia vietine ašimi. Pietinis 2,28 m platus dangos sujungimas jungiasi prie esamo įstrižo tako. Sena projekcija ir automobiliai saugomi peržiūrai; naujoji geometrija išsaugoma kaip projektuojami poligonai, ne kaip pakoreguotas atlasas.
 
 Testas tikrina keturias 24 m kraštines ir statmenumą, naują planą prieš gretimų pastatų kontūrus, konteinerių salos ribas, vienodą konteinerių žingsnį bei 301 automobilio padėtį nuo gatvės. Tai 2D projektas žaidimui, ne 3D ar statybinė patikra.
+
+## V71: kontūras yra riba
+V70 kvadratas paliktas tik kaip ankstesnio sprendimo testas: jis netelpa į atsektą kiemo dangą. Nauja versija nekeičia dešiniojo želdyno, jo šaligatvių ar pietinio tako. Vietų geometriją šablonas pirmiausia bando sutalpinti į esamą kontūrą: išlaiko ašį, vietų matmenis ir tarpą, o prireikus patraukia eiles nuo krašto nedideliu žingsniu. Jei netelpa, projektas atmetamas, o ne pakeičiama veja. Naršyklėje pasiūlymas dar ir apribotas esamos dangos kontūru; visi jo paviršiai reaguoja į „Mano linijų“ ryškumą kaip įprasti brėžiniai.
