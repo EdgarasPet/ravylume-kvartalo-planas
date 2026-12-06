@@ -44,10 +44,17 @@ jobs:
           html = index.read_text(encoding='utf-8')
           tag = f'<script src="{p.name}"></script>'
           poll = """const source=document.querySelector('script[src$=".focus.js"]')?.src;"""
-          if html.count(tag) != 1 or html.count(poll) != 1:
+          reload = 'reloading=true;location.reload();'
+          fresh = """reloading=true;
+              const updated = new URL(location.href);
+              // Same tab, fresh HTML cache key; keep map and tool parameters.
+              updated.searchParams.set('rev', revision);
+              if(updated.href===location.href) location.reload();
+              else location.replace(updated.href);"""
+          if html.count(tag) != 1 or html.count(poll) != 1 or html.count(reload) != 1:
               raise ValueError('Could not locate the map bootstrap and revision poller')
           stable = 'const source=new URL(' + json.dumps(p.name) + ',document.baseURI).href;'
-          html = html.replace(tag, f'<script src="{versioned}"></script>').replace(poll, stable)
+          html = html.replace(tag, f'<script src="{versioned}"></script>').replace(poll, stable).replace(reload, fresh)
           index.write_text(html, encoding='utf-8')
           PY
       - uses: actions/upload-pages-artifact@v3
