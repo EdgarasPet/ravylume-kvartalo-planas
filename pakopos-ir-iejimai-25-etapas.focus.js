@@ -1,4 +1,4 @@
-window.latestPlanChange={"revision":"court-v65-20261206-clear-access","pose":[75.29,283.123,47.545]};
+window.latestPlanChange={"revision":"court-v66-20261206-clean-service-court","pose":[75.29,283.123,47.545]};
 // Targeted bootstrap data migration until the monolithic index is split.
 // Reuse existing world-space court patterns and marking palette, without changing survey geometry or saved local edits.
 (()=>{
@@ -40,7 +40,7 @@ function patchCourt(config, onUpdated){
     for(let i=0;i<=count;i++){const v=v0+i*2.5;old.push(field(u0,v-.05,u1,v+.05,"paint"));}
     old.push(field(back-.05,v0,back+.05,v0+count*2.5,"paint"));
   }
-  if(!legacy&&JSON.stringify(previous)!==JSON.stringify([...oldBays,...old]))return false;
+
   // Keep the 11 places, but separate the vehicle approach from the pedestrian
   // link. These are proposal surfaces; the observed atlas layer remains unchanged.
   const proposal=layout([
@@ -57,9 +57,52 @@ function patchCourt(config, onUpdated){
     [6.50,-15.65],[8.10,-15.65],[8.10,-3.38],[9.55,-1.23],
     [9.55,.077],[7.95,.029],[7.95,-.75],[6.50,-2.90],
   ]);
-  item.planRelation.proposal=[...proposal.slice(0,2),approach,walk,...proposal.slice(2)];
-  if(onUpdated)onUpdated(item, [previous,[...oldBays,...old]], config.origin);
-  item.note="Projektas: 11 vietų (5 ir 6), 2,50 × 5,00 m, vienoda pradžios ašis, 0,10 m linijos. Įvaža išlaikyta šiaurinėje pusėje ir vizualiai atskirta nuo pėsčiųjų jungties į įstrižą taką. Prie konteinerių numatyta 1,60 m trinkelių juosta, tarp eilių 8,70 m. Vejos ir bordiūrų kontūrai pagal esamą atlaso ir ortofoto brėžinį. Automobiliai atlase rodomi atskirai.";
+  const v63=[...oldBays,...old], v65=[...proposal.slice(0,2),approach,walk,...proposal.slice(2)];
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  if(!legacy && ![v63,proposal,v65].some(stock=>same(previous,stock)))return false;
+  // Same neutral field as the aisle instead of two beige blocks. Repaint
+  // thirteen separators and their short L/T back marks, open to the aisle.
+  const markings=[];
+  const stripe=(u0,v0,u1,v1)=>area("paint",[[u0,v0],[u1,v0],[u1,v1],[u0,v1]]);
+  for(const [u0,u1,count,west] of [[8.47,13.47,5,true],[21.85,26.85,6,false]]){
+    const back=west?u0:u1;
+    for(let i=0;i<=count;i++){
+      const v=-15.95+i*2.50;
+      markings.push(stripe(west?u0+.05:u0,v-.05,west?u1:u1-.05,v+.05));
+      markings.push(stripe(back-.05,v-(i===0?.05:.32),back+.05,v+(i===count?.05:.32)));
+    }
+  }
+  item.planRelation.proposal=markings;
+  if(onUpdated)onUpdated(item,[previous,v63,proposal,v65],config.origin);
+  item.note="Projektas: 11 vietų (5 ir 6), 2,50 × 5,00 m, atviros L ir T linijos ant vientisos kiemo dangos. Įvaža atvira, skiriamosios trinkelės neįsiterpia į pravažiavimą. Įstrižas takas už aikštelės išlaikytas pagal atlasą; per aikštelę nenubrėžta nauja pėsčiųjų juosta.";
+  return true;
+}
+function patchApron(config,onUpdated){
+  const item=config.personalSeed?.find(r=>r.id==="court61-service-strip");
+  const fields=item?.planRelation?.fields;
+  if(item?.planRelation?.role!=="serviceApron"||fields?.length!==31||
+    fields[0]?.fill!=="#879879"||fields[0]?.points?.[0]?.[0]!==5.349||
+    fields[1]?.points?.[0]?.[1]!==9.909)return false;
+  const angle=Math.atan2(.255,2.689), c=Math.cos(angle),s=Math.sin(angle);
+  const local=(u,v)=>[+(u*c-v*s).toFixed(3),+(u*s+v*c).toFixed(3)];
+  const field=(fill,points,stroke)=>({fill,points:points.map(p=>local(...p)),...(stroke?{stroke}:{})});
+  const outer=field("#bcb9ae",[
+    [.49,-4.28],[.68,-4.46],[5.05,-4.46],[5.23,-4.28],[5.20,-.94],
+    [5.06,-.76],[4.69,-.61],[.66,-.61],[.49,-.77],
+  ],"#a5a298");
+  const turf=field("#819a78",[
+    [.62,-4.23],[.73,-4.33],[5,-4.33],[5.10,-4.23],[5.07,-.98],
+    [4.99,-.87],[4.67,-.74],[.71,-.74],[.62,-.82],
+  ]);
+  const slab={...fields[1],fill:"#a9a89f",stroke:"#bcb9ae"};
+  const dividers=[1.66,3.23,4.78,6.40,8.11].map(v=>{
+    const u=1.347-(v+.114)*.096/9.949;
+    return field("#777971",[[u,v-.023],[u+2.7,v-.023],[u+2.7,v+.023],[u,v+.023]]);
+  });
+  // Keep the six surveyed positions and their original lids.
+  item.planRelation.fields=[outer,turf,slab,...dividers,...fields.slice(2).filter(f=>f.fill!=="#868d88")];
+  item.note="Šeši konteineriai palikti vietoje. Aikštelė išdalyta į šešis padėklus, veja atitraukta nuo konteinerių ir apjuosta bendro stiliaus borteliu.";
+  if(onUpdated)onUpdated(item,[fields],config.origin,true);
   return true;
 }
 function installSharedParkingStyle(){
@@ -73,18 +116,6 @@ function installSharedParkingStyle(){
 body[data-court-view="proposal"] path:has(+ g.court-proposal) {
   fill: url(#court-weave) #878984;
 }
-.court-proposal > polygon:nth-child(-n+2)[fill="url(#walkway-bond)"] {
-  fill: url(#court-bond) #b3aa99;
-}
-/* 19 = two rows, two distinct approaches, 15 paint polygons. Do not
-   restyle older/saved custom drawings that only contain their original rows. */
-.court-proposal:has(> polygon:nth-child(19):last-child) > polygon:nth-child(3) {
-  fill: url(#court-weave) #878984;
-  filter: brightness(.89);
-}
-.court-proposal:has(> polygon:nth-child(19):last-child) > polygon:nth-child(4) {
-  fill: url(#walkway-bond) #c8bfaa;
-}
 .court-proposal > polygon[fill="#f8f2df"],
 path[data-paint-id^="paint-row"][fill="#faf2dd"],
 path[data-paint-id^="paint-service-row-"][fill="#faf2dd"] {
@@ -95,7 +126,7 @@ path[data-paint-id^="paint-service-row-"][fill="#faf2dd"] {
 }
 // A previously saved stock layout can still render the new proposal after
 // Pages reloads. Do not write to that drawing or overwrite custom polygons.
-function updateStockRendering(item, old, mapOrigin){
+function updateStockRendering(item, old, mapOrigin, apron=false){
   const round=n=>Math.round(n*1000)/1000;
   const [e,n]=item.geometry.coordinates[0][0];
   const anchor=[round(e-mapOrigin[0]),round(mapOrigin[1]-n)];
@@ -108,16 +139,24 @@ function updateStockRendering(item, old, mapOrigin){
   });
   const handled=new WeakSet();
   function upgrade(){
-    for(const group of document.querySelectorAll('#corrections .court-proposal')){
+    const groups=apron
+      ?[...document.querySelectorAll('#corrections [data-line="court61-service-strip"]')].map(n=>n.nextElementSibling).filter(n=>n?.getAttribute("clip-path")?.includes("service-strip-"))
+      :document.querySelectorAll('#corrections .court-proposal');
+    for(const group of groups){
       if(handled.has(group))continue;
       handled.add(group);
       const outline=group.previousElementSibling;
       if(outline?.getAttribute("data-line")!==item.id)continue;
       if(!old.some(layout=>match([...group.children],layout)))continue;
-      const nodes=item.planRelation.proposal.map(field=>{
+      const nodes=(apron?item.planRelation.fields:item.planRelation.proposal).map(field=>{
         const node=document.createElementNS(svgNS,"polygon");
         node.setAttribute("points",points(field).join(" "));
-        node.setAttribute("fill",field.material==="paint"?"#f8f2df":"url(#walkway-bond)");
+        node.setAttribute("fill",apron?field.fill:field.material==="paint"?"#f8f2df":"url(#walkway-bond)");
+        if(apron){
+          node.setAttribute("stroke",field.stroke||"none");
+          node.setAttribute("stroke-width",".065");
+          node.setAttribute("stroke-linejoin","round");
+        }
         return node;
       });
       group.replaceChildren(...nodes);
@@ -133,8 +172,8 @@ function updateStockRendering(item, old, mapOrigin){
 function installCourtPatch(){
   // The marker is also fetched periodically to check for a new revision.
   // Never modify an already-running editor or its saved local work.
-  if(document.readyState!=="loading"||new URL(document.currentScript.src,location.href).searchParams.has("t")||window.__ravylumeCourtV65)return;
-  window.__ravylumeCourtV65=true;
+  if(document.readyState!=="loading"||new URL(document.currentScript.src,location.href).searchParams.has("t")||window.__ravylumeCourtV66)return;
+  window.__ravylumeCourtV66=true;
   const mode=new URLSearchParams(location.search).get("vaizdas");
   if(mode!=="mano"&&mode!=="redagavimas"&&mode!=="braizymas")return;
   installSharedParkingStyle();
@@ -148,7 +187,8 @@ function installCourtPatch(){
     try{
       const data=JSON.parse(node.textContent);
       patched=patchCourt(data,mode==="mano"?updateStockRendering:null);
-      if(patched)node.textContent=JSON.stringify(data);
+      const apron=patchApron(data,mode==="mano"?updateStockRendering:null);
+      if(patched||apron)node.textContent=JSON.stringify(data);
     }catch(error){console.warn("RAVYLUME court patch skipped:",error);}
     configDone=true;
     observer.disconnect();
