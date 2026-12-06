@@ -20,13 +20,13 @@ assert.deepEqual(court.geometry,before.geometry);
 assert.deepEqual(court.planRelation.vehicles,before.planRelation.vehicles);
 const oldService=find(base,serviceId);
 assert.deepEqual(service.geometry,oldService.geometry);
-assert.deepEqual(service.planRelation.fields.slice(8),oldService.planRelation.fields.slice(2).filter(f=>f.fill!=="#868d88"));
+assert.deepEqual(service.planRelation.fields.slice(8,-1),oldService.planRelation.fields.slice(2).filter(f=>f.fill!=="#868d88"));
 const design=load("parkingLayout(SMALL_COURT)");
 assert.equal(design.metrics.bays,11);
 assert(Math.abs(design.metrics.aisle-8.38)<.01);
 assert(Math.abs(design.metrics.entry-2.85)<.01);
 assert(Math.abs(design.metrics.service-2.31)<.01);
-assert.deepEqual(court.planRelation.proposal.map(x=>x.material),["bayZone","bayZone","entryJoint",...Array(26).fill("paint")]);
+assert.deepEqual(court.planRelation.proposal.map(x=>x.material),["bayZone","bayZone","entryJoint","backBand","backBand",...Array(26).fill("paint")]);
 assert.deepEqual(court.planRelation.proposal,design.proposal);
 const local=(r)=>{const[e,n]=r.geometry.coordinates[0][0];return k=>k.geometry.coordinates.map(ring=>ring.map(([p,q])=>[p-e,n-q]));};
 const closed=(pts)=>[[...pts,pts[0]]];
@@ -35,17 +35,24 @@ for(const f of design.proposal){
   for(const id of [serviceId,"9886e3f1-fcf4-4bab-85c5-ca3aed85afcf","75675c48-73ad-4538-ba2b-fde01e3b15de"])
     assert.deepEqual(poly.intersection(closed(f.points),local(court)(find(plan,id))),[],f.material+" overlaps "+id);
 }
-for(const f of service.planRelation.fields.slice(0,8))
+for(const f of [...service.planRelation.fields.slice(0,8),service.planRelation.fields.at(-1)])
   assert.deepEqual(poly.difference(closed(f.points),local(service)(service)),[]);
 assert.deepEqual(poly.intersection(closed(service.planRelation.fields[0].points),closed(service.planRelation.fields[2].points)),[]);
 const rect=load("[[13.47,-15.95],[21.85,-15.95],[21.85,-.95],[13.47,-.95]].map(p=>parkingFrame(SMALL_COURT.rotation)(...p))");
 assert.deepEqual(poly.difference(closed(rect),local(court)(court)),[]);
 assert.deepEqual(poly.intersection(closed(rect),local(court)(service)),[]);
+const vehicle=design.vehicle;
+assert.equal(vehicle.poses.length,171);
+for (const [i,p] of vehicle.poses.entries()){
+  assert.deepEqual(poly.difference(closed(p.corners),local(court)(court)),[],`vehicle pose ${i} outside court`);
+  for(const z of [local(court)(service),...design.proposal.slice(0,2).map(p=>closed(p.points))])
+    assert.deepEqual(poly.intersection(closed(p.corners),z),[],`vehicle pose ${i} overlaps occupied area`);
+}
 // Independent profile: the very same template must scale, rotate and reject bad widths.
 const other=load("parkingLayout({rotation:31,start:0,backWest:1,backEast:21,westCount:3,eastCount:4})");
 assert.equal(other.metrics.bays,7);
 assert.equal(other.metrics.aisle,10);
 assert.equal(other.metrics.entry,null);
-assert.equal(other.proposal.length,20);
+assert.equal(other.proposal.length,22);
 assert.throws(()=>load("parkingLayout({rotation:31,start:0,backWest:1,backEast:16,westCount:3,eastCount:4})"),/does not fit/);
 console.log("Parking DNA: 11-position site, reserves, no overlaps, untouched survey, and independent rotated profile passed.");

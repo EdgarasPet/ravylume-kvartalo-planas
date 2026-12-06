@@ -1,21 +1,42 @@
-window.latestPlanChange={"revision":"court-v67-20261206-parking-dna","pose":[75.29,283.123,47.545]};
+window.latestPlanChange={"revision":"court-v68-20261206-edge-and-access","pose":[75.29,283.123,47.545]};
 // Targeted bootstrap data migration until the monolithic index is split.
 // Reuse existing world-space court patterns and marking palette, without changing survey geometry or saved local edits.
 (()=>{
 // Parking DNA: sizes are metres in a surveyed, site-local frame. The
 // dimensions below are project targets, not a road or accessibility standard.
 const PARKING_DNA=Object.freeze({
-  bayWidth:2.5,bayDepth:5,paintWidth:.10,minAisle:7,cap:.32,
-  palette:Object.freeze({paint:"#faf4df",drive:"#878984",bay:"#747773",kerb:"#bcb9ae",turf:"#819a78",pad:"#a9a89f"}),
+  bayWidth:2.5,bayDepth:5,paintWidth:.10,minAisle:7,cap:.32,backBand:.38,thresholdBand:.46,
+  palette:Object.freeze({paint:"#faf4df",drive:"#878984",bay:"#676d67",edge:"#acaa9d",kerb:"#bcb9ae",turf:"#819a78",pad:"#a9a89f"}),
 });
 const SMALL_COURT=Object.freeze({
   rotation:4.31,start:-15.95,backWest:8.47,backEast:26.85,westCount:5,eastCount:6,
   entryOpen:[-20.15,-17.30],entrySlope:[[.31,-20.15],[.28,-17.30]],
-  serviceEast:6.11,
+  serviceEast:6.11,driveTurn:{start:2.8,turn:12.9,north:-18.70,radius:4.2,end:-4.7},
 });
 function parkingFrame(rotation){
   const t=rotation*Math.PI/180,c=Math.cos(t),s=Math.sin(t);
   return (u,v)=>[+(u*c-v*s).toFixed(3),+(u*s+v*c).toFixed(3)];
+}
+// A low-speed 2D check, not a steering or construction certification.
+function parkingApproach(site,length=4.60,width=1.85){
+  if(!site.driveTurn)return null;
+  const {start,turn,north,radius,end}=site.driveTurn;
+  if(![start,turn,north,radius,end,length,width].every(Number.isFinite)||
+     start>=turn||radius<=0||end<=north+radius||length<=0||width<=0)throw new RangeError("Invalid vehicle approach");
+  const frame=parkingFrame(site.rotation),poses=[];
+  function pose(x,z,a){
+    const c=Math.cos(a),s=Math.sin(a);
+    const corners=[[-length/2,-width/2],[length/2,-width/2],[length/2,width/2],[-length/2,width/2]]
+      .map(([u,v])=>frame(x+u*c-v*s,z+u*s+v*c));
+    poses.push({center:frame(x,z),corners});
+  }
+  for(let i=0;i<=40;i++)pose(start+(turn-start)*i/40,north,0);
+  for(let i=1;i<=90;i++){
+    const a=i*Math.PI/180;
+    pose(turn+radius*Math.sin(a),north+radius*(1-Math.cos(a)),a);
+  }
+  for(let i=1;i<=40;i++)pose(turn+radius,north+radius+(end-north-radius)*i/40,Math.PI/2);
+  return {length,width,poses};
 }
 function parkingLayout(site,dna=PARKING_DNA){
   const {bayWidth:w,bayDepth:d,paintWidth:line,minAisle,cap}=dna;
@@ -28,10 +49,12 @@ function parkingLayout(site,dna=PARKING_DNA){
   const frame=parkingFrame(site.rotation),half=line/2;
   const field=(material,points)=>({material,points:points.map(p=>frame(...p))});
   const rect=(material,x0,y0,x1,y1)=>field(material,[[x0,y0],[x1,y0],[x1,y1],[x0,y1]]);
-  const zones=[],paint=[];
+  const zones=[],edges=[],paint=[];
   for(const [back,count,west] of [[backWest,westCount,true],[backEast,eastCount,false]]){
     const u0=west?back:back-d,u1=west?back+d:back;
     zones.push(rect("bayZone",u0,start,u1,start+count*w));
+    if(dna.backBand>0)edges.push(rect("backBand",west?back:back-dna.backBand,start,
+      west?back+dna.backBand:back,start+count*w));
     for(let i=0;i<=count;i++){
       const v=start+i*w;
       paint.push(rect("paint",west?u0+half:u0,v-half,west?u1:u1-half,v+half));
@@ -42,7 +65,7 @@ function parkingLayout(site,dna=PARKING_DNA){
     const [[a,b],[c,e]]=entrySlope;
     if(![a,b,c,e].every(Number.isFinite)||e<=b)throw new RangeError("Invalid entrance profile");
     // Discreet flush joint within the measured seam, not a raised kerb.
-    zones.push(field("entryJoint",[[a+.075,b],[a+.15,b],[c+.15,e],[c+.075,e]]));
+    zones.push(field("entryJoint",[[a+.075,b],[a+.075+dna.thresholdBand,b],[c+.075+dna.thresholdBand,e],[c+.075,e]]));
   }
   const metrics={bays:westCount+eastCount,westCount,eastCount,width:w,depth:d,paintWidth:line,aisle,
     entry:entryOpen?entryOpen[1]-entryOpen[0]:null,service:serviceEast==null?null:backWest-half-serviceEast};
@@ -53,7 +76,7 @@ function parkingLayout(site,dna=PARKING_DNA){
     ...(metrics.service==null?[]:[{label:"Konteinerių tarpas",value:metrics.service,points:[[serviceEast,-11.65],[backWest-half,-11.65]]}]),
     ...(entrySlope?[{label:"Įvaža",value:metrics.entry,points:entrySlope.map(([x,y])=>[x-.55,y])}]:[]),
   ].map(x=>({...x,points:x.points.map(p=>frame(...p))}));
-  return {proposal:[...zones,...paint],dimensions,metrics};
+  return {proposal:[...zones,...edges,...paint],dimensions,metrics,vehicle:parkingApproach(site)};
 }
 function patchCourt(config, onUpdated){
   const item=config.personalSeed?.find(r=>r.id==="f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0");
@@ -122,11 +145,12 @@ function patchCourt(config, onUpdated){
       markings.push(stripe(back-.05,v-(i===0?.05:.32),back+.05,v+(i===count?.05:.32)));
     }
   }
-  if(!legacy && ![v63,proposal,v65,markings].some(stock=>same(previous,stock)))return false;
+  const stock67=parkingLayout(SMALL_COURT,{...PARKING_DNA,backBand:0,thresholdBand:.075}).proposal;
+  if(!legacy && ![v63,proposal,v65,markings,stock67].some(stock=>same(previous,stock)))return false;
   const design=parkingLayout(SMALL_COURT);
   item.planRelation.proposal=design.proposal;
   item.planRelation.parkingDNA={schema:"ravylume.parking-dna.v1",source:"atlas-traced-boundary",geometry:"proposal",profile:SMALL_COURT,...design.metrics};
-  if(onUpdated)onUpdated(item,[previous,v63,proposal,v65,markings],config.origin,false,design);
+  if(onUpdated)onUpdated(item,[previous,v63,proposal,v65,markings,stock67],config.origin,false,design);
   item.note="Aikštelės etalonas: vienoda pilka danga, 11 vietų, išlaikyta įvaža ir konteinerių tarpas. Matmenų sluoksnis atskiria projektinį ženklinimą nuo atlaso kontūrų.";
   return true;
 }
@@ -152,10 +176,15 @@ function patchApron(config,onUpdated){
     const u=1.347-(v+.114)*.096/9.949;
     return field("#777971",[[u,v-.023],[u+2.7,v-.023],[u+2.7,v+.023],[u,v+.023]]);
   });
-  // Keep the six surveyed positions and their original lids.
-  item.planRelation.fields=[outer,turf,slab,...dividers,...fields.slice(2).filter(f=>f.fill!=="#868d88")];
-  item.note="Šeši konteineriai palikti vietoje. Aikštelė išdalyta į šešis padėklus, veja atitraukta nuo konteinerių ir apjuosta bendro stiliaus borteliu.";
-  if(onUpdated)onUpdated(item,[fields],config.origin,true);
+  // Road-side and south edge are one continuous piece. Keep the
+  // manoeuvring side open; these trims stay within the surveyed apron.
+  const islandRim=field(PARKING_DNA.palette.kerb,[
+    [.345,-4.58],[.031,0],[.253,10.591],[3.82,10.638],[3.78,10.475],[.414,10.433],[.196,0],[.508,-4.58],
+  ],"#a5a298");
+  const stock=[outer,turf,slab,...dividers,...fields.slice(2).filter(f=>f.fill!=="#868d88")];
+  item.planRelation.fields=[...stock,islandRim];
+  item.note="Konteinerių padėklai ir veja sudaro vieną salą. Bendras bortas palei gatvės ir pietinį kraštą, prieiga nuo aikštelės palikta atvira.";
+  if(onUpdated)onUpdated(item,[fields,stock],config.origin,true);
   return true;
 }
 function installSharedParkingStyle(){
@@ -176,11 +205,13 @@ path[data-paint-id^="paint-service-row-"][fill="#faf2dd"] {
 }
 .court-proposal[data-parking-dna] > polygon:nth-child(-n+2) {
   fill: ${PARKING_DNA.palette.bay};
-  fill-opacity: .32;
+  fill-opacity: .43;
 }
-.court-proposal[data-parking-dna] > polygon:nth-child(3) {
-  fill: ${PARKING_DNA.palette.pad};
-  fill-opacity: .75;
+.court-proposal[data-parking-dna] > polygon:nth-child(3),
+.court-proposal[data-parking-dna] > polygon:nth-child(4),
+.court-proposal[data-parking-dna] > polygon:nth-child(5) {
+  fill: ${PARKING_DNA.palette.edge};
+  fill-opacity: .81;
 }
 #court-dna-dims[hidden],#court-dna-note[hidden] {display:none!important}
 #court-dna-dims {
@@ -253,9 +284,16 @@ function mountParkingMeasurements(map,anchor,design){
   note.id="court-dna-note";note.setAttribute("role","status");
   const fmt=n=>n.toLocaleString("lt-LT",{minimumFractionDigits:2,maximumFractionDigits:2});
   const m=design.metrics;
-  note.textContent=`${m.bays} vietų (${m.westCount} + ${m.eastCount}), ${fmt(m.width)} × ${fmt(m.depth)} m · pravažiavimas ${fmt(m.aisle)} m · iki konteinerių ${fmt(m.service)} m. Projektas pagal atlaso kontūrą.`;
+  note.textContent=`${m.bays} vietų (${m.westCount} + ${m.eastCount}), ${fmt(m.width)} × ${fmt(m.depth)} m · pravažiavimas ${fmt(m.aisle)} m · iki konteinerių ${fmt(m.service)} m. Projektas pagal atlaso kontūrą. Punktyras: 4,60 × 1,85 m automobilio bandymas plane.`;
   button.setAttribute("aria-controls",note.id);
   const g=el("g",{id:"court-dna-overlay","pointer-events":"none",transform:`translate(${anchor.join(" ")})`});
+  if(design.vehicle){
+    const center=design.vehicle.poses.map(x=>x.center.join(" ")).join(" ");
+    g.append(el("polyline",{points:center,fill:"none",stroke:"#244943","stroke-width":.24,
+      "stroke-dasharray":".54 .36","stroke-linecap":"round"}),
+      el("polyline",{points:center,fill:"none",stroke:"#bde0cd","stroke-width":.095,
+        "stroke-dasharray":".54 .36","stroke-linecap":"round"}));
+  }
   for(const {points:[[a,b],[c,d]],value,label} of design.dimensions){
     const len=Math.hypot(c-a,d-b),nx=-(d-b)/len*.22,ny=(c-a)/len*.22;
     const marks=`M${a} ${b}L${c} ${d} M${a-nx} ${b-ny}L${a+nx} ${b+ny} M${c-nx} ${d-ny}L${c+nx} ${d+ny}`;
@@ -286,8 +324,8 @@ function mountParkingMeasurements(map,anchor,design){
 function installCourtPatch(){
   // The marker is also fetched periodically to check for a new revision.
   // Never modify an already-running editor or its saved local work.
-  if(document.readyState!=="loading"||new URL(document.currentScript.src,location.href).searchParams.has("t")||window.__ravylumeCourtV67)return;
-  window.__ravylumeCourtV67=true;
+  if(document.readyState!=="loading"||new URL(document.currentScript.src,location.href).searchParams.has("t")||window.__ravylumeCourtV68)return;
+  window.__ravylumeCourtV68=true;
   const mode=new URLSearchParams(location.search).get("vaizdas");
   if(mode!=="mano"&&mode!=="redagavimas"&&mode!=="braizymas")return;
   installSharedParkingStyle();
