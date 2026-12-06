@@ -18,6 +18,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - run: node tests/parking-dna.test.cjs
       - run: |
           mkdir public
           cp index.html *.jpg *.js public/

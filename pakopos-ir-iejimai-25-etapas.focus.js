@@ -1,7 +1,60 @@
-window.latestPlanChange={"revision":"court-v66-20261206-clean-service-court","pose":[75.29,283.123,47.545]};
+window.latestPlanChange={"revision":"court-v67-20261206-parking-dna","pose":[75.29,283.123,47.545]};
 // Targeted bootstrap data migration until the monolithic index is split.
 // Reuse existing world-space court patterns and marking palette, without changing survey geometry or saved local edits.
 (()=>{
+// Parking DNA: sizes are metres in a surveyed, site-local frame. The
+// dimensions below are project targets, not a road or accessibility standard.
+const PARKING_DNA=Object.freeze({
+  bayWidth:2.5,bayDepth:5,paintWidth:.10,minAisle:7,cap:.32,
+  palette:Object.freeze({paint:"#faf4df",drive:"#878984",bay:"#747773",kerb:"#bcb9ae",turf:"#819a78",pad:"#a9a89f"}),
+});
+const SMALL_COURT=Object.freeze({
+  rotation:4.31,start:-15.95,backWest:8.47,backEast:26.85,westCount:5,eastCount:6,
+  entryOpen:[-20.15,-17.30],entrySlope:[[.31,-20.15],[.28,-17.30]],
+  serviceEast:6.11,
+});
+function parkingFrame(rotation){
+  const t=rotation*Math.PI/180,c=Math.cos(t),s=Math.sin(t);
+  return (u,v)=>[+(u*c-v*s).toFixed(3),+(u*s+v*c).toFixed(3)];
+}
+function parkingLayout(site,dna=PARKING_DNA){
+  const {bayWidth:w,bayDepth:d,paintWidth:line,minAisle,cap}=dna;
+  const {backWest,backEast,start,westCount,eastCount,entryOpen,entrySlope,serviceEast}=site;
+  const aisle=backEast-backWest-2*d;
+  if(![site.rotation,w,d,line,minAisle,cap,start,backWest,backEast,aisle].every(Number.isFinite)||
+    w<=0||d<=0||line<=0||line>=w||cap<line/2||minAisle<=0||aisle<minAisle||
+    ![westCount,eastCount].every(n=>Number.isSafeInteger(n)&&n>=1&&n<=250))
+    throw new RangeError("Parking profile does not fit");
+  const frame=parkingFrame(site.rotation),half=line/2;
+  const field=(material,points)=>({material,points:points.map(p=>frame(...p))});
+  const rect=(material,x0,y0,x1,y1)=>field(material,[[x0,y0],[x1,y0],[x1,y1],[x0,y1]]);
+  const zones=[],paint=[];
+  for(const [back,count,west] of [[backWest,westCount,true],[backEast,eastCount,false]]){
+    const u0=west?back:back-d,u1=west?back+d:back;
+    zones.push(rect("bayZone",u0,start,u1,start+count*w));
+    for(let i=0;i<=count;i++){
+      const v=start+i*w;
+      paint.push(rect("paint",west?u0+half:u0,v-half,west?u1:u1-half,v+half));
+      paint.push(rect("paint",back-half,v-(i===0?half:cap),back+half,v+(i===count?half:cap)));
+    }
+  }
+  if(entrySlope){
+    const [[a,b],[c,e]]=entrySlope;
+    if(![a,b,c,e].every(Number.isFinite)||e<=b)throw new RangeError("Invalid entrance profile");
+    // Discreet flush joint within the measured seam, not a raised kerb.
+    zones.push(field("entryJoint",[[a+.075,b],[a+.15,b],[c+.15,e],[c+.075,e]]));
+  }
+  const metrics={bays:westCount+eastCount,westCount,eastCount,width:w,depth:d,paintWidth:line,aisle,
+    entry:entryOpen?entryOpen[1]-entryOpen[0]:null,service:serviceEast==null?null:backWest-half-serviceEast};
+  const dimensions=[
+    {label:"Manevravimas",value:aisle,points:[[backWest+d,-8],[backEast-d,-8]]},
+    {label:"Vietos plotis",value:w,points:[[backEast-d-.65,start],[backEast-d-.65,start+w]]},
+    {label:"Vietos gylis",value:d,points:[[backWest,start-.7],[backWest+d,start-.7]]},
+    ...(metrics.service==null?[]:[{label:"Konteinerių tarpas",value:metrics.service,points:[[serviceEast,-11.65],[backWest-half,-11.65]]}]),
+    ...(entrySlope?[{label:"Įvaža",value:metrics.entry,points:entrySlope.map(([x,y])=>[x-.55,y])}]:[]),
+  ].map(x=>({...x,points:x.points.map(p=>frame(...p))}));
+  return {proposal:[...zones,...paint],dimensions,metrics};
+}
 function patchCourt(config, onUpdated){
   const item=config.personalSeed?.find(r=>r.id==="f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0");
   if(!item||item.kind!=="parking"||item.planRelation?.role!=="courtyardSurvey")return false;
@@ -59,9 +112,6 @@ function patchCourt(config, onUpdated){
   ]);
   const v63=[...oldBays,...old], v65=[...proposal.slice(0,2),approach,walk,...proposal.slice(2)];
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-  if(!legacy && ![v63,proposal,v65].some(stock=>same(previous,stock)))return false;
-  // Same neutral field as the aisle instead of two beige blocks. Repaint
-  // thirteen separators and their short L/T back marks, open to the aisle.
   const markings=[];
   const stripe=(u0,v0,u1,v1)=>area("paint",[[u0,v0],[u1,v0],[u1,v1],[u0,v1]]);
   for(const [u0,u1,count,west] of [[8.47,13.47,5,true],[21.85,26.85,6,false]]){
@@ -72,9 +122,12 @@ function patchCourt(config, onUpdated){
       markings.push(stripe(back-.05,v-(i===0?.05:.32),back+.05,v+(i===count?.05:.32)));
     }
   }
-  item.planRelation.proposal=markings;
-  if(onUpdated)onUpdated(item,[previous,v63,proposal,v65],config.origin);
-  item.note="Projektas: 11 vietų (5 ir 6), 2,50 × 5,00 m, atviros L ir T linijos ant vientisos kiemo dangos. Įvaža atvira, skiriamosios trinkelės neįsiterpia į pravažiavimą. Įstrižas takas už aikštelės išlaikytas pagal atlasą; per aikštelę nenubrėžta nauja pėsčiųjų juosta.";
+  if(!legacy && ![v63,proposal,v65,markings].some(stock=>same(previous,stock)))return false;
+  const design=parkingLayout(SMALL_COURT);
+  item.planRelation.proposal=design.proposal;
+  item.planRelation.parkingDNA={schema:"ravylume.parking-dna.v1",source:"atlas-traced-boundary",geometry:"proposal",profile:SMALL_COURT,...design.metrics};
+  if(onUpdated)onUpdated(item,[previous,v63,proposal,v65,markings],config.origin,false,design);
+  item.note="Aikštelės etalonas: vienoda pilka danga, 11 vietų, išlaikyta įvaža ir konteinerių tarpas. Matmenų sluoksnis atskiria projektinį ženklinimą nuo atlaso kontūrų.";
   return true;
 }
 function patchApron(config,onUpdated){
@@ -86,15 +139,15 @@ function patchApron(config,onUpdated){
   const angle=Math.atan2(.255,2.689), c=Math.cos(angle),s=Math.sin(angle);
   const local=(u,v)=>[+(u*c-v*s).toFixed(3),+(u*s+v*c).toFixed(3)];
   const field=(fill,points,stroke)=>({fill,points:points.map(p=>local(...p)),...(stroke?{stroke}:{})});
-  const outer=field("#bcb9ae",[
+  const outer=field(PARKING_DNA.palette.kerb,[
     [.49,-4.28],[.68,-4.46],[5.05,-4.46],[5.23,-4.28],[5.20,-.94],
     [5.06,-.76],[4.69,-.61],[.66,-.61],[.49,-.77],
   ],"#a5a298");
-  const turf=field("#819a78",[
+  const turf=field(PARKING_DNA.palette.turf,[
     [.62,-4.23],[.73,-4.33],[5,-4.33],[5.10,-4.23],[5.07,-.98],
     [4.99,-.87],[4.67,-.74],[.71,-.74],[.62,-.82],
   ]);
-  const slab={...fields[1],fill:"#a9a89f",stroke:"#bcb9ae"};
+  const slab={...fields[1],fill:PARKING_DNA.palette.pad,stroke:PARKING_DNA.palette.kerb};
   const dividers=[1.66,3.23,4.78,6.40,8.11].map(v=>{
     const u=1.347-(v+.114)*.096/9.949;
     return field("#777971",[[u,v-.023],[u+2.7,v-.023],[u+2.7,v+.023],[u,v+.023]]);
@@ -114,19 +167,36 @@ function installSharedParkingStyle(){
   // Leave observed atlas geometry and other surface types untouched.
   style.textContent=`
 body[data-court-view="proposal"] path:has(+ g.court-proposal) {
-  fill: url(#court-weave) #878984;
+  fill: url(#court-weave) ${PARKING_DNA.palette.drive};
 }
 .court-proposal > polygon[fill="#f8f2df"],
 path[data-paint-id^="paint-row"][fill="#faf2dd"],
 path[data-paint-id^="paint-service-row-"][fill="#faf2dd"] {
-  fill: #faf4df;
+  fill: ${PARKING_DNA.palette.paint};
 }
+.court-proposal[data-parking-dna] > polygon:nth-child(-n+2) {
+  fill: ${PARKING_DNA.palette.bay};
+  fill-opacity: .32;
+}
+.court-proposal[data-parking-dna] > polygon:nth-child(3) {
+  fill: ${PARKING_DNA.palette.pad};
+  fill-opacity: .75;
+}
+#court-dna-dims[hidden],#court-dna-note[hidden] {display:none!important}
+#court-dna-dims {
+  position:absolute;left:16px;bottom:94px;z-index:5;border:1px solid #6d8078;
+  border-radius:7px;background:#182926;color:#e5eee9;padding:7px 10px;font:13px system-ui;cursor:pointer;
+}
+#court-dna-note {position:absolute;left:16px;bottom:135px;z-index:5;max-width:min(320px,74vw);
+  background:#182926;color:#e5eee9;padding:8px 10px;border:1px solid #6d8078;border-radius:7px;font:12px system-ui}
+body:not([data-court-view="proposal"]) #court-dna-overlay, body.stage-before #court-dna-overlay {display:none}
+
 `;
   document.head.append(style);
 }
 // A previously saved stock layout can still render the new proposal after
 // Pages reloads. Do not write to that drawing or overwrite custom polygons.
-function updateStockRendering(item, old, mapOrigin, apron=false){
+function updateStockRendering(item, old, mapOrigin, apron=false, design=null){
   const round=n=>Math.round(n*1000)/1000;
   const [e,n]=item.geometry.coordinates[0][0];
   const anchor=[round(e-mapOrigin[0]),round(mapOrigin[1]-n)];
@@ -147,6 +217,10 @@ function updateStockRendering(item, old, mapOrigin, apron=false){
       handled.add(group);
       const outline=group.previousElementSibling;
       if(outline?.getAttribute("data-line")!==item.id)continue;
+      if(design&&match([...group.children],design.proposal)){
+        group.setAttribute("data-parking-dna","v1");
+        continue;
+      }
       if(!old.some(layout=>match([...group.children],layout)))continue;
       const nodes=(apron?item.planRelation.fields:item.planRelation.proposal).map(field=>{
         const node=document.createElementNS(svgNS,"polygon");
@@ -160,6 +234,7 @@ function updateStockRendering(item, old, mapOrigin, apron=false){
         return node;
       });
       group.replaceChildren(...nodes);
+      if(design)group.setAttribute("data-parking-dna","v1");
     }
   }
   document.addEventListener("DOMContentLoaded",()=>{
@@ -167,13 +242,52 @@ function updateStockRendering(item, old, mapOrigin, apron=false){
     if(!source)return;
     new MutationObserver(upgrade).observe(source,{childList:true,subtree:true});
     upgrade();
+    if(design)mountParkingMeasurements(source,anchor,design);
   },{once:true});
+}
+function mountParkingMeasurements(map,anchor,design){
+  const ns="http://www.w3.org/2000/svg";
+  const el=(tag,attrs)=>{const a=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))a.setAttribute(k,v);return a;};
+  const button=document.createElement("button"), note=document.createElement("div");
+  button.type="button";button.id="court-dna-dims";button.textContent="Matmenys";
+  note.id="court-dna-note";note.setAttribute("role","status");
+  const fmt=n=>n.toLocaleString("lt-LT",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const m=design.metrics;
+  note.textContent=`${m.bays} vietų (${m.westCount} + ${m.eastCount}), ${fmt(m.width)} × ${fmt(m.depth)} m · pravažiavimas ${fmt(m.aisle)} m · iki konteinerių ${fmt(m.service)} m. Projektas pagal atlaso kontūrą.`;
+  button.setAttribute("aria-controls",note.id);
+  const g=el("g",{id:"court-dna-overlay","pointer-events":"none",transform:`translate(${anchor.join(" ")})`});
+  for(const {points:[[a,b],[c,d]],value,label} of design.dimensions){
+    const len=Math.hypot(c-a,d-b),nx=-(d-b)/len*.22,ny=(c-a)/len*.22;
+    const marks=`M${a} ${b}L${c} ${d} M${a-nx} ${b-ny}L${a+nx} ${b+ny} M${c-nx} ${d-ny}L${c+nx} ${d+ny}`;
+    g.append(el("path",{d:marks,stroke:"#233b3a","stroke-width":.20,fill:"none"}),el("path",{d:marks,stroke:"#eef4e2","stroke-width":.095,fill:"none"}));
+    const text=el("text",{x:(a+c)/2,y:(b+d)/2-.26,fill:"#f8faef",stroke:"#233b3a","stroke-width":.145,
+      "paint-order":"stroke","font-size":.68,"font-family":"system-ui","font-weight":700,"text-anchor":"middle"});
+    text.textContent=`${fmt(value)} m`;
+    const title=el("title",{});title.textContent=label;text.append(title);g.append(text);
+  }
+  map.parentElement.append(button,note);
+  let on=false;
+  function show(){
+    const available=document.body.dataset.courtView==="proposal"&&!document.body.classList.contains("stage-before")&&
+      !!map.querySelector("#corrections .court-proposal[data-parking-dna]")&&
+      document.getElementById("court-survey-mode")?.hidden===false;
+    button.hidden=!available;note.hidden=!available||!on;
+    button.setAttribute("aria-pressed",String(on));
+    if(available&&on){if(!g.isConnected)map.append(g);}
+    else if(g.isConnected)g.remove();
+  }
+  button.onclick=()=>{on=!on;show();};
+  const state=new MutationObserver(show);
+  state.observe(map,{attributes:true,attributeFilter:["viewBox"]});
+  state.observe(document.body,{attributes:true,attributeFilter:["class","data-court-view"]});
+  state.observe(map,{childList:true,subtree:true});
+  show();
 }
 function installCourtPatch(){
   // The marker is also fetched periodically to check for a new revision.
   // Never modify an already-running editor or its saved local work.
-  if(document.readyState!=="loading"||new URL(document.currentScript.src,location.href).searchParams.has("t")||window.__ravylumeCourtV66)return;
-  window.__ravylumeCourtV66=true;
+  if(document.readyState!=="loading"||new URL(document.currentScript.src,location.href).searchParams.has("t")||window.__ravylumeCourtV67)return;
+  window.__ravylumeCourtV67=true;
   const mode=new URLSearchParams(location.search).get("vaizdas");
   if(mode!=="mano"&&mode!=="redagavimas"&&mode!=="braizymas")return;
   installSharedParkingStyle();

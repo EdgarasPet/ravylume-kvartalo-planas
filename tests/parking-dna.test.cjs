@@ -1,0 +1,51 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const poly = require("../polygon-clipping-0.15.7.js");
+const cwd = path.join(__dirname, "..");
+const read = f => fs.readFileSync(path.join(cwd,f),"utf8");
+const focus = read("pakopos-ir-iejimai-25-etapas.focus.js");
+const cfg = () => JSON.parse(read("index.html").match(/<script[^>]+id="draw-config"[^>]*>(.*?)<\/script>/s)[1]);
+const load = (expression, config = cfg()) => JSON.parse(vm.runInNewContext(
+  focus.replace("installCourtPatch();","result=JSON.stringify("+expression+");")+"\nresult;",
+  {window:{},config,result:null}));
+const base=cfg(), plan=load("(patchCourt(config),patchApron(config),config)");
+const courtId="f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0", serviceId="court61-service-strip";
+const find=(c,key)=>c.personalSeed.find(r=>r.id===key);
+const court=find(plan,courtId), service=find(plan,serviceId), before=find(base,courtId);
+const rest=c=>c.personalSeed.filter(r=>![courtId,serviceId].includes(r.id));
+assert.equal(JSON.stringify(rest(base)),JSON.stringify(rest(plan)));
+assert.deepEqual(court.geometry,before.geometry);
+assert.deepEqual(court.planRelation.vehicles,before.planRelation.vehicles);
+const oldService=find(base,serviceId);
+assert.deepEqual(service.geometry,oldService.geometry);
+assert.deepEqual(service.planRelation.fields.slice(8),oldService.planRelation.fields.slice(2).filter(f=>f.fill!=="#868d88"));
+const design=load("parkingLayout(SMALL_COURT)");
+assert.equal(design.metrics.bays,11);
+assert(Math.abs(design.metrics.aisle-8.38)<.01);
+assert(Math.abs(design.metrics.entry-2.85)<.01);
+assert(Math.abs(design.metrics.service-2.31)<.01);
+assert.deepEqual(court.planRelation.proposal.map(x=>x.material),["bayZone","bayZone","entryJoint",...Array(26).fill("paint")]);
+assert.deepEqual(court.planRelation.proposal,design.proposal);
+const local=(r)=>{const[e,n]=r.geometry.coordinates[0][0];return k=>k.geometry.coordinates.map(ring=>ring.map(([p,q])=>[p-e,n-q]));};
+const closed=(pts)=>[[...pts,pts[0]]];
+for(const f of design.proposal){
+  assert.deepEqual(poly.difference(closed(f.points),local(court)(court)),[],f.material+" is outside the site");
+  for(const id of [serviceId,"9886e3f1-fcf4-4bab-85c5-ca3aed85afcf","75675c48-73ad-4538-ba2b-fde01e3b15de"])
+    assert.deepEqual(poly.intersection(closed(f.points),local(court)(find(plan,id))),[],f.material+" overlaps "+id);
+}
+for(const f of service.planRelation.fields.slice(0,8))
+  assert.deepEqual(poly.difference(closed(f.points),local(service)(service)),[]);
+assert.deepEqual(poly.intersection(closed(service.planRelation.fields[0].points),closed(service.planRelation.fields[2].points)),[]);
+const rect=load("[[13.47,-15.95],[21.85,-15.95],[21.85,-.95],[13.47,-.95]].map(p=>parkingFrame(SMALL_COURT.rotation)(...p))");
+assert.deepEqual(poly.difference(closed(rect),local(court)(court)),[]);
+assert.deepEqual(poly.intersection(closed(rect),local(court)(service)),[]);
+// Independent profile: the very same template must scale, rotate and reject bad widths.
+const other=load("parkingLayout({rotation:31,start:0,backWest:1,backEast:21,westCount:3,eastCount:4})");
+assert.equal(other.metrics.bays,7);
+assert.equal(other.metrics.aisle,10);
+assert.equal(other.metrics.entry,null);
+assert.equal(other.proposal.length,20);
+assert.throws(()=>load("parkingLayout({rotation:31,start:0,backWest:1,backEast:16,westCount:3,eastCount:4})"),/does not fit/);
+console.log("Parking DNA: 11-position site, reserves, no overlaps, untouched survey, and independent rotated profile passed.");
