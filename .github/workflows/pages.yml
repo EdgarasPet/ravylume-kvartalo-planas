@@ -1,0 +1,35 @@
+name: Publish map
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir public
+          cp index.html *.jpg *.js public/
+          python - <<'PY'
+          import json, os, pathlib
+          p = next(pathlib.Path('public').glob('*.focus.js'))
+          state = json.loads(p.read_text().split('=', 1)[1].strip().rstrip(';'))
+          state['revision'] = os.environ['GITHUB_SHA']
+          p.write_text('window.latestPlanChange=' + json.dumps(state) + ';')
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deploy
