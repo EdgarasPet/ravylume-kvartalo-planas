@@ -91,3 +91,31 @@ assert.equal(other.metrics.entry,null);
 assert.equal(other.proposal.length,22);
 assert.throws(()=>load("parkingLayout({rotation:31,start:0,backWest:1,backEast:16,westCount:3,eastCount:4})"),/does not fit/);
 console.log("Parking DNA: survey fit, existing lawn and paths untouched, old square rejected, and automatic inward nudge passed.");
+
+// V72 actual output, not merely the generic input profile.
+const zoneId="court72-technical-hardstand", turfId="75675c48-73ad-4538-ba2b-fde01e3b15de";
+const final=load("(patchCourt(config),patchApron(config),patchCourtyardZone(config),config)");
+const changed=new Set([courtId,serviceId,zoneId,turfId]);
+assert.equal(JSON.stringify(base.personalSeed.filter(r=>!changed.has(r.id))),JSON.stringify(final.personalSeed.filter(r=>!changed.has(r.id))));
+const land=find(final,turfId),hard=find(final,zoneId),full=find(base,turfId);
+const toLocal=local(full);
+assert(areaM2(poly.xor(toLocal(full),poly.union(toLocal(land),toLocal(hard))))<.001,"split must preserve the whole original footprint");
+assert(areaM2(poly.intersection(toLocal(land),toLocal(hard)))<.001,"do not paint the same space twice");
+assert(areaM2(poly.intersection(toLocal(hard),toLocal(court)))<.001);
+assert(areaM2(poly.intersection(toLocal(hard),toLocal(find(base,"auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3"))))<.001);
+assert.equal(hard.planRelation.confidence,"approximate-material-boundary");
+const custom=cfg();find(custom,turfId).geometry.coordinates[0][1][0]-=.2;
+assert.equal(load("patchCourtyardZone(config)",custom),null);
+const prev71=cfg();find(prev71,courtId).planRelation.proposal=load("parkingLayout(SMALL_COURT,{...PARKING_DNA,backBand:.28}).proposal");
+assert.deepEqual(find(load("(patchCourt(config),config)",prev71),courtId).planRelation.proposal,court.planRelation.proposal);
+const result72=find(final,courtId).planRelation;
+assert.deepEqual(result72.proposal,court.planRelation.proposal);
+assert.equal(result72.parkingDNA.paintWidth,.12);
+assert.equal(result72.parkingDNA.bays,11);
+for(const [i,p] of vehicle.poses.entries())for(const f of result72.proposal.filter(f=>f.material==="bayZone"))
+  assert.deepEqual(poly.intersection(closed(p.corners),closed(f.points)),[],`V72 vehicle pose ${i} overlaps a bay`);
+const projected=load(`projectDoor([84.657,267.925],[[89.415,273.426],[89.62,268.227],[79.974,267.64],[79.625,272.727],[89.415,273.426]],1.05)`);
+assert(projected.offset<.005,"recorded technical door should land on its exact frontage");
+assert.equal(load("projectDoor([5,2],[[0,0],[10,0],[10,10],[0,10],[0,0]],1.05)"),null);
+assert.equal(load("projectDoor([.08,.04],[[0,0],[10,0],[10,10],[0,10],[0,0]],1.05)"),null);
+console.log("Courtyard DNA: atlas hardstand split, unchanged exterior, migration, swept aisle, and observed technical door passed.");

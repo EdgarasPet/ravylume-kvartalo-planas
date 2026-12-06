@@ -29,3 +29,15 @@ Testas tikrina keturias 24 m kraštines ir statmenumą, naują planą prieš gre
 
 ## V71: kontūras yra riba
 V70 kvadratas paliktas tik kaip ankstesnio sprendimo testas: jis netelpa į atsektą kiemo dangą. Nauja versija nekeičia dešiniojo želdyno, jo šaligatvių ar pietinio tako. Vietų geometriją šablonas pirmiausia bando sutalpinti į esamą kontūrą: išlaiko ašį, vietų matmenis ir tarpą, o prireikus patraukia eiles nuo krašto nedideliu žingsniu. Jei netelpa, projektas atmetamas, o ne pakeičiama veja. Naršyklėje pasiūlymas dar ir apribotas esamos dangos kontūru; visi jo paviršiai reaguoja į „Mano linijų“ ryškumą kaip įprasti brėžiniai.
+
+## V72: Kretingos g. kiemo etalonas pagal šaltinius
+
+| Vieta | Ką pavyko atskirti |
+| --- | --- |
+| Liepojos g. 2T, į šiaurę nuo mažosios aikštelės | [Savivaldybės adresų sluoksnio](https://maps.klaipeda.lt/arcgis/rest/services/Adresai/MapServer/0) taškas yra prie techninio pastato, ne prie durų. Naudota ankstesnė `081E37ED_06` fasado žyma; brūkšnys lygiuotas ties esama siena. Angos plotis scheminis. |
+| Tarp vejos ir techninio pastato | Vietiniame atlase matoma kieta danga. Buvęs ištisas vejos poligonas padalintas pagal matomą perėjimą, išlaikant visą išorinį kontūrą; vidinė riba apytikslė. |
+| Kretingos g. 51, rytinis daugiabutis | Adresas sutampa su savivaldybės adresų tašku ir minimas [Liepojos g. 10 projektiniuose pasiūlymuose](https://www.klaipeda.lt/data/public/uploads/2022/07/projektiniai-pasiulymai-1-1.pdf#page=14). Esamas takas palei kiemo fasadą bei kita pastato pusė išlaikyti. Projektiniai pasiūlymai nėra šio namo įėjimų inventorizacija. |
+| Kretingos g. 49, į pietryčius | Savivaldybės adresų sluoksnio taškas; taško neprilyginame laiptinės durims. |
+| Laiptinių durys, požeminė jungtis ar arka | Rasti šaltiniai nepatvirtino tikslios vietos, abiejų galų ar lygio. Nieko neįrašyta kaip tikras praėjimas; tikrinti fasadų nuotrauka ar pirmo aukšto / rūsio planu. |
+
+Bendra taisyklė kitam kiemui: identifikuoti pastatą adreso tašku, taką lyginti su antžemine danga, o durų ženklą dėti ant fasado tik turint atskirą angos šaltinį. Adreso taškas, stogo kontūras ir šešėlis nėra durų arba tunelio įrodymas. Ploną stogo krašto akcentą piešiame tik poligono viduje: jis nėra nauja konstrukcija. Aikštelės 11 vietų liko savo matmenų; nuskaitymui iš toliau sustiprintas dangų kontrastas ir ženklinimas. Balai už 3D geometriją arba žaidėjo maršrutą šioje 2D patikroje neskiriami.
