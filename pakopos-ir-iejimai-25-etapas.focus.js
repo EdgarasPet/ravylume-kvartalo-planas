@@ -1,4 +1,4 @@
-window.latestPlanChange={"revision":"court-v63-20261206-shared-parking-design","pose":[75.29,283.123,47.545]};
+window.latestPlanChange={"revision":"court-v64-20261206-aligned-courtyard","pose":[75.29,283.123,47.545]};
 // Targeted bootstrap data migration until the monolithic index is split.
 // Reuse existing world-space court patterns and marking palette, without changing survey geometry or saved local edits.
 (()=>{
@@ -12,21 +12,41 @@ function patchCourt(config){
   const legacy=previous.length===18&&previous[0]?.material==="bays"&&previous[0]?.points[0]?.[0]===12.502;
   const t=4.31*Math.PI/180,c=Math.cos(t),s=Math.sin(t);
   const local=(u,v)=>[+(u*c-v*s).toFixed(3),+(u*s+v*c).toFixed(3)];
-  const proposal=[], bays=[];
-  function field(u0,v0,u1,v1,material){
-    return {points:[local(u0,v0),local(u1,v0),local(u1,v1),local(u0,v1)],material};
+  function layout(rows){
+    const proposal=[], bays=[];
+    function field(u0,v0,u1,v1,material){
+      return {points:[local(u0,v0),local(u1,v0),local(u1,v1),local(u0,v1)],material};
+    }
+    function paint(u0,v0,u1,v1){proposal.push(field(u0,v0,u1,v1,"paint"));}
+    for(const {u0,u1,v0,count,back} of rows){
+      const end=v0+count*2.5;
+      bays.push(field(u0,v0,u1,end,"bays"));
+      // Stop each crossbar at the inner edge of the long line so the paint never doubles.
+      const west=back===u0;
+      for(let i=0;i<=count;i++){
+        const v=v0+i*2.5;
+        paint(u0+(west?.05:0),v-.05,u1-(west?0:.05),v+.05);
+      }
+      paint(back-.05,v0-.05,back+.05,end+.05);
+    }
+    return [...bays,...proposal];
   }
-  function paint(u0,v0,u1,v1){proposal.push(field(u0,v0,u1,v1,"paint"));}
-  // Exact v62 parking rows; preserve positions, counts and dimensions.
-  for(const row of [{u0:7.65,u1:12.65,v0:-16.1,count:5,back:7.65},{u0:22.1,u1:27.1,v0:-17.3,count:6,back:27.1}]){
-    bays.push(field(row.u0,row.v0,row.u1,row.v0+row.count*2.5,"bays"));
-    for(let i=0;i<=row.count;i++){const v=row.v0+i*2.5;paint(row.u0,v-.05,row.u1,v+.05);}
-    paint(row.back-.05,row.v0,row.back+.05,row.v0+row.count*2.5);
+  // Accept the untouched original seed or the exact earlier design, never a custom arrangement.
+  const legacyRows=[{u0:7.65,u1:12.65,v0:-16.1,count:5,back:7.65},{u0:22.1,u1:27.1,v0:-17.3,count:6,back:27.1}];
+  const old=[], oldBays=[];
+  for(const {u0,u1,v0,count,back} of legacyRows){
+    const field=(a,b,c,d,material)=>({points:[local(a,b),local(c,b),local(c,d),local(a,d)],material});
+    oldBays.push(field(u0,v0,u1,v0+count*2.5,"bays"));
+    for(let i=0;i<=count;i++){const v=v0+i*2.5;old.push(field(u0,v-.05,u1,v+.05,"paint"));}
+    old.push(field(back-.05,v0,back+.05,v0+count*2.5,"paint"));
   }
-  // Migrate only the known seed or exact v62 proposal.
-  if(!legacy&&JSON.stringify(previous)!==JSON.stringify(proposal))return false;
-  item.planRelation.proposal=[...bays,...proposal];
-  item.note="Kiemo kontūras, įvaža, želdiniai ir takai išlaikyti pagal atlasą ir ortofotografiją. Projektinis ženklinimas: 11 vietų (5 vakarinėje ir 6 rytinėje eilėje), 2,50 × 5,00 m, 0,10 m linijos. Centras paliktas manevravimui; laisvas tarpas tarp eilių 9,45 m; prie konteinerių paliktas bent 1,50 m tarpas. Atlaso automobilių padėtys atskirtos nuo projektinių vietų. Ženklinimas nėra faktinės būklės ar normatyvų patvirtinimas. Projektinei dangai taikomas bendras RAVYLUME aikštelių trinkelių ir ženklinimo stilius.";
+  if(!legacy&&JSON.stringify(previous)!==JSON.stringify([...oldBays,...old]))return false;
+  // Both rows start on the same axis. Do not square off the surveyed perimeter.
+  item.planRelation.proposal=layout([
+    {u0:8.2,u1:13.2,v0:-16.1,count:5,back:8.2},
+    {u0:21.9,u1:26.9,v0:-16.1,count:6,back:26.9},
+  ]);
+  item.note="Projektinis mažojo kiemo planas pagal esamą atlaso ir ortofoto kontūrą: 11 vietų (5 ir 6), 2,50 × 5,00 m, abi eilės nuo vienos ašies, 0,10 m bendro stiliaus linijos. Tarp eilių 8,70 m; iki konteinerių platformos daugiau nei 2 m. Šiaurinė įvaža, pėsčiųjų jungtys, bortai ir esami želdynai išlaikyti. Atlaso automobiliai rodomi atskirai. Projektas, ne esamos faktinės linijos ar normatyvų patvirtinimas.";
   return true;
 }
 function installSharedParkingStyle(){
@@ -54,8 +74,8 @@ path[data-paint-id^="paint-service-row-"][fill="#faf2dd"] {
 function installCourtPatch(){
   // The marker is also fetched periodically to check for a new revision.
   // Never modify an already-running editor or its saved local work.
-  if(document.readyState!=="loading"||new URL(document.currentScript.src,location.href).searchParams.has("t")||window.__ravylumeCourtV63)return;
-  window.__ravylumeCourtV63=true;
+  if(document.readyState!=="loading"||new URL(document.currentScript.src,location.href).searchParams.has("t")||window.__ravylumeCourtV64)return;
+  window.__ravylumeCourtV64=true;
   const mode=new URLSearchParams(location.search).get("vaizdas");
   if(mode!=="mano"&&mode!=="redagavimas"&&mode!=="braizymas")return;
   installSharedParkingStyle();
