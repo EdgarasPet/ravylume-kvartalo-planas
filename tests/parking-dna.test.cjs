@@ -226,3 +226,24 @@ for(let i=1;i<vertices.length;i++){
 }
 assert(!base.personalSeed.some(r=>r.id==="liepojos2-survey-landing"));
 console.log("Liepojos 2: surveyed site edge on existing paving, no roof overlap or inferred door.");
+
+// Liepojos 4: surveyed exterior stair detail, no change to the building or passage.
+const liepojos4Landing=load("liepojos4LandingDetail(config.origin)");
+assert.deepEqual(liepojos4Landing.filter(x=>x.role==="edge").map(x=>x.id),[531655,532074]);
+assert.deepEqual(liepojos4Landing.filter(x=>x.role==="tread").map(x=>x.id),[411640,411642,411641,411643]);
+assert.deepEqual(liepojos4Landing[0].points[1],liepojos4Landing[1].points[2],"the landing edges meet exactly");
+assert.equal(liepojos4Landing.length,6);
+const no4Roofs=["auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee","4f6e982f-2a23-462d-8c32-c7c28a652429"].map(id=>find(base,id));
+for(const {points} of liepojos4Landing)for(let i=1;i<points.length;i++){
+  const [x,z]=points[i-1],[u,v]=points[i];
+  for(let k=0;k<=32;k++){
+    const a=x+(u-x)*k/32,b=z+(v-z)*k/32,e=.105;
+    assert(Math.hypot(a-52.879128461057256,b-218.07452327299706)<99.8);
+    const witness=closed([[a-e,b-e],[a+e,b-e],[a+e,b+e],[a-e,b+e]]);
+    assert(areaM2(poly.difference(witness,liepojosWalk))<1e-8,"edge and stroke stay on the existing sidewalk");
+    for(const roof of no4Roofs)assert(areaM2(poly.intersection(witness,siteDrawing(roof)))<1e-8,"no edge on the roof");
+  }
+}
+assert(!find(final,"liepojos4-survey-landing"),"not a new editable feature or a migration");
+for(const roof of no4Roofs)assert.deepEqual(find(final,roof.id),roof);
+console.log("Liepojos 4: surveyed connected exterior edges, stroke on existing paving and away from the roofs.");

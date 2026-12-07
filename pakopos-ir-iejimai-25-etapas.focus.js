@@ -1,4 +1,4 @@
-window.latestPlanChange={"revision":"court-v76-20261207-liepojos2-landing","pose":[12,276,44]};
+window.latestPlanChange={"revision":"court-v77-20261207-liepojos4-landing","pose":[32.5,279,36]};
 // Targeted bootstrap data migration until the monolithic index is split.
 // Reuse existing world-space court patterns and marking palette, without changing survey geometry or saved local edits.
 (()=>{
@@ -443,6 +443,19 @@ function liepojos2LandingDetail(origin){
   const start=a.map((v,i)=>v+.125*(b[i]-v));
   return [{id:531809,role:"edge",points:[start,b,c].map(p=>nationalToLocal(p,origin))}];
 }
+// Municipal TOPO_sedr: surveyed exterior edges and treads at the north approach.
+// Neither a door nor a passage is inferred.
+const LIEPOJOS4_STEPS=[
+  [531655,"edge",[[319554.5362,6181146.6563],[319555.1076,6181146.6112]]],
+  [532074,"edge",[[319557.3272,6181146.4272],[319557.2249,6181146.4357],[319555.1076,6181146.6112],[319554.9308,6181144.6574],[319554.36,6181144.7091]]],
+  [411640,"tread",[[319554.9651,6181145.0369],[319557.1769,6181144.8289]]],
+  [411642,"tread",[[319554.9975,6181145.3951],[319557.2106,6181145.187]]],
+  [411641,"tread",[[319555.0424,6181145.8908],[319557.2572,6181145.6824]]],
+  [411643,"tread",[[319555.0783,6181146.2877],[319557.2945,6181146.0793]]],
+];
+function liepojos4LandingDetail(origin){
+  return LIEPOJOS4_STEPS.map(([id,role,points])=>({id,role,points:points.map(p=>nationalToLocal(p,origin))}));
+}
 function mountResidenceStairs(origin,id="kretingos51-survey-stairs",label="Kretingos g. 51 šiauriniai laiptai",detail=residenceStairDetail){
   // The main editor may still be awaiting its IndexedDB snapshot at DOMContentLoaded.
   const watcher=new MutationObserver(paint);
@@ -722,6 +735,7 @@ function installCourtPatch(){
       if(mode==="mano"){
         mountResidenceStairs(data.origin);
         mountResidenceStairs(data.origin,"liepojos2-survey-landing","Liepojos g. 2 rytinės laiptų aikštelės briauna",liepojos2LandingDetail);
+        mountResidenceStairs(data.origin,"liepojos4-survey-landing","Liepojos g. 4 šiauriniai laiptai",liepojos4LandingDetail);
       }
       if(patched||apron||zone)node.textContent=JSON.stringify(data);
     }catch(error){console.warn("RAVYLUME court patch skipped:",error);}
