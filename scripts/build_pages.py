@@ -1,51 +1,30 @@
+"""Build the only supported map viewer from the authoritative Map Engine source."""
+import hashlib
 import json
 import os
-import hashlib
 import re
-import xml.etree.ElementTree as ET
+import sys
 import time
+import xml.etree.ElementTree as ET
 from pathlib import Path
-from shutil import copyfile
-project = Path(__file__).resolve().parents[1]
-root = project / 'public'
-root.mkdir(exist_ok=False)
-for asset in ('index.html', 'atlasas-vietinei-patikrai.jpg', 'polygon-clipping-0.15.7.js',
-              'pakopos-ir-iejimai-25-etapas.focus.js'):
-    copyfile(project / asset, root / asset)
-p = root / 'pakopos-ir-iejimai-25-etapas.focus.js'
-text = p.read_text(encoding='utf-8')
-marker, sep, remainder = text.partition('\n')
-prefix = 'window.latestPlanChange='
-if not marker.startswith(prefix) or not marker.rstrip().endswith(';'):
-    raise ValueError('Invalid plan revision marker')
-state = json.loads(marker[len(prefix):].strip().rstrip(';'))
-revision = os.environ['GITHUB_SHA']
-state['revision'] = revision
-output = prefix + json.dumps(state) + ';' + sep + remainder
-p.write_text(output, encoding='utf-8')
-# New pages use a fresh script URL. Keep the stable URL for the
-# revision poller, including on tabs opened before this deploy.
-versioned = f'{p.name[:-len(".focus.js")]}.{revision}.focus.js'
-(root / versioned).write_text(output, encoding='utf-8')
-index = root / 'index.html'
-html = index.read_text(encoding='utf-8')
-tag = f'<script src="{p.name}"></script>'
-poll = """const source=document.querySelector('script[src$=".focus.js"]')?.src;"""
-reload = 'reloading=true;location.reload();'
-fresh = """reloading=true;
-    const updated = new URL(location.href);
-    // Same tab, fresh HTML cache key; keep map and tool parameters.
-    updated.searchParams.set('rev', revision);
-    if(updated.href===location.href) location.reload();
-    else location.replace(updated.href);"""
-if html.count(tag) != 1 or html.count(poll) != 1 or html.count(reload) != 1:
-    raise ValueError('Could not locate the map bootstrap and revision poller')
-stable = 'const source=new URL(' + json.dumps(p.name) + ',document.baseURI).href;'
-html = html.replace(tag, f'<script src="{versioned}"></script>').replace(poll, stable).replace(reload, fresh)
-index.write_text(html, encoding='utf-8')
+from shutil import rmtree
 
-# The read-only plan is published beside the existing editor. The version
-# manifest describes these deployed files, not a commit awaiting deployment.
+project = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(project))
+from map_engine.validation import validate_map
+
+report = validate_map(project)
+if not report['ok']:
+    raise SystemExit(json.dumps(report, ensure_ascii=False, indent=2))
+revision = os.environ.get('GITHUB_SHA', report['map_hash'])
+if not re.fullmatch(r'[a-f0-9]{40,64}', revision):
+    raise ValueError('Invalid publication revision')
+root = project / 'public'
+if root.is_symlink():
+    raise ValueError('The generated public directory must not be a symlink')
+if root.exists():
+    rmtree(root)
+root.mkdir()
 plan_source = project / 'planas'
 template_bytes = (plan_source / 'index.html').read_bytes()
 map_bytes = (plan_source / 'map.svg').read_bytes()
@@ -104,3 +83,16 @@ plan_output.mkdir()
 # Write the release marker only after all referenced resources are complete.
 (plan_output / 'version.json').write_text(
     json.dumps(manifest, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+
+# The old entry URL now leads to the same authoritative viewer. Legacy sources
+# stay in Git for provenance; they are no longer another published editor.
+(root / 'index.html').write_text('''<!doctype html>
+<html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="0;url=./planas/"><title>RAVYLUME · Kvartalo planas</title></head>
+<body><a href="./planas/">Atidaryti kvartalo planą</a></body></html>''', encoding='utf-8')
+# Already-open legacy tabs can discover the new publication and follow the redirect.
+(root / 'pakopos-ir-iejimai-25-etapas.focus.js').write_text(
+    'window.latestPlanChange=' + json.dumps({'revision': revision}) + ';\n', encoding='utf-8')
+(root / '.nojekyll').write_text('', encoding='utf-8')
+print(json.dumps({'status': 'ready', 'source': 'planas/map.svg', 'objects': report['object_count'],
+                  'map_hash': map_hash, 'viewer_hash': viewer_hash, 'output': 'public/planas/'}, ensure_ascii=False))

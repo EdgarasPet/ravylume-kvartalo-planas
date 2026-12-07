@@ -28,7 +28,7 @@
       <button type="button" class="rv-control cursor-interaction" data-map-action="full">Visas planas</button>
     </div>
   </div>
-  <span class="rv-sr" aria-live="polite" data-map-status>Rodomas visas kvartalo planas.</span>
+  <span class="rv-sr" aria-live="polite" data-map-status>Rodomas kvartalo planas.</span>
   <script>
   (() => {
     const root = document.getElementById('rv-simple-plan');
@@ -45,15 +45,33 @@
     const cameraKey = 'ravylume-simple-plan-camera';
     let camera = { x: 91.9490295878069, y: 273.8105184532116, span: 64.44008663905527 };
     let isFull = false;
+    let viewLinkTimer;
     const pointers = new Map();
     let gesture = null;
     const clamp = value => Math.max(minSpan, Math.min(maxSpan, value));
     const bounds = () => canvas.getBoundingClientRect();
     const aspect = () => { const r = bounds(); return r.width / Math.max(1, r.height); };
     const dimensions = () => ({ w: camera.span * aspect(), h: camera.span });
+    const cameraUrl = () => {
+      const { w, h } = dimensions();
+      const box = [camera.x - w / 2, camera.y - h / 2, w, h];
+      const url = new URL(location.href);
+      const fragment = new URLSearchParams(url.hash.slice(1));
+      fragment.set('view', box.map(value => Number(value.toFixed(5))).join(','));
+      if (isFull) fragment.set('full', '1'); else fragment.delete('full');
+      url.hash = fragment.toString();
+      return url;
+    };
+    const writeViewLink = () => history.replaceState(null, '', cameraUrl().href);
     const draw = () => {
       const { w, h } = dimensions();
-      canvas.setAttribute('viewBox', [camera.x - w / 2, camera.y - h / 2, w, h].join(' '));
+      const box = [camera.x - w / 2, camera.y - h / 2, w, h];
+      canvas.setAttribute('viewBox', box.join(' '));
+      root.dataset.viewBox = box.join(',');
+      root.dataset.viewCenter = [camera.x, camera.y].join(',');
+      root.dataset.viewSpan = String(camera.span);
+      clearTimeout(viewLinkTimer);
+      viewLinkTimer = setTimeout(writeViewLink, 180);
       zoomIn.disabled = camera.span <= minSpan + 1e-8;
       zoomOut.disabled = camera.span >= maxSpan - 1e-8;
     };
@@ -79,6 +97,8 @@
     };
     const saveCamera = () => {
       try { sessionStorage.setItem(cameraKey, JSON.stringify({ ...camera, isFull })); } catch (_) {}
+      clearTimeout(viewLinkTimer);
+      try { writeViewLink(); } catch (_) {}
     };
     const beginGesture = () => {
       gesture = pointers.size ? { points: [...pointers.values()].map(p => ({ ...p })), camera: { ...camera }, rect: bounds() } : null;
@@ -153,13 +173,25 @@
         camera = { x: saved.x, y: saved.y, span: saved.span }; isFull = !!saved.isFull;
       }
     } catch (_) {}
+    // A shared view takes priority over this tab's saved camera.
+    const readViewLink = () => {
+      const fragment = new URLSearchParams(location.hash.slice(1));
+      const value = fragment.get('view');
+      if (!value) return;
+      const box = value.split(',').map(Number);
+      if (box.length !== 4 || !box.every(Number.isFinite) || box[2] <= 0 || box[3] < minSpan || box[3] > maxSpan) return;
+      camera = { x: box[0] + box[2] / 2, y: box[1] + box[3] / 2, span: box[3] };
+      isFull = fragment.get('full') === '1';
+    };
+    readViewLink();
+    window.addEventListener('hashchange', () => { readViewLink(); if (isFull) showFull(); else draw(); });
     if (isFull) showFull(); else draw();
     window.addEventListener('pagehide', saveCamera);
     document.addEventListener('visibilitychange', () => { if (document.hidden) saveCamera(); });
     const baseUrl = new URL('./', location.href);
     // Keep the address simple after a versioned viewer has loaded.
     if (/\/index\.[a-f0-9]{64}\.html$/.test(location.pathname)) {
-      history.replaceState(null, '', baseUrl.pathname);
+      history.replaceState(null, '', baseUrl.pathname + location.hash);
     }
     let activeMapHash = root.dataset.mapHash;
     const activeViewerHash = root.dataset.viewerHash;
@@ -168,6 +200,7 @@
     try { lastSeenBuild = Math.max(lastSeenBuild, Number(sessionStorage.getItem(releaseKey)) || 0); } catch (_) {}
     const rememberRelease = buildTime => {
       lastSeenBuild = Math.max(lastSeenBuild, buildTime);
+      root.dataset.buildTime = String(lastSeenBuild);
       try { sessionStorage.setItem(releaseKey, String(lastSeenBuild)); } catch (_) {}
     };
     const validHash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
@@ -196,11 +229,12 @@
           if (nextRoot?.dataset.viewerHash !== release.viewer_hash || !next.getElementById('rv-plan-canvas') || pointers.size) return;
           saveCamera();
           rememberRelease(release.build_time);
+          nextUrl.hash = cameraUrl().hash;
           navigating = true;
           location.replace(nextUrl.href);
           return;
         }
-        if (release.map_hash === activeMapHash) { rememberRelease(release.build_time); return; }
+        if (release.map_hash === activeMapHash) { root.dataset.revision = release.revision; rememberRelease(release.build_time); return; }
         const asset = await fetch(new URL('map.' + release.map_hash + '.svg', baseUrl), options);
         if (!asset.ok) return;
         const bytes = await asset.arrayBuffer();
