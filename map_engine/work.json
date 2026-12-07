@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.0.0",
   "phase": "map_work",
-  "current_task": "Mažojo kiemo dangų ir ženklinimo sutvarkymo ciklas užbaigtas",
+  "current_task": "Mažojo kiemo aikštelė perprojektuota: 10 vienodų vietų, keturios žalios salelės ir sujungti takai",
   "current_zone": "small-courtyard",
-  "next_action": "Peržiūrėti šį sutvarkytą kiemą su Edgaru ir pasirinkti kitą konkrečią žemėlapio vietą arba jo nurodytą patikslinimą",
-  "checkpoint_map_hash": "71e72e07a3d070bbcb03b67cd70ab9022d00641cadd9c41e51b518f24d037b93",
+  "next_action": "Peržiūrėti naują aikštelę su Edgaru ir tęsti jo parodytą vietą ar konkretų patikslinimą",
+  "checkpoint_map_hash": "6bf1d5dece4753acd9f4f392b674d1a3911c7a7b9d4b94282eb123feebcf449d",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,
@@ -49,42 +49,76 @@
     "scope": "Istorinis Engine 1.0 priėmimas prieš pirmą žemėlapio pakeitimą"
   },
   "last_map_change": {
-    "task": "Parodyto mažojo kiemo dangų ir ženklinimo apdaila",
-    "scope": "Vienos parodytos vietos apdailos ciklas; ne viso kvartalo tikslumas",
-    "event_id": "event-20261207T215355Z-c4d30ef44468471c",
-    "draft_id": "draft-20261207T214953Z-9e88b99e1f334e96",
-    "before_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
-    "after_hash": "71e72e07a3d070bbcb03b67cd70ab9022d00641cadd9c41e51b518f24d037b93",
-    "authorization": "Edgaro tiesioginis pavedimas sutvarkyti parodytą aikštelę savo nuožiūra, 2026-12-07",
+    "task": "Esminis parodytos kiemo aikštelės ir želdynų perprojektavimas",
+    "scope": "Viena vartotojo parodyta vieta; projektinis išdėstymas, ne viso kvartalo tikslumo ar statybos normų atitikties patvirtinimas",
+    "date": "2026-12-07",
+    "source_status": "proposal",
+    "event_id": "event-20261207T222939Z-a1583f1fdbd0412b",
+    "draft_id": "draft-20261207T222702Z-039dffd40e4f4910",
+    "before_hash": "71e72e07a3d070bbcb03b67cd70ab9022d00641cadd9c41e51b518f24d037b93",
+    "after_hash": "6bf1d5dece4753acd9f4f392b674d1a3911c7a7b9d4b94282eb123feebcf449d",
+    "authorization": "Edgaras aiškiai paprašė perkurti aikštelę ir sutvarkyti želdynus savo nuožiūra, išsaugant pastatą; ankstesnę kosmetinę apdailą atmetė kaip nepakankamą",
     "completed_percent": 100,
+    "acceptance_passed": 7,
+    "acceptance_total": 7,
     "completed_items": [
-      "Užpildyta 40.30 m² šiaurinė spraga bendromis trinkelėmis ir užbaigta vejos briauna",
-      "Abiejų eilių danga atitinka bendrą court-bond; pašalintas vietinis tamsinimas",
-      "Atkurti 26 tikslūs 0.12 m T/L ženklinimo segmentai",
-      "Konteinerių salos veja naudoja bendrą vejos medžiagą; išdėstymas išsaugotas"
+      "Dvi vienodai išrikiuotos 5 vietų eilės, po 2.60 × 5.00 m",
+      "6.20 m centrinė juosta su nuožulniais šiaurinių salelių kampais ir laisvu pietiniu tęsiniu",
+      "Keturios žalios eilių galų salelės, sutvarkyti šiaurinis ir rytinis želdynai, keturi projektiniai medžiai",
+      "Vientisas 1.80 m projektinių dangų pločio takų tinklas, perėjos ženklinimas ir rytinė jungtis",
+      "Pietinio įstrižo tako pradžia perkelta prie naujos ribos; senos persikertančios žiotys ir bortai pašalinti",
+      "Konteinerių prieiga perpiešta išlaikant visus šešis konteinerius; vakarinė įvaža praplėsta vietiškai",
+      "Atliktos skaitinės, programinės ir vizualinės patikros; pakeitimas pritaikytas per Engine su atkūrimo žurnalu"
     ],
-    "preserved": {
+    "design": {
       "parking_rows": [
         5,
-        6
-      ],
-      "bay_size_m": [
-        2.5,
         5
       ],
-      "aisle_m": 8.3797156,
+      "bay_size_m": [
+        2.6,
+        5
+      ],
+      "aisle_clear_m": 6.2,
+      "walk_surface_width_m": 1.8,
+      "walk_edge_clear_qualification_m": 1.725,
+      "north_drive_depth_m": 5.5,
+      "south_boundary_shift_m_approx": [
+        2.4,
+        2.8
+      ],
+      "garden_end_caps": 4,
+      "new_proposed_trees": 4
+    },
+    "preserved": {
+      "building_door_original_facade_apron": true,
       "underground_bins": 6,
-      "unchanged_other_native_objects": 878,
-      "existing_building_lawn_path_and_court_outlines": true,
-      "shared_material_definitions": true
+      "bin_primitives": 24,
+      "unchanged_other_native_objects": 859,
+      "shared_definitions": 25,
+      "shared_patterns": 13,
+      "existing_diagonal_path_tail": true
     },
     "validation": {
       "candidate_python_tests": 116,
-      "result": "passed",
-      "targeted_geometry_checks": 21,
+      "python_tests_result": "passed",
+      "viewer_state_tests": "passed",
+      "source_validation": "passed",
+      "build_artifacts": "passed",
+      "targeted_geometry_checks": 29,
+      "targeted_result": "passed",
       "visual_review": "passed",
-      "paint_inside_court": true
+      "tested_map_hash": "6bf1d5dece4753acd9f4f392b674d1a3911c7a7b9d4b94282eb123feebcf449d"
     },
-    "recovery": "Tikslaus pakeitimo fragmentai ir pritarimo pagrindas išsaugoti map_engine/ledger.jsonl"
+    "object_changes": {
+      "before": 881,
+      "after": 884,
+      "modified_existing": 15,
+      "removed": 7,
+      "added": 10,
+      "unchanged_existing": 859
+    },
+    "measurements_note": "1.80 m reiškia projektinį takų dangos plotį; kai kurių išorinių bortų centre braižomas 0.15 m kontūras palieka maždaug 1.725 m matomą laisvą tarpą. Tai nėra realaus sklypo matavimas.",
+    "recovery": "Tikslūs pakeisti fragmentai, tikros užduoties autorizacijos pagrindas ir atkūrimo duomenys saugomi map_engine/ledger.jsonl"
   }
 }
