@@ -82,10 +82,21 @@ toks pakeitimas gali paveikti daugiau negu vieną darbo zoną.
 
 ## Mažojo kiemo projektiniai parametrai
 
-Galiojanti mažojo kiemo projektinė kryptis: 2,50 × 5,00 m vietos,
-5 + 6 eilės ir 8,38 m tarpas tarp eilių. Tai ankstesnio projektinio pasiūlymo
-parametrai, skirti žaidimo planui. Jie nėra teisinė norma, realių vietų
-inventorizacija ar automatinė komanda perbraižyti dabartinį SVG.
+2026-12-07 Edgaras atmetė vien kosmetinę ankstesnio 5 + 6 išdėstymo
+apdailą ir aiškiai pavedė savo nuožiūra perprojektuoti aikštelę bei želdynus,
+išsaugant pastatą. Šio perprojektavimo kryptis: **5 + 5 vietos po
+2,60 × 5,00 m, 6,20 m centrinis pravažiavimas, 1,80 m pėsčiųjų takai ir
+keturios želdintos eilių galų salelės**. Visi matmenys yra projektiniai;
+jie nėra teisinė norma ar realios būklės inventorizacija.
+
+Vienas vietinis projektavimo rėmas: pradžia `[62.759, 271.847]`, ašies
+posūkis 4,3°. U didėja į rytus, V į pietus. Vakarinė eilė užima U = 8–13,
+rytinė U = 19,2–24,2; abi V = 6,8–19,8. Šiaurinė įvažos eiga yra
+V = 0–5,5, salelės V = 5,5–6,8 ir 19,8–21,2. Pietinis takas eina
+V = 21,2–23; tai sąmoninga maždaug 2,4–2,8 m vietinė pietinio krašto
+pertvarka. Tolesnė įstrižo tako kryptis, pastato kontūras, šiaurinės durys
+ir šešių konteinerių detalės išsaugomos. Šis rėmas padeda suprasti projektą;
+autoritetinis tikslios geometrijos šaltinis visada yra dabartinis SVG.
 
 [`PARKING-DNA.md`](../PARKING-DNA.md) saugo ankstesnių bandymų istoriją.
 Ten aprašyta 24 × 24 m, 6 + 6 vietų V70 schema **nėra galiojantis generavimo
@@ -93,9 +104,11 @@ Ten aprašyta 24 × 24 m, 6 + 6 vietų V70 schema **nėra galiojantis generavimo
 vejos, tako ar įvažos.
 
 Tikro darbo metu pasirenkamas dabartinio SVG objektas ir peržiūrima jo siūloma
-pataisa. Įvažiavimo, vejos, takų, sankryžų ir pastatų ribos nekeičiamos vien
-tam, kad tilptų gražesnė arba simetriškesnė aikštelė. Automobilių žymos,
-siūlomos vietos ir faktiniai dangų kontūrai turi skirtingą prasmę.
+pataisa. Ribos keičiamos tik vartotojo suteikta apimtimi. Šio kiemo naujame
+pavedime aikštelės, įvažos, vietinių vejų ir takų pertvarkymas leidžiamas;
+pastatas išsaugomas. Tai nesuteikia leidimo savavališkai perplanuoti kitų
+kvartalo vietų. Automobilių žymos, siūlomos vietos ir faktiniai dangų
+kontūrai turi skirtingą prasmę.
 
 ## Darbo zonos ir priklausomybės
 
