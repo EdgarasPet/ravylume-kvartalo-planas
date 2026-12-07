@@ -205,3 +205,24 @@ assert.deepEqual(stairDetail.find(f=>f.id===531832).points,[[111.922,263.741],[1
 assert(!base.personalSeed.some(r=>r.id==="kretingos51-survey-stairs"));
 assert(areaM2(poly.intersection(eastRoute,siteDrawing(residence)))<.001);
 console.log("Kretingos 51: 19 surveyed north stair lines, no editable seed or inferred door.");
+
+// Liepojos 2: paint surveyed exterior edge only, on existing paving.
+const liepojosLanding=load("liepojos2LandingDetail(config.origin)");
+assert.deepEqual(liepojosLanding,[{id:531809,role:"edge",points:[[12.581,276.576],[14.163,276.705],[13.639,282.715]]}]);
+const liepojosRoof=siteDrawing(find(base,"auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a"));
+const liepojosWalk=siteDrawing(find(base,"60887bca-f47c-4a6a-a0de-451a0daabefc"));
+const liepojosStrip=siteDrawing(find(base,"facade-paving-3893b855-3dd4-57e9-b3e7-534c9942542e"));
+const pavedLiepojos=poly.union(liepojosWalk,liepojosStrip);
+const vertices=liepojosLanding[0].points;
+for(let i=1;i<vertices.length;i++){
+  const [x,z]=vertices[i-1],[u,v]=vertices[i];
+  for(let k=0;k<=50;k++){
+    const a=x+(u-x)*k/50,b=z+(v-z)*k/50,e=.008;
+    assert(Math.hypot(a-52.879128461057256,b-218.07452327299706)<100);
+    const witness=closed([[a-e,b-e],[a+e,b-e],[a+e,b+e],[a-e,b+e]]);
+    assert(areaM2(poly.intersection(witness,liepojosRoof))<1e-8,"landing must not paint the roof");
+    assert(areaM2(poly.difference(witness,pavedLiepojos))<2e-6,"landing remains on existing paving");
+  }
+}
+assert(!base.personalSeed.some(r=>r.id==="liepojos2-survey-landing"));
+console.log("Liepojos 2: surveyed site edge on existing paving, no roof overlap or inferred door.");

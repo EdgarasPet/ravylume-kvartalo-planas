@@ -1,4 +1,4 @@
-window.latestPlanChange={"revision":"court-v75-20261207-kretingos51-stairs","pose":[85.5,283.5,77]};
+window.latestPlanChange={"revision":"court-v76-20261207-liepojos2-landing","pose":[12,276,44]};
 // Targeted bootstrap data migration until the monolithic index is split.
 // Reuse existing world-space court patterns and marking palette, without changing survey geometry or saved local edits.
 (()=>{
@@ -435,24 +435,32 @@ const KRETINGOS51_STEPS=[
 function residenceStairDetail(origin){
   return KRETINGOS51_STEPS.map(([id,role,points])=>({id,role,points:points.map(p=>nationalToLocal(p,origin))}));
 }
-function mountResidenceStairs(origin){
+// Only the mapped exterior landing edge, with the first 0.22 m hidden
+// against the registered roof. Do not extrapolate treads, a ramp, or a door.
+const LIEPOJOS2_LANDING_SOURCE=[[319534.779,6181148.501],[319536.587,6181148.354],[319536.063,6181142.344]];
+function liepojos2LandingDetail(origin){
+  const [a,b,c]=LIEPOJOS2_LANDING_SOURCE;
+  const start=a.map((v,i)=>v+.125*(b[i]-v));
+  return [{id:531809,role:"edge",points:[start,b,c].map(p=>nationalToLocal(p,origin))}];
+}
+function mountResidenceStairs(origin,id="kretingos51-survey-stairs",label="Kretingos g. 51 šiauriniai laiptai",detail=residenceStairDetail){
   // The main editor may still be awaiting its IndexedDB snapshot at DOMContentLoaded.
   const watcher=new MutationObserver(paint);
   function paint(){
     const parent=document.getElementById("corrections");
     if(!parent)return;
     watcher.disconnect();
-    if(document.getElementById("kretingos51-survey-stairs"))return;
+    if(document.getElementById(id))return;
     const element=(tag,attrs={})=>{
       const n=document.createElementNS("http://www.w3.org/2000/svg",tag);
       for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
       return n;
     };
-    const g=element("g",{id:"kretingos51-survey-stairs",role:"img","aria-label":"Kretingos g. 51 šiauriniai laiptai","pointer-events":"none"});
+    const g=element("g",{id,role:"img","aria-label":label,"pointer-events":"none"});
     const title=element("title");
-    title.textContent="Kretingos g. 51 šiauriniai laiptai · savivaldybės topografinis planas. Durų anga nepatvirtinta.";
+    title.textContent=label+" · savivaldybės topografinis planas. Durų anga nepatvirtinta.";
     g.append(title);
-    for(const {id,role,points} of residenceStairDetail(origin)){
+    for(const {id,role,points} of detail(origin)){
       const stroke=role==="edge"?.115:.077;
       g.append(element("polyline",{points:points.map(p=>p.join(",")).join(" "),
         "data-source-object":id,"data-stair-role":role,fill:"none",stroke:"#474a46",
@@ -711,7 +719,10 @@ function installCourtPatch(){
       const apron=patchApron(data,mode==="mano"?updateStockRendering:null);
       const zone=patchCourtyardZone(data);
       if(zone&&mode==="mano")mountCourtyardZone(zone,data.origin);
-      if(mode==="mano")mountResidenceStairs(data.origin);
+      if(mode==="mano"){
+        mountResidenceStairs(data.origin);
+        mountResidenceStairs(data.origin,"liepojos2-survey-landing","Liepojos g. 2 rytinės laiptų aikštelės briauna",liepojos2LandingDetail);
+      }
       if(patched||apron||zone)node.textContent=JSON.stringify(data);
     }catch(error){console.warn("RAVYLUME court patch skipped:",error);}
     configDone=true;
