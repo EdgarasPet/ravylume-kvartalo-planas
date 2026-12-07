@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="RAVYLUME kvartalo planas. Priartinkite ir apžiūrėkite atnaujinamą brėžinį.">
+  <title>RAVYLUME · Kvartalo planas</title>
+  <style>html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #f4f3ef; } * { box-sizing: border-box; }</style>
+</head>
+<body>
+<main id="rv-simple-plan" data-revision="__MAP_REVISION__" data-map-hash="__MAP_HASH__" data-viewer-hash="__VIEWER_HASH__" data-build-time="__BUILD_TIME__">
+  <style>
+    #rv-simple-plan { --rv-surface: light-dark(#ffffff, #202320); --rv-text: light-dark(#26332b, #f1f3ed); --rv-line: light-dark(#d5d9d2, #4b514a); color: var(--rv-text); font: 400 14px/1.4 system-ui, sans-serif; width: 100%; }
+    #rv-simple-plan .rv-stage { position: relative; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; background: #f4f3ef; }
+    #rv-simple-plan #rv-plan-canvas { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; cursor: grab; }
+    #rv-simple-plan #rv-plan-canvas.rv-dragging { cursor: grabbing; }
+    #rv-simple-plan .rv-controls { position: absolute; left: max(12px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 24px); }
+    #rv-simple-plan .rv-control { min-width: 44px; min-height: 44px; padding: 8px 13px; border: 1px solid var(--rv-line); border-radius: 9px; background: var(--rv-surface); color: var(--rv-text); font: inherit; font-weight: 500; cursor: pointer; box-shadow: 0 2px 7px #0000000c; }
+    #rv-simple-plan .rv-control:disabled { opacity: .5; }
+    #rv-simple-plan .rv-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  </style>
+  <div class="rv-stage">
+    <!-- MAP_SVG -->
+    <div class="rv-controls" role="group" aria-label="Žemėlapio priartinimas">
+      <button type="button" class="rv-control cursor-interaction" data-map-action="in" aria-label="Priartinti">＋</button>
+      <button type="button" class="rv-control cursor-interaction" data-map-action="out" aria-label="Atitolinti">−</button>
+      <button type="button" class="rv-control cursor-interaction" data-map-action="full">Visas planas</button>
+    </div>
+  </div>
+  <span class="rv-sr" aria-live="polite" data-map-status>Rodomas visas kvartalo planas.</span>
+  <script>
+  (() => {
+    const root = document.getElementById('rv-simple-plan');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const canvas = root.querySelector('#rv-plan-canvas');
+    const zoomIn = root.querySelector('[data-map-action="in"]');
+    const zoomOut = root.querySelector('[data-map-action="out"]');
+    const fullButton = root.querySelector('[data-map-action="full"]');
+    const status = root.querySelector('[data-map-status]');
+    const full = { x: 52.879128461057256, y: 218.07452327299706, span: 208 };
+    const minSpan = 5;
+    const maxSpan = 500;
+    const cameraKey = 'ravylume-simple-plan-camera';
+    let camera = { x: 91.9490295878069, y: 273.8105184532116, span: 64.44008663905527 };
+    let isFull = false;
+    const pointers = new Map();
+    let gesture = null;
+    const clamp = value => Math.max(minSpan, Math.min(maxSpan, value));
+    const bounds = () => canvas.getBoundingClientRect();
+    const aspect = () => { const r = bounds(); return r.width / Math.max(1, r.height); };
+    const dimensions = () => ({ w: camera.span * aspect(), h: camera.span });
+    const draw = () => {
+      const { w, h } = dimensions();
+      canvas.setAttribute('viewBox', [camera.x - w / 2, camera.y - h / 2, w, h].join(' '));
+      zoomIn.disabled = camera.span <= minSpan + 1e-8;
+      zoomOut.disabled = camera.span >= maxSpan - 1e-8;
+    };
+    const showFull = () => {
+      isFull = true;
+      camera = { x: full.x, y: full.y, span: full.span / Math.min(1, aspect()) };
+      draw();
+      status.textContent = 'Rodomas visas kvartalo planas.';
+    };
+    const zoom = (factor, clientX, clientY) => {
+      const r = bounds();
+      if (!r.width || !r.height) return;
+      const px = clientX == null ? 0 : (clientX - r.left) / r.width - .5;
+      const py = clientY == null ? 0 : (clientY - r.top) / r.height - .5;
+      const old = dimensions();
+      const span = clamp(camera.span * factor);
+      const width = span * aspect();
+      camera.x += px * (old.w - width);
+      camera.y += py * (old.h - span);
+      camera.span = span;
+      isFull = false;
+      draw();
+    };
+    const saveCamera = () => {
+      try { sessionStorage.setItem(cameraKey, JSON.stringify({ ...camera, isFull })); } catch (_) {}
+    };
+    const beginGesture = () => {
+      gesture = pointers.size ? { points: [...pointers.values()].map(p => ({ ...p })), camera: { ...camera }, rect: bounds() } : null;
+      canvas.classList.toggle('rv-dragging', pointers.size > 0);
+    };
+    zoomIn.addEventListener('click', () => { zoom(1 / 1.5); status.textContent = 'Planas priartintas.'; });
+    zoomOut.addEventListener('click', () => { zoom(1.5); status.textContent = 'Planas atitolintas.'; });
+    fullButton.addEventListener('click', showFull);
+    canvas.addEventListener('wheel', event => {
+      event.preventDefault();
+      const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? bounds().height : 1);
+      zoom(Math.exp(Math.max(-1, Math.min(1, delta * .0015))), event.clientX, event.clientY);
+    }, { passive: false });
+    canvas.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      if (pointers.size >= 2) return;
+      pointers.set(event.pointerId, { id: event.pointerId, x: event.clientX, y: event.clientY });
+      canvas.setPointerCapture(event.pointerId);
+      beginGesture();
+    });
+    canvas.addEventListener('pointermove', event => {
+      if (!gesture || !pointers.has(event.pointerId)) return;
+      pointers.set(event.pointerId, { id: event.pointerId, x: event.clientX, y: event.clientY });
+      const start = gesture.points;
+      const live = start.map(p => pointers.get(p.id));
+      if (live.some(p => !p)) return;
+      const r = gesture.rect;
+      if (!r.width || !r.height) return;
+      const ratio = r.width / r.height;
+      const base = gesture.camera;
+      if (start.length === 1) {
+        camera = { x: base.x - (live[0].x - start[0].x) * base.span / r.height,
+          y: base.y - (live[0].y - start[0].y) * base.span / r.height, span: base.span };
+      } else {
+        const distance = p => Math.hypot(p[1].x - p[0].x, p[1].y - p[0].y);
+        const mid = p => ({ x: (p[0].x + p[1].x) / 2, y: (p[0].y + p[1].y) / 2 });
+        const a = mid(start), b = mid(live);
+        const span = clamp(base.span * Math.max(1, distance(start)) / Math.max(1, distance(live)));
+        const worldX = base.x + ((a.x - r.left) / r.width - .5) * base.span * ratio;
+        const worldY = base.y + ((a.y - r.top) / r.height - .5) * base.span;
+        camera = { x: worldX - ((b.x - r.left) / r.width - .5) * span * ratio,
+          y: worldY - ((b.y - r.top) / r.height - .5) * span, span };
+      }
+      isFull = false;
+      draw();
+    });
+    const endPointer = event => {
+      pointers.delete(event.pointerId);
+      beginGesture();
+      saveCamera();
+    };
+    canvas.addEventListener('pointerup', endPointer);
+    canvas.addEventListener('pointercancel', endPointer);
+    canvas.addEventListener('lostpointercapture', endPointer);
+    root.addEventListener('keydown', event => {
+      if (event.key === '+' || event.key === '=') { event.preventDefault(); zoom(1 / 1.5); }
+      else if (event.key === '-') { event.preventDefault(); zoom(1.5); }
+      else if (event.key === 'Home') { event.preventDefault(); showFull(); }
+      else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+        event.preventDefault();
+        const step = camera.span * .08;
+        camera.x += event.key === 'ArrowRight' ? step : event.key === 'ArrowLeft' ? -step : 0;
+        camera.y += event.key === 'ArrowDown' ? step : event.key === 'ArrowUp' ? -step : 0;
+        isFull = false; draw();
+      }
+    });
+    if (typeof ResizeObserver === 'function') new ResizeObserver(() => { if (isFull) showFull(); else draw(); beginGesture(); }).observe(canvas);
+    // Restore only the camera; the drawing always comes from the published release.
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(cameraKey));
+      if (saved && [saved.x, saved.y, saved.span].every(Number.isFinite) && saved.span >= minSpan && saved.span <= maxSpan) {
+        camera = { x: saved.x, y: saved.y, span: saved.span }; isFull = !!saved.isFull;
+      }
+    } catch (_) {}
+    if (isFull) showFull(); else draw();
+    window.addEventListener('pagehide', saveCamera);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) saveCamera(); });
+    const baseUrl = new URL('./', location.href);
+    // Keep the address simple after a versioned viewer has loaded.
+    if (/\/index\.[a-f0-9]{64}\.html$/.test(location.pathname)) {
+      history.replaceState(null, '', baseUrl.pathname);
+    }
+    let activeMapHash = root.dataset.mapHash;
+    const activeViewerHash = root.dataset.viewerHash;
+    const releaseKey = 'ravylume-simple-plan-release';
+    let lastSeenBuild = Number(root.dataset.buildTime) || 0;
+    try { lastSeenBuild = Math.max(lastSeenBuild, Number(sessionStorage.getItem(releaseKey)) || 0); } catch (_) {}
+    const rememberRelease = buildTime => {
+      lastSeenBuild = Math.max(lastSeenBuild, buildTime);
+      try { sessionStorage.setItem(releaseKey, String(lastSeenBuild)); } catch (_) {}
+    };
+    const validHash = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
+    let checking = false;
+    let navigating = false;
+    async function checkForUpdate() {
+      if (checking || navigating || document.hidden || navigator.onLine === false || pointers.size) return;
+      checking = true;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      try {
+        const manifestUrl = new URL('version.json', baseUrl);
+        manifestUrl.searchParams.set('t', String(Date.now()));
+        const options = { cache: 'no-store', signal: controller.signal, credentials: 'same-origin' };
+        const response = await fetch(manifestUrl, options);
+        if (!response.ok) return;
+        const release = await response.json();
+        if (!validHash(release.map_hash) || !validHash(release.viewer_hash) || typeof release.revision !== 'string' || !Number.isSafeInteger(release.build_time) || release.build_time < lastSeenBuild) return;
+        if (release.viewer_hash !== activeViewerHash) {
+          const nextUrl = new URL('index.' + release.viewer_hash + '.html', baseUrl);
+          const page = await fetch(nextUrl, options);
+          if (!page.ok) return;
+          const html = await page.text();
+          const next = new DOMParser().parseFromString(html, 'text/html');
+          const nextRoot = next.getElementById('rv-simple-plan');
+          if (nextRoot?.dataset.viewerHash !== release.viewer_hash || !next.getElementById('rv-plan-canvas') || pointers.size) return;
+          saveCamera();
+          rememberRelease(release.build_time);
+          navigating = true;
+          location.replace(nextUrl.href);
+          return;
+        }
+        if (release.map_hash === activeMapHash) { rememberRelease(release.build_time); return; }
+        const asset = await fetch(new URL('map.' + release.map_hash + '.svg', baseUrl), options);
+        if (!asset.ok) return;
+        const bytes = await asset.arrayBuffer();
+        const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+        const hash = [...digest].map(value => value.toString(16).padStart(2, '0')).join('');
+        if (hash !== release.map_hash) return;
+        const xml = new DOMParser().parseFromString(new TextDecoder().decode(bytes), 'image/svg+xml');
+        const drawing = xml.documentElement;
+        if (xml.querySelector('parsererror') || drawing.localName !== 'svg' || drawing.namespaceURI !== 'http://www.w3.org/2000/svg' || !drawing.querySelector('[data-object-id]') || pointers.size) return;
+        if (drawing.querySelector('script, foreignObject') || [...drawing.querySelectorAll('*')].some(node => [...node.attributes].some(attribute => /^on/i.test(attribute.name)))) return;
+        const children = [...drawing.childNodes].map(node => document.importNode(node, true));
+        canvas.replaceChildren(...children);
+        activeMapHash = release.map_hash;
+        root.dataset.mapHash = activeMapHash;
+        root.dataset.revision = release.revision;
+        rememberRelease(release.build_time);
+        draw();
+        status.textContent = 'Planas atnaujintas. Priartinimas ir žiūrima vieta išsaugoti.';
+      } catch (_) {
+        // A temporary connection or publication error leaves the current drawing visible.
+      } finally {
+        clearTimeout(timeout);
+        checking = false;
+      }
+    }
+    setInterval(checkForUpdate, 20000);
+    window.addEventListener('focus', checkForUpdate);
+    window.addEventListener('online', checkForUpdate);
+    document.addEventListener('visibilitychange', checkForUpdate);
+    checkForUpdate();
+  })();
+  </script>
+</main>
+</body>
+</html>
