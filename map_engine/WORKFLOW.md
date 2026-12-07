@@ -1,0 +1,122 @@
+# RAVYLUME Map Engine 1.0
+
+Ši sistema skirta asistentui tiksliai redaguoti dabartinį 2D kvartalo brėžinį. Edgaras naudojasi tik peržiūra ir pokalbiu. Reikia Python 3.12 arba naujesnio; engine nenaudoja trečiųjų šalių Python bibliotekų. Publikavimo ir peržiūros testams naudojamas Node.js.
+
+## Kas yra originalas
+
+| Duomenys | Paskirtis |
+| --- | --- |
+| `planas/map.svg` | Vienintelis geometrijos ir esamo piešinio originalas, koordinatės metrais |
+| `map_engine/registry.json` | Semantika, paieškos sinonimai, darbo zonos, medžiagų vaidmenys ir istorinių šaltinių pastabos; be geometrijos kopijos |
+| `map_engine/DESIGN-DNA.md` | Galiojančios dizaino taisyklės ir tikslūs kūrimo specifikacijų formatai |
+| `map_engine/work.json` | Aktyvi užduotis, kitas žingsnis, checkpoint ir sistemos priėmimo kriterijai |
+| `map_engine/ledger.jsonl` | Atsiranda pritaikius pirmą patvirtintą pataisą; išsaugo audituotus pakeistus fragmentus ir atšaukimo duomenis |
+| `.map-work/` | Atkuriami indeksai, juodraščiai ir peržiūros; į Git nekeliama |
+
+Pagrindinis adresas: https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/
+
+## 1. Rasti ir suprasti vietą
+
+```bash
+python -m map_engine.cli status
+python -m map_engine.cli find "mažasis kiemas" --limit 5
+python -m map_engine.cli zones
+python -m map_engine.cli context --zone small-courtyard --limit 15
+python -m map_engine.cli inspect f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0
+python -m map_engine.cli inspect f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0 --geometry
+python -m map_engine.cli materials walkway-pavers
+```
+
+Paieška supranta lietuviškus vardus su diakritikais ir be jų, ID, sinonimus ir zonas. Pagal nutylėjimą grąžinami riboti rezultatai. `context` atskiria atrinktus objektus nuo artimų bbox kandidatų; kaimynystė savaime nereiškia bendros briaunos ar patvirtinto funkcinio ryšio.
+
+Chrome peržiūra saugo tikslų kameros rėmą DOM `data-view-box`, o nuorodos `#view=x,y,width,height` išsaugo dalijamą vaizdą. `data-map-hash` leidžia sutikrinti žiūrimą brėžinį su originalu. URL kameros reikšmės suapvalinamos iki 0,00001 m; tai keičia tik kamerą, ne geometriją.
+
+```bash
+python -m map_engine.cli context --view-box 58 263 38 38 --limit 15
+python -m map_engine.cli context --url "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=58,263,38,38" --limit 15
+python -m map_engine.cli export --zone small-courtyard --output .map-work/reviews/courtyard.svg
+```
+
+Eksportas nepakeičia originalo. Dėl stroke/clipping neaiškumo jis išlaiko objektus, kurių dažas galėtų patekti į kadrą, net jei geometrinis bbox nepatenka. Tai gali padidinti peržiūros failą, bet neleidžia netyčia paslėpti vaizdo.
+
+## 2. Parengti tikslų pasiūlymą
+
+`make` palaiko `polygon`, `polyline`, pasuktą `rectangle` ir projektinę `parking-row`. Visa specifikacija pateikiama metrais, su aiškiu vardu, šaltiniu ir statusu. Parkavimo eilė privalo turėti pateiktą paprastą kontūrą; netelpant matmenys ar vietų skaičius automatiškai nemažinami. `DESIGN-DNA.md` aprašo visus laukus ir patikros ribas.
+
+```bash
+python -m map_engine.cli --output-json .map-work/request.json make .map-work/spec.json
+python -m map_engine.cli draft .map-work/request.json
+```
+
+Esamo objekto pataisos request:
+
+```json
+{
+  "title": "Konkrečios vietos peržiūrimas pakeitimas",
+  "reason": "Tikslus vartotojo pageidavimas ir duomenų pagrindas",
+  "operations": [
+    {
+      "op": "set_attributes",
+      "object_id": "TIKRAS-RASTAS-OBJEKTO-ID",
+      "target": [0],
+      "attributes": {"fill": "url(#walkway-bond)"}
+    }
+  ]
+}
+```
+
+`target` yra pats objektas (`self`), stabilus jo vidinio elemento ID (`svg:<id>`) arba nuliniais indeksais skaičiuojamas vaikų kelias, nustatytas iš `inspect --geometry`. Jis nėra ekrano paspaudimo spėjimas. Leidžiamos operacijos: `set_attributes`, `replace_object`, `add_object`, `remove_object`, `replace_definition`. Atributo `null` reikšmė jį pašalina. Naujai definition reikia `create: true`, pašalinimui `remove: true`.
+
+Esami objektai išlaiko ID. Nauji objektai turi savo vardą (`data-name`), tipą (`data-kind`), šaltinio aprašą (`data-source`) ir vieną palaikomą statusą (`data-source-status`): `historical-source`, `user-drawing`, `proposal` arba `needs-verification`. Bendros medžiagos, clip ar kitos definition pakeitimo poveikis išvardijamas atskirai. Globalūs CSS stylesheet, animacija ir CSS geometrijos transformacijos neleidžiami; išvaizda keičiama SVG dažymo atributais ir bendrais raštais, todėl koordinačių skaičiavimas lieka aiškus.
+
+## 3. Peržiūrėti ir patikrinti
+
+```bash
+python -m map_engine.cli diff draft-TIKRAS-ID
+python -m map_engine.cli diff draft-TIKRAS-ID --geometry
+python -m map_engine.cli check draft-TIKRAS-ID
+```
+
+Draft rezultatas pateikia `candidate.svg`, `diff.json`, `before.svg`, `after.svg` ir `validation.json` kelius. Tikrink tik keičiamą vietą, bendrą vaizdą ir paveiktus priklausomus objektus. Nė viena iš šių komandų neperrašo originalo.
+
+Patikros apima XML/SVG saugą, baigtines koordinates, kreivių ir transformacijų parsavimą, unikalius ID, nuorodas, semantinius metaduomenis, medžiagas, originalo/candidato vientisumą ir deklaruotus užraktus. Jos neįrodo kiekvieno realaus praėjimo, statybos normos ar visų galimų dangų persidengimų. Tokioms sąlygoms reikia konkrečios vietos matavimo ir aiškios vietinės patikros. Šaltinių ribos neištrinamos vien dėl sėkmingo testo.
+
+## 4. Patvirtinti, pritaikyti, paskelbti
+
+Tik po vartotojo aiškaus pritarimo konkrečiam peržiūrėtam draft:
+
+```bash
+python -m map_engine.cli approve draft-TIKRAS-ID --reference "TIKRO vartotojo patvirtinimo nuoroda"
+python -m map_engine.cli apply draft-TIKRAS-ID
+python -m map_engine.cli validate
+```
+
+`approve` įrašo operatoriaus liudijimą apie tikrą patvirtinimą. Programa pati nenustato, ar žmogus iš tikrųjų jį pasakė; šios atsakomybės negalima pakeisti išgalvotu tekstu. Source, candidate, request ir policy hash pakeitimas panaikina seno patvirtinimo tinkamumą. Originalas pakeičiamas atominiu failo įrašymu, o durable žurnalas saugo keistus fragmentus.
+
+Į vieną GitHub leidinį įtrauk pakeistą SVG, jo ledger ir darbo checkpoint. CI patikrina naują source ir engine, tik tada paskelbia. Aktyvi peržiūra kas 20 s tikrina jau paskelbtą manifestą. Pasikeitus tik brėžiniui, SVG pakeičiamas po sėkmingo parsisiuntimo ir jo SHA-256 patikros. Pasikeitus pačiai peržiūrai, patikrinama versijuoto HTML žyma bei drobė ir atidaromas naujas puslapis. Abu atvejai išsaugo dabartinę kamerą, įskaitant ką tik atliktą priartinimą. Senesnis publikavimo laikas neatšaukia naujesnio leidinio.
+
+## 5. Atšaukti ir tęsti kitą sesiją
+
+```bash
+python -m map_engine.cli history --limit 5
+python -m map_engine.cli history event-TIKRAS-ID
+python -m map_engine.cli rollback event-TIKRAS-ID --reference "TIKRO vartotojo patvirtinimas atšaukti šį pakeitimą"
+python -m map_engine.cli work --task "Trumpas atlikto darbo aprašas" --zone small-courtyard --next "Vienas konkretus kitas žingsnis"
+```
+
+Atšaukimas veikia naujame clone, jei į Git įkeltas ledger. Jis atsisako perrašyti vėlesnį neatitinkantį brėžinį. Nutrauktas įrašymas palieka write-ahead įvykį; pirmiausia perskaityk jo būseną, nekartok apply aklai. Kiekvienas atšaukimas irgi yra naujas audituotas pakeitimas.
+
+## Sistemos užbaigimo kriterijai
+
+1. Vienas source ir visi esami objektai pasiekiami per katalogą.
+2. Pavadinimų, zonų ir kameros paieška grąžina ribotą kontekstą.
+3. Galioja vienas medžiagų ir dizaino taisyklių rinkinys.
+4. Tikslių figūrų kūrimas pagamina tik patikrinamą pasiūlymą.
+5. Draft / diff / check nepaliečia originalo.
+6. Pritaikymui būtinas tikslaus draft pritarimas; pasikeitusi bazė atmetama.
+7. Atšaukimas atkuria tikslius baitus ir veikia be laikino draft katalogo.
+8. Darbų checkpoint ir istorija leidžia tęsti iš aiškios būsenos.
+9. CI tikrina šį engine ir šį SVG, o paskelbta peržiūra gauna naują leidinį.
+10. Visa eiga išbandyta izoliuotai ir engine parengimo metu pats žemėlapis liko nepakeistas.
+
+100 % reiškia šių Map Engine 1.0 darbo eigos kriterijų įvykdymą. Tolimesnio žemėlapio atkūrimo pažanga vertinama atskirai.
