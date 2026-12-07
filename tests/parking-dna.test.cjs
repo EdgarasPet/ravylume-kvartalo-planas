@@ -166,3 +166,25 @@ assert(areaM2(poly.intersection(siteDrawing(eastWalk),siteDrawing(facadeStrip)))
 for (const record of [eastWalk,verge,residence,facadeStrip])
   assert.deepEqual(find(final,record.id),record,"court styling must not move this facade, walk or lawn");
 console.log("Kretingos 51: continuous eastern paving, clear facade, and unmodified survey boundaries.");
+
+// Maxima west frontage is a different, oblique site: guard the existing
+// continuous 2D route and the apron without imposing the courtyard template.
+const westMarketWalk=find(base,"0ea6d938-7237-47b3-8bc0-5c4300b9941d");
+const westMarketStrip=find(base,"facade-paving-ebd56251-7e6f-5cb8-b856-2edc111e3851-verge0");
+const market=find(base,"auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f");
+const marketVerge=find(base,"756dd478-3356-4d08-9195-f963e975156e");
+const marketApron=find(base,"maxima-covered-entry-apron");
+const marketParking=find(base,"row33-3");
+const westWitness=closed([[23.69,211],[25.16,211],[22.87,245.5],[21.21,245.5]]);
+const apronWitness=closed([[18,241.1],[23.2,241.45],[23.3,239.88],[21.55,239.77],[21.51,240.3],[18,240.07]]);
+const marketPaving=poly.union(siteDrawing(westMarketWalk),siteDrawing(marketApron));
+assert(areaM2(poly.difference(westWitness,siteDrawing(westMarketWalk)))<.001,"west facade walkway must remain continuous");
+assert(areaM2(poly.difference(apronWitness,marketPaving))<.001,"paved approach must connect to the west entry deck");
+for(const obstacle of [market,marketVerge,marketParking])
+  for(const witness of [westWitness,apronWitness])
+    assert(areaM2(poly.intersection(witness,siteDrawing(obstacle)))<.001,"route witness encroaches on "+obstacle.id);
+assert(areaM2(poly.intersection(siteDrawing(westMarketStrip),siteDrawing(westMarketWalk)))>19,"the narrow facade strip is part of the continuous walk");
+for(const feature of [westMarketWalk,westMarketStrip,market,marketVerge,marketApron,marketParking])
+  assert.deepEqual(find(final,feature.id),feature,"courtyard rules must not reshape existing Maxima site features");
+assert.equal(find(base,"door-7").planRelation.uncertain,true,"the northern door is still only approximate");
+console.log("Maxima: continuous west facade paving and customer approach, no encroachment, unchanged original site features.");

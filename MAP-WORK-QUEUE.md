@@ -8,7 +8,7 @@ Gyvas puslapis: [esamas planas](https://edgaraspet.github.io/ravylume-kvartalo-p
 | K2 | PATIKRINTA | Konteinerių pusė ir techninio pastato prieiga. Patikrinti, kaip gretinasi plokštė, bortas, veja ir kieta danga. Išlaikyti tikrus konteinerių centrus bei techninių durų žymą. |
 | K3 | PATIKRINTA | Kretingos g. 51 rytinis šaligatvis, fasado trinkelės ir vejos kraštai. Ieškoti trūkstamų jungčių, nekeisti pastato ar želdyno formos vien dėl simetrijos. |
 | K4 | DALINAI BLOKUOTA | Kretingos g. 49/51 laiptinės ir galimas praėjimas. Ieškoti patikimai susiejamo fasado ar pirmo aukšto plano; be šaltinio nebraižyti. Neužlaikyti kitų zonų. |
-| K5 | KITA | „Maximos“ gretima pėsčiųjų prieiga. Palyginti pakartotinai naudojamas dangas ir patikrinti, ar pataisytas bendras DNR gerai veikia ant kitos formos, nekeičiant patikrintų vietų. |
+| K5 | PATIKRINTA | „Maximos“ gretima pėsčiųjų prieiga. Palyginti pakartotinai naudojamas dangas ir patikrinti, ar pataisytas bendras DNR gerai veikia ant kitos formos, nekeičiant patikrintų vietų. |
 
 Kokybės vartai: išlaikytos pagrįstos ribos, dangos be nepaaiškinamų plyšių/persidengimų, takai ir įvažos jungiasi logiškai, visos pataisos slepiasi kartu su „Mano linijomis“, veikia atlaso palyginimas. Geometrijos testai ir vaizdo patikra yra atskiri. Jei vaizdas ar šaltinis nepasiekiamas, to punkto nevadinti užbaigtu ir neskirti 9/10 vien iš testų.
 
@@ -16,7 +16,7 @@ Po kiekvieno reikšmingo etapo šioje byloje įrašyti, kas tikrai patikrinta, �
 
 ## Paskutinis patvirtintas taškas
 
-V74 paskelbta ir išbandyta. K3 patikrinta; matomos geometrijos keisti nereikėjo. K4 durys ir galimas praėjimas dar be tikslios atramos. Toliau K5: „Maximos“ pėsčiųjų prieiga.
+Bandomasis automatinis ciklas baigtas. V73 ir V74 pataisos išleistos tame pačiame puslapyje; K3 ir K5 patikrintos, geometrijos keisti nereikėjo. Kitas ID, atsiradus datuotai fasado nuotraukai arba pirmo aukšto planui: K4. Kretingos g. 49/51 durų ir galimo praėjimo vietos dar nepatvirtintos. Tai nėra viso žemėlapio 9/10 įvertinimas.
 
 
 ### K1: kiemo jungtys, V73
@@ -40,3 +40,8 @@ V74 naršyklės kadrą palyginau su vietiniu atlasu ir jo kontūrų uždanga. Ry
 ### K4: laiptinės ir galimas praėjimas
 
 Papildomai ieškota Kretingos g. 49/51 pirmo aukšto planų ir dokumentų pagal [APVA dokumente nurodytą projektuotoją](https://modernizuok.apva.lt/doclib/qzs3tseygguz7y94agvtexpksu95bktd#page=5). [Savivaldybės Kretingos g. 49 nuotraukoje](https://www.klaipeda.lt/data/public/uploads/2021/12/modernizavimasataskaita2021.pdf#page=6) matyti durys po žemu stogeliu, bet peržiūrėti šaltiniai nesuteikia patikimos koordinačių atramos ar abiejų galimo praėjimo galų. Nenaudoti šešėlio kaip angos įrodymo. K4 lieka dalinai blokuota, o nepriklausomas K5 gali vykti.
+
+
+### K5: „Maximos“ vakarinė pėsčiųjų prieiga
+
+Tame pačiame puslapyje atvaizduotas publikuoto V74 plano kadras ties Liepojos g. 10 (centras x=27, z=220, plotis 72 m); sulygintas su registruotu vietiniu atlasu. Palei vakarinį fasadą tikrinta ~34,5 m atkarpa, atskirai ties pietiniu stogeliu patikrintas ištisinis priėjimas iš aikštelės pusės. Brėžinyje kontrolinės atkarpos lieka ant trinkelių, nepatenka į veją, pastatą ar stovėjimo vietas, o apdaila naudoja bendrą trinkelių raštą. Atlaso šešėlis nepatvirtina slenksčių, kampų milimetrų ar nuolydžio. [2024 m. „Maximos“ pranešimas](https://www.maxima.lt/naujienos/klaipedoje-liepojos-gatveje-duris-atvere-naujoji-maxima-parduotuve) patvirtina atnaujintą šaligatvį ir dviračių taką palei Liepojos g., bet ne tikslų įėjimo matmenį. Šiaurinis įėjimas paliktas pažymėtas kaip apytikslis. Naujo tako nepridėta, dangos ir ribos nekeistos; prijungta 2D pėsčiųjų prieigos regresinė patikra. Tai ne nuolydžio ar fizinio prieinamumo auditas.
