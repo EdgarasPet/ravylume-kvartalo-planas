@@ -2,6 +2,18 @@
 
 Pirmas objektas: mažasis kiemas, Liepojos g. 10. Projektas aplink atlaso kontūrą, ne statybos brėžinys ar eismo normų patikra.
 
+## Galiojantis mažojo kiemo profilis
+
+| Matmuo | Taikymas plane |
+| --- | --- |
+| 5 vakarinės ir 6 rytinės vietos | 11 projektuojamų vietų esamos dangos ribose |
+| 2,50 × 5,00 m | Vienos vietos projektinis plotis ir gylis |
+| 8,38 m | Šio kiemo tarpas tarp eilių. Bendrojo šablono mažiausia vertė yra 7,00 m |
+| 0,12 m | Šio kiemo ženklinimo plotis. Bendrojo šablono numatytoji vertė yra 0,10 m |
+| 4,60 × 1,85 m | Manevro teste naudojamo automobilio gabaritai |
+
+Įgyvendinimą apibrėžia `SMALL_COURT`, apdailą – `COURT_FINISH`, bendrąsias reikšmes – `PARKING_DNA`. Ankstesnė 24 × 24 m schema saugoma regresijos patikrai. Kito kiemo eilių skaičius ir ašis nustatomi pagal tos vietos matavimus.
+
 | Kas bendra | Kas atkeliauja iš vietos |
 | --- | --- |
 | Pilka pravažiavimo ir vietų danga, balti dažai, vienodi vejos bei bortelio atspalviai | Tikras aikštelės, vejos, takų ir įvažos kontūras |
