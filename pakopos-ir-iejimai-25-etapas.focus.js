@@ -1,4 +1,4 @@
-window.latestPlanChange={"revision":"court-v80-20261207-liepojos2-south-approach","pose":[7,297,32]};
+window.latestPlanChange={"revision":"court-v81-20261207-saved-courtyard-surface","pose":[75,283,42]};
 // Targeted bootstrap data migration until the monolithic index is split.
 // Reuse existing world-space court patterns and marking palette, without changing survey geometry or saved local edits.
 (()=>{
@@ -370,6 +370,36 @@ const COURT_ZONE=Object.freeze({
   roofs:["auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3","74f21f99-48dd-4845-bbd0-9ed76a4af49f","auto-building-d345e56d-5ba2-5161-99c7-0bfe3e89935a"],
   door:"door-081E37ED",
 });
+// Old personal snapshots list only their original seed IDs. The V72 split
+// updates the lawn via the baseline but its new hardstand is absent from that
+// old order. Recover this one observed gap without replacing any saved item.
+// Once a snapshot records knownSeedIds/deleted, an intentional removal wins.
+function recoverCourtyardOrder(state,stock){
+  const order=[...(state.order||[])],id=COURT_ZONE.pavement,lawnId=COURT_ZONE.lawn;
+  const changed=state.items||[],seed=new Map(stock.map(item=>[item.id,item]));
+  if(order.includes(id)||!order.includes(lawnId)||changed.some(item=>item.id===id)||
+    state.deleted?.includes(id)||state.knownSeedIds?.includes(id)||
+    (state.history||[]).some(change=>change.ids?.includes(id)||change.previous?.some(item=>item.id===id)||change.start?.id===id))return order;
+  const expected=seed.get(lawnId),pave=seed.get(id);
+  const lawn=changed.find(item=>item.id===lawnId)||expected;
+  if(!expected||!pave||lawn?.kind!=="lawn"||lawn.form!=="area"||
+    JSON.stringify(lawn.points)!==JSON.stringify(expected.points)||
+    Object.keys(lawn.controls||{}).length||(lawn.holes||[]).length)return order;
+  const bounds=points=>[Math.min(...points.map(p=>p[0])),Math.min(...points.map(p=>p[1])),
+    Math.max(...points.map(p=>p[0])),Math.max(...points.map(p=>p[1]))];
+  if(!Array.isArray(pave.points)||pave.points.length<3)return order;
+  const area=bounds(pave.points),surfaces=new Set(["walk","cycle","lawn","road","drive","parking","building","balcony"]);
+  // Conservative bounding-box exclusion: never paint over an independently
+  // changed surface. Mere boundary contact and linework are not an overlap.
+  if(changed.some(item=>{
+    if(item.id===lawnId||item.form!=="area"||!surfaces.has(item.kind)||!item.points?.length)return false;
+    const b=bounds(item.points);
+    return Math.min(area[2],b[2])-Math.max(area[0],b[0])>1e-8&&
+      Math.min(area[3],b[3])-Math.max(area[1],b[1])>1e-8;
+  }))return order;
+  order.splice(order.indexOf(lawnId)+1,0,id);
+  return order;
+}
 const rounded=(n)=>Math.round(n*1000)/1000;
 const nationalToLocal=(p,origin)=>[rounded(p[0]-origin[0]),rounded(origin[1]-p[1])];
 const sealed=r=>[...r,r[0]];
@@ -635,8 +665,8 @@ path[data-paint-id^="paint-service-row-"][fill="#faf2dd"] {
 /* Material roles, not child order: other profiles can omit either seam. */
 .court-proposal [data-finish="bayZone"] {
   fill: url(#court-bond) ${PARKING_DNA.palette.bay};
-  filter: grayscale(.85) brightness(.68);
-  fill-opacity: .94;
+  filter: grayscale(.9) brightness(.80);
+  fill-opacity: 1;
 }
 .court-proposal [data-finish="entryJoint"],
 .court-proposal [data-finish="backBand"] {
@@ -786,6 +816,7 @@ function installCourtPatch(){
   window.__ravylumeCourtV72=true;
   const mode=new URLSearchParams(location.search).get("vaizdas");
   if(mode!=="mano"&&mode!=="redagavimas"&&mode!=="braizymas")return;
+  window.ravylumeRecoverCourtOrder=recoverCourtyardOrder;
   installSharedParkingStyle();
   let patched=false, configDone=false;
   const observer=new MutationObserver(prepareConfig);

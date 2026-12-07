@@ -167,6 +167,77 @@ assert.equal(load("projectDoor([5,2],[[0,0],[10,0],[10,10],[0,10],[0,0]],1.05)")
 assert.equal(load("projectDoor([.08,.04],[[0,0],[10,0],[10,10],[0,10],[0,0]],1.05)"),null);
 console.log("Courtyard DNA: atlas hardstand split, unchanged exterior, migration, swept aisle, and observed technical door passed.");
 
+// Reproduce a court61 draft whose saved order predates the new hardstand seed.
+// The new baseline already splits the lawn, so restoring only that old order
+// otherwise leaves an uncovered hole. Use the actual migrated stock geometry.
+{
+ const clone=value=>JSON.parse(JSON.stringify(value));
+ const decoded=record=>({
+  id:record.id,kind:record.kind,form:"area",intent:record.intent,
+  points:record.geometry.coordinates[0].slice(0,-1).map(([e,n])=>
+   [Math.round((e-final.origin[0])*1000)/1000,Math.round((final.origin[1]-n)*1000)/1000]),
+  controls:{},paintColor:record.paintColor,
+ });
+ const stock=[court,land,hard].map(decoded);
+ const lawn=stock.find(item=>item.id===turfId),paving=stock.find(item=>item.id===zoneId);
+ const legacy={seedVersion:"court61",order:[courtId,turfId,"untouched-tail"],items:[],history:[],ink:83};
+ const expected=[courtId,turfId,zoneId,"untouched-tail"];
+ const recover=(snapshot,baseline=stock)=>load(
+  "recoverCourtyardOrder(config.testSnapshot,config.testStock)",
+  {testSnapshot:snapshot,testStock:baseline});
+ const unchanged=(snapshot,message)=>assert.deepEqual(recover(snapshot),snapshot.order,message);
+
+ assert.deepEqual(recover(legacy),expected,"restore exactly the missing stock hardstand beside the split lawn");
+ const purity=load("({order:recoverCourtyardOrder(config.testSnapshot,config.testStock),snapshot:config.testSnapshot,stock:config.testStock})",
+  {testSnapshot:clone(legacy),testStock:clone(stock)});
+ assert.deepEqual(purity.snapshot,legacy,"recovery must not mutate the saved draft or its settings");
+ assert.deepEqual(purity.stock,stock,"recovery must not mutate the seed geometry");
+ assert.deepEqual(recover({...legacy,order:expected}),expected,"repeated recovery must not duplicate or reorder the hardstand");
+ unchanged({...legacy,order:[zoneId,...legacy.order]},"preserve a hardstand already placed in the user's order");
+ unchanged({...legacy,items:[clone(paving)]},"an excluded edited hardstand must not be reinserted");
+ unchanged({...legacy,deleted:[zoneId]},"respect an explicit hardstand deletion");
+ unchanged({...legacy,knownSeedIds:stock.map(item=>item.id)},"a known seed absent from the saved order was deliberately excluded");
+ assert.deepEqual(recover({...legacy,knownSeedIds:[courtId,turfId],deleted:["unrelated-deletion"]}),expected,
+  "a formerly unknown hardstand can be introduced without reviving unrelated deletions");
+ unchanged({...legacy,order:[courtId,"untouched-tail"]},"do not recreate a surface when its lawn anchor was removed");
+
+ const modified=clone(lawn);modified.points[0][0]+=.20;
+ unchanged({...legacy,items:[modified]},"preserve a manually reshaped lawn");
+ unchanged({...legacy,items:[{...clone(lawn),controls:{0:[...lawn.points[0]]}}]},"do not infer a surface across a custom curved anchor");
+ unchanged({...legacy,items:[{...clone(lawn),holes:[[...clone(lawn.points)]]}]},"preserve custom lawn holes");
+ unchanged({...legacy,items:[{...clone(lawn),kind:"walk"}]},"respect a lawn converted to another material");
+ assert.deepEqual(recover({...legacy,items:[{...clone(lawn),holes:[]}]}),expected,
+  "an unchanged explicitly saved stock lawn with no holes remains recoverable");
+ assert.deepEqual(recover(legacy,stock.filter(item=>item.id!==zoneId)),legacy.order,
+  "never insert a missing or unavailable stock object");
+
+ const occupied={...clone(paving),id:"custom-hardstand",paintColor:"#a1a1a1"};
+ unchanged({...legacy,order:[...legacy.order,occupied.id],items:[occupied]},
+  "do not paint over a custom surface occupying the missing hardstand");
+ const outside={...clone(occupied),id:"custom-outside",points:occupied.points.map(([x,y])=>[x+100,y+100])};
+ const outsideState={...legacy,order:[outside.id,...legacy.order],items:[outside],
+  history:[{ids:[outside.id],previous:[clone(outside)],start:null}]};
+ assert.deepEqual(recover(outsideState),[outside.id,...expected],
+  "unrelated custom work and its ordering must not prevent this isolated repair");
+ const outsideResult=load("({order:recoverCourtyardOrder(config.testSnapshot,config.testStock),snapshot:config.testSnapshot})",
+  {testSnapshot:clone(outsideState),testStock:clone(stock)});
+ assert.deepEqual(outsideResult.snapshot,outsideState,"retain the unrelated custom object, history and settings unchanged");
+ const right=Math.max(...paving.points.map(p=>p[0])),top=Math.min(...paving.points.map(p=>p[1]));
+ const touching={...clone(occupied),id:"custom-touching",points:[[right,top],[right+2,top],[right+2,top+2],[right,top+2]]};
+ assert.deepEqual(recover({...legacy,order:[...legacy.order,touching.id],items:[touching]}),[...expected,touching.id],
+  "a shared bounding-box edge is not an overlapping filled area");
+ const line={...clone(occupied),id:"custom-line",kind:"kerb",form:"line",points:paving.points.slice(0,2)};
+ assert.deepEqual(recover({...legacy,order:[...legacy.order,line.id],items:[line]}),[...expected,line.id],
+  "an existing line is not a custom filled surface");
+
+ for(const [label,entry] of [
+  ["changed IDs",{ids:[zoneId],previous:[],start:null}],
+  ["deleted previous object",{ids:[],previous:[clone(paving)],start:null}],
+  ["pending previous draft",{ids:[],previous:[],start:clone(paving)}],
+ ])unchanged({...legacy,history:[entry]},"respect hardstand editing evidence in history: "+label);
+ console.log("Courtyard recovery: legacy order repaired once, custom geometry and explicit or historical deletions preserved.");
+}
+
 // Keep the traced western curb and retire only the duplicate design stripe.
 const westKerbId="e30fb92c-7ec1-4d6d-8cf5-92a420f5d273";
 assert.deepEqual(find(final,westKerbId),find(base,westKerbId));

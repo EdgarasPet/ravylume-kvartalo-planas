@@ -526,12 +526,14 @@ new ResizeObserver(refresh).observe(map);refresh();blend();
   }
   window.canReloadPlan=()=>!reviewNodes.length&&!reviewDraft&&!saving&&!snapshotFailed&&!pending&&!gesture&&!fillPreview&&!rightPan;
   function persist(){
-    const active=reviewMode?new Set(items.map(i=>i.id)):null;
+    const active=reviewMode||personalMode?new Set(items.map(i=>i.id)):null;
     const saved=reviewMode?items.filter(i=>i!==seeds.get(i.id)):items;
-    const deleted=reviewMode?[...seeds.keys()].filter(id=>!active.has(id)):undefined;
+    const knownSeedIds=personalMode?[...baseline().keys()]:undefined;
+    const deleted=reviewMode?[...seeds.keys()].filter(id=>!active.has(id)):
+      personalMode?knownSeedIds.filter(id=>!active.has(id)):undefined;
     try{
       const changed=personalMode?saved.filter(i=>baseline().get(i.id)!==JSON.stringify(i)):saved;
-      const snapshot={items:changed,order:personalMode?saved.map(i=>i.id):undefined,deleted,pending,history,tool,fillMode,source:reference,
+      const snapshot={items:changed,order:personalMode?saved.map(i=>i.id):undefined,knownSeedIds,deleted,pending,history,tool,fillMode,source:reference,
       kerbType:chooser.value,snap:el('join-ends').checked,base:Number(el('opacity').value),ink:Number(ink.value)};saveDrawing(snapshot);}
     catch{snapshotFailed=true;message('Naršyklėje nepavyko išlaikyti kopijos. Spausk „Išsaugoti“.');}
   }
@@ -1075,7 +1077,7 @@ new ResizeObserver(refresh).observe(map);refresh();blend();
       const tile=svg('pattern',{id:'walkway-bond',width:paverLength,height:2*paverWidth,patternUnits:'userSpaceOnUse',patternTransform:'rotate(4.5)'});
       tile.append(svg('rect',{width:paverLength,height:2*paverWidth,fill:'#c8bfaa'}));
       // Centre joints within the repeat so the SVG tile cannot clip half of a seam.
-      tile.append(svg('path',{d:'M0 .05H.2 M0 .15H.2 M.05 .05V.15 M.15 0V.05 M.15 .15V.2',fill:'none',stroke:'#9a9485','stroke-width':.004}));
+      tile.append(svg('path',{d:'M0 .05H.2 M0 .15H.2 M.05 .05V.15 M.15 0V.05 M.15 .15V.2',fill:'none',stroke:'#938b7c','stroke-width':.008}));
       directionDefs.append(tile);
     }
     return 'url(#walkway-bond)';
@@ -2317,7 +2319,9 @@ new ResizeObserver(refresh).observe(map);refresh();blend();
        }else if(personalMode&&state.order){
         const changes=new Map(saved.map(i=>[i.id,i]));
         const seed=baseline();
-        const order=[...state.order];
+        const order=window.ravylumeRecoverCourtOrder
+          ?window.ravylumeRecoverCourtOrder(state,[...seed.values()].map(value=>JSON.parse(value)))
+          :[...state.order];
         if(state.seedVersion!=='court61'){
           const previous=new Set(JSON.parse(el('previous-records').textContent).map(r=>r.id));
           const included=new Set(order);
