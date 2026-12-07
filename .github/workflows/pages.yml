@@ -24,6 +24,9 @@ jobs:
         with:
           path: public
           name: github-pages-${{ github.run_attempt }}
+      # The upload can finish before the Pages API can list its artifact.
+      - name: Allow the Pages artifact to become discoverable
+        run: sleep 25
       - uses: actions/deploy-pages@v4
         id: deploy
         with:
