@@ -300,3 +300,14 @@ for(let i=1;i<no6[0].points.length;i++){
 }
 assert(!find(final,"liepojos6-survey-landing"));
 console.log("Liepojos 6: surveyed edge clipped to the original district, on existing paving, with no route or door inferred.");
+
+// Liepojos 6: only the verified exterior pavement sliver, not a path through the roof.
+const patch6=closed(load("liepojos6Seam(config.origin)"));
+assert(areaM2(poly.difference(patch6,liepojosWalk))>.26&&areaM2(poly.difference(patch6,liepojosWalk))<.29);
+assert(areaM2(poly.intersection(patch6,liepojosWalk))>.045);
+for(const roof of no6Roofs)assert(areaM2(poly.intersection(patch6,siteDrawing(roof)))<.001);
+const westApproach=closed([[31.51,310.86],[31.78,310.86],[31.78,310.98],[31.51,310.98]]);
+assert(areaM2(poly.difference(westApproach,liepojosWalk))>.02,"the current gap must be measurable before filling");
+assert(areaM2(poly.difference(westApproach,poly.union(liepojosWalk,patch6)))<.0001);
+assert(!find(final,"liepojos6-survey-seam"));
+console.log("Liepojos 6: only a local paved seam is filled, source and roof tests pass.");

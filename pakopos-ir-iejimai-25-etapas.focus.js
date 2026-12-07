@@ -1,4 +1,4 @@
-window.latestPlanChange={"revision":"court-v78-20261207-liepojos6-edge","pose":[47,314,34]};
+window.latestPlanChange={"revision":"court-v79-20261207-liepojos6-paving-seam","pose":[31.4,310.5,20]};
 // Targeted bootstrap data migration until the monolithic index is split.
 // Reuse existing world-space court patterns and marking palette, without changing survey geometry or saved local edits.
 (()=>{
@@ -466,6 +466,51 @@ function liepojos6LandingDetail(origin){
   const end=b.map((v,i)=>v+.94*(c[i]-v));
   return [{id:531822,role:"edge",points:[a,b,end].map(p=>nationalToLocal(p,origin))}];
 }
+// TOPO_sedr 493314, concrete tiles (2425/dc4), clipped to the illustrated
+// exterior seam between the existing paving and roof. Not an under-roof link.
+const LIEPOJOS6_SEAM=[
+  [319554.137,6181115.227],[319554.3477812,6181115.227],
+  [319554.1966331,6181113.94],[319553.9,6181113.94],
+];
+function liepojos6Seam(origin){return LIEPOJOS6_SEAM.map(p=>nationalToLocal(p,origin));}
+function matchesSeamAnchors(path,anchors,origin){
+  const values=(path||"").match(/-?\d+(?:\.\d+)?/g)?.map(Number)||[];
+  return anchors.map(p=>nationalToLocal(p,origin)).every(([x,y])=>
+    values.some((v,i)=>i%2===0&&Math.abs(v-x)<.002&&Math.abs(values[i+1]-y)<.002));
+}
+function mountLiepojos6Seam(origin){
+  const walkId="60887bca-f47c-4a6a-a0de-451a0daabefc";
+  const roofId="auto-building-37b9c739-532c-556a-8230-0181429f0756";
+  const id="liepojos6-survey-seam";
+  const watch=new MutationObserver(attach);
+  function attach(){
+    const layer=document.getElementById("corrections");
+    if(!layer)return;
+    watch.disconnect();
+    function draw(){
+      if(!layer.isConnected)return;
+      const path=id=>layer.querySelector('path[data-line="'+id+'"]')?.getAttribute("d");
+      // Saved drawings can remove or reshape either anchor. Never fill in that case.
+      const fit=matchesSeamAnchors(path(walkId),[[319553.94,6181113.93],[319554.177,6181115.227]],origin)&&
+        matchesSeamAnchors(path(roofId),[[319554.3624,6181115.3515],[319554.1948,6181113.9248]],origin);
+      const old=layer.querySelector("#"+id);
+      if(!fit){old?.remove();return;}
+      if(old||!document.getElementById("walkway-bond"))return;
+      const p=document.createElementNS("http://www.w3.org/2000/svg","polygon");
+      for(const [k,v] of Object.entries({id,points:liepojos6Seam(origin).map(p=>p.join(",")).join(" "),
+        fill:"url(#walkway-bond)","pointer-events":"none","data-source-object":"493314",
+        "aria-label":"Liepojos g. 6 esamų plytelių siūlė prieš stogo kraštą"}))p.setAttribute(k,v);
+      const roof=layer.querySelector('path[data-line="'+roofId+'"]');
+      const face=roof?.getAttribute("fill")==="transparent"?roof.previousElementSibling:roof;
+      if(face?.parentElement===layer)face.before(p);
+      else layer.prepend(p);
+    }
+    new MutationObserver(draw).observe(layer,{childList:true});
+    draw();
+  }
+  watch.observe(document.documentElement,{childList:true,subtree:true});
+  attach();
+}
 function mountResidenceStairs(origin,id="kretingos51-survey-stairs",label="Kretingos g. 51 šiauriniai laiptai",detail=residenceStairDetail){
   // The main editor may still be awaiting its IndexedDB snapshot at DOMContentLoaded.
   const watcher=new MutationObserver(paint);
@@ -747,6 +792,7 @@ function installCourtPatch(){
         mountResidenceStairs(data.origin,"liepojos2-survey-landing","Liepojos g. 2 rytinės laiptų aikštelės briauna",liepojos2LandingDetail);
         mountResidenceStairs(data.origin,"liepojos4-survey-landing","Liepojos g. 4 šiauriniai laiptai",liepojos4LandingDetail);
         mountResidenceStairs(data.origin,"liepojos6-survey-landing","Liepojos g. 6 laiptų aikštelės briauna ties plano riba",liepojos6LandingDetail);
+        mountLiepojos6Seam(data.origin);
       }
       if(patched||apron||zone)node.textContent=JSON.stringify(data);
     }catch(error){console.warn("RAVYLUME court patch skipped:",error);}
