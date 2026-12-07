@@ -148,3 +148,21 @@ const guarded=load("(patchApron(config),config)",missingKerb);
 const oldRim=find(guarded,serviceId).planRelation.fields.at(-1);
 assert(Math.min(...oldRim.points.map(p=>p[1]))<-4,"when the traced kerb is absent keep the legacy strip");
 assert.deepEqual(fixedFields.slice(0,-1),find(guarded,serviceId).planRelation.fields.slice(0,-1),"containers, pad and turf must not move");
+
+// Keep the atlas-traced continuous pavement east of Kretingos g. 51.
+// This is a geometric map regression, not a claim about real grades,
+// accessibility, interior access or the visible end of the district clip.
+const eastWalk=find(base,"a851f9a6-cf2a-449a-8802-b460b4f1b665");
+const verge=find(base,"fc924f0c-35a0-4365-ba21-0e64604db43d");
+const residence=find(base,"74f21f99-48dd-4845-bbd0-9ed76a4af49f");
+const facadeStrip=find(base,"facade-paving-dc6ad224-d2f2-523b-93fc-eba968abb6de");
+const siteDrawing=r=>r.geometry.coordinates.map(ring=>ring.map(([x,y])=>[x-base.origin[0],base.origin[1]-y]));
+const eastRoute=closed([[126.5,270],[128.4,270],[128.4,282],[126.5,282]]);
+assert(areaM2(poly.difference(eastRoute,siteDrawing(eastWalk)))<.001,"east-side surveyed path must stay continuous in the reviewed section");
+for (const obstacle of [residence,verge])
+  assert(areaM2(poly.intersection(eastRoute,siteDrawing(obstacle)))<.001);
+assert(areaM2(poly.intersection(siteDrawing(facadeStrip),siteDrawing(residence)))<.001,"the facade paving must stay outside the wall");
+assert(areaM2(poly.intersection(siteDrawing(eastWalk),siteDrawing(facadeStrip)))>20,"existing facade paving must connect to the common pavers");
+for (const record of [eastWalk,verge,residence,facadeStrip])
+  assert.deepEqual(find(final,record.id),record,"court styling must not move this facade, walk or lawn");
+console.log("Kretingos 51: continuous eastern paving, clear facade, and unmodified survey boundaries.");

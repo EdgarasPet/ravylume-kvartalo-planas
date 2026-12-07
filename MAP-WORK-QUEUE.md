@@ -6,9 +6,9 @@ Gyvas puslapis: [esamas planas](https://edgaraspet.github.io/ravylume-kvartalo-p
 | --- | --- | --- |
 | K1 | PATIKRINTA | Kretingos g. kiemo jungtys. Tame pačiame vaizde sutikrinti įvažos kraštą, pietinio įstrižo tako žiotis ir rytinio šaligatvio sujungimus. Patvirtintą dangos tarpą ar dvigubą bortą taisyti minimaliai. Jei šios jungtys tvarkingos, užrašyti įrodymą ir pereiti prie K2. |
 | K2 | PATIKRINTA | Konteinerių pusė ir techninio pastato prieiga. Patikrinti, kaip gretinasi plokštė, bortas, veja ir kieta danga. Išlaikyti tikrus konteinerių centrus bei techninių durų žymą. |
-| K3 | KITA | Kretingos g. 51 rytinis šaligatvis, fasado trinkelės ir vejos kraštai. Ieškoti trūkstamų jungčių, nekeisti pastato ar želdyno formos vien dėl simetrijos. |
+| K3 | PATIKRINTA | Kretingos g. 51 rytinis šaligatvis, fasado trinkelės ir vejos kraštai. Ieškoti trūkstamų jungčių, nekeisti pastato ar želdyno formos vien dėl simetrijos. |
 | K4 | DALINAI BLOKUOTA | Kretingos g. 49/51 laiptinės ir galimas praėjimas. Ieškoti patikimai susiejamo fasado ar pirmo aukšto plano; be šaltinio nebraižyti. Neužlaikyti kitų zonų. |
-| K5 | LAUKIA | „Maximos“ gretima pėsčiųjų prieiga. Palyginti pakartotinai naudojamas dangas ir patikrinti, ar pataisytas bendras DNR gerai veikia ant kitos formos, nekeičiant patikrintų vietų. |
+| K5 | KITA | „Maximos“ gretima pėsčiųjų prieiga. Palyginti pakartotinai naudojamas dangas ir patikrinti, ar pataisytas bendras DNR gerai veikia ant kitos formos, nekeičiant patikrintų vietų. |
 
 Kokybės vartai: išlaikytos pagrįstos ribos, dangos be nepaaiškinamų plyšių/persidengimų, takai ir įvažos jungiasi logiškai, visos pataisos slepiasi kartu su „Mano linijomis“, veikia atlaso palyginimas. Geometrijos testai ir vaizdo patikra yra atskiri. Jei vaizdas ar šaltinis nepasiekiamas, to punkto nevadinti užbaigtu ir neskirti 9/10 vien iš testų.
 
@@ -16,7 +16,7 @@ Po kiekvieno reikšmingo etapo šioje byloje įrašyti, kas tikrai patikrinta, �
 
 ## Paskutinis patvirtintas taškas
 
-V73 paskelbta ir patikrinta. K2 pataisa paruošta kaip V74. Toliau K3: Kretingos g. 51 rytinis šaligatvis ir fasado trinkelės.
+V74 paskelbta ir išbandyta. K3 patikrinta; matomos geometrijos keisti nereikėjo. K4 durys ir galimas praėjimas dar be tikslios atramos. Toliau K5: „Maximos“ pėsčiųjų prieiga.
 
 
 ### K1: kiemo jungtys, V73
@@ -31,3 +31,12 @@ V73 patikra prieš publikavimą: palyginti V72/V73 tame pačiame naršyklės kad
 Palygintas vietinis atlasas ir tas pats 2D kadras. Palei vakarinę konteinerių salos pusę sluoksniai dubliavo bortą: jau yra atsektas gatvės bortas, o senas apdailos šablonas vidinėje pusėje dėjo antrą ilgą liniją. Išimta tik dubliuojanti apdailos juosta, išlaikant trumpą pietinį užbaigimą. Jei atsektas bortas nebeatpažįstamas, šablonas senos juostos neliečia.
 
 Šeši konteineriai, jų plokštė ir veja liko identiški. Techninio pastato prieigoje ankstesnė atskirta kieta danga sutampa su matomu paviršiumi; durų žyma liko ant sienos, tikslaus angos pločio nuotrauka nepatvirtina. V73 ir V74 palyginti tame pačiame naršyklės kadre; patikrinta, kad 0 % „Mano linijų“ paslepia pakeitimą. Geometrijos testai praėjo. Toliau K3.
+
+
+### K3: Kretingos g. 51 rytinis šaligatvis
+
+V74 naršyklės kadrą palyginau su vietiniu atlasu ir jo kontūrų uždanga. Rytinis šaligatvis seka vejos kraštą, šiaurėje užsisuka link bendro tako ir nenutrūksta tikrintoje vidaus atkarpoje. Toliau į pietus vaizdas pasibaigia ties esamu žemėlapio apkirpimu, o ne ties patvirtinta realaus tako pabaiga. Fasado trinkelės ir bendras takas naudoja tą pačią rašto geometriją, jų persidengimas (~23,8 m²) nesudaro dvigubos spalvos ar plyšio. Plona fasado juosta prie vejos nėra pagrindinio tako pakaitalas. Vaizde pakeitimų nedaryta; pridėta tęstinės rytinės atkarpos ir neužlipimo ant pastato regresinė patikra.
+
+### K4: laiptinės ir galimas praėjimas
+
+Papildomai ieškota Kretingos g. 49/51 pirmo aukšto planų ir dokumentų pagal [APVA dokumente nurodytą projektuotoją](https://modernizuok.apva.lt/doclib/qzs3tseygguz7y94agvtexpksu95bktd#page=5). [Savivaldybės Kretingos g. 49 nuotraukoje](https://www.klaipeda.lt/data/public/uploads/2021/12/modernizavimasataskaita2021.pdf#page=6) matyti durys po žemu stogeliu, bet peržiūrėti šaltiniai nesuteikia patikimos koordinačių atramos ar abiejų galimo praėjimo galų. Nenaudoti šešėlio kaip angos įrodymo. K4 lieka dalinai blokuota, o nepriklausomas K5 gali vykti.
