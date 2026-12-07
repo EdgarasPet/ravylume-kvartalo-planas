@@ -247,3 +247,26 @@ for(const {points} of liepojos4Landing)for(let i=1;i<points.length;i++){
 assert(!find(final,"liepojos4-survey-landing"),"not a new editable feature or a migration");
 for(const roof of no4Roofs)assert.deepEqual(find(final,roof.id),roof);
 console.log("Liepojos 4: surveyed connected exterior edges, stroke on existing paving and away from the roofs.");
+
+// Liepojos 6: render an exterior survey stroke through the existing district
+// clip. Only the part over existing paving and away from any roof is visible.
+const no6=load("liepojos6LandingDetail(config.origin)");
+assert.deepEqual(no6,[{id:531822,role:"edge",points:[[44.859,325.31],[45.773,313.998],[43.877,313.861]]}]);
+const districtCenter=[52.879128461057256,218.07452327299706];
+const byCenter=([x,z])=>Math.hypot(x-districtCenter[0],z-districtCenter[1]);
+assert(byCenter(no6[0].points[0])>107&&no6[0].points.slice(1).every(p=>byCenter(p)<97));
+assert.match(read("index.html"),/id:'corrections','clip-path':'url\(#district\)'/);
+const no6Roofs=["auto-building-37b9c739-532c-556a-8230-0181429f0756","88e0c28a-02b0-50fa-8964-7a5645acaaff","fcfd017a-91f3-55c9-a99a-7481a024222e"].map(id=>find(base,id));
+for(let i=1;i<no6[0].points.length;i++){
+  const [x,z]=no6[0].points[i-1],[u,v]=no6[0].points[i];
+  for(let k=0;k<=250;k++){
+    const a=x+(u-x)*k/250,b=z+(v-z)*k/250,e=.105;
+    // The outer boundary fringe is cut by the SVG clip itself.
+    if(byCenter([a,b])>99.85)continue;
+    const witness=closed([[a-e,b-e],[a+e,b-e],[a+e,b+e],[a-e,b+e]]);
+    assert(areaM2(poly.difference(witness,liepojosWalk))<1e-8,"visible stroke remains on the sidewalk");
+    for(const roof of no6Roofs)assert(areaM2(poly.intersection(witness,siteDrawing(roof)))<1e-8,"visible stroke stays off the roof");
+  }
+}
+assert(!find(final,"liepojos6-survey-landing"));
+console.log("Liepojos 6: surveyed edge clipped to the original district, on existing paving, with no route or door inferred.");

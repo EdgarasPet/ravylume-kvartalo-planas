@@ -1,4 +1,4 @@
-window.latestPlanChange={"revision":"court-v77-20261207-liepojos4-landing","pose":[32.5,279,36]};
+window.latestPlanChange={"revision":"court-v78-20261207-liepojos6-edge","pose":[47,314,34]};
 // Targeted bootstrap data migration until the monolithic index is split.
 // Reuse existing world-space court patterns and marking palette, without changing survey geometry or saved local edits.
 (()=>{
@@ -456,6 +456,16 @@ const LIEPOJOS4_STEPS=[
 function liepojos4LandingDetail(origin){
   return LIEPOJOS4_STEPS.map(([id,role,points])=>({id,role,points:points.map(p=>nationalToLocal(p,origin))}));
 }
+// Municipal TOPO_sedr 531822: one surveyed exterior stair/landing edge.
+// Keep the entire source line so the editor's existing district clip cuts
+// the stroke cleanly. Trim the last 0.12 m at the recorded roof edge.
+// The outside section is not rendered or added to the seed.
+const LIEPOJOS6_LANDING_SOURCE=[[319567.2821,6181099.7491],[319568.197,6181111.061],[319566.1792,6181111.207]];
+function liepojos6LandingDetail(origin){
+  const [a,b,c]=LIEPOJOS6_LANDING_SOURCE;
+  const end=b.map((v,i)=>v+.94*(c[i]-v));
+  return [{id:531822,role:"edge",points:[a,b,end].map(p=>nationalToLocal(p,origin))}];
+}
 function mountResidenceStairs(origin,id="kretingos51-survey-stairs",label="Kretingos g. 51 šiauriniai laiptai",detail=residenceStairDetail){
   // The main editor may still be awaiting its IndexedDB snapshot at DOMContentLoaded.
   const watcher=new MutationObserver(paint);
@@ -736,6 +746,7 @@ function installCourtPatch(){
         mountResidenceStairs(data.origin);
         mountResidenceStairs(data.origin,"liepojos2-survey-landing","Liepojos g. 2 rytinės laiptų aikštelės briauna",liepojos2LandingDetail);
         mountResidenceStairs(data.origin,"liepojos4-survey-landing","Liepojos g. 4 šiauriniai laiptai",liepojos4LandingDetail);
+        mountResidenceStairs(data.origin,"liepojos6-survey-landing","Liepojos g. 6 laiptų aikštelės briauna ties plano riba",liepojos6LandingDetail);
       }
       if(patched||apron||zone)node.textContent=JSON.stringify(data);
     }catch(error){console.warn("RAVYLUME court patch skipped:",error);}
