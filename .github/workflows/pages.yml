@@ -18,7 +18,12 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: node tests/parking-dna.test.cjs
+      - name: Validate the Map Engine and draft workflow
+        run: python -m unittest discover -s tests -p 'test_map_*.py' -v
+      - name: Validate the viewer and live updates
+        run: node tests/map-viewer.test.cjs
+      - name: Validate the authoritative drawing
+        run: python -m map_engine.cli validate
       - run: python scripts/build_pages.py
       - uses: actions/upload-pages-artifact@v3
         with:
