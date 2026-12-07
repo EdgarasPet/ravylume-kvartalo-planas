@@ -4,6 +4,8 @@
 
 Paprasta peržiūra Edgarui ir tikslaus braižymo darbo sistema asistentui. Žemėlapis priartinamas ir pastumiamas; paskelbti pakeitimai atsinaujina išlaikant kamerą.
 
+**Map Engine 1.0: 10/10 darbo eigos kriterijų įvykdyti — 100 %.** 2026-12-07 patikrinti 111 Python testų, peržiūros būsenų testai, GitHub publikavimas ir gyvas Chrome priartinimas bei kameros išsaugojimas. Engine parengtas nepakeitus nė vieno dabartinio brėžinio baito. [Priėmimo įrodymai](map_engine/work.json) · [Sėkmingas publikavimas](https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/47922863966).
+
 ## Pradėti darbą
 
 ```bash

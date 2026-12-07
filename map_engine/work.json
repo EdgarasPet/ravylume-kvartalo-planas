@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "engine_version": "1.0.0",
-  "phase": "ready_for_publication",
-  "current_task": "Paskelbti patikrintą Map Engine 1.0 ir patvirtinti Chrome peržiūrą",
+  "phase": "ready",
+  "current_task": "Map Engine 1.0 užbaigtas ir parengtas žemėlapio kūrimui",
   "current_zone": null,
-  "next_action": "Patikrinti GitHub Actions publikavimą ir gyvą kameros kontekstą, tada uždaryti engine priėmimą",
+  "next_action": "Pagal kitą Edgaro užduotį pasirinkti konkrečią žemėlapio vietą, surasti objektus ir parengti pirmą peržiūrimą draft per šią sistemą",
   "checkpoint_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -20,7 +20,7 @@
     "explicit_approval_and_stale_guard": "passed",
     "durable_rollback": "passed",
     "work_checkpoint_and_history": "passed",
-    "ci_and_published_viewer": "pending",
+    "ci_and_published_viewer": "passed",
     "end_to_end_without_map_changes": "passed"
   },
   "known_map_work": [
@@ -37,7 +37,15 @@
     "build_artifacts": "passed",
     "map_geometry_unchanged": true,
     "tested_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
-    "deployment": "pending",
-    "chrome_viewer": "pending"
+    "deployment": "passed",
+    "chrome_viewer": "passed",
+    "verified_engine_commit": "06b21cb5d478915a4bcd2721e465e10c74996325",
+    "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/47922863966",
+    "viewer_hash": "6cc83a77b4d1c3919566c77b142131b959268f5eadcd90dd6eeacc51a10c6cec",
+    "chrome_visible_buttons": 3,
+    "chrome_source_objects": 881,
+    "chrome_zoom_and_reload": "passed",
+    "chrome_camera_to_bounded_context": "passed",
+    "initial_geometry_edits": 0
   }
 }

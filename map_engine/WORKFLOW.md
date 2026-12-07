@@ -120,3 +120,9 @@ Atšaukimas veikia naujame clone, jei į Git įkeltas ledger. Jis atsisako perra
 10. Visa eiga išbandyta izoliuotai ir engine parengimo metu pats žemėlapis liko nepakeistas.
 
 100 % reiškia šių Map Engine 1.0 darbo eigos kriterijų įvykdymą. Tolimesnio žemėlapio atkūrimo pažanga vertinama atskirai.
+
+### Įvykdytas Engine 1.0 priėmimas
+
+2026-12-07 visi 10 kriterijų įvykdyti. Priėmimas apėmė 111 Python testų, faktinio peržiūros scenarijaus būsenų testus, originalo validavimą ir visą GitHub Actions publikavimą. Gyvame Chrome patvirtinta paskelbta engine versija, 881 originalo objektas, trys peržiūros mygtukai, priartinimas ir kameros atkūrimas po puslapio perkrovimo. Iš tikros Chrome kameros gautas ribotas CLI kontekstas, sutikrinus to paties SVG hash.
+
+Visa draft → pritarimo patikra → apply → atšaukimo eiga išbandyta izoliuotose kopijose; atšaukimas veikė ir be laikino draft katalogo. Tikras `planas/map.svg` liko baitas į baitą nepakeistas. Konkretūs patikros duomenys ir kita darbo užduotis saugomi `map_engine/work.json`. Naujas žemėlapio pakeitimas toliau vykdomas pagal aukščiau aprašytą eigą.
