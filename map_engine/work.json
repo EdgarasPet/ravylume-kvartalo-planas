@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "engine_version": "1.0.0",
+  "phase": "ready_for_publication",
+  "current_task": "Paskelbti patikrintą Map Engine 1.0 ir patvirtinti Chrome peržiūrą",
+  "current_zone": null,
+  "next_action": "Patikrinti GitHub Actions publikavimą ir gyvą kameros kontekstą, tada uždaryti engine priėmimą",
+  "checkpoint_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
+  "bootstrap": {
+    "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
+    "geometry_changes_authorized": false,
+    "scope": "2D SVG kūrimo, peržiūros, patikrų ir publikavimo darbo sistema"
+  },
+  "acceptance": {
+    "source_and_catalog": "passed",
+    "bounded_search_and_camera": "passed",
+    "shared_design_rules": "passed",
+    "precise_drawing_helpers": "passed",
+    "draft_diff_validation": "passed",
+    "explicit_approval_and_stale_guard": "passed",
+    "durable_rollback": "passed",
+    "work_checkpoint_and_history": "passed",
+    "ci_and_published_viewer": "pending",
+    "end_to_end_without_map_changes": "passed"
+  },
+  "known_map_work": [
+    "Dabartiniame brėžinyje likusios geometrijos spragos šio engine parengimo metu netaisomos",
+    "Mažojo kiemo techninio pastato prieigos dangą tikslinti atskiru peržiūrimu pakeitimu",
+    "Istorinis objekto šaltinis savaime nepatvirtina dabartinės realios būklės"
+  ],
+  "verification": {
+    "date": "2026-12-07",
+    "python_tests": 111,
+    "python_tests_result": "passed",
+    "viewer_state_tests": "passed",
+    "source_validation": "passed",
+    "build_artifacts": "passed",
+    "map_geometry_unchanged": true,
+    "tested_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
+    "deployment": "pending",
+    "chrome_viewer": "pending"
+  }
+}
