@@ -311,3 +311,21 @@ assert(areaM2(poly.difference(westApproach,liepojosWalk))>.02,"the current gap m
 assert(areaM2(poly.difference(westApproach,poly.union(liepojosWalk,patch6)))<.0001);
 assert(!find(final,"liepojos6-survey-seam"));
 console.log("Liepojos 6: only a local paved seam is filled, source and roof tests pass.");
+
+// Liepojos 2 south: one exterior outline only; no door or ramp grade inferred.
+const south=load("liepojos2SouthDetail(config.origin)");
+assert.deepEqual(south,[{id:517342,role:"edge",points:[[1.613,295.325],[1.452,297.271],[2.679,297.366],[2.715,296.743],[12.597,297.576],[12.71,296.194],[4.742,295.55]]}]);
+const southRoof=find(base,"auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee");
+for(let i=1;i<south[0].points.length;i++){
+  const [x,z]=south[0].points[i-1],[u,v]=south[0].points[i];
+  for(let k=0;k<=64;k++){
+    const a=x+(u-x)*k/64,b=z+(v-z)*k/64,e=.105;
+    assert(byCenter([a,b])<99.8);
+    const witness=closed([[a-e,b-e],[a+e,b-e],[a+e,b+e],[a-e,b+e]]);
+    assert(areaM2(poly.difference(witness,pavedLiepojos))<1e-8,"visible stroke stays on existing pavement");
+    for(const roof of [liepojosRoof,siteDrawing(southRoof)])
+      assert(areaM2(poly.intersection(witness,roof))<1e-8,"visible exterior edge cannot paint either roof");
+  }
+}
+assert(!find(final,"liepojos2-south-approach"));
+console.log("Liepojos 2 south: exterior limit matches the measured edge; roof ends stay hidden.");

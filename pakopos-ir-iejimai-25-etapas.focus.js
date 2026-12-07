@@ -1,4 +1,4 @@
-window.latestPlanChange={"revision":"court-v79-20261207-liepojos6-paving-seam","pose":[31.4,310.5,20]};
+window.latestPlanChange={"revision":"court-v80-20261207-liepojos2-south-approach","pose":[7,297,32]};
 // Targeted bootstrap data migration until the monolithic index is split.
 // Reuse existing world-space court patterns and marking palette, without changing survey geometry or saved local edits.
 (()=>{
@@ -511,6 +511,19 @@ function mountLiepojos6Seam(origin){
   watch.observe(document.documentElement,{childList:true,subtree:true});
   attach();
 }
+// Municipal TOPO_sedr 517342 (2653), confirmed above ground in the
+// 2026-04-20 orthophoto. The ends disappear under the registered roof.
+const LIEPOJOS2_SOUTH_SOURCE=[
+  [319524.1741,6181131.392],[319523.8754,6181127.7881],
+  [319525.1022,6181127.6923],[319525.1385,6181128.3159],
+  [319535.021,6181127.483],[319535.1338,6181128.8652],
+  [319527.1659,6181129.5088],[319527.3005,6181131.1329],
+];
+function liepojos2SouthDetail(origin){
+  const [a,b]=LIEPOJOS2_SOUTH_SOURCE;
+  const start=a.map((v,i)=>v+.46*(b[i]-v));
+  return [{id:517342,role:"edge",points:[start,...LIEPOJOS2_SOUTH_SOURCE.slice(1,-1)].map(p=>nationalToLocal(p,origin))}];
+}
 function mountResidenceStairs(origin,id="kretingos51-survey-stairs",label="Kretingos g. 51 šiauriniai laiptai",detail=residenceStairDetail){
   // The main editor may still be awaiting its IndexedDB snapshot at DOMContentLoaded.
   const watcher=new MutationObserver(paint);
@@ -790,6 +803,7 @@ function installCourtPatch(){
       if(mode==="mano"){
         mountResidenceStairs(data.origin);
         mountResidenceStairs(data.origin,"liepojos2-survey-landing","Liepojos g. 2 rytinės laiptų aikštelės briauna",liepojos2LandingDetail);
+        mountResidenceStairs(data.origin,"liepojos2-south-approach","Liepojos g. 2 pietinės prieigos išorinė briauna",liepojos2SouthDetail);
         mountResidenceStairs(data.origin,"liepojos4-survey-landing","Liepojos g. 4 šiauriniai laiptai",liepojos4LandingDetail);
         mountResidenceStairs(data.origin,"liepojos6-survey-landing","Liepojos g. 6 laiptų aikštelės briauna ties plano riba",liepojos6LandingDetail);
         mountLiepojos6Seam(data.origin);
