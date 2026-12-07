@@ -136,3 +136,15 @@ assert(projected.offset<.005,"recorded technical door should land on its exact f
 assert.equal(load("projectDoor([5,2],[[0,0],[10,0],[10,10],[0,10],[0,0]],1.05)"),null);
 assert.equal(load("projectDoor([.08,.04],[[0,0],[10,0],[10,10],[0,10],[0,0]],1.05)"),null);
 console.log("Courtyard DNA: atlas hardstand split, unchanged exterior, migration, swept aisle, and observed technical door passed.");
+
+// Keep the traced western curb and retire only the duplicate design stripe.
+const westKerbId="e30fb92c-7ec1-4d6d-8cf5-92a420f5d273";
+assert.deepEqual(find(final,westKerbId),find(base,westKerbId));
+const fixedFields=find(final,serviceId).planRelation.fields;
+const apronEnd=fixedFields.at(-1);
+assert(apronEnd.points.every(p=>p[1]>10.3));
+const missingKerb=cfg();missingKerb.personalSeed=missingKerb.personalSeed.filter(r=>r.id!==westKerbId);
+const guarded=load("(patchApron(config),config)",missingKerb);
+const oldRim=find(guarded,serviceId).planRelation.fields.at(-1);
+assert(Math.min(...oldRim.points.map(p=>p[1]))<-4,"when the traced kerb is absent keep the legacy strip");
+assert.deepEqual(fixedFields.slice(0,-1),find(guarded,serviceId).planRelation.fields.slice(0,-1),"containers, pad and turf must not move");

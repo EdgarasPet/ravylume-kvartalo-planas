@@ -1,4 +1,4 @@
-window.latestPlanChange={"revision":"court-v73-20261206-path-seam","pose":[85.5,283.5,77]};
+window.latestPlanChange={"revision":"court-v74-20261207-service-edge","pose":[85.5,283.5,77]};
 // Targeted bootstrap data migration until the monolithic index is split.
 // Reuse existing world-space court patterns and marking palette, without changing survey geometry or saved local edits.
 (()=>{
@@ -318,6 +318,7 @@ function patchCourt(config, onUpdated){
   item.note="Projektas esamose ribose: bendros pilkos dangos ir baltas ženklinimas, dvi eilės nuo vienos ašies, atviri esami sujungimai. Dešinysis želdynas ir jo takai išlaikyti." ;
   return true;
 }
+const SERVICE_ROAD_KERB=Object.freeze([[319585.4811194141,6181149.936559888],[319584.96925819106,6181145.6351680085],[319583.98429425457,6181135.3564650845],[319583.34388775757,6181133.065770425],[319580.9789999186,6181107.146000007]]);
 function patchApron(config,onUpdated){
   const item=config.personalSeed?.find(r=>r.id==="court61-service-strip");
   const fields=item?.planRelation?.fields;
@@ -340,15 +341,24 @@ function patchApron(config,onUpdated){
     const u=1.347-(v+.114)*.096/9.949;
     return field("#777971",[[u,v-.023],[u+2.7,v-.023],[u+2.7,v+.023],[u,v+.023]]);
   });
-  // Road-side and south edge are one continuous piece. Keep the
-  // manoeuvring side open; these trims stay within the surveyed apron.
-  const islandRim=field(PARKING_DNA.palette.kerb,[
+  const legacyRim=field(PARKING_DNA.palette.kerb,[
     [.345,-4.58],[.031,0],[.253,10.591],[3.82,10.638],[3.78,10.475],[.414,10.433],[.196,0],[.508,-4.58],
   ],"#a5a298");
+  // The mapped road kerb already runs down the west side. A second long
+  // strip on the apron drew a parallel double edge ~0.1–0.2 m away.
+  // Leave the surveyed kerb untouched; only retain the south return.
+  const roadKerb=config.personalSeed.find(r=>r.id==="e30fb92c-7ec1-4d6d-8cf5-92a420f5d273");
+  const surveyed=roadKerb?.planRelation?.role==="serviceCourtKerb"&&roadKerb.geometry?.type==="LineString"&&
+    JSON.stringify(roadKerb.geometry.coordinates)===JSON.stringify(SERVICE_ROAD_KERB);
+  const southReturn=field(PARKING_DNA.palette.kerb,[
+    [.253,10.591],[3.82,10.638],[3.78,10.475],[.414,10.433],
+  ],"#a5a298");
   const stock=[outer,turf,slab,...dividers,...fields.slice(2).filter(f=>f.fill!=="#868d88")];
-  item.planRelation.fields=[...stock,islandRim];
-  item.note="Konteinerių padėklai ir veja sudaro vieną salą. Bendras bortas palei gatvės ir pietinį kraštą, prieiga nuo aikštelės palikta atvira.";
-  if(onUpdated)onUpdated(item,[fields,stock],config.origin,true);
+  item.planRelation.fields=[...stock,surveyed?southReturn:legacyRim];
+  item.note=surveyed
+    ?"Prie gatvės paliktas vienas atsektas bortas; salos pietuose tik trumpas užbaigimas. Konteinerių prieiga nuo aikštelės atvira."
+    :"Konteinerių padėklai ir veja sudaro vieną salą; prieiga nuo aikštelės atvira.";
+  if(onUpdated)onUpdated(item,[fields,stock,[...stock,legacyRim]],config.origin,true);
   return true;
 }
 // The reference image shows a hardstand beside the technical building,
