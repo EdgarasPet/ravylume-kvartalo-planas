@@ -393,7 +393,7 @@ def _operation(data, operation):
         raise PatchError("operation", "Each operation must be an object")
     kind, identity = operation.get("op"), operation.get("object_id")
     fields = {"set_attributes": {"target", "attributes"}, "replace_object": {"xml"},
-              "add_object": {"target", "xml"}, "remove_object": set(),
+              "add_object": {"target", "xml", "before"}, "remove_object": set(),
               "replace_definition": {"xml", "create", "remove"}}
     if not isinstance(kind, str) or kind not in fields:
         raise PatchError("operation", f"Unsupported operation: {kind!r}")
@@ -417,12 +417,21 @@ def _operation(data, operation):
             raise PatchError("object_metadata", "New objects require data-source-status: " + ", ".join(sorted(SOURCE_STATUSES)))
         if any(n is not fragment and "data-object-id" in n.attributes for n in fragment.walk()):
             raise PatchError("container_scope", "Add identified objects individually")
-        parent = document.resolve(operation.get("target") or "svg:map-drawing")
-        if parent.local not in {"g", "svg"} or parent.self_closing:
+        anchor = None
+        if "before" in operation:
+            anchor_id = operation["before"]
+            if not isinstance(anchor_id, str) or not anchor_id or anchor_id == identity:
+                raise PatchError("add_anchor", "before must name another existing native or svg: object ID")
+            anchor = document.resolve(anchor_id)
+        parent = (anchor.parent if anchor is not None and "target" not in operation
+                  else document.resolve(operation.get("target") or "svg:map-drawing"))
+        if parent is None or parent.local not in {"g", "svg"} or parent.self_closing:
             raise PatchError("add_parent", "Addition requires an existing open SVG group")
         if any("data-object-id" in n.attributes for n in _ancestors(parent)):
             raise PatchError("add_parent", "Do not nest an object inside another identified object")
-        start = end = parent.close_start
+        if anchor is not None and anchor.parent is not parent:
+            raise PatchError("add_anchor", "before must be a direct child of the chosen target parent")
+        start = end = anchor.start if anchor is not None else parent.close_start
     elif kind == "replace_definition":
         if not identity.startswith("svg:"):
             raise PatchError("definition_id", "Definitions use object_id='svg:<id>'")
@@ -475,6 +484,8 @@ def _operation(data, operation):
     record = {"op": kind, "object_id": identity, "target": operation.get("target"),
               "start": start, "before": before.decode("utf-8"), "after": replacement.decode("utf-8"),
               "before_hash": _sha(data), "after_hash": _sha(changed)}
+    if kind == "add_object" and "before" in operation:
+        record["insertion_before"] = operation["before"]
     return changed, record
 
 

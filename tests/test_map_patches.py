@@ -213,6 +213,86 @@ class MapPatchTests(unittest.TestCase):
         patches.rollback(self.repo, event["event_id"], "TEST ONLY: inverse add and remove")
         self.assertEqual(self.source.read_bytes(), SVG)
 
+    def test_insert_before_native_or_svg_sibling_preserves_bytes_and_roundtrips(self):
+        original = patches._Document(SVG)
+        for anchor in ("b", "svg:supplemental"):
+            with self.subTest(anchor=anchor):
+                offset = original.resolve(anchor).start
+                expected = SVG[:offset] + NEW.encode("utf-8") + SVG[offset:]
+                draft = self.draft({"op": "add_object", "object_id": "c", "xml": NEW, "before": anchor})
+                self.assertEqual(Path(draft["paths"]["candidate"]).read_bytes(), expected)
+                self.assertTrue(patches.validate_draft(self.repo, draft["draft_id"])["ok"])
+                inspected = patches.inspect_draft(self.repo, draft["draft_id"])
+                self.assertEqual(inspected["changes"][0]["before"], "")
+                self.assertEqual(inspected["changes"][0]["insertion_before"], anchor)
+                with self.assertRaisesRegex(patches.PatchError, "approval_required"):
+                    patches.apply_draft(self.repo, draft["draft_id"])
+                patches.approve_draft(self.repo, draft["draft_id"], "TEST ONLY: explicit insertion approval")
+                event = patches.apply_draft(self.repo, draft["draft_id"])
+                self.assertEqual(self.source.read_bytes(), expected)
+                applied = patches._Document(self.source.read_bytes())
+                children = applied.resolve("svg:map-drawing").children
+                position = next(i for i, child in enumerate(children) if child.attributes.get("data-object-id") == "c")
+                self.assertIs(children[position + 1], applied.resolve(anchor))
+                patches.rollback(self.repo, event["event_id"], "TEST ONLY: exact insertion rollback")
+                self.assertEqual(self.source.read_bytes(), SVG)
+
+    def test_add_without_before_still_appends_at_parent_closing_tag(self):
+        offset = patches._Document(SVG).resolve("svg:map-drawing").close_start
+        draft = self.draft({"op": "add_object", "object_id": "c", "xml": NEW})
+        self.assertEqual(Path(draft["paths"]["candidate"]).read_bytes(), SVG[:offset] + NEW.encode("utf-8") + SVG[offset:])
+        self.assertNotIn("insertion_before", patches.inspect_draft(self.repo, draft["draft_id"])["changes"][0])
+
+    def test_insert_before_rejects_missing_invalid_self_and_non_sibling_anchors(self):
+        invalid = ["missing-object", "svg:missing-element", "svg:shade", "svg:shape-a",
+                   "c", "", None, ["b"]]
+        for anchor in invalid:
+            with self.subTest(anchor=anchor), self.assertRaises(patches.PatchError):
+                self.draft({"op": "add_object", "object_id": "c", "xml": NEW, "before": anchor})
+        with self.assertRaisesRegex(patches.PatchError, "add_anchor"):
+            self.draft({"op": "add_object", "object_id": "c", "xml": NEW,
+                        "target": "svg:supplemental", "before": "b"})
+        self.assertEqual(self.source.read_bytes(), SVG)
+        self.assertFalse((self.repo / patches.LEDGER).exists())
+
+    def test_insert_before_infers_anonymous_presentation_parent_and_roundtrips(self):
+        opening = b'<g id="map-drawing" clip-path="url(#district)">'
+        original = SVG.replace(opening, opening + b'<g transform="translate(7 9)" fill-opacity="0.85">')
+        original = original.replace(b'  </g>\n</svg>', b'  </g></g>\n</svg>')
+        self.source.write_bytes(original)
+        document = patches._Document(original)
+        anchor = document.resolve("b")
+        self.assertNotIn("id", anchor.parent.attributes)
+        expected = original[:anchor.start] + NEW.encode("utf-8") + original[anchor.start:]
+        operation = {"op": "add_object", "object_id": "c", "xml": NEW, "before": "b"}
+        draft = patches.create_draft(self.repo, request(operation))
+        self.assertTrue(draft["validation"]["ok"], draft["validation"])
+        self.assertEqual(Path(draft["paths"]["candidate"]).read_bytes(), expected)
+        candidate = patches._Document(expected)
+        self.assertIs(candidate.resolve("c").parent, candidate.resolve("b").parent)
+        self.assertEqual(candidate.resolve("c").parent.attributes["transform"], "translate(7 9)")
+        preview = patches._Document(Path(draft["paths"]["after_preview"]).read_bytes())
+        self.assertEqual(preview.resolve("c").parent.attributes["fill-opacity"], "0.85")
+        with self.assertRaisesRegex(patches.PatchError, "add_anchor"):
+            patches.create_draft(self.repo, request({**operation, "target": "svg:map-drawing"}))
+        self.assertEqual(self.source.read_bytes(), original)
+        patches.approve_draft(self.repo, draft["draft_id"], "TEST ONLY: inherited layer insertion")
+        event = patches.apply_draft(self.repo, draft["draft_id"])
+        self.assertEqual(self.source.read_bytes(), expected)
+        patches.rollback(self.repo, event["event_id"], "TEST ONLY: inherited layer exact rollback")
+        self.assertEqual(self.source.read_bytes(), original)
+
+    def test_inferred_anonymous_parent_inside_a_native_object_is_rejected(self):
+        document = patches._Document(SVG)
+        child = document.resolve("svg:shape-a")
+        original = SVG[:child.start] + b'<g>' + document.fragment(child) + b'</g>' + SVG[child.end:]
+        self.source.write_bytes(original)
+        with self.assertRaisesRegex(patches.PatchError, "add_parent"):
+            patches.create_draft(self.repo, request({"op": "add_object", "object_id": "c", "xml": NEW,
+                                                     "before": "svg:shape-a"}))
+        self.assertEqual(self.source.read_bytes(), original)
+        self.assertFalse((self.repo / patches.LEDGER).exists())
+
     def test_drawing_builder_outputs_are_accepted_as_review_only_candidates(self):
         from map_engine.drawing import make_request
         self.registry.write_text(json.dumps({"source": {"path": "planas/map.svg"}, "objects": {},

@@ -67,6 +67,8 @@ Esamo objekto pataisos request:
 
 `target` yra pats objektas (`self`), stabilus jo vidinio elemento ID (`svg:<id>`) arba nuliniais indeksais skaičiuojamas vaikų kelias, nustatytas iš `inspect --geometry`. Jis nėra ekrano paspaudimo spėjimas. Leidžiamos operacijos: `set_attributes`, `replace_object`, `add_object`, `remove_object`, `replace_definition`. Atributo `null` reikšmė jį pašalina. Naujai definition reikia `create: true`, pašalinimui `remove: true`.
 
+`add_object` gali turėti `before: "ESAMO-OBJEKTO-ID"` arba `before: "svg:esamas-id"`, kai naują dangą reikia nupiešti po esamais bortais ar kita detale. Nenurodžius `target`, naudojamas tiesioginis nurodyto objekto tėvinis sluoksnis, įskaitant bevardį SVG sluoksnį. Nurodžius `target`, abu objektai privalo priklausyti tam pačiam sluoksniui. Naujas objektas paveldi jo transformacijas ir išvaizdos atributus, todėl juos perskaityk prieš parengdamas koordinates. Įdėti naujo objekto į kitą identifikuotą objektą negalima. Praleidus `before`, išlieka pridėjimas pasirinkto sluoksnio pabaigoje.
+
 Esami objektai išlaiko ID. Nauji objektai turi savo vardą (`data-name`), tipą (`data-kind`), šaltinio aprašą (`data-source`) ir vieną palaikomą statusą (`data-source-status`): `historical-source`, `user-drawing`, `proposal` arba `needs-verification`. Bendros medžiagos, clip ar kitos definition pakeitimo poveikis išvardijamas atskirai. Globalūs CSS stylesheet, animacija ir CSS geometrijos transformacijos neleidžiami; išvaizda keičiama SVG dažymo atributais ir bendrais raštais, todėl koordinačių skaičiavimas lieka aiškus.
 
 ## 3. Peržiūrėti ir patikrinti
