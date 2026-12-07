@@ -188,3 +188,20 @@ for(const feature of [westMarketWalk,westMarketStrip,market,marketVerge,marketAp
   assert.deepEqual(find(final,feature.id),feature,"courtyard rules must not reshape existing Maxima site features");
 assert.equal(find(base,"door-7").planRelation.uncertain,true,"the northern door is still only approximate");
 console.log("Maxima: continuous west facade paving and customer approach, no encroachment, unchanged original site features.");
+
+// Source-only detail, inside the existing 100 m district. Do not silently add
+// a door, reuse nearby passage records, or expand the map to draw no. 49.
+const stairDetail=load("residenceStairDetail(config.origin)");
+assert.deepEqual(stairDetail.filter(s=>s.role==="edge").map(s=>s.id),Array.from({length:9},(_,i)=>531832+i));
+assert.deepEqual(stairDetail.filter(s=>s.role==="tread").map(s=>s.id),Array.from({length:10},(_,i)=>411599+i));
+for(const {points} of stairDetail){
+  assert(points.length>=2);
+  for(const [x,z] of points){
+    assert(x>107&&x<114&&z>261&&z<264);
+    assert(Math.hypot(x-52.879128461057256,z-218.07452327299706)<100);
+  }
+}
+assert.deepEqual(stairDetail.find(f=>f.id===531832).points,[[111.922,263.741],[112.016,262.569]]);
+assert(!base.personalSeed.some(r=>r.id==="kretingos51-survey-stairs"));
+assert(areaM2(poly.intersection(eastRoute,siteDrawing(residence)))<.001);
+console.log("Kretingos 51: 19 surveyed north stair lines, no editable seed or inferred door.");

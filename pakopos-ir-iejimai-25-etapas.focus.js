@@ -1,4 +1,4 @@
-window.latestPlanChange={"revision":"court-v74-20261207-service-edge","pose":[85.5,283.5,77]};
+window.latestPlanChange={"revision":"court-v75-20261207-kretingos51-stairs","pose":[85.5,283.5,77]};
 // Targeted bootstrap data migration until the monolithic index is split.
 // Reuse existing world-space court patterns and marking palette, without changing survey geometry or saved local edits.
 (()=>{
@@ -408,6 +408,64 @@ function projectDoor(point,ring,nominalWidth){
   }
   return best;
 }
+// Municipal TOPO_sedr: surveyed exterior stair edges (2654) and treads (2683).
+// Keep as source detail, not editable seed: a saved drawing remains authoritative.
+// This does not infer a door, ramp height, route through the building, or material.
+const KRETINGOS51_STEPS=[
+  [531832,"edge",[[319634.3457,6181161.3174],[319634.44,6181162.4898]]],
+  [531833,"edge",[[319631.7378,6181163.2003],[319631.5915,6181161.247]]],
+  [531834,"edge",[[319631.4131,6181163.241],[319631.2658,6181161.2732]]],
+  [531835,"edge",[[319631.1026,6181163.2643],[319630.9554,6181161.2982]]],
+  [531836,"edge",[[319635.3958,6181161.2258],[319635.5173,6181162.588],[319635.544,6181162.887],[319635.799,6181162.869],[319635.6464,6181161.2047]]],
+  [531837,"edge",[[319633.665,6181162.5523],[319634.44,6181162.4898],[319634.4538,6181162.4886],[319634.474,6181162.683],[319635.5173,6181162.588]]],
+  [531838,"edge",[[319633.2966,6181161.4315],[319633.4294,6181163.0831],[319633.7107,6181163.0637],[319633.665,6181162.5523],[319633.5624,6181161.4102]]],
+  [531839,"edge",[[319630.7061,6181163.2939],[319630.7305,6181163.66],[319631.13,6181163.63],[319631.1026,6181163.2643],[319631.4131,6181163.241],[319631.44,6181163.6],[319631.7638,6181163.5757],[319631.7378,6181163.2003],[319633.4294,6181163.0831]]],
+  [531840,"edge",[[319630.3319,6181161.392],[319630.4756,6181163.3112],[319630.7061,6181163.2939],[319630.5536,6181161.3754]]],
+  [411599,"tread",[[319634.3734,6181161.6623],[319635.4255,6181161.5584]]],
+  [411600,"tread",[[319634.394,6181161.9185],[319635.4483,6181161.8143]]],
+  [411601,"tread",[[319634.4164,6181162.1961],[319635.4731,6181162.0917]]],
+  [411602,"tread",[[319631.6329,6181161.7997],[319633.3153,6181161.6644]]],
+  [411603,"tread",[[319631.6594,6181162.154],[319633.3438,6181162.0186]]],
+  [411604,"tread",[[319631.6859,6181162.5084],[319633.3723,6181162.3727]]],
+  [411605,"tread",[[319631.7125,6181162.8627],[319633.4008,6181162.7269]]],
+  [411606,"tread",[[319630.9965,6181161.847],[319631.307,6181161.8237]]],
+  [411607,"tread",[[319631.023,6181162.2013],[319631.3335,6181162.178]]],
+  [411608,"tread",[[319631.0496,6181162.5556],[319631.3601,6181162.5324]]],
+];
+function residenceStairDetail(origin){
+  return KRETINGOS51_STEPS.map(([id,role,points])=>({id,role,points:points.map(p=>nationalToLocal(p,origin))}));
+}
+function mountResidenceStairs(origin){
+  // The main editor may still be awaiting its IndexedDB snapshot at DOMContentLoaded.
+  const watcher=new MutationObserver(paint);
+  function paint(){
+    const parent=document.getElementById("corrections");
+    if(!parent)return;
+    watcher.disconnect();
+    if(document.getElementById("kretingos51-survey-stairs"))return;
+    const element=(tag,attrs={})=>{
+      const n=document.createElementNS("http://www.w3.org/2000/svg",tag);
+      for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+      return n;
+    };
+    const g=element("g",{id:"kretingos51-survey-stairs",role:"img","aria-label":"Kretingos g. 51 šiauriniai laiptai","pointer-events":"none"});
+    const title=element("title");
+    title.textContent="Kretingos g. 51 šiauriniai laiptai · savivaldybės topografinis planas. Durų anga nepatvirtinta.";
+    g.append(title);
+    for(const {id,role,points} of residenceStairDetail(origin)){
+      const stroke=role==="edge"?.115:.077;
+      g.append(element("polyline",{points:points.map(p=>p.join(",")).join(" "),
+        "data-source-object":id,"data-stair-role":role,fill:"none",stroke:"#474a46",
+        "stroke-width":stroke+.09,"stroke-linecap":"round","stroke-linejoin":"round"}));
+      g.append(element("polyline",{points:points.map(p=>p.join(",")).join(" "),
+        fill:"none",stroke:role==="edge"?PARKING_DNA.palette.edge:"#e2dbca",
+        "stroke-width":stroke,"stroke-linecap":"round","stroke-linejoin":"round"}));
+    }
+    parent.append(g);
+  }
+  watcher.observe(document.documentElement,{childList:true,subtree:true});
+  paint();
+}
 function mountCourtyardZone(zone,origin){
   const ns="http://www.w3.org/2000/svg", node=(tag,attrs)=>{
     const x=document.createElementNS(ns,tag);
@@ -497,6 +555,7 @@ path[data-paint-id^="paint-service-row-"][fill="#faf2dd"] {
   fill-opacity: .81;
 }
 .court-proposal [data-finish="pathJoint"] {fill:url(#walkway-bond) #c8bfaa}
+body[data-court-view="atlas"] #kretingos51-survey-stairs, body.stage-before #kretingos51-survey-stairs {display:none}
 #corrections [data-court-roof="rim"] {stroke:#d8d1c2;stroke-opacity:.56;stroke-width:.31;fill:none;stroke-linejoin:round}
 #corrections [data-court-zone="service"] {fill:url(#walkway-bond) #c8bfaa}
 #corrections [data-court-door="threshold"] {stroke:#263633;stroke-width:.36;fill:none;stroke-linecap:round}
@@ -652,6 +711,7 @@ function installCourtPatch(){
       const apron=patchApron(data,mode==="mano"?updateStockRendering:null);
       const zone=patchCourtyardZone(data);
       if(zone&&mode==="mano")mountCourtyardZone(zone,data.origin);
+      if(mode==="mano")mountResidenceStairs(data.origin);
       if(patched||apron||zone)node.textContent=JSON.stringify(data);
     }catch(error){console.warn("RAVYLUME court patch skipped:",error);}
     configDone=true;

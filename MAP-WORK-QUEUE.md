@@ -39,9 +39,17 @@ V74 naršyklės kadrą palyginau su vietiniu atlasu ir jo kontūrų uždanga. Ry
 
 ### K4: laiptinės ir galimas praėjimas
 
-Papildomai ieškota Kretingos g. 49/51 pirmo aukšto planų ir dokumentų pagal [APVA dokumente nurodytą projektuotoją](https://modernizuok.apva.lt/doclib/qzs3tseygguz7y94agvtexpksu95bktd#page=5). [Savivaldybės Kretingos g. 49 nuotraukoje](https://www.klaipeda.lt/data/public/uploads/2021/12/modernizavimasataskaita2021.pdf#page=6) matyti durys po žemu stogeliu, bet peržiūrėti šaltiniai nesuteikia patikimos koordinačių atramos ar abiejų galimo praėjimo galų. Nenaudoti šešėlio kaip angos įrodymo. K4 lieka dalinai blokuota, o nepriklausomas K5 gali vykti.
+Papildomai ieškota Kretingos g. 49/51 pirmo aukšto planų ir dokumentų pagal [APVA dokumente nurodytą techninės priežiūros dalyvį](https://modernizuok.apva.lt/doclib/qzs3tseygguz7y94agvtexpksu95bktd#page=5). [Savivaldybės Kretingos g. 49 nuotraukoje](https://www.klaipeda.lt/data/public/uploads/2021/12/modernizavimasataskaita2021.pdf#page=6) matyti durys po žemu stogeliu, bet peržiūrėti šaltiniai nesuteikia patikimos koordinačių atramos ar abiejų galimo praėjimo galų. Nenaudoti šešėlio kaip angos įrodymo. K4 lieka dalinai blokuota, o nepriklausomas K5 gali vykti.
 
 
 ### K5: „Maximos“ vakarinė pėsčiųjų prieiga
 
 Tame pačiame puslapyje atvaizduotas publikuoto V74 plano kadras ties Liepojos g. 10 (centras x=27, z=220, plotis 72 m); sulygintas su registruotu vietiniu atlasu. Palei vakarinį fasadą tikrinta ~34,5 m atkarpa, atskirai ties pietiniu stogeliu patikrintas ištisinis priėjimas iš aikštelės pusės. Brėžinyje kontrolinės atkarpos lieka ant trinkelių, nepatenka į veją, pastatą ar stovėjimo vietas, o apdaila naudoja bendrą trinkelių raštą. Atlaso šešėlis nepatvirtina slenksčių, kampų milimetrų ar nuolydžio. [2024 m. „Maximos“ pranešimas](https://www.maxima.lt/naujienos/klaipedoje-liepojos-gatveje-duris-atvere-naujoji-maxima-parduotuve) patvirtina atnaujintą šaligatvį ir dviračių taką palei Liepojos g., bet ne tikslų įėjimo matmenį. Šiaurinis įėjimas paliktas pažymėtas kaip apytikslis. Naujo tako nepridėta, dangos ir ribos nekeistos; prijungta 2D pėsčiųjų prieigos regresinė patikra. Tai ne nuolydžio ar fizinio prieinamumo auditas.
+
+### K4 papildymas: Kretingos g. 51 šiauriniai laiptai (V75)
+
+Savivaldybės [laiptų ribų sluoksnyje](https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/1) rasti 531832–531840 (2654), [pakopų sluoksnyje](https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/0) 411599–411608 (2683). Sulyginta su aeronuotrauka ir [adresu susieta namo geometrija](https://maps.klaipeda.lt/arcgis/rest/services/Kvartalines_renovacijos_galimybiu_stud_NAUJAS_MIL1/MapServer/2). V75 rodo patvirtintas pakopų ir aikštelių linijas kaip atskirą apdailos detalę po „Mano linijomis“, neperrašo naršyklėje išsaugoto piešinio. Nauja durų anga, danga, aukštis ar nuolydis nenumanomi.
+
+Kretingos g. 49 rytinė prieiga (531851, 411610) yra už esamo 100 m plano ribos; jos neperkeliame į vidų. Vienintelė 2652 praėjimo briauna 411546 yra toliau ties 45–47 numeriais, apie 28 m nuo Nr. 49 ir 55 m nuo Nr. 51 savivaldybės namų kontūrų. Ji neįrodo tunelio prie tiriamų namų. Laiškas nesiųstas. K4 lieka dalinai patikrinta: šiauriniai Nr. 51 laiptai pridėti, o tikslios durų angos ir praėjimas dar nepatvirtinti.
+
+Patikra: naršyklėje atvaizduotos 19 linijų naujame ir seną piešinį turinčiame profilyje bei 430 px vaizde. Senas tako pakeitimas ir ištrynimas išliko, 0 % „Mano linijų“ detalę paslepia.
