@@ -11,6 +11,36 @@ const load = (expression, config = cfg()) => JSON.parse(vm.runInNewContext(
   focus.replace("installCourtPatch();","result=JSON.stringify("+expression+");")+"\nresult;",
   {window:{},config,result:null}));
 const base=cfg(), plan=load("(patchCourt(config),patchApron(config),config)");
+// Reject malformed or ambiguous annotations before publishing a new plan.
+function validateAnnotations(records) {
+  const ids = new Set();
+  for (const {id, geometry} of records) {
+    assert.ok(typeof id === "string" && id.length > 0 && !ids.has(id), "Invalid or duplicate annotation ID: " + id);
+    ids.add(id);
+    const {type, coordinates} = geometry;
+    function checkPoint(point) {
+      assert.ok(Array.isArray(point) && point.length >= 2 && point.every(Number.isFinite), id);
+    }
+    function checkLine(points) {
+      assert.ok(Array.isArray(points) && points.length >= 2, id);
+      points.forEach(checkPoint);
+    }
+    if (type === "Point") checkPoint(coordinates);
+    else if (type === "LineString") checkLine(coordinates);
+    else {
+      assert.equal(type, "Polygon", id);
+      assert.ok(coordinates.length > 0, id);
+      for (const ring of coordinates) {
+        checkLine(ring);
+        assert.ok(ring.length >= 4, id);
+        assert.deepEqual(ring[0], ring[ring.length - 1], id);
+      }
+    }
+  }
+}
+validateAnnotations(base.personalSeed);
+validateAnnotations(plan.personalSeed);
+
 const courtId="f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0", serviceId="court61-service-strip";
 const find=(c,key)=>c.personalSeed.find(r=>r.id===key);
 const court=find(plan,courtId), service=find(plan,serviceId), before=find(base,courtId);
