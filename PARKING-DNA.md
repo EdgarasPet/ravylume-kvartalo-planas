@@ -1,3 +1,5 @@
+> **Istorinis dokumentas.** Toliau dirbama per [Map Engine](map_engine/WORKFLOW.md). Galiojančios taisyklės yra [DESIGN-DNA](map_engine/DESIGN-DNA.md), aktyvi užduotis — [work.json](map_engine/work.json). Šio failo ankstesni variantai nėra naujo brėžinio instrukcijos.
+
 # RAVYLUME aikštelių etalonas
 
 Pirmas objektas: mažasis kiemas, Liepojos g. 10. Projektas aplink atlaso kontūrą, ne statybos brėžinys ar eismo normų patikra.

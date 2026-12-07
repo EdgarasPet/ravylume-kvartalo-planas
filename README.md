@@ -1,26 +1,40 @@
-# RAVYLUME · Liepojos kvartalo 2D planas
+# RAVYLUME Map Engine
 
-[Atverti paskelbtą planą](https://edgaraspet.github.io/ravylume-kvartalo-planas/)
+[Atidaryti žemėlapį](https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/)
 
-Šios saugyklos `main` šaka yra viešo plano šaltinis. Ankstesnę paskelbtą būseną galima rasti „Git“ istorijoje pagal versijos numerį arba pakeitimo identifikatorių.
+Paprasta peržiūra Edgarui ir tikslaus braižymo darbo sistema asistentui. Žemėlapis priartinamas ir pastumiamas; paskelbti pakeitimai atsinaujina išlaikant kamerą.
 
-| Failas | Paskirtis |
-| --- | --- |
-| `index.html` | Redaktorius, pradinis brėžinys, vaizdo sluoksniai ir asmeninių pataisų saugojimas |
-| `pakopos-ir-iejimai-25-etapas.focus.js` | Aktualios geometrijos ir atvaizdavimo pataisos, paskutinės pataisos kameros koordinatės. Istorinis failo vardas naudojamas ir atvertuose skirtukuose |
-| `atlasas-vietinei-patikrai.jpg` | Vietinio atlaso vaizdas kontūrams palyginti |
-| `polygon-clipping-0.15.7.js` | Fiksuota daugiakampių operacijų bibliotekos versija |
-| [Aikštelių DNR](PARKING-DNA.md) | Projektavimo taisyklės, matmenų prielaidos ir sprendimų istorija |
-| [Vietų patikros](MAP-WORK-QUEUE.md) | Vietos šaltiniai, patvirtintos detalės ir likę klausimai |
-| `tests/parking-dna.test.cjs` | Geometrijos, pravažiavimo ir ankstesnių pataisų regresijos patikros |
-| `scripts/build_pages.py` | Paruošia leidinio failus ir įrašo versiją jau atvertų skirtukų atnaujinimui |
-| `.github/workflows/pages.yml` | Paleidžia testus ir paskelbia sėkmingai paruoštą leidinį |
+## Pradėti darbą
 
-## Pataisos eiga
+```bash
+python -m map_engine.cli status
+python -m map_engine.cli find "mažasis kiemas" --limit 5
+python -m map_engine.cli context --zone small-courtyard --limit 15
+```
 
-1. Vietą sutikrink su atlasu ir patikrų žurnalu. Atskirai užrašyk išmatuotą geometriją ir projektines prielaidas.
-2. Keisk konkretų objektą. Patikrink jo jungtis su gretima danga, bortais ir praėjimais. Aikštelėms naudok esamą profilio skaičiavimą.
-3. Iš saugyklos šaknies vykdyk `node tests/parking-dna.test.cjs`. Paleidęs `python -m http.server 8000`, atverk planą ties taisoma vieta ir patikrink bendrą bei priartintą vaizdą.
-4. Jei keitėsi geometrija, nukreip kamerą į pataisytą vietą. Išsaugok ankstesnių brėžinių suderinamumą. Įkėlus į `main`, patikrink „Publish map“ rezultatą ir viešą adresą.
+[Darbo eiga ir visos komandos](map_engine/WORKFLOW.md) · [Dizaino taisyklės](map_engine/DESIGN-DNA.md) · [Darbo checkpoint](map_engine/work.json) · [Asistento taisyklės](AGENTS.md)
 
-Leidiniui naudojami keturi lentelėje nurodyti žemėlapio failai. Surinkimo metu sukuriama ir versijuota pataisų scenarijaus kopija. Vietinis `public/` yra atkuriamas rezultatas. Originalūs matavimai, naudotojo JSON eksportai ir 3D „Studio“ projektai tvarkomi atskirai.
+## Vienas geometrijos originalas
+
+`planas/map.svg` yra vienintelis tolesnio braižymo originalas. `map_engine/registry.json` padeda rasti objektus pagal vardus, zonas ir šaltinius, bet nelaiko antros geometrijos kopijos. `public/` generuojamas automatiškai ir neredaguojamas.
+
+Engine turi SVG geometrijos ir transformacijų skaičiavimą, ribotą paiešką, medžiagų katalogą, tikslių figūrų pasiūlymus, draft/diff/check, aiškų pritarimą, atominius pataisymus, audituotą atšaukimą ir darbų atmintį. Paieškos ribos bei šaltinių tikrumas pateikiami atskirai nuo realaus pasaulio patvirtinimo.
+
+## Patikros ir publikavimas
+
+```bash
+python -m unittest discover -s tests -p 'test_map_*.py' -v
+node tests/map-viewer.test.cjs
+python -m map_engine.cli validate
+python scripts/build_pages.py
+```
+
+GitHub Actions vykdo šias naujo engine patikras prieš publikavimą. Python daliai nereikia papildomų bibliotekų. Naršyklės peržiūra neturi trečiųjų šalių vykdymo priklausomybių.
+
+Geometrijos eiga: draft → diff → patikros → aiškus vartotojo pritarimas → apply → paskelbimas. Rollback atkuria tiksliai patikrintą ankstesnę būseną ir neperrašo vėlesnių neatitinkančių pataisų. Patvirtinimo nuoroda yra operatoriaus liudijimas; tai nėra automatinis vartotojo autentifikavimas.
+
+## Istoriniai šaltiniai
+
+Senas šakninis `index.html`, `pakopos-ir-iejimai-25-etapas.focus.js`, `PARKING-DNA.md`, `MAP-WORK-QUEUE.md`, ankstesni testai ir vietinis atlasas palikti šaltinių auditui bei Git istorijai. Jie nebėra antras redaguojamas ar publikuojamas žemėlapio originalas. Senas svetainės pradžios adresas nukreipia į tą pačią naują peržiūrą.
+
+Engine 1.0 parengtis ir paties kvartalo tikslinimo pažanga yra atskiri dalykai. Engine parengimo metu dabartinė geometrija nekeičiama.

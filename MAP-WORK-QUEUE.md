@@ -1,3 +1,5 @@
+> **Istorinis dokumentas.** Toliau dirbama per [Map Engine](map_engine/WORKFLOW.md). Galiojančios taisyklės yra [DESIGN-DNA](map_engine/DESIGN-DNA.md), aktyvi užduotis — [work.json](map_engine/work.json). Šio failo ankstesni variantai nėra naujo brėžinio instrukcijos.
+
 # RAVYLUME: 2D žemėlapio darbų eilė
 
 Gyvas puslapis: [esamas planas](https://edgaraspet.github.io/ravylume-kvartalo-planas/?vaizdas=mano&darbas=1). Tai šis 2D planas, ne Godot projektas. Pradinis vizualus etalonas V72, `5615226f0f98ac9f62370cd792802546f498bc0f`. Žr. [dizaino taisykles ir šaltinius](PARKING-DNA.md), įskaitant fasado pastabą `df5ce40e5d36a862b2dd6b90d0cb66686659c041`.
