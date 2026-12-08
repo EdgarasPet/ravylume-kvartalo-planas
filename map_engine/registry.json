@@ -15148,7 +15148,7 @@
         "Pėsčiųjų patogumas ir aptarnavimas",
         "Želdynai ir vientisas vaizdas"
       ],
-      "design_state": "reviewed-conditional-13-bay-proposal",
+      "design_state": "selected-conditional-12-bay-proposal",
       "decisions": [
         {
           "date": "2026-12-08",
@@ -15213,6 +15213,18 @@
         {
           "date": "2026-12-08",
           "decision": "Pašalinama nauja įvažos trinkelių iškyša ir jos bortai; įvaža paliekama tiesi. Šiaurės rytų dangos likutis užbaigiamas bendromis tako trinkelėmis, sulyginant šiaurinės eilės galą, rytinės eilės nugarėlę ir rytinio tako briauną. Šeši konteineriai ir jų platforma, darbo riba, 28 saugomos atramos, 5 išorinės jungtys ir privalomos politikos išsaugomi. Ankstesnė 14 vietų peržiūra perkeliama į istoriją; prieinamumo poreikis visame objekte lieka neišspręstas."
+        },
+        {
+          "date": "2026-12-08",
+          "decision": "Nauju Edgaro pavedimu pasirenkamas 12 įprastų vietų kokybės pasiūlymas: 5 vienodo žingsnio vietos vakaruose, 5 rytuose ir 2 išilginės šiaurėje. Abi šoninės eilės po 6,00 × 2,50 m, šiaurinės vietos po 8,00 × 2,60 m; centrinė manevravimo erdvė 7,65 m, prie šiaurinių vietų 3,50 m, šiaurinis laisvas pakraštys 0,75 m. Tai šio piloto projektiniai matmenys, ne universalios teisinės normos ar automatinė kitų zonų geometrija. Galutinė rezervo pataisa: šoninės eilės baigiasi ties V = 19,30 m; iki artimiausio pietvakarinio borto krašto lieka apie 0,869 m, iš jų apie 0,269 m virš projektuojamo 0,60 m išlipimo pakraščio."
+        },
+        {
+          "date": "2026-12-08",
+          "decision": "Šoninių eilių viršus ir apačia sulyginami, parkavimas lieka ties konteinerių grindiniu. Pietvakarinė grįsta prieiga sumažinama iki esamą taką jungiančio ploto; kita laisva galų danga paliekama bendra manevravimo danga. Tikras šiaurinis tarpas užbaigiamas iki esamų kraštų, išlaikant išlipimo pakraštį. Naujos įvažos iškyšos, vidiniai bortai ir želdinių salelės nekuriami. Darbo riba, 28 atramos, 5 jungtys, politikos, konteineriai ir išorinis miesto karkasas išlieka."
+        },
+        {
+          "date": "2026-12-08",
+          "decision": "COURTYARD-DNA siūlo pakartojamus darbo principus: bendros trys dangų medžiagos, konkrečios ribos ir veikiančios jungtys, sulygintos briaunos, kiekvieno likutinio ploto paskirtis bei realios trajektorijos patikra prieš kokybės įvertinimą. Pasirinktas 12 vietų variantas yra sąlyginis pasiūlymas; 9/10 rezultatas šiuo metaduomenų įrašu nepatvirtinamas. Prieinamumas ir kiti realios vietos klausimai lieka neišspręsti."
         }
       ],
       "pending_evidence": [
@@ -15224,26 +15236,27 @@
         "Gatvės pusės konteinerių prieigos realus plotis, sauga ir atliekų surinkimo būdas"
       ],
       "variant_review": {
-        "document": "map_engine/reviews/KL-Z001-clean-edges-2026-12-08.md",
-        "baseline_total_bays": 14,
-        "selected_total_bays": 13,
-        "selected_ordinary_bays": 13,
+        "document": "map_engine/reviews/KL-Z001-benchmark-2026-12-08.md",
+        "benchmark_document": "map_engine/benchmarks/COURTYARD-DNA.md",
+        "baseline_total_bays": 13,
+        "selected_total_bays": 12,
+        "selected_ordinary_bays": 12,
         "selected_accessible_reserves": 0,
-        "status": "reviewed-conditional-proposal",
-        "capacity_change_percent": -7.14,
+        "status": "selected-conditional-proposal",
+        "capacity_change_percent": -7.69,
         "boundary_change_m2": 0,
         "physical_compliance": "needs-verification",
         "accessibility": "Not resolved; previous ungrounded A location removed, no exemption or replacement elsewhere asserted",
         "alternatives": [
           {
-            "id": "court-14-west-bin-access",
+            "id": "court-clean-13-bin-edge",
             "status": "superseded-user-correction",
-            "basis": "Edgaras atmetė tamsią juostą už konteinerių, grįstą įvažos iškyšą ir nesulygintą šiaurės rytų dangos kraštą."
+            "basis": "Edgaras paprašė platesnių šiaurinių vietų ir bendro kokybės pataisymo: pašalinti tarpą virš jų, sutvarkyti per plačią centrinę erdvę, pietvakarinį grindinį ir manevrus."
           },
           {
-            "id": "court-clean-13-bin-edge",
+            "id": "court-benchmark-12-comfort",
             "status": "selected-conditional-proposal",
-            "basis": "5+6 statmenų ir 2 išilginės vietos; parkavimas ties konteinerių grindiniu, 9,65 m centrinė erdvė ir 3,50 m juosta prie išilginių, tiesi įvaža be iškyšos ir vientisas rytinio tako kraštas."
+            "basis": "5+5 vienodo žingsnio statmenų ir 2 platesnės išilginės vietos; sulygintos šoninės eilės, 7,65 m centrinė erdvė, ribota funkcinė pietvakarinė prieiga ir patikrinamas šiaurinių vietų manevras. Kokybės balas priklauso nuo atskiros vaizdo ir trajektorijų peržiūros."
           }
         ]
       },
@@ -15306,6 +15319,33 @@
           "previous_status": "reviewed-conditional-proposal",
           "superseded_by": "map_engine/reviews/KL-Z001-clean-edges-2026-12-08.md",
           "superseded_reason": "Edgaro vizualinė pataisa: parkavimas turi prasidėti prie konteinerių grindinio, įvaža be grįstos iškyšos ir jos bortų, dešinysis tako kraštas vientisas."
+        },
+        {
+          "document": "map_engine/reviews/KL-Z001-clean-edges-2026-12-08.md",
+          "baseline_total_bays": 14,
+          "selected_total_bays": 13,
+          "selected_ordinary_bays": 13,
+          "selected_accessible_reserves": 0,
+          "status": "superseded-user-correction",
+          "capacity_change_percent": -7.14,
+          "boundary_change_m2": 0,
+          "physical_compliance": "needs-verification",
+          "accessibility": "Not resolved; previous ungrounded A location removed, no exemption or replacement elsewhere asserted",
+          "alternatives": [
+            {
+              "id": "court-14-west-bin-access",
+              "status": "superseded-user-correction",
+              "basis": "Edgaras atmetė tamsią juostą už konteinerių, grįstą įvažos iškyšą ir nesulygintą šiaurės rytų dangos kraštą."
+            },
+            {
+              "id": "court-clean-13-bin-edge",
+              "status": "selected-conditional-proposal",
+              "basis": "5+6 statmenų ir 2 išilginės vietos; parkavimas ties konteinerių grindiniu, 9,65 m centrinė erdvė ir 3,50 m juosta prie išilginių, tiesi įvaža be iškyšos ir vientisas rytinio tako kraštas."
+            }
+          ],
+          "previous_status": "reviewed-conditional-proposal",
+          "superseded_by": "map_engine/reviews/KL-Z001-benchmark-2026-12-08.md",
+          "superseded_reason": "Edgaras pavedė ištaisyti per siauras šiaurines vietas, tarpą virš jų, perteklinę centrinę erdvę ir pietvakarinį grindinį bei parengti praktišką pakartojamą kokybės etaloną. Pasirinkta bendra kompozicijos peržiūra, išlaikant tą pačią ribą ir jungtis."
         }
       ]
     },

@@ -1,0 +1,123 @@
+{
+  "ok": true,
+  "review": "Independent final A12 preservation and visual review",
+  "reviewed_variant": "A12 with 2.50 m side-bay pitch and increased southwest clearance",
+  "before_sha256": "b16f5dfe195af88656f65359e05d4e8f30d0a475afdc66c2baf334e4d6d4be17",
+  "candidate_sha256": "017cfb82556d6d7ac241020479b3abcd18ac0469cb0b28a07657ea8482a28c80",
+  "candidate_draft_id": "draft-20261208T095444Z-7de260c2194049e6",
+  "preview_file": "benchmark-margin-preview.png",
+  "preview_sha256": "c184ee0747b50e93cab95a3c910bfe944190865d768fa772e84661109afe6a30",
+  "status": "Exact candidate reviewed; publication is a separate verification",
+  "preservation": {
+    "protected_anchors_expected": 28,
+    "protected_anchor_fragments_byte_identical": 28,
+    "protected_anchor_inherited_geometry_and_paint_identical": 28,
+    "external_connections_expected": 5,
+    "external_connections_geometry_equal": 5,
+    "bin_primitives_expected": 24,
+    "bin_primitives_byte_identical": 24,
+    "bin_primitives_inherited_geometry_and_paint_identical": 24,
+    "current_work_boundary_fragment_byte_identical": true,
+    "all_definitions_byte_identical": true,
+    "retained_west_underlay_geometry_paint_effects_visibility_identical": true,
+    "north_external_connection_preserved_and_visible": true,
+    "north_external_connection_not_overpainted_by_north_group": true
+  },
+  "actual_geometry": {
+    "bay_counts": {
+      "west": 5,
+      "east": 5,
+      "north": 2,
+      "total": 12
+    },
+    "west_row_uv": [
+      4.55,
+      6.8,
+      10.55,
+      19.3
+    ],
+    "east_row_uv": [
+      18.2,
+      6.8,
+      24.2,
+      19.3
+    ],
+    "side_bay_width_m": 2.5,
+    "side_bay_depth_m": 6.0,
+    "side_row_pitch_m": 2.5,
+    "north_row_uv": [
+      8.2,
+      0.7,
+      24.2,
+      3.3
+    ],
+    "north_bay_length_m": 8.0,
+    "north_bay_width_m": 2.6,
+    "north_protective_strip_uv": [
+      8.2,
+      -0.05,
+      24.2,
+      0.7
+    ],
+    "north_protective_strip_width_m": 0.75,
+    "north_adjacent_lane_width_m": 3.5,
+    "central_aisle_width_before_m": 9.65,
+    "central_aisle_width_after_m": 7.65,
+    "side_row_end_v_m": 19.3,
+    "fixed_south_walk_start_v_m": 21.2,
+    "south_open_band_nominal_depth_m": 1.9,
+    "west_bay_surface_to_protected_southwest_curb_paint_clearance_m": 0.869261542884058,
+    "east_bay_surface_to_fixed_south_curb_paint_clearance_m": 1.7500003533613373,
+    "side_end_clearance_requirement_used_m": 0.6,
+    "west_end_clearance_margin_over_requirement_m": 0.269261542884058,
+    "southwest_pavement_before_m2": 10.928094776135746,
+    "southwest_pavement_after_m2": 4.983094774231282,
+    "southwest_pavement_reduction_m2": 5.9450000019044635,
+    "southwest_pavement_reduction_percent": 54.40106554426003,
+    "north_gap_fill_area_m2": 1.9992596967241714,
+    "north_gap_matches_independently_prepared_safe_polygon": true,
+    "north_gap_garden_axis_clearance_m": 0.07599999955934521,
+    "north_gap_garden_paint_half_width_m": 0.075,
+    "north_gap_roof_edge_clearance_m": 0.15599999956539873,
+    "north_gap_conservative_roof_paint_half_width_m": 0.155
+  },
+  "zone_validation": {
+    "ok": true,
+    "errors": [],
+    "changed_shape_count": 77,
+    "required_zone_count": 1,
+    "conservative_enclosure_warning_object_count": 2
+  },
+  "visual_review": {
+    "ratings_are_subjective": true,
+    "composition_out_of_10": 9.0,
+    "readability_out_of_10": 9.0,
+    "static_layout_function_out_of_10": 9.0,
+    "rating_scope": "The visible 2D proposal and measured layout clearances; not a score for constructed-site operation or regulatory compliance.",
+    "must_fix_findings": [],
+    "resolved_review_finding": "The earlier 2.55 m pitch ended at V19.55 with about 0.619 m to the southwest curb paint. Final 2.50 m pitch ends at V19.30 and gives about 0.869 m without reducing the 12-place count.",
+    "observations": [
+      "The five-plus-five side rows share their starts, ends and spacing, giving a coherent central axis.",
+      "Both north places are visibly deeper, and the added gap fill joins their protective strip to the existing northern edge.",
+      "The central manoeuvring area is 2.00 m narrower than the 13-place baseline.",
+      "The southwest paved end is compact and follows the real retained notch; the entry ghost seam is no longer visible.",
+      "The bin apron remains immediately beside the west parking row, with the six bin positions unchanged.",
+      "The southern dark band reads as additional manoeuvring space; it is not independently rated as a separate traffic lane."
+    ],
+    "tradeoff": "12 places instead of the prior 13; the design prioritises larger bays, a clearer layout and manoeuvring space."
+  },
+  "methods": [
+    "Exact source-fragment comparisons for all 28 protected references and the 24 bin primitives.",
+    "Comparison of inherited world transforms, paint, visibility, effects and referenced definitions.",
+    "Direct measurement of actual bay polygons, southwest pavement and retained curb paint envelopes.",
+    "Existing validate_zone_change applied to the complete before/candidate pair; no guard or policy modification.",
+    "Visual inspection of the named exact-candidate preview."
+  ],
+  "limits": [
+    "Vehicle swept paths and the two north-bay approach directions require their separate exact-candidate manoeuvre review; this file does not claim that result.",
+    "Preserved connection geometry and visible clearance do not establish an accessible route, levels or real-world continuity.",
+    "The 0.75 m northern strip remains a protected clear area, not additional vehicle-bay width.",
+    "Real-world boundaries, slopes, drainage, utility conflicts, bin servicing and regulatory compliance remain unverified.",
+    "The source SVG, registry and engine were not edited by this review."
+  ]
+}
