@@ -1,9 +1,9 @@
 # RAVYLUME — kvartalo užbaigimo planas iki vientiso 9/10 vaizdo
 
-Data: 2026-12-08. Būsena: A etapas paskelbtas ir patikrintas Chrome.
-B etapo geometrija, vaizdas ir ribotas manevrų modelis patikrinti;
-pasiūlymas pritaikytas pagrindiniame SVG. Paskelbimo priėmimas dar laukiamas.
-Po B etapo priėmimo tęsiamas 3 etapas; likę darbai suplanuoti.
+Data: 2026-12-08. Būsena: A ir B etapai paskelbti ir patikrinti Chrome.
+B etapo geometrija, vaizdas, ribotas manevrų modelis ir publikavimas patikrinti.
+Kitas darbas — 3 etapas (C), likusios „Maximos“ aikštelės ir prieigos.
+3–12 etapai dar neužbaigti; viso kvartalo 9/10 priėmimas neatliktas.
 
 ## Audito pagrindas ir dabartinė būsena
 
@@ -38,7 +38,7 @@ inventorizacija.
 
 | Radinys | Vieta / atrama | Reikalingas veiksmas |
 | --- | --- | --- |
-| Pradiniame audite rytinės aikštelės šiaurinis galas baigėsi prie vejos, be jungties į esamą taką | `east-paver-west`, `east-paver-drive`, `east-paver-east`; peržiūros bbox `[91,194,116,210]` | B etapo kandidatas turi 6 m galvą ir 1,80 m jungtį; galiniai manevrai ribotai patikrinti. Pritaikymo ir viešo vaizdo sutapimas patvirtinamas atskirai. |
+| Pradiniame audite rytinės aikštelės šiaurinis galas baigėsi prie vejos, be jungties į esamą taką | `east-paver-west`, `east-paver-drive`, `east-paver-east`; peržiūros bbox `[91,194,116,210]` | B etapas užbaigtas: 6 m galva ir 1,80 m jungtis; galiniai manevrai ribotai patikrinti. Pritaikyto SVG ir viešo vaizdo sutapimas patvirtintas. |
 | Šiaurinės ilgos eilės galuose lieka tamsūs intarpai tarp trinkelių ir šoninių ribų | `row33-0`; `[37.2,185.8,84.2,194.4]` | Užbaigti eilių dangų kraštus pagal tikrus bortus ir pravažiavimo angą. |
 | Pietinėje gatvelėje didelis vientisos tamsios spalvos lopas nesutampa su aplinkine faktūra | `1e35016f-1918-45bb-9f9d-36ba749f9208`; `[1.1,258.2,46.2,265.9]` | Suderinti medžiagą bei sandūrą, nekeisti gatvės kontūro vien dėl spalvos. |
 | Šiauriau centro parkavimo linijų ritmas neužbaigtas; atskirai palikti trumpi brūkšniai | `[35,136,88,178]` | Suformuoti vieną prasmingą parkavimo schemą su aiškiomis pradžiomis ir pabaigomis. |
@@ -54,8 +54,7 @@ perėjos ir rausvas dviračių takas bendrame vaizde turi tęstinę struktūrą.
 
 Etapai apima dabartinio kvartalo 2D planą. Kiekvienas etapas turi konkrečią
 peržiūrą, o jo pakeitimai pritaikomi per galiojančią Map Engine darbo eigą.
-Pirmas etapas užbaigtas ir paskelbtas. Antro etapo vietinis kandidatas
-**peržiūrėtas**, bet paskelbimo priėmimas dar nepatvirtintas; 3–12 etapai
+1 ir 2 etapai **užbaigti, paskelbti ir patikrinti**. 3–12 etapai
 **suplanuoti**. Viso kvartalo pradinis auditas nėra visų pataisų užbaigimas.
 
 ### 1. Etaloninis kiemas ir visa artimiausia jo aplinka — užbaigta
@@ -78,7 +77,7 @@ išsaugoti atskirai.
 aplinka sudaro vieną sutvarkytą fragmentą pagrindiniame mape; peržiūra ir
 paskelbta versija sutampa.
 
-### 2. Ilga rytinė aikštelė prie „Maximos“ — pritaikyta, laukiama paskelbimo
+### 2. Ilga rytinė aikštelė prie „Maximos“ — užbaigta
 
 B etape išsaugotos 38 nupieštos vietos (19 + 19), jų dangos ir visi
 36 ankstesni skyrikliai. Šiaurėje suformuota 6,00 m laisvo gylio,
@@ -96,8 +95,9 @@ Vakarinis atvykimas reikalauja trijų krypties pakeitimų. Tai nėra visų
 
 Pagrindas — [B etapo peržiūra](reviews/KL-Z002-stage-b-north-end-2026-12-08.md)
 ir [modelio santrauka](reviews/KL-Z002-stage-b-maneuver-2026-12-08.json).
-Geometrijos, vaizdo QA ir audituotas pritaikymas užbaigti; publikavimas ir
-gyva Chrome peržiūra dar turi būti užfiksuoti konkrečiais įrodymais.
+Geometrijos, vaizdo QA, audituotas pritaikymas ir paskelbimas užbaigti.
+Vieši SVG baitai ir gyvas Chrome patikrinti;
+[publikavimo įrodymai](reviews/KL-Z002-stage-b-publication-2026-12-08.json) išsaugoti.
 
 **Baigta, kai:** peržiūrėtas sprendinys pritaikytas audituota eiga,
 patikrintas naujas SVG, o paskelbta versija ir Chrome rodo tą patį hash.
@@ -221,8 +221,8 @@ atskirai. Viso kvartalo procentą skaičiuoti tik suskaidžius šiuos nevienodos
 apimties etapus į patikrinamus darbus; vien 1 iš 12 etapų nereiškia 8,3 %
 visos teritorijos darbo. Kokybės balas ir darbų baigtumas yra atskiri rodikliai.
 
-Kitas konkretus darbas: **užbaigti B etapo pritaikymo ir paskelbimo
-priėmimą; po jo — 3 etapas, likusios „Maximos“ aikštelės ir prieigos.**
+Kitas konkretus darbas: **3 etapas (C), likusios „Maximos“ aikštelės ir
+prieigos: šiaurinės eilės galai, pietinės dangos lopas ir paviršių sandūros.**
 
 ## Šaltiniai projekte
 

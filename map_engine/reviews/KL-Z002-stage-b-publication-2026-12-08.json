@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "recorded_at_utc": "2026-12-08T21:35:50+00:00",
+  "scope": "B-stage project proposal publication, not whole-quarter completion or construction certification.",
+  "implementation_pull_request": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/pull/4",
+  "verified_implementation_revision": "4adb4093a8d7965732f861d555a1470132b8ab28",
+  "github_actions": {
+    "commit": "4adb4093a8d7965732f861d555a1470132b8ab28",
+    "workflow_runs": [
+      {
+        "id": 48165675726,
+        "name": "Publish map",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 59,
+        "jobs_url": "https://api.github.com/repos/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48165675726/jobs",
+        "logs_url": "https://api.github.com/repos/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48165675726/logs",
+        "workflow_id": 443401092
+      }
+    ]
+  },
+  "public_bytes": {
+    "status": "passed",
+    "checked_at_utc": "2026-12-08T21:31:15Z",
+    "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/",
+    "manifest": {
+      "revision": "4adb4093a8d7965732f861d555a1470132b8ab28",
+      "map_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+      "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+      "build_time": 1796765411118
+    },
+    "published_svg_bytes": 1153991,
+    "published_svg_sha256": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+    "published_bytes_identical_to_tested_source": true
+  },
+  "live_browser": {
+    "browser": "Chrome (cloud)",
+    "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#zone=KL-Z002&view=78.74466%2C187%2C49.51068%2C34",
+    "map_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+    "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+    "revision": "4adb4093a8d7965732f861d555a1470132b8ab28",
+    "view_box": "78.74465811965811,187,49.51068376068376,34",
+    "native_object_count": 885,
+    "new_owner_counts": {
+      "stage-b-north-pedestrian-link": 1,
+      "stage-b-north-walk-curbs": 1,
+      "stage-b-terminal-bay-marks": 1
+    },
+    "overview_url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#zone=KL-Z002&view=52.53312%2C187%2C101.93376%2C70",
+    "overview_view_box": "52.53311965811966,187,101.93376068376068,70",
+    "screenshots": [
+      {
+        "view": "north",
+        "repository_path": "map_engine/reviews/KL-Z002-stage-b-live-2026-12-08.jpg",
+        "sha256": "8510bcd476807334b5efacc37b25f13d963fa59844ef44992b3c1980ea0c7b39",
+        "bytes": 85047,
+        "width": 1363,
+        "height": 936,
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#zone=KL-Z002&view=78.74466%2C187%2C49.51068%2C34",
+        "source": "Actual published page screenshot from cloud Chrome; original screenshot bytes unchanged."
+      },
+      {
+        "view": "overview",
+        "repository_path": "map_engine/reviews/KL-Z002-stage-b-overview-2026-12-08.jpg",
+        "sha256": "25ce8a229074498e86616670389bd3226c6c1b77d89c80590a3497063072fb4e",
+        "bytes": 103601,
+        "width": 1363,
+        "height": 936,
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#zone=KL-Z002&view=52.53312%2C187%2C101.93376%2C70",
+        "source": "Actual published page screenshot from cloud Chrome; original screenshot bytes unchanged."
+      }
+    ],
+    "visual_review": "passed",
+    "observed_features": [
+      "38-space two-row layout retained in overview",
+      "North turning head with rounded corners",
+      "Separate walkway joined to existing diagonal walkway",
+      "Single head curb and terminal bay boundaries"
+    ]
+  },
+  "verified_map_sha256": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+  "verified_viewer_sha256": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+  "note": "This evidence records the observed implementation release. A later metadata-only commit may carry the same map and viewer bytes."
+}

@@ -319,7 +319,7 @@ definitions paliktos. Geometrijos, vaizdo ir paskelbimo būsena pateikiama
 6,00 m laisvo gylio ir 14,641913 m laisvo pločio manevravimo galva.
 Pritaikymo ir paskelbimo būsena registruojama
 [B etapo peržiūroje](reviews/KL-Z002-stage-b-north-end-2026-12-08.md);
-paskelbimo priėmimas užbaigiamas atskirai nuo pritaikymo.
+paskelbimas užbaigtas, vieši SVG baitai ir gyvas Chrome vaizdas patikrinti.
 
 Esamos vietų dangos, 36 skyrikliai ir 49,390833 m eilių ilgis išsaugomi.
 Vietos gylis 4,975980 m, žingsnis apie 2,60 m. Šie konkretaus brėžinio

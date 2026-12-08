@@ -3511,6 +3511,7 @@
     "applied_svg_sha256": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
     "existing_A_zone_and_policy_definitions_preserved": true,
     "visible_pre_review_candidate_equal_to_applied_source": true,
-    "publication_verified": false
+    "publication_verified": true,
+    "publication_audit": "map_engine/reviews/KL-Z002-stage-b-publication-2026-12-08.json"
   }
 }

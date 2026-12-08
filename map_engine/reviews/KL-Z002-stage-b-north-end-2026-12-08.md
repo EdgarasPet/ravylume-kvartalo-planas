@@ -3,8 +3,8 @@
 Data: 2026-12-08. **Peržiūrėtas B sprendinys pritaikytas pagrindiniame SVG.**
 Geometrijos, vaizdo, išsaugojimo ir riboto manevrų modelio patikros praėjo.
 Privalomos vietinės patikros praėjo: 153 Python testai, 15 viewer grupių,
-source ir dviejų zonų validavimas bei publikavimo build. Viešo paskelbimo
-priėmimas užbaigiamas atskirai.
+source ir dviejų zonų validavimas bei publikavimo build. Paskelbimas taip pat
+patvirtintas: GitHub CI praėjo, vieši SVG baitai sutampa, gyvas Chrome patikrintas.
 
 ## Tikslas ir pasirinkimas
 
@@ -130,9 +130,24 @@ Matomo kandidato ir pritaikyto SVG visų piešimo įrašų parašai sutampa.
 Abi tikslios zonos ir visos ankstesnės A apsaugos išlieka.
 
 [Nepriklausomas QA](KL-Z002-stage-b-qa-2026-12-08.json) ir išsaugojimo
-auditas patvirtina tikslų pritaikymą. Privalomų testų ir paskelbimo būsena
-pateikta [vietinių patikrų ataskaitoje](KL-Z002-stage-b-validation-2026-12-08.json).
+auditas patvirtina tikslų pritaikymą. Privalomų vietinių testų rezultatai
+pateikti [patikrų ataskaitoje](KL-Z002-stage-b-validation-2026-12-08.json).
 
 ## Publikavimo priėmimas
 
-Viešas leidinys ir gyvas Chrome šioje redakcijoje dar nepatvirtinti.
+B etapo priėmimas **užbaigtas: 5 iš 5 kriterijų, 100 % šio etapo**.
+Tai nėra viso kvartalo baigtumo procentas.
+
+Pritaikymas paskelbtas per [PR #4](https://github.com/EdgarasPet/ravylume-kvartalo-planas/pull/4),
+leidinys `4adb4093a8d7965732f861d555a1470132b8ab28`.
+[GitHub Actions #59](https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48165675726)
+baigėsi sėkmingai. Viešo leidinio 1 153 991 SVG baitas identiškas
+patikrintam pagrindiniam SVG. Chrome rodo tą pačią leidinio, žemėlapio
+ir viewer tapatybę, 885 žemėlapio objektus, įskaitant visus tris naujus B objektus.
+
+[Publikavimo ir gyvo vaizdo įrodymai](KL-Z002-stage-b-publication-2026-12-08.json)
+apima [šiaurinio galo ekraną](KL-Z002-stage-b-live-2026-12-08.jpg) ir
+[visos aikštelės ekraną](KL-Z002-stage-b-overview-2026-12-08.jpg).
+Tai tikros paskelbto puslapio ekrano nuotraukos, ne atskiras maketas.
+
+Kitas darbas — 3 etapas (C): likusios „Maximos“ aikštelės ir prieigos.

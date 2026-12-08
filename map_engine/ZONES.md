@@ -116,8 +116,8 @@ apima apsisukimą ir pirmų vakarų bei rytų vietų atvykimą/išvykimą vienam
 gatvės posūkio ar normų atitikties patvirtinimas. Pėsčiųjų plotas šiose
 trasose nelaikomas manevravimo danga.
 
-Vietinė geometrijos ir vaizdo peržiūra bei audituotas pritaikymas užbaigti;
-publikavimo būsena šioje redakcijoje dar laukia atskirų įrodymų.
+Geometrijos ir vaizdo peržiūra, audituotas pritaikymas bei paskelbimas užbaigti.
+Vieši SVG baitai identiški patikrintam šaltiniui; gyvas Chrome vaizdas patikrintas.
 [B etapo peržiūra](reviews/KL-Z002-stage-b-north-end-2026-12-08.md),
 [išsaugojimo auditas](reviews/KL-Z002-stage-b-preservation-2026-12-08.json)
 ir `work.json` seka šį priėmimą atskirai.
