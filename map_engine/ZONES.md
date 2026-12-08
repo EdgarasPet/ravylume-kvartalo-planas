@@ -64,7 +64,7 @@ kitų zonų šablonas; jų kontūrai ir veikiantys ryšiai nustatomi atskirai.
 2026-12-08 pagrindiniame SVG pritaikytas platesnės kiemo aplinkos A etapas:
 keturi šiauriniai želdynai, jų viengubi bortai, vietinės techninio pastato
 prieigos sandūros ir trys siūlomi medžiai. 13 vietų išdėstymas išsaugotas.
-**Šio etapo viešo paskelbimo patikra dar laukiama.**
+**A etapas paskelbtas; vieši SVG baitai ir gyvas Chrome vaizdas patikrinti.**
 
 Aktualus `boundary_ref` yra
 `zone-kl-z001-stage-a-edit-envelope-20261208`; apvalkalo plotas

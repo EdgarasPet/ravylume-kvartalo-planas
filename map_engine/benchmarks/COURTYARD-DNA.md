@@ -150,7 +150,7 @@ neperkeliami.
 viengubi jų bortai, vietinės techninio pastato prieigos sandūros ir trys
 siūlomi medžiai. Esamas 4 + 8 + A parkavimas ir jo parametrai išsaugoti.
 Naudojami esami vejos, takų ir medžių vaizdavimo aprašai; nauja bendra
-medžiagų paletė nekuriama. **A etapo viešo paskelbimo patikra dar laukiama.**
+medžiagų paletė nekuriama. **A etapas paskelbtas; vieši SVG baitai ir gyvas Chrome vaizdas patikrinti.**
 
 Aktualus darbo apvalkalas
 `zone-kl-z001-stage-a-edit-envelope-20261208` apima

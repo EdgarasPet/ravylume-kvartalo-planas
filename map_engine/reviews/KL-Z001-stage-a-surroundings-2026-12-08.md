@@ -1,7 +1,7 @@
 # KL-Z001 — A etapas: mažojo kiemo aplinka
 
-Data: 2026-12-08. **Būsena: pritaikyta pagrindiniame SVG; paskelbimo ir
-gyvos naršyklės patikra dar vyksta.**
+Data: 2026-12-08. **Būsena: A etapas užbaigtas, paskelbtas ir patikrintas
+gyvame Chrome. Šio etapo priėmimas — 100 %.**
 
 Pagal Edgaro „Go“ tęsti peržiūrėtą pirmąjį kvartalo darbų etapą į
 pagrindinį mapą perkeltas platesnės kiemo aplinkos sprendinys. Galiojantis
@@ -94,9 +94,21 @@ visų trijų medžių ir šešėlių tilpimas želdynuose.
 | 15 viewer priėmimo grupių | PASS |
 | Source validate ir zones check | PASS |
 | Pages build | PASS — patikrinto SVG kopija baitas į baitą |
-| Viešo SVG baitai ir gyvas Chrome | Laukia paskelbimo |
+| Viešo SVG baitai ir gyvas Chrome | PASS — vieša kopija identiška patikrintam SVG; patikrintas gyvas vaizdas |
 
 Pagrindimas: [aprėpties ir apsaugų auditas](KL-Z001-stage-a-scope-2026-12-08.json)
 bei [geometrijos ir vaizdo patikra](KL-Z001-stage-a-preservation-2026-12-08.json).
 Realių aukščių, tinklų ir viso kvartalo transporto bei prieinamumo
 vertinimas priklauso tolesniems [kvartalo plano etapams](../KVARTALO-PLANAS.md).
+
+## Paskelbimo įrodymas
+
+PR #3 sujungtas į `main`, įgyvendinimo leidinys `ebb04ee21b5766b39bc3903c1ffd744375ffa4f7`.
+GitHub Actions #57 užbaigė testus ir diegimą sėkmingai. Viešas SVG
+baitas į baitą sutapo su vietoje patikrintu originalu. Debesų Chrome
+patvirtintas tas pats map hash, trys nauji medžiai ir sutvarkyti želdynai.
+Vietinio Chrome jungtis šioje sesijoje buvo nepasiekiama.
+
+[Mašininis paskelbimo įrodymas](KL-Z001-stage-a-publication-2026-12-08.json).
+
+![Paskelbtas A etapo planas Chrome](KL-Z001-stage-a-live-2026-12-08.png)

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "record_type": "stage-a-live-publication-acceptance",
+  "status": "passed",
+  "map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+  "verification_release": "ebb04ee21b5766b39bc3903c1ffd744375ffa4f7",
+  "public_svg": {
+    "status": "passed",
+    "checked_at_utc": "2026-12-08T20:30:48Z",
+    "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/",
+    "manifest": {
+      "revision": "ebb04ee21b5766b39bc3903c1ffd744375ffa4f7",
+      "map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+      "viewer_hash": "439bf20a394618adf889a6eb76c55276cbe4d0d0c34e358e82d9dfaa1e184b4c",
+      "build_time": 1796761759777
+    },
+    "published_svg_bytes": 1115990,
+    "published_svg_sha256": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+    "published_bytes_identical_to_tested_source": true
+  },
+  "live_browser": {
+    "status": "passed",
+    "checked_at_utc": "2026-12-08T20:32:30Z",
+    "browser": "cloud Chrome",
+    "local_chrome_connection": "unavailable in this session; plugin required originating browser context",
+    "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#zone=KL-Z001&view=56.36699%2C256%2C74.26603%2C51",
+    "map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+    "revision": "ebb04ee21b5766b39bc3903c1ffd744375ffa4f7",
+    "viewer_hash": "439bf20a394618adf889a6eb76c55276cbe4d0d0c34e358e82d9dfaa1e184b4c",
+    "view_box": [
+      56.366992179487184,
+      256,
+      74.26602564102564,
+      51
+    ],
+    "camera_preserved_after_page_reload": true,
+    "new_object_dom_counts": {
+      "stage-a-north-building-garden": 1,
+      "stage-a-tree-north": 1,
+      "stage-a-tree-front-west": 1,
+      "stage-a-tree-front-east": 1
+    },
+    "visual_review": {
+      "four_northern_gardens_visible": true,
+      "three_new_trees_visible": true,
+      "white_facade_gap_closed": true,
+      "parking_and_pedestrian_layout_preserved": true,
+      "work_boundary_hidden_for_clean_review": true
+    },
+    "screenshot": "map_engine/reviews/KL-Z001-stage-a-live-2026-12-08.jpg",
+    "png_preview": "map_engine/reviews/KL-Z001-stage-a-live-2026-12-08.png",
+    "png_preview_note": "Lossless format conversion of the exact captured JPEG pixels; no drawing or visual edits."
+  },
+  "github_workflow": {
+    "id": 48153993749,
+    "name": "Publish map",
+    "status": "completed",
+    "conclusion": "success",
+    "run_number": 57,
+    "jobs_url": "https://api.github.com/repos/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48153993749/jobs",
+    "logs_url": "https://api.github.com/repos/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48153993749/logs",
+    "workflow_id": 443401092
+  },
+  "screenshot": "KL-Z001-stage-a-live-2026-12-08.jpg",
+  "screenshot_sha256": "60a2d20245c539cc68bd941db49faab4a68f4536dbdb31a3a57200d048eb9499",
+  "note": "This evidence records the deployed implementation release. A later metadata-only commit can publish this receipt without changing the map or viewer hashes.",
+  "png_preview": {
+    "path": "KL-Z001-stage-a-live-2026-12-08.png",
+    "sha256": "5c58613d1c8f0d6fc55183611babbfa5a0a6d8ab0d170f7cd84871809e50f340",
+    "description": "Lossless format conversion of the exact captured JPEG pixels; no drawing or visual edits."
+  }
+}

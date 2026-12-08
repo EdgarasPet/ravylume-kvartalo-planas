@@ -1,7 +1,7 @@
 # RAVYLUME — kvartalo užbaigimo planas iki vientiso 9/10 vaizdo
 
-Data: 2026-12-08. Būsena: A etapas pritaikytas ir lokaliai patikrintas;
-vyksta viešo paskelbimo patikra. Likę etapai suplanuoti.
+Data: 2026-12-08. Būsena: A etapas užbaigtas, paskelbtas ir patikrintas Chrome.
+Kitas darbas — B etapas; likę etapai suplanuoti.
 
 ## Audito pagrindas ir dabartinė būsena
 
@@ -22,7 +22,7 @@ inventorizacija.
   aplinka jau pritaikyta pagrindiniame SVG: keturi šiauriniai želdynai,
   techninio pastato prieiga ir trys papildomi medžiai. Geometrijos,
   vaizdo, 153 Python testų ir 15 viewer grupių patikros praėjo;
-  viešo leidinio patikra dar vyksta.
+  viešo leidinio SVG baitai ir gyvas Chrome vaizdas patikrinti.
 - „Maximos“ vakarinė įstrižoji, šiaurinė ir pietinė parkavimo eilės jau turi
   aiškią dangų sistemą. Jas tobuliname pagal konkrečius radinius.
 - Visam kvartalui dar nėra patvirtinto baigtumo procento. Engine priėmimo,
@@ -50,11 +50,11 @@ perėjos ir rausvas dviračių takas bendrame vaizde turi tęstinę struktūrą.
 
 Etapai apima dabartinio kvartalo 2D planą. Kiekvienas etapas turi konkrečią
 peržiūrą, o jo pakeitimai pritaikomi per galiojančią Map Engine darbo eigą.
-Pirmas etapas pritaikytas ir lokaliai patikrintas; 2–12 etapai
+Pirmas etapas užbaigtas ir paskelbtas; 2–12 etapai
 **suplanuoti**. Viso kvartalo pradinis auditas atliktas; jis nėra visų
 šių pataisų užbaigimas.
 
-### 1. Etaloninis kiemas ir visa artimiausia jo aplinka — pritaikyta
+### 1. Etaloninis kiemas ir visa artimiausia jo aplinka — užbaigta
 
 **A etapo įgyvendinimas:** keturi želdynai, trys medžiai, viengubi bortai
 ir konkrečios dangų sandūros jau pagrindiniame SVG. 4 + 8 + A geometrija,

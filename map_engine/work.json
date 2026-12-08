@@ -2,9 +2,9 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "A etapas pritaikytas pagrindiniame SVG: keturi šiauriniai želdynai, trys medžiai ir sutvarkytos prieigos; vietinės patikros praėjo.",
+  "current_task": "A etapas užbaigtas: etaloninio kiemo aplinka pritaikyta, patikrinta, paskelbta ir peržiūrėta gyvame Chrome.",
   "current_zone": "small-courtyard",
-  "next_action": "Paskelbti patikrintą A etapą GitHub Pages ir sutikrinti viešo SVG baitus bei gyvą Chrome vaizdą.",
+  "next_action": "B etapas: ilgos rytinės aikštelės prie Maximos šiaurinio galo ir pėsčiųjų jungties konkretus pasiūlymas pagal KVARTALO-PLANAS.md.",
   "checkpoint_map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -51,7 +51,7 @@
   "last_map_change": {
     "task": "A etapas: mažojo kiemo etalono aplinka pagrindiniame mape",
     "date": "2026-12-08",
-    "status": "applied-tested-awaiting-publication",
+    "status": "completed-project-proposal",
     "source_status": "proposal",
     "baseline_hash": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
     "before_hash": "3bac6439f7bf884db7971dc5cfe4b6780ada56366e53c69dda87fc38ae55360b",
@@ -99,12 +99,12 @@
       "geometry_and_preservation": "passed",
       "before_after_visual_review": "passed",
       "regression_and_build": "passed",
-      "github_publication": "pending",
-      "live_browser_and_screenshot": "pending"
+      "github_publication": "passed",
+      "live_browser_and_screenshot": "passed"
     },
-    "acceptance_passed": 3,
+    "acceptance_passed": 5,
     "acceptance_total": 5,
-    "completed_percent": 60,
+    "completed_percent": 100,
     "completion_scope": "Only this A-stage integration, validation and publication cycle; not whole-quarter completion or real-world compliance.",
     "validation": {
       "python_tests": 153,
@@ -117,7 +117,64 @@
       "built_svg_bytes_identical_to_tested_source": true,
       "map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
       "viewer_hash": "439bf20a394618adf889a6eb76c55276cbe4d0d0c34e358e82d9dfaa1e184b4c",
-      "source_object_count": 882
+      "source_object_count": 882,
+      "publication": {
+        "status": "passed",
+        "checked_at_utc": "2026-12-08T20:30:48Z",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/",
+        "manifest": {
+          "revision": "ebb04ee21b5766b39bc3903c1ffd744375ffa4f7",
+          "map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+          "viewer_hash": "439bf20a394618adf889a6eb76c55276cbe4d0d0c34e358e82d9dfaa1e184b4c",
+          "build_time": 1796761759777
+        },
+        "published_svg_bytes": 1115990,
+        "published_svg_sha256": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+        "published_bytes_identical_to_tested_source": true
+      },
+      "live_browser": {
+        "status": "passed",
+        "checked_at_utc": "2026-12-08T20:32:30Z",
+        "browser": "cloud Chrome",
+        "local_chrome_connection": "unavailable in this session; plugin required originating browser context",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#zone=KL-Z001&view=56.36699%2C256%2C74.26603%2C51",
+        "map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+        "revision": "ebb04ee21b5766b39bc3903c1ffd744375ffa4f7",
+        "viewer_hash": "439bf20a394618adf889a6eb76c55276cbe4d0d0c34e358e82d9dfaa1e184b4c",
+        "view_box": [
+          56.366992179487184,
+          256,
+          74.26602564102564,
+          51
+        ],
+        "camera_preserved_after_page_reload": true,
+        "new_object_dom_counts": {
+          "stage-a-north-building-garden": 1,
+          "stage-a-tree-north": 1,
+          "stage-a-tree-front-west": 1,
+          "stage-a-tree-front-east": 1
+        },
+        "visual_review": {
+          "four_northern_gardens_visible": true,
+          "three_new_trees_visible": true,
+          "white_facade_gap_closed": true,
+          "parking_and_pedestrian_layout_preserved": true,
+          "work_boundary_hidden_for_clean_review": true
+        },
+        "screenshot": "map_engine/reviews/KL-Z001-stage-a-live-2026-12-08.jpg",
+        "png_preview": "map_engine/reviews/KL-Z001-stage-a-live-2026-12-08.png",
+        "png_preview_note": "Lossless format conversion of the exact captured JPEG pixels; no drawing or visual edits."
+      },
+      "github_workflow": {
+        "id": 48153993749,
+        "name": "Publish map",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 57,
+        "jobs_url": "https://api.github.com/repos/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48153993749/jobs",
+        "logs_url": "https://api.github.com/repos/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48153993749/logs",
+        "workflow_id": 443401092
+      }
     },
     "object_changes": {
       "operation_count": 17,
@@ -141,7 +198,8 @@
         "stage-a-tree-front-west",
         "stage-a-tree-front-east"
       ]
-    }
+    },
+    "publication_audit": "map_engine/reviews/KL-Z001-stage-a-publication-2026-12-08.json"
   },
   "zone_system": {
     "stage": "first-exact-zone-and-viewer",
@@ -1404,10 +1462,13 @@
     "document": "map_engine/KVARTALO-PLANAS.md",
     "active_stage": 1,
     "active_label": "A — etaloninio kiemo aplinka",
-    "status": "local-acceptance-passed-publication-pending",
+    "status": "stage-a-completed-and-published",
     "next_stage": 2,
     "next_label": "B — ilga rytinė aikštelė prie Maximos",
     "whole_quarter_percent": null,
-    "note": "Stages are not equally weighted; one completed stage does not define the whole-quarter percentage."
+    "note": "Stages are not equally weighted; one completed stage does not define the whole-quarter percentage.",
+    "completed_stages": [
+      1
+    ]
   }
 }

@@ -15526,13 +15526,14 @@
       "surroundings_review": {
         "stage": "A",
         "date": "2026-12-08",
-        "status": "applied-awaiting-publication-verification",
+        "status": "completed-and-publication-verified",
         "review_document": "map_engine/reviews/KL-Z001-stage-a-surroundings-2026-12-08.md",
         "layout_event": "event-20261208T202137Z-faa551da48264120",
         "map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
         "north_gardens": 4,
         "additional_proposed_trees": 3,
-        "parking_layout": "unchanged: 4 west + 8 east + A reserve"
+        "parking_layout": "unchanged: 4 west + 8 east + A reserve",
+        "publication_audit": "map_engine/reviews/KL-Z001-stage-a-publication-2026-12-08.json"
       }
     },
     {
