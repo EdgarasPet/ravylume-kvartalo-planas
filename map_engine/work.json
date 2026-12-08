@@ -2,9 +2,9 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "KL-Z001 11 vietų variantas pritaikytas ir patikrintas; publikuojamas",
+  "current_task": "KL-Z001 11 vietų projektinis variantas užbaigtas, paskelbtas ir patikrintas gyvoje peržiūroje",
   "current_zone": "small-courtyard",
-  "next_action": "Patikrinti ir paskelbti tikslų 15df3c19 SVG, gyvoje peržiūroje padaryti galutinę ekrano nuotrauką",
+  "next_action": "Edgaras parodo kitą vietą; nustatyti jos darbo kontūrą ir jungtis, tęsti tą pačią DNR darbo eigą. KL-Z001 realios vietos įrodymų sąrašas išlieka atviras.",
   "checkpoint_map_hash": "15df3c1974e821437a8ff65a832d1375eafffa222486dede55e03e92b388941f",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -58,14 +58,14 @@
     "before_hash": "03838176204a2c46e2afa26714120775bef74fa232fdae782d2c28028eca9b6a",
     "after_hash": "15df3c1974e821437a8ff65a832d1375eafffa222486dede55e03e92b388941f",
     "authorization": "2026-12-08 Edgaro pavedimas šiame pokalbyje: Go all in ir kai pabaigi atsiusk screnshota tos vietos. Suteikta autonomija užbaigti ir paskelbti parodytos KL-Z001 zonos pertvarką. Pagal šį pavedimą operatorius pasirinko ir peržiūrėjo vakarinį 11 vietų variantą: 34 geometrijos patikros, konkretus manevro modelis, nepriklausoma vizualinė peržiūra. Riba, pastatai, gatvė, bendri takai ir jungtys saugomi; kitų zonų keitimas neautorizuotas. Tai ankstesnio realaus pavedimo taikymas jo apimtyje, ne išgalvotas naujas vartotojo pritarimas konkrečiam draft.",
-    "status": "applied-awaiting-publication",
+    "status": "completed-project-proposal",
     "acceptance": {
       "variants_and_geometry": "passed",
       "modelled_accessible_manoeuvre": "passed",
       "independent_visual_review": "passed",
       "regression_and_build": "passed",
-      "github_publication": "pending",
-      "live_browser_and_screenshot": "pending"
+      "github_publication": "passed",
+      "live_browser_and_screenshot": "passed"
     },
     "completed_items": [
       "4 vakarinės ir 6 rytinės įprastos vietos bei A vieta vakarinėje eilėje",
@@ -134,8 +134,8 @@
       "visual_rating_subjective": 8.5,
       "independent_review_must_fix_remaining": 0,
       "tested_map_hash": "15df3c1974e821437a8ff65a832d1375eafffa222486dede55e03e92b388941f",
-      "publication": "pending",
-      "live_browser": "pending",
+      "publication": "passed",
+      "live_browser": "passed",
       "python_tests": 153,
       "python_tests_result": "passed",
       "viewer_acceptance_groups": 15,
@@ -143,7 +143,33 @@
       "source_validation": "passed",
       "zone_metadata_validation": "passed",
       "build": "passed",
-      "viewer_hash": "e8d9ce2591d4fa0e32a59543f7980c920fc51801dec7f2e61a58675c63843c61"
+      "viewer_hash": "e8d9ce2591d4fa0e32a59543f7980c920fc51801dec7f2e61a58675c63843c61",
+      "verified_implementation_commit": "18866a00afffe3d9ffd08e570665fe1803c144fa",
+      "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48002677144",
+      "github_actions_conclusion": "success",
+      "live_browser_evidence": {
+        "environment": "Cloud Chrome; vietinis naudotojo Chrome ryšys šiame pokalbyje neprieinamas",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#zone=KL-Z001&view=51.99466%2C265%2C49.51068%2C34",
+        "rendered_revision": "18866a00afffe3d9ffd08e570665fe1803c144fa",
+        "map_hash_matches_tested_source": true,
+        "viewer_hash_matches_tested_build": true,
+        "automatic_map_update_without_manual_reload": "observed",
+        "camera_retained_during_update": "passed",
+        "final_courtyard_visual_review": "passed",
+        "boundary_hidden_for_screenshot": true,
+        "zone_panel_collapsed_for_screenshot": true,
+        "screenshot": {
+          "file_name": "ravylume-kl-z001-2026-12-08.jpg",
+          "sha256": "03d6ac800c6e0258ef4160e5d58579649458d13ae32c8551693484115cd1021b",
+          "dimensions_px": [
+            1363,
+            936
+          ],
+          "format": "JPEG",
+          "capture": "Actual published page via browser screenshot API",
+          "delivery": "Prepared as conversation image attachment"
+        }
+      }
     },
     "evidence": {
       "review": "map_engine/reviews/KL-Z001-2026-12-08.md",
@@ -157,8 +183,8 @@
       "Aukščiai, nuolydžiai, tinklai, apšvietimas, aptarnavimas ir kiti taikomi reikalavimai"
     ],
     "recovery": "Tikslūs pakeisti fragmentai, autorizacijos pagrindas ir atkūrimo įvykis saugomi map_engine/ledger.jsonl",
-    "completed_percent": 67,
-    "acceptance_passed": 4,
+    "completed_percent": 100,
+    "acceptance_passed": 6,
     "acceptance_total": 6
   },
   "zone_system": {
