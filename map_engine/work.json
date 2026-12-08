@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "engine_version": "1.1.0",
-  "phase": "zone_system",
-  "current_task": "Zonų sistemos ir KL-Z001 piloto įdiegimas: darbo kontūras, atramos, jungtys, DNR ir peržiūra",
+  "phase": "map_work",
+  "current_task": "Zonų sistemos pirmasis etapas baigtas ir paskelbtas; paruošta KL-Z001 mažojo kiemo aikštelė",
   "current_zone": "small-courtyard",
-  "next_action": "Paskelbti patikrintą zonų versiją ir patikrinti gyvą peržiūrą; tada sutikrinti KL-Z001 realios vietos ribas prieš aikštelės variantus",
+  "next_action": "Sutikrinti KL-Z001 realios vietos ribas ir adreso ryšį; tame pačiame patikrintame kontūre palyginti aikštelės variantus, įvertinant parkavimą, pėsčiuosius, konteinerių aptarnavimą ir želdynus",
   "checkpoint_map_hash": "03838176204a2c46e2afa26714120775bef74fa232fdae782d2c28028eca9b6a",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -138,7 +138,7 @@
       "dna_profiles_and_evidence_status": "passed",
       "zone_navigation_and_state_preservation": "passed",
       "integration_and_regression_tests": "passed",
-      "github_publication_and_live_review": "pending"
+      "github_publication_and_live_review": "passed"
     },
     "source_event": {
       "event_id": "event-20261208T052328Z-6766998aaed14a0e",
@@ -173,8 +173,8 @@
       "independent_review_must_fix_remaining": 0,
       "tested_map_hash": "03838176204a2c46e2afa26714120775bef74fa232fdae782d2c28028eca9b6a",
       "viewer_hash": "e8d9ce2591d4fa0e32a59543f7980c920fc51801dec7f2e61a58675c63843c61",
-      "publication": "pending",
-      "live_browser": "pending",
+      "publication": "passed",
+      "live_browser": "passed",
       "source_preservation": {
         "ok": true,
         "before_hash": "6bf1d5dece4753acd9f4f392b674d1a3911c7a7b9d4b94282eb123feebcf449d",
@@ -183,7 +183,25 @@
         "patterns_unchanged": 13,
         "new_hidden_definitions": 2,
         "proof": "Removing exactly the inserted non-rendered definitions recovers the previous source byte-for-byte."
+      },
+      "verified_implementation_commit": "d863356af3185c0f5fe6656bff90df8baa785a7c",
+      "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/47996970940",
+      "github_actions_conclusion": "success",
+      "live_browser_evidence": {
+        "environment": "Cloud Chrome; vietinis naudotojo Chrome ryšys šiame pokalbyje neprieinamas",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#zone=KL-Z001&view=55.35914%2C270.60276%2C39.86072%2C27.37318",
+        "rendered_revision": "d863356af3185c0f5fe6656bff90df8baa785a7c",
+        "map_hash_matches_tested_source": true,
+        "viewer_hash_matches_tested_build": true,
+        "pilot_selection_and_visual_review": "passed",
+        "exact_outline_matches_source": "passed",
+        "boundary_toggle": "passed",
+        "zoom_and_reload_state": "passed",
+        "reload_viewbox_max_abs_delta": 6e-06,
+        "legacy_window_no_invented_boundary": "passed",
+        "pilot_restored_with_boundary_visible": true
       }
-    }
+    },
+    "status": "completed"
   }
 }
