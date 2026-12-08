@@ -15006,21 +15006,20 @@
       "code": "KL-Z001",
       "purpose": "Parkavimas, konteinerių prieiga ir pėsčiųjų ryšiai viename kieme.",
       "parent_zone_id": "whole-district",
-      "boundary_ref": "zone-kl-z001-kerb-edit-envelope-20261208",
+      "boundary_ref": "zone-kl-z001-13-space-walk-envelope-20261208",
       "boundary_kind": "work-area",
       "boundary_status": "needs-verification",
       "enforcement": "required",
       "boundary_source": {
-        "type": "user-annotated-obsolete-kerb-edit-envelope",
+        "type": "user-authorized-pedestrian-connection-edit-envelope",
         "path": "planas/map.svg",
-        "predecessor_boundary_ref": "zone-kl-z001-boundary",
-        "preparation_event": "event-20261208T113711Z-198fc6ccbf8a433c",
+        "predecessor_boundary_ref": "zone-kl-z001-kerb-edit-envelope-20261208",
+        "historical_boundary_ref": "zone-kl-z001-boundary",
+        "preparation_event": "event-20261208T181219Z-d8af27ce76364719",
         "recorded_on": "2026-12-08",
-        "user_drawing_file": "5195.jpg",
-        "user_drawing_sha256": "5c305a11e232ccce7c0f5968ad7cc4096b82d64034aaff78e871d974bbf78c13",
-        "editing_area_addition_m2": 3.24457765,
+        "editing_area_addition_m2": 9.191101599872127,
         "physical_parking_outline_ref": "court-contour-drive-boundary",
-        "note": "Seno darbo kontūro ir tik dviejų vartotojo pažymėtos pietinės juostos bortų dažo apvalkalų sąjunga. Papildomas plotas skirtas vien seno borto before geometrijai ir išorinio tęsinio išsaugojimui; naujas parkavimas į jį neplečiamas. Fizinė aikštelė lieka pirminiame kontūre ir susiaurinama iki V20,2. Pirminis kontūras lieka SVG nepakeistas. Tai darbo aprėptis, ne kadastrinė riba."
+        "note": "Tik ankstesnio darbo apvalkalo ir naujo rytinio pėsčiųjų tako su apatine jungtimi tikslaus dažo sąjunga. Takas U24,35–26,15, V0,00–20,20 palieka 1,80 m laisvą plotį už naujo 0,15 m borto ir prieigą už visos E8 vietos, todėl siaura jo dalis viršija U26. Apatinė jungtis pritaikyta šiauriau saugomo e851 borto ir pratęsta iki matomo išorinio tako. Visa danga pateikiama vienu sujungtu poligonu. Pirminė riba, ankstesnis apvalkalas, visos šešios politikos, 24 saugomos atramos ir penkios jungtys lieka. Parkavimas neplečiamas; tai darbo, ne kadastrinė riba."
       },
       "address_anchor": {
         "label": "",
@@ -15034,9 +15033,10 @@
         "court-redesign-row-west",
         "court-redesign-row-east",
         "court-redesign-walk-network",
-        "court-capacity-row-north",
         "court-clean-right-edge",
-        "court-contour-south-lawn"
+        "court-contour-south-lawn",
+        "court-concept13-accessible-a",
+        "court-13-space-east-south-walk"
       ],
       "protected_object_ids": [
         "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
@@ -15074,7 +15074,8 @@
           "geometry_ref": "zone-kl-z001-entry-west",
           "mode": "vehicle-access",
           "status": "proposal",
-          "note": "Esamo kontūro anga į gatvę. Segmento ilgis nėra automatiškai laisvas ar norminis pravažiavimo plotis."
+          "note": "Esamo kontūro anga į gatvę išsaugota. Pašalinus šiaurinę lygiagrečių vietų porą, vidinė įvaža jungiasi su 6,00 m centriniu pravažiavimu. Vakarinio tako danga kerta vidinę įvažą; tai savaime nereiškia pėsčiųjų prioriteto ar pakeltos perėjos. Modelio pradžia yra aikštelės viduje, todėl posūkis iš pačios gatvės dar netikrintas. Angos ilgis nėra automatiškai laisvas ar norminis pravažiavimo plotis.",
+          "functional_status": "existing-entry-with-internal-pedestrian-crossing"
         },
         {
           "id": "KL-Z001-N-WALK",
@@ -15085,7 +15086,9 @@
           },
           "mode": "pedestrian",
           "status": "proposal",
-          "neighbor_object_id": "a851f9a6-cf2a-449a-8802-b460b4f1b665"
+          "neighbor_object_id": "a851f9a6-cf2a-449a-8802-b460b4f1b665",
+          "functional_status": "internal-continuation-connected-to-west-rear-route",
+          "note": "Saugoma šiaurinė jungtis išlieka. Nuo jos pratęstas 1,80 m vakarinis takas per vidinę įvažą į A galinės prieigos zoną ir vakarinės eilės galinį taką. A galinė prieiga yra bendra su pėsčiųjų maršrutu; jos plotai nesumuojami kaip atskiros nesikertančios juostos. Aukščiai ir naudojimo sąlygos lieka nepatvirtinti."
         },
         {
           "id": "KL-Z001-EN-WALK",
@@ -15097,8 +15100,8 @@
           "mode": "pedestrian",
           "status": "proposal",
           "neighbor_object_id": "a851f9a6-cf2a-449a-8802-b460b4f1b665",
-          "functional_status": "internal-continuation-revised-by-user-drawing",
-          "note": "Išorinė tako geometrija išlieka. Ankstesnė U24,2–26 vidinė juosta pagal naują Edgaro brėžinį tampa parkavimo plotu; šios nuorodos buvimas nepatvirtina ankstesnės laisvos pėsčiųjų trasos per stovėjimo eilę. Prieiga vertinama bendrame išorinių takų tinkle."
+          "functional_status": "internal-continuation-restored-by-approved-concept13",
+          "note": "Išorinė jungties geometrija išsaugota. Jos vidinis tęsinys atkurtas per 1,80 m rytinį taką U24,35–26,15 už parkavimo vietų galinio borto. Maršrutas nebeina per užimtų stovėjimo vietų plotą. Aukščiai, nuolydžiai ir ryšys su aptarnaujamu įėjimu lieka nepatvirtinti."
         },
         {
           "id": "KL-Z001-EM-WALK",
@@ -15110,8 +15113,8 @@
           "mode": "pedestrian",
           "status": "proposal",
           "neighbor_object_id": "a851f9a6-cf2a-449a-8802-b460b4f1b665",
-          "functional_status": "internal-continuation-revised-by-user-drawing",
-          "note": "Išorinė tako geometrija išlieka. Ankstesnė U24,2–26 vidinė juosta pagal naują Edgaro brėžinį tampa parkavimo plotu; šios nuorodos buvimas nepatvirtina ankstesnės laisvos pėsčiųjų trasos per stovėjimo eilę. Prieiga vertinama bendrame išorinių takų tinkle."
+          "functional_status": "internal-continuation-restored-by-approved-concept13",
+          "note": "Išorinė jungties geometrija išsaugota. Jos vidinis tęsinys atkurtas per 1,80 m rytinį taką U24,35–26,15 už parkavimo vietų galinio borto. Maršrutas nebeina per užimtų stovėjimo vietų plotą. Aukščiai, nuolydžiai ir ryšys su aptarnaujamu įėjimu lieka nepatvirtinti."
         },
         {
           "id": "KL-Z001-S-WALK",
@@ -15120,8 +15123,8 @@
           "mode": "pedestrian",
           "status": "proposal",
           "neighbor_object_id": "fb9a0582-ec81-4dbc-925e-c34b358653b5",
-          "note": "Senas įstrižas takas ir jo anga išlieka. Panaikinus horizontalų pietinį taką, numatoma trumpa tiesioginė jungtis per atkurtą veją į centrinę aikštelės erdvę; aukščiai ir realus prieinamumas nepatvirtinti.",
-          "functional_status": "new-direct-connector-proposed"
+          "note": "Senas išorinis įstrižas takas ir jo anga išsaugoti. Nauja lenkta jungtis per pietinę veją jį jungia su vakarinės eilės galiniu pėsčiųjų taku. Vidinė pradžia 1,80 m; jungtis prisitaiko prie esamos maždaug 1,5623 m pločio trasos. 2,292 m angos ilgis palei V23 ribą nėra tako plotis. Aukščiai ir realus prieinamumas nepatvirtinti.",
+          "functional_status": "west-rear-route-connected-to-preserved-diagonal"
         }
       ],
       "policy_ids": [
@@ -15148,7 +15151,7 @@
         "Pėsčiųjų patogumas ir aptarnavimas",
         "Želdynai ir vientisas vaizdas"
       ],
-      "design_state": "selected-conditional-user-contour-12",
+      "design_state": "selected-conditional-approved-concept13",
       "decisions": [
         {
           "date": "2026-12-08",
@@ -15239,6 +15242,45 @@
           "decision": "Kad atkurtą veją nekirstų ankstesnio horizontalaus tako apvadas, pagal tą patį Edgaro pažymėjimą audituotai trumpinamos c826 ir e851 bortų vidinės dalys. Sukurtas neutralus nematomas darbo apvalkalas, apimantis jų visą ankstesnį dažą; pridėta tik 3,2446 m² redagavimo aprėpties, parkavimas neplečiamas. c826 paliekama vakarinė konteinerių prieigos kraštinė iki U4,55; e851 paliekamas išorinis rytinis tęsinys nuo U26, išsaugant koordinates ir brūkšniavimo fazę. Šių dviejų grupių apsauga po pakeitimo grąžinama. Visos šešios privalomos politikos ir required enforcement išlieka.",
           "preparation_event": "event-20261208T113711Z-198fc6ccbf8a433c",
           "audit": "map_engine/reviews/KL-Z001-user-contour-scope-2026-12-08.json"
+        },
+        {
+          "date": "2026-12-08",
+          "decision": "Edgaro patvirtinta 13 vietų koncepcija pritaikyta pagrindiniam SVG: 4 vakarinės, 8 rytinės įprastos vietos ir A rezervas; šiaurinė lygiagrečių vietų pora pašalinta, 6,00 m pravažiavimas, pėsčiųjų takai už abiejų eilių ir jungtys prie išsaugotų išorinių takų. Tai projektinis 2D sprendinys, ne faktinės būklės ar statybos atitikties patvirtinimas.",
+          "user_quote": "ta prasme sitaip padaryk musu pagridniniam mape kur per chrome",
+          "apply_event_id": "event-20261208T181925Z-52d44edba2d8487a",
+          "apply_draft_id": "draft-20261208T181838Z-884f4b87d7aa418c",
+          "source_map_sha256": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
+          "review": "map_engine/reviews/KL-Z001-concept13-2026-12-08.md",
+          "previous_connection_function_notes": [
+            {
+              "id": "KL-Z001-W-ENTRY",
+              "note": "Esamo kontūro anga į gatvę. Segmento ilgis nėra automatiškai laisvas ar norminis pravažiavimo plotis."
+            },
+            {
+              "id": "KL-Z001-N-WALK"
+            },
+            {
+              "id": "KL-Z001-EN-WALK",
+              "functional_status": "internal-continuation-revised-by-user-drawing",
+              "note": "Išorinė tako geometrija išlieka. Ankstesnė U24,2–26 vidinė juosta pagal naują Edgaro brėžinį tampa parkavimo plotu; šios nuorodos buvimas nepatvirtina ankstesnės laisvos pėsčiųjų trasos per stovėjimo eilę. Prieiga vertinama bendrame išorinių takų tinkle."
+            },
+            {
+              "id": "KL-Z001-EM-WALK",
+              "functional_status": "internal-continuation-revised-by-user-drawing",
+              "note": "Išorinė tako geometrija išlieka. Ankstesnė U24,2–26 vidinė juosta pagal naują Edgaro brėžinį tampa parkavimo plotu; šios nuorodos buvimas nepatvirtina ankstesnės laisvos pėsčiųjų trasos per stovėjimo eilę. Prieiga vertinama bendrame išorinių takų tinkle."
+            },
+            {
+              "id": "KL-Z001-S-WALK",
+              "functional_status": "new-direct-connector-proposed",
+              "note": "Senas įstrižas takas ir jo anga išlieka. Panaikinus horizontalų pietinį taką, numatoma trumpa tiesioginė jungtis per atkurtą veją į centrinę aikštelės erdvę; aukščiai ir realus prieinamumas nepatvirtinti."
+            }
+          ]
+        },
+        {
+          "date": "2026-12-08",
+          "decision": "Rytinis takas U24,35–26,15 tęsiasi V0,00–20,20 ir išsaugo 1,80 m dangos plotį už 0,15 m borto bei prieigą už visos paskutinės rytinės vietos. Apatinė rytinė jungtis pritaikyta šiauriau saugomo e851 borto iki matomo išorinio tako. Vakarinė pietinė jungtis prisitaiko prie tikros senos įstrižos angos. A galinė prieiga bendra su pėsčiųjų maršrutu. Visos 24 atramos, penkių deklaruotų jungčių geometrija ir šešios privalomos politikos išsaugotos.",
+          "scope_audit": "map_engine/reviews/KL-Z001-concept13-scope-2026-12-08.json",
+          "preservation": "map_engine/reviews/KL-Z001-concept13-preservation-2026-12-08.json"
         }
       ],
       "pending_evidence": [
@@ -15246,32 +15288,34 @@
         "Oficialaus adreso / orientyro ryšys",
         "Konteinerių aptarnavimo ir gaisrinės prieigos trajektorijos; daugiau realių automobilių manevrų",
         "Nuolydžiai, aukščiai, tinklai, apšvietimas, želdynų ir visų taikomų STR reikalavimų atitiktis",
-        "Prieinamų vietų poreikis visame objekte, teisinga vieta prie aptarnaujamo įėjimo ir prieinamas maršrutas; pašalinta nepagrįsta A vietos lokacija nereiškia teisinės išimties",
+        "A rezervacijos poreikis visame objekte, tinkama vieta prie aptarnaujamo įėjimo, bendros galinės prieigos naudojimas ir prieinamo maršruto aukščiai bei nuolydžiai",
         "Gatvės pusės konteinerių prieigos realus plotis, sauga ir atliekų surinkimo būdas"
       ],
       "variant_review": {
-        "document": "map_engine/reviews/KL-Z001-user-contour-2026-12-08.md",
-        "scope_audit": "map_engine/reviews/KL-Z001-user-contour-scope-2026-12-08.json",
+        "document": "map_engine/reviews/KL-Z001-concept13-2026-12-08.md",
+        "scope_audit": "map_engine/reviews/KL-Z001-concept13-scope-2026-12-08.json",
         "benchmark_document": "map_engine/benchmarks/COURTYARD-DNA.md",
         "baseline_total_bays": 12,
-        "selected_total_bays": 12,
+        "selected_total_bays": 13,
         "selected_ordinary_bays": 12,
-        "selected_accessible_reserves": 0,
+        "selected_accessible_reserves": 1,
         "status": "selected-conditional-proposal",
-        "boundary_change_m2": 3.24457765,
         "physical_compliance": "needs-verification",
-        "accessibility": "Not resolved; internal east pedestrian continuation changed by explicit user drawing; site-wide accessible route still requires review",
+        "accessibility": "A-type geometric reservation; site-wide need, location, shared rear use, route, levels and slopes remain unverified",
         "alternatives": [
           {
-            "id": "court-user-contour-12",
+            "id": "court-approved-concept13",
             "status": "selected-conditional-proposal",
-            "basis": "Atkurta pietinė veja; dešinė stovėjimo eilė iki U26; šiaurinis pakraštys ta pačia bendros važiuojamosios dangos medžiaga; 5+5+2 vienodai sulygintos eilės."
+            "basis": "4 vakarinės ir 8 rytinės įprastos vietos po 2,50 × 5,10 m bei A tipo rezervas; 6,00 m pravažiavimas, takai už eilių ir jungtys prie išsaugoto tikro miesto karkaso. Šiaurinės lygiagrečios vietos pašalintos."
           }
         ],
-        "editing_envelope_change_m2": 3.24457765,
-        "physical_parking_outline_change_m2": -55.6896863313,
-        "boundary_change_scope": "editing-envelope-only; physical parking shrinks within original boundary",
-        "preservation": "map_engine/reviews/KL-Z001-user-contour-preservation-2026-12-08.json"
+        "editing_envelope_change_m2": 9.191101599872127,
+        "physical_parking_outline_change_m2": 0,
+        "boundary_change_scope": "Exact added pedestrian paint only; original boundary and declared physical parking outline preserved",
+        "preservation": "map_engine/reviews/KL-Z001-concept13-preservation-2026-12-08.json",
+        "source_map_sha256": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
+        "apply_event_id": "event-20261208T181925Z-52d44edba2d8487a",
+        "apply_draft_id": "draft-20261208T181838Z-884f4b87d7aa418c"
       },
       "previous_variant_reviews": [
         {
@@ -15387,6 +15431,33 @@
           "previous_status": "selected-conditional-proposal",
           "superseded_by": "map_engine/reviews/KL-Z001-user-contour-2026-12-08.md",
           "superseded_reason": "Edgaras pateikė pažymėtą vaizdą: apačia turi tapti veja, dešinysis takelis parkavimu, viršutinė juosta važiuojamąja danga."
+        },
+        {
+          "document": "map_engine/reviews/KL-Z001-user-contour-2026-12-08.md",
+          "scope_audit": "map_engine/reviews/KL-Z001-user-contour-scope-2026-12-08.json",
+          "benchmark_document": "map_engine/benchmarks/COURTYARD-DNA.md",
+          "baseline_total_bays": 12,
+          "selected_total_bays": 12,
+          "selected_ordinary_bays": 12,
+          "selected_accessible_reserves": 0,
+          "status": "superseded-by-approved-concept13",
+          "boundary_change_m2": 3.24457765,
+          "physical_compliance": "needs-verification",
+          "accessibility": "Not resolved; internal east pedestrian continuation changed by explicit user drawing; site-wide accessible route still requires review",
+          "alternatives": [
+            {
+              "id": "court-user-contour-12",
+              "status": "selected-conditional-proposal",
+              "basis": "Atkurta pietinė veja; dešinė stovėjimo eilė iki U26; šiaurinis pakraštys ta pačia bendros važiuojamosios dangos medžiaga; 5+5+2 vienodai sulygintos eilės."
+            }
+          ],
+          "editing_envelope_change_m2": 3.24457765,
+          "physical_parking_outline_change_m2": -55.6896863313,
+          "boundary_change_scope": "editing-envelope-only; physical parking shrinks within original boundary",
+          "preservation": "map_engine/reviews/KL-Z001-user-contour-preservation-2026-12-08.json",
+          "previous_status": "selected-conditional-proposal",
+          "superseded_by": "map_engine/reviews/KL-Z001-concept13-2026-12-08.md",
+          "superseded_reason": "Edgaras patvirtino atskirą 4 vakarinių, 8 rytinių ir A rezervo koncepciją ir pavedė ją perkelti į pagrindinį žemėlapį su sujungtais takais."
         }
       ],
       "boundary_history": [
@@ -15407,6 +15478,26 @@
             "note": "Užfiksuotas dabartinis projektinis kontūras, įskaitant ankstesnę pietinio krašto pertvarką. Ne kadastrinė riba ir ne realaus dangos krašto matavimas. Nauji darbai negali jo plėsti."
           },
           "superseded_for_editing_scope_only": "2026-12-08 user-annotated obsolete south kerb correction"
+        },
+        {
+          "date": "2026-12-08",
+          "boundary_ref": "zone-kl-z001-kerb-edit-envelope-20261208",
+          "replaced_by": "zone-kl-z001-13-space-walk-envelope-20261208",
+          "reason": "Autorizuotos 13 vietų koncepcijos apatinė rytinė pėsčiųjų jungtis prie išsaugomo tikro miesto karkaso.",
+          "previous_boundary_source": {
+            "type": "user-annotated-obsolete-kerb-edit-envelope",
+            "path": "planas/map.svg",
+            "predecessor_boundary_ref": "zone-kl-z001-boundary",
+            "preparation_event": "event-20261208T113711Z-198fc6ccbf8a433c",
+            "recorded_on": "2026-12-08",
+            "user_drawing_file": "5195.jpg",
+            "user_drawing_sha256": "5c305a11e232ccce7c0f5968ad7cc4096b82d64034aaff78e871d974bbf78c13",
+            "editing_area_addition_m2": 3.24457765,
+            "physical_parking_outline_ref": "court-contour-drive-boundary",
+            "note": "Seno darbo kontūro ir tik dviejų vartotojo pažymėtos pietinės juostos bortų dažo apvalkalų sąjunga. Papildomas plotas skirtas vien seno borto before geometrijai ir išorinio tęsinio išsaugojimui; naujas parkavimas į jį neplečiamas. Fizinė aikštelė lieka pirminiame kontūre ir susiaurinama iki V20,2. Pirminis kontūras lieka SVG nepakeistas. Tai darbo aprėptis, ne kadastrinė riba."
+          },
+          "preparation_event": "event-20261208T181219Z-d8af27ce76364719",
+          "status": "applied-editing-scope-metadata"
         }
       ]
     },
@@ -16560,23 +16651,45 @@
                 "south_end_clear_m": 0.6,
                 "note": "Pietinis rezervas yra esamame take; jo lygių ir nepertraukiamo laisvumo tikrovėje nepatvirtinome. 3,5 m nėra universali įvažų norma."
               }
+            },
+            {
+              "superseded_by": "map_engine/reviews/KL-Z001-concept13-2026-12-08.md",
+              "evidence": {
+                "zone_code": "KL-Z001",
+                "status": "partial-geometric-review",
+                "parallel_bay_m": [
+                  8.9,
+                  2.6
+                ],
+                "perpendicular_bay_m": [
+                  6.5,
+                  2.5
+                ],
+                "north_side_clear_m": 0.75,
+                "parallel_lane_m": 3.5,
+                "south_end_to_curb_paint_m": 0.75,
+                "note": "Pakeistas projektinis kontūras pagal vartotojo pažymėjimą. Viršutinė pilka0.75m juosta yra laisvas pakraštys, ne savarankiška važiavimo juosta. Rytinės vidinės pėsčiųjų jungtys perplanuotos; viso objekto teisės aktų atitiktis nepatvirtinta."
+              }
             }
           ],
           "drawing_evidence": {
             "zone_code": "KL-Z001",
             "status": "partial-geometric-review",
-            "parallel_bay_m": [
-              8.9,
-              2.6
+            "ordinary_bays": 12,
+            "perpendicular_rows": [
+              4,
+              8
             ],
-            "perpendicular_bay_m": [
-              6.5,
-              2.5
-            ],
-            "north_side_clear_m": 0.75,
-            "parallel_lane_m": 3.5,
-            "south_end_to_curb_paint_m": 0.75,
-            "note": "Pakeistas projektinis kontūras pagal vartotojo pažymėjimą. Viršutinė pilka0.75m juosta yra laisvas pakraštys, ne savarankiška važiavimo juosta. Rytinės vidinės pėsčiųjų jungtys perplanuotos; viso objekto teisės aktų atitiktis nepatvirtinta."
+            "parallel_bays": 0,
+            "perpendicular_bay_width_m": 2.5,
+            "perpendicular_bay_depth_m": 5.1,
+            "central_aisle_m": 6,
+            "parking_south_inner_curb_v_m": 20.05,
+            "south_curb_width_m": 0.15,
+            "rear_kerbs_outside_parking_rectangles": true,
+            "source_map_sha256": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
+            "review": "map_engine/reviews/KL-Z001-concept13-2026-12-08.md",
+            "note": "Pritaikytas 4+8 įprastų vietų ir A rezervo projektinis variantas. Šiaurinių lygiagrečių vietų nebėra. Bortai dedami už nurodytų automobilių stačiakampių. Tai brėžinio dydžiai, ne norminių matmenų ar realios įvažos bei viso objekto atitikties patvirtinimas."
           }
         },
         {
@@ -16611,12 +16724,37 @@
                 "orientation": "reverse-in-front-east",
                 "rear_transfer_mode": "shared-existing-pedestrian-route"
               }
+            },
+            {
+              "superseded_by": "map_engine/reviews/KL-Z001-concept13-2026-12-08.md",
+              "evidence": {
+                "zone_code": "KL-Z001",
+                "status": "location-withdrawn-pending-site-review",
+                "note": "A rezervacija šioje vietoje nebepagrįsta. Tai nereiškia, kad vidinio kiemo aikštelei prieinamumas netaikomas. Neįrodyta nei išimtis, nei įrengimas kitur."
+              }
             }
           ],
           "drawing_evidence": {
             "zone_code": "KL-Z001",
-            "status": "location-withdrawn-pending-site-review",
-            "note": "A rezervacija šioje vietoje nebepagrįsta. Tai nereiškia, kad vidinio kiemo aikštelei prieinamumas netaikomas. Neįrodyta nei išimtis, nei įrengimas kitur."
+            "status": "geometric-reservation-needs-site-wide-assessment",
+            "accessible_reservations": 1,
+            "vehicle_bay_m": [
+              3.4,
+              5.2
+            ],
+            "envelope_m": [
+              4.9,
+              8.2
+            ],
+            "side_transfer_m": 1.5,
+            "rear_transfer_m": 3,
+            "rear_transfer_mode": "shared-pedestrian-route",
+            "east_walk_clear_width_m": 1.8,
+            "west_walk_design_width_m": 1.8,
+            "existing_south_diagonal_width_m": 1.5623,
+            "source_map_sha256": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
+            "review": "map_engine/reviews/KL-Z001-concept13-2026-12-08.md",
+            "note": "A automobilio dalis ir bendras prieigos rezervas parodyti geometriškai. Galinė 3,00 m prieiga bendra su pėsčiųjų taku; tie patys plotai nesumuojami kaip atskiros juostos. Naujų takų projektinis plotis nepadidina išsaugoto siauresnio išorinio įstrižo tako. Vietų poreikis, teisinga lokacija prie aptarnaujamo įėjimo, bendros prieigos naudojimas, aukščiai, nuolydžiai ir visas prieinamas maršrutas lieka nepatvirtinti."
           }
         },
         {

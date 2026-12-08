@@ -1,0 +1,869 @@
+{
+  "schema": "ravylume.kl-z001.concept13-preservation.v1",
+  "review_date": "2026-12-08",
+  "reviewer": "independent geometry and visual review agent",
+  "status": "passed",
+  "scope": "Applied 2D project proposal, local SVG preservation and rendered preview review; no live-publication or real-world compliance claim.",
+  "source": {
+    "path": "planas/map.svg",
+    "applied_sha256": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
+    "matches_reviewed_candidate": true,
+    "layout_draft_id": "draft-20261208T181838Z-884f4b87d7aa418c",
+    "layout_event_id": "event-20261208T181925Z-52d44edba2d8487a"
+  },
+  "baseline": {
+    "layout_stage_sha256": "a696067ebdc9d3bda8c5d7bb6cc5db3a6098f768da18e2c04b508fd1f68fd412",
+    "reconstruction_method": "Reversed the exact draft byte patches in memory, checking every intermediate before/after SHA-256; no source or baseline file was changed.",
+    "before_preview_path": ".map-work/drafts/draft-20261208T181838Z-884f4b87d7aa418c/before.svg",
+    "before_preview_sha256": "b87a8f96c6de3bed2484a3dad9adaabcc4fd2830f034fff926035a304782bb16",
+    "before_preview_object_count": 7,
+    "before_preview_is_full_map": false,
+    "all_before_preview_objects_match_reconstructed_base": true,
+    "original_remote_commit": "0a71a49545ee7834108ef4f31c4350e59f2a0aa9",
+    "original_remote_map_sha256": "49bb3b722458d9e1ff5d036fde3e8222306cd4dedc8b7708960e0d05ee8f45b5",
+    "remote_and_layout_base_object_groups_identical": true
+  },
+  "object_groups": {
+    "count_basis": "Elements carrying data-object-id; supplementary SVG IDs are excluded.",
+    "before": 883,
+    "after": 884,
+    "modified_count": 6,
+    "modified_ids": [
+      "court-clean-right-edge",
+      "court-contour-south-lawn",
+      "court-redesign-row-east",
+      "court-redesign-row-west",
+      "court-redesign-walk-network",
+      "f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0"
+    ],
+    "added_count": 2,
+    "added_ids": [
+      "court-13-space-east-south-walk",
+      "court-concept13-accessible-a"
+    ],
+    "removed_count": 1,
+    "removed_ids": [
+      "court-capacity-row-north"
+    ],
+    "unchanged_existing_count": 876,
+    "comparison_method": "Exact ElementTree serialization of each entire object subtree, including all attributes and children."
+  },
+  "protected_anchors": {
+    "expected": 24,
+    "checked": 24,
+    "unchanged": 24,
+    "changed_ids": [],
+    "result": "passed",
+    "details": [
+      {
+        "id": "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+        "unchanged": true,
+        "serialized_sha256": "0749f1d1874c293e77e291db64d7df7adf9b19eb65b8ee2d696d11983ab4843c"
+      },
+      {
+        "id": "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3",
+        "unchanged": true,
+        "serialized_sha256": "7857839ec0a313423167eafff45362fb9587286c2f3cda99986322326b40cc0d"
+      },
+      {
+        "id": "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0",
+        "unchanged": true,
+        "serialized_sha256": "08ca15f6db019930c5a60a9575e610eb80518de7f4fb7332e91cc39eb9424f2a"
+      },
+      {
+        "id": "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
+        "unchanged": true,
+        "serialized_sha256": "e91eff2a82f1d996180a56a469460a9ddc1ba0ee5a215dbe304d177b6e7c7a00"
+      },
+      {
+        "id": "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc",
+        "unchanged": true,
+        "serialized_sha256": "c802fb269c228a7df206f2e27cfd80f7df0805bf56b21aa36109268b6a5b0478"
+      },
+      {
+        "id": "auto-building-0682bbb0-a884-561b-8101-28094eec32c2",
+        "unchanged": true,
+        "serialized_sha256": "002cfe4c9a771f43d4fdfac016eed3a055a69a3c96e62d1a7935b9b3940b05fb"
+      },
+      {
+        "id": "auto-building-37b9c739-532c-556a-8230-0181429f0756",
+        "unchanged": true,
+        "serialized_sha256": "b15cd6761631b2db21f91fc5fa19e7c541848f56f9bcf0bdcb67a52905ea6705"
+      },
+      {
+        "id": "74f21f99-48dd-4845-bbd0-9ed76a4af49f",
+        "unchanged": true,
+        "serialized_sha256": "61f205658b0da142eca0e668c458a312371c6807655510e37f3103c4c0957312"
+      },
+      {
+        "id": "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee",
+        "unchanged": true,
+        "serialized_sha256": "fa1e9b2fc345739e0507f025a3984839447aedbe64d230a6327a81adae373f92"
+      },
+      {
+        "id": "auto-building-d345e56d-5ba2-5161-99c7-0bfe3e89935a",
+        "unchanged": true,
+        "serialized_sha256": "1a2275448eab5978660e4a8986c842041cb3b91ed1958cd50e2b501318a56fef"
+      },
+      {
+        "id": "door-081E37ED",
+        "unchanged": true,
+        "serialized_sha256": "55d01acfdf9518ec3966d7a2af97f81c7844f4c5d89b3b477e414094fbdfe201"
+      },
+      {
+        "id": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+        "unchanged": true,
+        "serialized_sha256": "f50951dd7dc1bb31413f6d6e121460c9ae3e819c4d767471c2943686996f078c"
+      },
+      {
+        "id": "court-redesign-west-road-edge",
+        "unchanged": true,
+        "serialized_sha256": "6a1372b36967666fe930db80077a903783f968eb1f9d6eceaac611bc9887ad32"
+      },
+      {
+        "id": "a851f9a6-cf2a-449a-8802-b460b4f1b665",
+        "unchanged": true,
+        "serialized_sha256": "5684bf3420a03d1f5dbc7d24869b22b8c90ffe82e9a3dc57552a93f73a600ab5"
+      },
+      {
+        "id": "svg:court-fixed-north-connection",
+        "unchanged": true,
+        "serialized_sha256": "f873e8b1b71d87402686781e1e7e29ede75c4d2651b440defa86f9c392eae4d7"
+      },
+      {
+        "id": "svg:court-fixed-east-north-connection",
+        "unchanged": true,
+        "serialized_sha256": "8fe29bb5d4de58988dd501c111eeaee4d9200d1a193516b27ff82e02be56fbe7"
+      },
+      {
+        "id": "svg:court-fixed-east-middle-connection",
+        "unchanged": true,
+        "serialized_sha256": "10bf47de76320eaa7d08e3dcf81a91ffa5f9c6c6994d00c779603e05da60b029"
+      },
+      {
+        "id": "facade-paving-c637a063-3168-516f-9294-14629afb0cd9",
+        "unchanged": true,
+        "serialized_sha256": "d9418759f457141d4f240d85157f7b4809a4fbd14e2015c7cc66621ad6989f46"
+      },
+      {
+        "id": "e30fb92c-7ec1-4d6d-8cf5-92a420f5d273",
+        "unchanged": true,
+        "serialized_sha256": "f181ec2f6b1885c8f22e17fd2645fa56bd5b0a1f1bbeb04d7f6083950026c41f"
+      },
+      {
+        "id": "d1404555-9f35-4da3-9b2f-e4de92ead552",
+        "unchanged": true,
+        "serialized_sha256": "865a6c629405edd5c2297ae46643574676be33fef46ede6295e7ba10ea21288f"
+      },
+      {
+        "id": "f7333572-7a38-4ef9-a66c-a70ec214fefd",
+        "unchanged": true,
+        "serialized_sha256": "1e4fae8b9bdc659cd327146989583e88b63740b4eb792a490f015187f65dab07"
+      },
+      {
+        "id": "fb9a0582-ec81-4dbc-925e-c34b358653b5",
+        "unchanged": true,
+        "serialized_sha256": "d8ad8ae69b66acb01c69d7a71bb295b46381cd8fc6e10a0736a630f64f770514"
+      },
+      {
+        "id": "c82651a6-37b9-4ed4-bbd7-f55e08f98948",
+        "unchanged": true,
+        "serialized_sha256": "e9ec52f7c021b26411da45a0c66a4906246c91ae82489b1c006c236580370fac"
+      },
+      {
+        "id": "e8517428-9246-4f66-be03-84ab83ce01e8",
+        "unchanged": true,
+        "serialized_sha256": "c271a7d16c7f002c026ab71717acb8eee709669fd93d5820b58294a54bf37a84"
+      }
+    ]
+  },
+  "definitions": {
+    "layout_stage_shared_definitions_preserved": true,
+    "layout_stage_definition_count_before": 28,
+    "layout_stage_definition_count_after": 28,
+    "layout_stage_modified_ids": [],
+    "layout_stage_added_ids": [],
+    "layout_stage_removed_ids": [],
+    "serialized_defs_sha256_before": "700d8cb402eb045cf353d4f3df9f87b5a7acadc2dea3be1d6d763b7d1bfa417c",
+    "serialized_defs_sha256_after": "700d8cb402eb045cf353d4f3df9f87b5a7acadc2dea3be1d6d763b7d1bfa417c",
+    "material_patterns_unchanged": true
+  },
+  "separate_scope_preparation": {
+    "event_id": "event-20261208T181219Z-d8af27ce76364719",
+    "before_sha256": "49bb3b722458d9e1ff5d036fde3e8222306cd4dedc8b7708960e0d05ee8f45b5",
+    "after_sha256": "a696067ebdc9d3bda8c5d7bb6cc5db3a6098f768da18e2c04b508fd1f68fd412",
+    "added_definition_ids": [
+      "zone-kl-z001-13-space-walk-envelope-20261208"
+    ],
+    "modified_definition_ids": [],
+    "removed_definition_ids": [],
+    "object_groups_unchanged": true,
+    "note": "The enlarged editing envelope for the authorized east pedestrian connection was prepared in this separate event. The layout stage itself adds or changes no definitions."
+  },
+  "retained_site_details": {
+    "containers": {
+      "object_id": "court61-service-strip",
+      "count": 6,
+      "bin_primitives": 24,
+      "whole_group_unchanged": true,
+      "serialized_sha256": "549c6a650b55e818d08879e9c0bbaf4e49823beb4e076c5661ccdb31005ac6c0"
+    },
+    "trees": {
+      "object_id": "court-redesign-trees",
+      "count": 4,
+      "crown_count": 4,
+      "whole_group_unchanged": true,
+      "canopy_and_shadow_primitives_unchanged": true,
+      "serialized_sha256": "ca697dff40a26ff3790b98faffbe187e4c37b40745025fd30e1484ac981b6522"
+    },
+    "buildings_street_and_fixed_connection_anchors": "All applicable protected objects are unchanged; see the 24-item anchor comparison."
+  },
+  "layout_model_match": {
+    "model_file": "/workspace/scratch/8a112f4f9639/concepts/refine/layout_refined.json",
+    "model_file_sha256": "5e587726e609ecdf81da2bbb780de01fb2dc2046bfe869016b33c16a11c367e5",
+    "coordinate_frame": {
+      "origin_world_m": [
+        62.759,
+        271.847
+      ],
+      "clockwise_axis_degrees": 4.3
+    },
+    "ordinary_spaces": 12,
+    "accessible_reservations": 1,
+    "total_spaces": 13,
+    "row_counts": [
+      4,
+      8,
+      1
+    ],
+    "ordinary_dimensions_m": [
+      5.1,
+      2.5
+    ],
+    "accessible_vehicle_dimensions_m": [
+      5.2,
+      3.4
+    ],
+    "accessible_full_reservation_dimensions_m": [
+      8.2,
+      4.9
+    ],
+    "central_aisle_m": 6.0,
+    "south_pocket": false,
+    "vehicle_rectangles_checked": 13,
+    "additional_reservation_envelopes_checked": 1,
+    "max_corner_error_m": 6.598110568397069e-10,
+    "comparison_threshold_m": 1e-08,
+    "threshold_purpose": "Accommodates only nine-decimal SVG coordinate serialization; no bay or aisle dimensions were relaxed.",
+    "all_rectangles_match": true,
+    "vehicle_rectangles": [
+      {
+        "row": "west",
+        "number": 1,
+        "object_id": "court-redesign-row-west",
+        "data_bay_index": "1",
+        "expected_u_m": [
+          8.0,
+          13.1
+        ],
+        "expected_v_m": [
+          10.05,
+          12.55
+        ],
+        "actual_uv_vertices_m": [
+          [
+            8.000000000437172,
+            10.050000000430396
+          ],
+          [
+            13.100000000397962,
+            10.049999999616807
+          ],
+          [
+            13.100000000477635,
+            12.549999999798523
+          ],
+          [
+            8.000000000441858,
+            12.549999999614995
+          ]
+        ],
+        "actual_side_lengths_m": [
+          5.09999999996079,
+          2.500000000181716,
+          5.100000000035777,
+          2.499999999184599
+        ],
+        "max_corner_error_m": 6.134814724444531e-10,
+        "matches_within_svg_rounding": true
+      },
+      {
+        "row": "west",
+        "number": 2,
+        "object_id": "court-redesign-row-west",
+        "data_bay_index": "2",
+        "expected_u_m": [
+          8.0,
+          13.1
+        ],
+        "expected_v_m": [
+          12.55,
+          15.05
+        ],
+        "actual_uv_vertices_m": [
+          [
+            8.000000000441858,
+            12.549999999614995
+          ],
+          [
+            13.100000000477635,
+            12.549999999798523
+          ],
+          [
+            13.099999999560124,
+            15.050000000055276
+          ],
+          [
+            7.999999999524343,
+            15.049999999871691
+          ]
+        ],
+        "actual_side_lengths_m": [
+          5.100000000035777,
+          2.500000000256753,
+          5.100000000035781,
+          2.500000000256696
+        ],
+        "max_corner_error_m": 5.860614775194813e-10,
+        "matches_within_svg_rounding": true
+      },
+      {
+        "row": "west",
+        "number": 3,
+        "object_id": "court-redesign-row-west",
+        "data_bay_index": "3",
+        "expected_u_m": [
+          8.0,
+          13.1
+        ],
+        "expected_v_m": [
+          15.05,
+          17.55
+        ],
+        "actual_uv_vertices_m": [
+          [
+            7.999999999524343,
+            15.049999999871691
+          ],
+          [
+            13.099999999560124,
+            15.050000000055276
+          ],
+          [
+            13.099999999639785,
+            17.55000000023699
+          ],
+          [
+            7.999999999604022,
+            17.550000000053462
+          ]
+        ],
+        "actual_side_lengths_m": [
+          5.100000000035781,
+          2.500000000181716,
+          5.100000000035763,
+          2.500000000181771
+        ],
+        "max_corner_error_m": 4.926589519728022e-10,
+        "matches_within_svg_rounding": true
+      },
+      {
+        "row": "west",
+        "number": 4,
+        "object_id": "court-redesign-row-west",
+        "data_bay_index": "4",
+        "expected_u_m": [
+          8.0,
+          13.1
+        ],
+        "expected_v_m": [
+          17.55,
+          20.05
+        ],
+        "actual_uv_vertices_m": [
+          [
+            7.999999999604022,
+            17.550000000053462
+          ],
+          [
+            13.099999999639785,
+            17.55000000023699
+          ],
+          [
+            13.099999999719463,
+            20.050000000418766
+          ],
+          [
+            7.9999999996836815,
+            20.05000000023518
+          ]
+        ],
+        "actual_side_lengths_m": [
+          5.100000000035763,
+          2.5000000001817746,
+          5.100000000035782,
+          2.5000000001817178
+        ],
+        "max_corner_error_m": 5.040488412809012e-10,
+        "matches_within_svg_rounding": true
+      },
+      {
+        "row": "east",
+        "number": 5,
+        "object_id": "court-redesign-row-east",
+        "data_bay_index": "1",
+        "expected_u_m": [
+          19.1,
+          24.200000000000003
+        ],
+        "expected_v_m": [
+          0.05,
+          2.55
+        ],
+        "actual_uv_vertices_m": [
+          [
+            19.10000000000714,
+            0.04999999994017745
+          ],
+          [
+            24.200000000042916,
+            0.0500000001237626
+          ],
+          [
+            24.200000000122582,
+            2.5500000003055368
+          ],
+          [
+            19.100000000086816,
+            2.5500000001219503
+          ]
+        ],
+        "actual_side_lengths_m": [
+          5.100000000035777,
+          2.500000000181774,
+          5.100000000035767,
+          2.500000000181773
+        ],
+        "max_corner_error_m": 3.292088925560936e-10,
+        "matches_within_svg_rounding": true
+      },
+      {
+        "row": "east",
+        "number": 6,
+        "object_id": "court-redesign-row-east",
+        "data_bay_index": "2",
+        "expected_u_m": [
+          19.1,
+          24.200000000000003
+        ],
+        "expected_v_m": [
+          2.55,
+          5.05
+        ],
+        "actual_uv_vertices_m": [
+          [
+            19.100000000086816,
+            2.5500000001219503
+          ],
+          [
+            24.200000000122582,
+            2.5500000003055368
+          ],
+          [
+            24.20000000012728,
+            5.049999999490078
+          ],
+          [
+            19.100000000166478,
+            5.050000000303724
+          ]
+        ],
+        "actual_side_lengths_m": [
+          5.100000000035767,
+          2.499999999184541,
+          5.099999999960801,
+          2.5000000001817737
+        ],
+        "max_corner_error_m": 5.255658837509784e-10,
+        "matches_within_svg_rounding": true
+      },
+      {
+        "row": "east",
+        "number": 7,
+        "object_id": "court-redesign-row-east",
+        "data_bay_index": "3",
+        "expected_u_m": [
+          19.1,
+          24.200000000000003
+        ],
+        "expected_v_m": [
+          5.05,
+          7.55
+        ],
+        "actual_uv_vertices_m": [
+          [
+            19.100000000166478,
+            5.050000000303724
+          ],
+          [
+            24.20000000012728,
+            5.049999999490078
+          ],
+          [
+            24.200000000206956,
+            7.549999999671851
+          ],
+          [
+            19.100000000171175,
+            7.549999999488267
+          ]
+        ],
+        "actual_side_lengths_m": [
+          5.099999999960801,
+          2.500000000181773,
+          5.100000000035781,
+          2.499999999184543
+        ],
+        "max_corner_error_m": 5.396024801582579e-10,
+        "matches_within_svg_rounding": true
+      },
+      {
+        "row": "east",
+        "number": 8,
+        "object_id": "court-redesign-row-east",
+        "data_bay_index": "4",
+        "expected_u_m": [
+          19.1,
+          24.200000000000003
+        ],
+        "expected_v_m": [
+          7.55,
+          10.05
+        ],
+        "actual_uv_vertices_m": [
+          [
+            19.100000000171175,
+            7.549999999488267
+          ],
+          [
+            24.200000000206956,
+            7.549999999671851
+          ],
+          [
+            24.200000000286614,
+            10.049999999853569
+          ],
+          [
+            19.100000000250848,
+            10.049999999669982
+          ]
+        ],
+        "actual_side_lengths_m": [
+          5.100000000035781,
+          2.5000000001817178,
+          5.100000000035767,
+          2.500000000181715
+        ],
+        "max_corner_error_m": 5.396024801582579e-10,
+        "matches_within_svg_rounding": true
+      },
+      {
+        "row": "east",
+        "number": 9,
+        "object_id": "court-redesign-row-east",
+        "data_bay_index": "5",
+        "expected_u_m": [
+          19.1,
+          24.200000000000003
+        ],
+        "expected_v_m": [
+          10.05,
+          12.55
+        ],
+        "actual_uv_vertices_m": [
+          [
+            19.100000000250848,
+            10.049999999669982
+          ],
+          [
+            24.200000000286614,
+            10.049999999853569
+          ],
+          [
+            24.200000000366295,
+            12.550000000035343
+          ],
+          [
+            19.10000000033051,
+            12.549999999851757
+          ]
+        ],
+        "actual_side_lengths_m": [
+          5.100000000035767,
+          2.5000000001817746,
+          5.100000000035784,
+          2.5000000001817746
+        ],
+        "max_corner_error_m": 4.1453138888120607e-10,
+        "matches_within_svg_rounding": true
+      },
+      {
+        "row": "east",
+        "number": 10,
+        "object_id": "court-redesign-row-east",
+        "data_bay_index": "6",
+        "expected_u_m": [
+          19.1,
+          24.200000000000003
+        ],
+        "expected_v_m": [
+          12.55,
+          15.05
+        ],
+        "actual_uv_vertices_m": [
+          [
+            19.10000000033051,
+            12.549999999851757
+          ],
+          [
+            24.200000000366295,
+            12.550000000035343
+          ],
+          [
+            24.200000000445954,
+            15.050000000217057
+          ],
+          [
+            19.100000000410194,
+            15.05000000003353
+          ]
+        ],
+        "actual_side_lengths_m": [
+          5.100000000035784,
+          2.500000000181714,
+          5.1000000000357595,
+          2.500000000181773
+        ],
+        "max_corner_error_m": 4.959694645814496e-10,
+        "matches_within_svg_rounding": true
+      },
+      {
+        "row": "east",
+        "number": 11,
+        "object_id": "court-redesign-row-east",
+        "data_bay_index": "7",
+        "expected_u_m": [
+          19.1,
+          24.200000000000003
+        ],
+        "expected_v_m": [
+          15.05,
+          17.55
+        ],
+        "actual_uv_vertices_m": [
+          [
+            19.100000000410194,
+            15.05000000003353
+          ],
+          [
+            24.200000000445954,
+            15.050000000217057
+          ],
+          [
+            24.20000000052563,
+            17.550000000398832
+          ],
+          [
+            19.100000000489853,
+            17.55000000021525
+          ]
+        ],
+        "actual_side_lengths_m": [
+          5.1000000000357595,
+          2.5000000001817746,
+          5.100000000035777,
+          2.5000000001817195
+        ],
+        "max_corner_error_m": 6.598110568397069e-10,
+        "matches_within_svg_rounding": true
+      },
+      {
+        "row": "east",
+        "number": 12,
+        "object_id": "court-redesign-row-east",
+        "data_bay_index": "8",
+        "expected_u_m": [
+          19.1,
+          24.200000000000003
+        ],
+        "expected_v_m": [
+          17.55,
+          20.05
+        ],
+        "actual_uv_vertices_m": [
+          [
+            19.100000000489853,
+            17.55000000021525
+          ],
+          [
+            24.20000000052563,
+            17.550000000398832
+          ],
+          [
+            24.19999999953314,
+            20.04999999965835
+          ],
+          [
+            19.099999999572344,
+            20.050000000472
+          ]
+        ],
+        "actual_side_lengths_m": [
+          5.100000000035777,
+          2.4999999992595185,
+          5.099999999960797,
+          2.500000000256751
+        ],
+        "max_corner_error_m": 6.598110568397069e-10,
+        "matches_within_svg_rounding": true
+      },
+      {
+        "expected_u_m": [
+          7.9,
+          13.1
+        ],
+        "expected_v_m": [
+          6.6,
+          10.0
+        ],
+        "actual_uv_vertices_m": [
+          [
+            7.900000000190247,
+            6.5999999997914225
+          ],
+          [
+            13.099999999898289,
+            6.600000000317891
+          ],
+          [
+            13.10000000010832,
+            10.00000000031676
+          ],
+          [
+            7.900000000400264,
+            9.999999999790292
+          ]
+        ],
+        "actual_side_lengths_m": [
+          5.199999999708042,
+          3.399999999998869,
+          5.199999999708056,
+          3.3999999999988697
+        ],
+        "max_corner_error_m": 4.5187220699235137e-10,
+        "matches_within_svg_rounding": true,
+        "row": "accessible",
+        "number": "A",
+        "object_id": "court-concept13-accessible-a"
+      }
+    ],
+    "accessible_full_reservation": {
+      "expected_u_m": [
+        4.9,
+        13.1
+      ],
+      "expected_v_m": [
+        5.1,
+        10.0
+      ],
+      "actual_uv_vertices_m": [
+        [
+          4.899999999510471,
+          5.099999999608539
+        ],
+        [
+          13.09999999960607,
+          5.099999999625517
+        ],
+        [
+          13.10000000010832,
+          10.00000000031676
+        ],
+        [
+          4.900000000012717,
+          10.000000000299725
+        ]
+      ],
+      "actual_side_lengths_m": [
+        8.2000000000956,
+        4.900000000691243,
+        8.200000000095603,
+        4.900000000691186
+      ],
+      "max_corner_error_m": 6.268019807603969e-10,
+      "matches_within_svg_rounding": true
+    },
+    "maneuver_claim": "This audit verifies unchanged parking geometry against the earlier model; it does not rerun or expand the maneuver simulation."
+  },
+  "visual_review": {
+    "result": "passed",
+    "must_fix_count": 0,
+    "preview_kind": "Local raster preview of the reviewed SVG; not a screenshot of a published site.",
+    "file": ".map-work/13-space/candidate-review.png",
+    "file_sha256": "5890eacacf4cd60a7063cc475787532068341b1964cfcb315421a5e064844fdc",
+    "image_dimensions_px": [
+      1700,
+      1545
+    ],
+    "file_bytes": 1888050,
+    "reference_concept_file": "/workspace/shared/ravylume-aikstele-patobulinta-koncepcija-2026-12-08.png",
+    "reference_concept_sha256": "4aad201ec1767223ae65beb61aaf7e3438e9d7f240fd1bfb915422b6d29d62c4",
+    "findings": [
+      "4 west + 8 east + 1 accessible reservation are visible and match the accepted arrangement.",
+      "The west route connects the retained northern anchor to the retained southern diagonal opening.",
+      "The east route reaches both retained branches and the new lower connection to the actual outer path.",
+      "The A-to-W1 grey sliver was removed by the same-pattern west-route-curb-transition fill without changing vehicle rectangles.",
+      "The obsolete central south opening is closed; no duplicate rear marking or adjacent duplicate parking curb remains.",
+      "Existing paving patterns, lawn texture, six containers and four designed tree canopies remain recognizable and preserved."
+    ]
+  },
+  "guard_validation": {
+    "result": "passed",
+    "draft_id": "draft-20261208T181838Z-884f4b87d7aa418c",
+    "candidate_sha256": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
+    "validated_at": "2026-12-08T18:19:25.036Z",
+    "validation_file": ".map-work/drafts/draft-20261208T181838Z-884f4b87d7aa418c/validation.json",
+    "validation_file_sha256": "61469ad7a4e61c48d81e2ddafa3acc3d30c17042a9b7a8546e76687b3202d4eb",
+    "overall_ok": true,
+    "zone_guards_ok": true,
+    "errors": [],
+    "active_boundary_ref": "zone-kl-z001-13-space-walk-envelope-20261208",
+    "policy_ids": [
+      "work-boundary-fixed",
+      "work-inside-zone",
+      "city-frame-fixed",
+      "building-footprint-protected",
+      "connection-references",
+      "connection-shape-fixed"
+    ],
+    "warning_codes": [
+      "zone_conservative_envelope"
+    ],
+    "note": "Pass is for the declared drawing boundary, protected anchors and SVG integrity. No boundary or policy was weakened to pass the layout."
+  },
+  "publication_review": {
+    "live_review_performed_by_this_audit": false,
+    "status": "not-assessed",
+    "note": "No assertion about a live deployment is made by this local audit."
+  }
+}
