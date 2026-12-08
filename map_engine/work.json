@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "KL-Z001 eilių sujungimo pataisa įgyvendinta ir patikrinta atskiroje peržiūros šakoje; viešas paskelbimas laukia aiškaus pritarimo.",
+  "current_task": "KL-Z001 eilių sulygiavimo ir dviejų likusių dangos siūlių pataisos paruoštos ir patikrintos peržiūros šakoje.",
   "current_zone": "small-courtyard",
-  "next_action": "Peržiūrėti parengtą PR ir gauti aiškų Edgaro pritarimą šią pataisą paskelbti į main; po to sutikrinti gyvo puslapio hash ir padaryti tikrą ekrano nuotrauką.",
-  "checkpoint_map_hash": "59badd27947b2efbec9a4e286a41c9412dd28ecf56c40c5454535ededdcbad1a",
+  "next_action": "Gauti aiškų Edgaro pritarimą paskelbti PR #1 į main; po sujungimo patikrinti publikavimą, gyvo puslapio hash ir parodyti tikrą ekrano nuotrauką.",
+  "checkpoint_map_hash": "49bb3b722458d9e1ff5d036fde3e8222306cd4dedc8b7708960e0d05ee8f45b5",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,
@@ -49,17 +49,17 @@
     "scope": "Istorinis Engine 1.0 priėmimas prieš pirmą žemėlapio pakeitimą"
   },
   "last_map_change": {
-    "task": "KL-Z001 viršutinių ir apatinių parkavimo eilių sujungimas su esamais aikštelės kraštais",
+    "task": "KL-Z001 eilių sulygiavimas ir dviejų likusių dangos sandūrų išvalymas",
     "date": "2026-12-08",
     "status": "validated-awaiting-publication-approval",
     "source_status": "proposal",
     "before_hash": "35eb397c397a4142cf3807a1919b53ddc45d01dc3540c75fbe231029153b8ba0",
-    "candidate_map_hash": "59badd27947b2efbec9a4e286a41c9412dd28ecf56c40c5454535ededdcbad1a",
-    "after_hash": "59badd27947b2efbec9a4e286a41c9412dd28ecf56c40c5454535ededdcbad1a",
-    "event_id": "event-20261208T154838Z-6eaeba1611f943a6",
-    "draft_id": "draft-20261208T154804Z-e3f46423f4bf4f5a",
-    "authorization": "2026-12-08 vartotojo konkretus pavedimas po parodytos KL-Z001 ekrano nuotraukos paslinkti viršutines ir apatines vietas, kad jos susijungtų su aikštele; tęstinė autorizacija apima paskelbimą.",
-    "scope": "Tik trys parkavimo eilės: 0.75 m poslinkiai, šiaurinio kampo ir atlaisvintų parkavimo juostų dangos sujungimas; išorinis kontūras nekinta.",
+    "candidate_map_hash": "49bb3b722458d9e1ff5d036fde3e8222306cd4dedc8b7708960e0d05ee8f45b5",
+    "after_hash": "49bb3b722458d9e1ff5d036fde3e8222306cd4dedc8b7708960e0d05ee8f45b5",
+    "event_id": "event-20261208T161550Z-5f46b6d4488d4538",
+    "draft_id": "draft-20261208T161455Z-b8d082b18d514a64",
+    "authorization": "Edgaro 2026-12-08 pavedimai šiame pokalbyje: paslinkti viršutines ir apatines vietas, kad gražiai susijungtų su aikštele; vėliau „sutvarkyk“ po dviejų konkrečių likusių dangos siūlių parodymo. Autorizuotos šios geometrijos ir apdailos pataisos. Po ankstesnio automatinio patvirtinimo peržiūros atsisakymo viešas paskelbimas į main lieka laukiamas atskirai; naujas publikavimo pritarimas negautas.",
+    "scope": "Trys parkavimo eilės sulygiuotos su esamais kraštais; papildomai tik dviejų vidinių pravažiavimo dangos fragmentų 4–5 cm užlaidos, kad nebesimatytų seno šviesaus pagrindo per kraštinius pikselius.",
     "design": {
       "total_bays": 12,
       "ordinary_bays": 12,
@@ -100,24 +100,35 @@
       "north_row_shift_v_m": -0.75,
       "side_row_shift_v_m": 0.75,
       "north_edge_taper_material": "court-bond",
-      "vacated_row_bands_material": "court-weave"
+      "vacated_row_bands_material": "court-weave",
+      "seam_cleanup": {
+        "west_reclaim_v_end_m": 6.85,
+        "northeast_reclaim_u_min_m": 24.16,
+        "northeast_reclaim_v_bounds_m": [
+          3.26,
+          4.04
+        ],
+        "northeast_external_u_edge_m": 25.99999,
+        "scope": "Same-material overlap within already designated internal drive surface; no parking or outside boundary movement."
+      }
     },
     "object_changes": {
       "before": 883,
       "after": 883,
-      "modified_existing": 3,
-      "unchanged_existing": 880,
+      "modified_existing": 4,
+      "unchanged_existing": 879,
       "changed_ids": [
         "court-capacity-row-north",
         "court-redesign-row-east",
-        "court-redesign-row-west"
+        "court-redesign-row-west",
+        "court-redesign-walk-network"
       ],
       "added": [],
       "removed": [],
       "changed_definitions": []
     },
     "preserved": {
-      "all_other_object_groups": 880,
+      "all_other_object_groups": 879,
       "all_shared_definitions": true,
       "buildings_and_street": true,
       "underground_bins": 6,
@@ -138,14 +149,14 @@
     "completed_percent": 60,
     "completion_scope": "Tik šio nurodyto 2D parkavimo eilių sujungimo pataisymas, patikra ir paskelbimas.",
     "validation": {
-      "tested_map_hash": "59badd27947b2efbec9a4e286a41c9412dd28ecf56c40c5454535ededdcbad1a",
+      "tested_map_hash": "49bb3b722458d9e1ff5d036fde3e8222306cd4dedc8b7708960e0d05ee8f45b5",
       "draft_validation": "passed",
       "independent_geometry_and_visual_review": "passed",
       "remaining_visual_must_fix": 0,
       "bay_dimensions_preserved": true,
       "source_others_unchanged": true,
       "maneuver_review": "not-rerun-for-relocated-bays; prior model results remain historical",
-      "geometry_preview": "Temporary offline export with flattened pattern fills; final full-texture check pending in published browser.",
+      "geometry_preview": "Full original-texture Inkscape SVG export of the exact final candidate; both seam locations checked in enlarged details and full frame. Public browser verification remains pending publication.",
       "object_order_compatibility": "parking-surface remains the first side-row child; all geometry and materials unchanged by ordering follow-up",
       "python_tests": 153,
       "python_tests_result": "passed",
@@ -156,13 +167,17 @@
       "build": "passed",
       "viewer_hash": "32995ae27b4c67128b7586cc8bd9dc41f8f8bfba113540bac5f5a41ea4341c61",
       "initial_integration_fixture_issue": "Resolved through audited object-order preservation; no test or validation policy changed.",
-      "publication_review": "Automatic approval review rejected direct push to main because it immediately changes the published default-branch version. A separate review branch and draft PR are the safer continuation; no default-branch write was performed."
+      "publication_review": "Automatic approval review rejected direct push to main because it immediately changes the published default-branch version. A separate review branch and draft PR are the safer continuation; no default-branch write was performed.",
+      "seam_cleanup_preservation": "Only two path d attributes in court-redesign-walk-network changed in the follow-up; other 882 objects, every parking row, shared definitions and outside connection shapes preserved.",
+      "preview_file": "ravylume-aikstele-svarios-sanduros-2026-12-08.png",
+      "preview_sha256": "4561fb159fd96864586914c4f4567f1cb8ab78cd747bddd93d261eac20bd25fd"
     },
     "completed_items": [
       "Viršutinė pora perkelta 0.75 m šiaurėn; siauras įstrižas krašto tarpas užpildytas tomis pačiomis parkavimo trinkelėmis.",
       "Abi penkių vietų eilės perkeltos 0.75 m pietų kryptimi iki V20.05 vidinės bortelio briaunos.",
       "Atlaisvintos ankstesnių eilių juostos sujungtos su pravažiavimo danga; paslėpti du atsivėrę seno grindinio fragmentai.",
-      "Išsaugoti visų 12 vietų matmenys, 15 cm pietinis bortas, veja, takai ir visi 6 konteineriai."
+      "Išsaugoti visų 12 vietų matmenys, 15 cm pietinis bortas, veja, takai ir visi 6 konteineriai.",
+      "Pašalintos dvi matomos šviesaus apatinio sluoksnio siūlės virš vakarinės eilės ir po šiaurinės poros dešiniuoju kraštu, sujungiant esamus tos pačios pravažiavimo medžiagos fragmentus."
     ],
     "remaining_real_world_evidence": [
       "Reali riba, ankstesnis pietinio krašto pakeitimas ir adresas",
@@ -172,7 +187,14 @@
       "Rytinių EN/EM prieigų vidinė paskirtis pakeista į parkavimą; ankstesnis laisvas tęstinumas per užimtą eilę nepatvirtinamas."
     ],
     "geometry_event_id": "event-20261208T154633Z-5721e00e38e24f01",
-    "geometry_draft_id": "draft-20261208T154522Z-d342b441f7f34b0a"
+    "geometry_draft_id": "draft-20261208T154522Z-d342b441f7f34b0a",
+    "structure_event_id": "event-20261208T154838Z-6eaeba1611f943a6",
+    "structure_draft_id": "draft-20261208T154804Z-e3f46423f4bf4f5a",
+    "seam_event_id": "event-20261208T161550Z-5f46b6d4488d4538",
+    "seam_draft_id": "draft-20261208T161455Z-b8d082b18d514a64",
+    "review_branch": "codex/kl-z001-align-parking-edges",
+    "review_pull_request": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/pull/1",
+    "main_before_publication": "9a7220fd9fc4ad90a4f174957cdba338b4228e50"
   },
   "zone_system": {
     "stage": "first-exact-zone-and-viewer",
