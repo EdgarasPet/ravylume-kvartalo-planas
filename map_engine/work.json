@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "KL-Z001 pataisa pagal Edgaro pažymėjimą baigta: pritaikyta, patikrinta, paskelbta ir užfiksuota tikra puslapio nuotrauka.",
+  "current_task": "KL-Z001 eilių sulygiavimo ir dviejų dangos siūlių pataisos patikrintos; Edgaras aiškiai autorizavo jų paskelbimą viešame žemėlapyje.",
   "current_zone": "small-courtyard",
-  "next_action": "Laukti Edgaro šios zonos įvertinimo arba kitos nurodytos vietos; esamų ribų savavališkai neplėsti.",
-  "checkpoint_map_hash": "35eb397c397a4142cf3807a1919b53ddc45d01dc3540c75fbe231029153b8ba0",
+  "next_action": "Paskelbti patikrintą PR #1 pataisą į main, patikrinti GitHub Actions publikavimą, gyvo puslapio map hash ir kameros būseną, tada pateikti tikrą ekrano nuotrauką.",
+  "checkpoint_map_hash": "49bb3b722458d9e1ff5d036fde3e8222306cd4dedc8b7708960e0d05ee8f45b5",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,
@@ -49,13 +49,17 @@
     "scope": "Istorinis Engine 1.0 priėmimas prieš pirmą žemėlapio pakeitimą"
   },
   "last_map_change": {
-    "task": "KL-Z001 dangų ribų pataisa pagal Edgaro pažymėtą vaizdą: žalia apačia, parkavimas dešinėje ir vientisas viršutinis ruožas",
+    "task": "KL-Z001 eilių sulygiavimas ir dviejų likusių dangos sandūrų išvalymas",
     "date": "2026-12-08",
-    "status": "completed-conditional-project-proposal",
-    "source_status": "applied-and-published",
-    "before_hash": "017cfb82556d6d7ac241020479b3abcd18ac0469cb0b28a07657ea8482a28c80",
-    "authorization": "Edgaro naujas pavedimas su 5195.jpg: Pabraiziau, apatine zona turi but zole, o ne aikstele praplesta, po desine turi eit aikstwlw o je takelis, virsui irgi turi eit gatve, taip gausis grazi simetriska aikkstele, ir tada automobiliu juostas tvarkingai italpint ir viskas. Ankstesnis pavedimas apima darbo užbaigimą, paskelbimą ir tikro puslapio ekrano nuotrauką.",
-    "scope": "Pagal vartotojo pažymėtas S/E/N juostas tikslinamos dangų paskirtys ir senų pietinių bortų vidinės dalys; pagrindinė gatvė, pastatai, konteineriai ir išorinių takų geometrija išsaugomi.",
+    "status": "authorized-awaiting-deployment",
+    "source_status": "proposal",
+    "before_hash": "35eb397c397a4142cf3807a1919b53ddc45d01dc3540c75fbe231029153b8ba0",
+    "candidate_map_hash": "49bb3b722458d9e1ff5d036fde3e8222306cd4dedc8b7708960e0d05ee8f45b5",
+    "after_hash": "49bb3b722458d9e1ff5d036fde3e8222306cd4dedc8b7708960e0d05ee8f45b5",
+    "event_id": "event-20261208T161550Z-5f46b6d4488d4538",
+    "draft_id": "draft-20261208T161455Z-b8d082b18d514a64",
+    "authorization": "Edgaro 2026-12-08 pavedimai šiame pokalbyje: paslinkti viršutines ir apatines vietas, kad gražiai susijungtų su aikštele; vėliau „sutvarkyk“ po dviejų konkrečių likusių dangos siūlių parodymo. Į konkretų klausimą, ar paskelbti šią PR #1 pataisą viešame žemėlapyje, Edgaras aiškiai atsakė: „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“. Autorizuotas šios patikrintos pataisos paskelbimas ir RAVYLUME vartotojo pavestų darbų užbaigimas iki patikrinto publikavimo bei rezultato parodymo. Ši autorizacija nesuteikia pagrindo savavališkai pradėti kitų projektų ar išplėsti nepavestų pakeitimų apimties.",
+    "scope": "Trys parkavimo eilės sulygiuotos su esamais kraštais; papildomai tik dviejų vidinių pravažiavimo dangos fragmentų 4–5 cm užlaidos, kad nebesimatytų seno šviesaus pagrindo per kraštinius pikselius.",
     "design": {
       "total_bays": 12,
       "ordinary_bays": 12,
@@ -73,68 +77,87 @@
         8.9
       ],
       "central_aisle_m": 8.45,
-      "parallel_lane_m": 3.5,
-      "north_clear_paved_margin_m": 0.75,
+      "parallel_lane_m": 5.0,
+      "north_clear_paved_margin_m": 0,
       "north_margin_is_independent_vehicle_lane": false,
       "parking_south_v_m": 20.2,
       "side_rows_v_m": [
-        6.8,
-        19.3
+        7.55,
+        20.05
       ],
       "east_parking_edge_u_m": 26,
       "south_connector_nominal_width_m": 1.5623,
       "restored_lawn_gross_m2": 55.6896863,
       "direct_south_connector_m2": 4.8066229,
       "restored_lawn_net_m2": 50.8830634,
-      "accessibility_status": "needs-site-wide-assessment"
+      "accessibility_status": "needs-site-wide-assessment",
+      "north_row_v_m": [
+        -0.05,
+        2.55
+      ],
+      "south_inner_curb_v_m": 20.05,
+      "south_curb_width_m": 0.15,
+      "north_row_shift_v_m": -0.75,
+      "side_row_shift_v_m": 0.75,
+      "north_edge_taper_material": "court-bond",
+      "vacated_row_bands_material": "court-weave",
+      "seam_cleanup": {
+        "west_reclaim_v_end_m": 6.85,
+        "northeast_reclaim_u_min_m": 24.16,
+        "northeast_reclaim_v_bounds_m": [
+          3.26,
+          4.04
+        ],
+        "northeast_external_u_edge_m": 25.99999,
+        "scope": "Same-material overlap within already designated internal drive surface; no parking or outside boundary movement."
+      }
+    },
+    "object_changes": {
+      "before": 883,
+      "after": 883,
+      "modified_existing": 4,
+      "unchanged_existing": 879,
+      "changed_ids": [
+        "court-capacity-row-north",
+        "court-redesign-row-east",
+        "court-redesign-row-west",
+        "court-redesign-walk-network"
+      ],
+      "added": [],
+      "removed": [],
+      "changed_definitions": []
+    },
+    "preserved": {
+      "all_other_object_groups": 879,
+      "all_shared_definitions": true,
+      "buildings_and_street": true,
+      "underground_bins": 6,
+      "south_lawn_and_diagonal_path": true,
+      "outside_footways": true,
+      "physical_parking_outline": true,
+      "south_curb": true
     },
     "acceptance": {
-      "actual_geometry_and_preservation": "passed",
-      "modelled_maneuvers": "passed",
-      "visual_review": "passed",
+      "geometry_and_preservation": "passed",
+      "before_after_visual_review": "passed",
       "regression_and_build": "passed",
-      "github_publication": "passed",
-      "live_browser_and_screenshot": "passed"
+      "github_publication": "authorized-awaiting-deployment",
+      "live_browser_and_screenshot": "pending-publication"
     },
-    "acceptance_passed": 6,
-    "acceptance_total": 6,
-    "completed_percent": 100,
-    "completion_scope": "100% of this requested 2D contour-correction cycle: implemented, tested, published and visually verified. Real-world site approval remains outside this completion claim.",
-    "evidence": {
-      "review": "map_engine/reviews/KL-Z001-user-contour-2026-12-08.md",
-      "scope": "map_engine/reviews/KL-Z001-user-contour-scope-2026-12-08.json",
-      "preservation": "map_engine/reviews/KL-Z001-user-contour-preservation-2026-12-08.json",
-      "maneuver": "map_engine/reviews/KL-Z001-user-contour-maneuver-2026-12-08.json",
-      "reusable_design": "map_engine/benchmarks/COURTYARD-DNA.md"
-    },
-    "remaining_real_world_evidence": [
-      "Reali riba, ankstesnis pietinio krašto pakeitimas ir adresas",
-      "Prieinamų vietų poreikis visame objekte, teisinga vieta ir maršrutas iki aptarnaujamo įėjimo",
-      "Gatvės pusės pėsčiųjų sauga, konteinerių aptarnavimo ir gaisrinės trajektorijos",
-      "Aukščiai, nuolydžiai, tinklai ir taikomi įrengimo reikalavimai",
-      "Rytinių EN/EM prieigų vidinė paskirtis pakeista į parkavimą; ankstesnis laisvas tęstinumas per užimtą eilę nepatvirtinamas."
-    ],
-    "candidate_map_hash": "35eb397c397a4142cf3807a1919b53ddc45d01dc3540c75fbe231029153b8ba0",
-    "after_hash": "35eb397c397a4142cf3807a1919b53ddc45d01dc3540c75fbe231029153b8ba0",
-    "event_id": "event-20261208T114028Z-7f3c446475b4439d",
-    "draft_id": "draft-20261208T113757Z-31ae26d262f34d9c",
-    "scope_preparation_event": "event-20261208T113711Z-198fc6ccbf8a433c",
-    "editing_envelope_added_m2": 3.24457765,
-    "physical_parking_outline_reduced_m2": 55.6896863313,
+    "acceptance_passed": 3,
+    "acceptance_total": 5,
+    "completed_percent": 60,
+    "completion_scope": "Tik šio nurodyto 2D parkavimo eilių sujungimo pataisymas, patikra ir paskelbimas.",
     "validation": {
-      "tested_map_hash": "35eb397c397a4142cf3807a1919b53ddc45d01dc3540c75fbe231029153b8ba0",
-      "modelled_routes": 24,
-      "modelled_bays": 12,
-      "modelled_vehicle_body_m": [
-        4.5,
-        1.8
-      ],
-      "manoeuvre_model": "passed-with-stated-assumptions",
-      "max_arrival_direction_changes": 3,
-      "max_departure_direction_changes": 3,
-      "parking_centres": "all-side-bays-centered",
-      "publication": "passed",
-      "live_browser": "passed",
+      "tested_map_hash": "49bb3b722458d9e1ff5d036fde3e8222306cd4dedc8b7708960e0d05ee8f45b5",
+      "draft_validation": "passed",
+      "independent_geometry_and_visual_review": "passed",
+      "remaining_visual_must_fix": 0,
+      "bay_dimensions_preserved": true,
+      "source_others_unchanged": true,
+      "maneuver_review": "not-rerun-for-relocated-bays; prior model results remain historical",
+      "geometry_preview": "Full original-texture Inkscape SVG export of the exact final candidate; both seam locations checked in enlarged details and full frame. Public browser verification remains pending publication.",
+      "object_order_compatibility": "parking-surface remains the first side-row child; all geometry and materials unchanged by ordering follow-up",
       "python_tests": 153,
       "python_tests_result": "passed",
       "viewer_acceptance_groups": 15,
@@ -143,92 +166,53 @@
       "zone_metadata_validation": "passed",
       "build": "passed",
       "viewer_hash": "32995ae27b4c67128b7586cc8bd9dc41f8f8bfba113540bac5f5a41ea4341c61",
-      "independent_preservation_review": "passed",
-      "independent_visual_must_fix_remaining": 0,
-      "old_area_assertion_updated": "Historical 584.586505 m² remains asserted; editing-only +3.24457765 m² and smaller active parking 528.89681885 m² now checked separately. No validator or tolerance weakened.",
-      "verified_implementation_commit": "47b9e6ae446af0eadef6608baef6a05c23c77e53",
-      "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48053573288",
-      "github_actions_conclusion": "success",
-      "live_browser_evidence": {
-        "environment": "Cloud Chrome; vietinis naudotojo Chrome ryšys šiame pokalbyje neprieinamas",
-        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#zone=KL-Z001&view=51.99466%2C265%2C49.51068%2C34",
-        "rendered_revision": "47b9e6ae446af0eadef6608baef6a05c23c77e53",
-        "map_hash_matches_tested_source": true,
-        "viewer_hash_matches_tested_build": true,
-        "observed_status": "Rodomas kvartalo planas.",
-        "view_box": "51.99465811965812,265,49.51068376068376,34",
-        "camera_matches_requested_view": true,
-        "visual_review": "passed",
-        "boundary_hidden": true,
-        "zone_panel_collapsed": true,
-        "automatic_update_observed": true,
-        "camera_preserved": true,
-        "screenshot": {
-          "file_name": "ravylume-kl-z001-pagal-pazymejima-2026-12-08.jpg",
-          "sha256": "1accc5b06897934fc2e54bd1609983a4bf025033d367cd65fe5aee212cdb3c86",
-          "dimensions_px": [
-            1363,
-            936
-          ],
-          "format": "JPEG",
-          "bytes": 108423,
-          "capture": "Actual published page via browser screenshot API"
-        }
-      }
-    },
-    "object_changes": {
-      "before": 882,
-      "after": 883,
-      "modified_existing": 8,
-      "added": [
-        "court-contour-south-lawn"
-      ],
-      "removed": [],
-      "unchanged_existing": 874,
-      "changed_ids": [
-        "c82651a6-37b9-4ed4-bbd7-f55e08f98948",
-        "court-capacity-row-north",
-        "court-clean-right-edge",
-        "court-redesign-row-east",
-        "court-redesign-row-west",
-        "court-redesign-walk-network",
-        "e8517428-9246-4f66-be03-84ab83ce01e8",
-        "f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0"
-      ],
-      "new_definition_ids": [
-        "court-contour-drive-boundary",
-        "zone-kl-z001-kerb-edit-envelope-20261208"
-      ]
-    },
-    "preserved": {
-      "historical_boundary": true,
-      "unchanged_protected_anchors": 22,
-      "trimmed_and_reprotected_kerb_groups": 2,
-      "protected_anchors_after_apply": 24,
-      "external_connection_geometry_references": 5,
-      "connection_function_preserved_claim": false,
-      "bins": 6,
-      "bin_primitives": 24,
-      "shared_material_definitions": true,
-      "buildings_and_street": true
+      "initial_integration_fixture_issue": "Resolved through audited object-order preservation; no test or validation policy changed.",
+      "publication_review": "Historical automatic approval review rejected direct main publication before explicit publication consent; the exact earlier decision is preserved in authorization_history. Edgaras has now explicitly authorized publishing this reviewed PR #1 correction to the public map. Deployment and live-page verification remain pending.",
+      "seam_cleanup_preservation": "Only two path d attributes in court-redesign-walk-network changed in the follow-up; other 882 objects, every parking row, shared definitions and outside connection shapes preserved.",
+      "preview_file": "ravylume-aikstele-svarios-sanduros-2026-12-08.png",
+      "preview_sha256": "4561fb159fd96864586914c4f4567f1cb8ab78cd747bddd93d261eac20bd25fd"
     },
     "completed_items": [
-      "Apatinė ankstesnė aikštelės ir horizontalaus tako plėtra grąžinta į vientisą veją; pašalintas senas veją kertantis bortų stačiakampis",
-      "Rytinė 5 vietų eilė pasiekia buvusio vidinio takelio išorinį U26 kraštą; šiaurinis ruožas ir likęs EN fragmentas padengti bendra važiuojamąja danga",
-      "Išsaugotos 12 vietų: dvi sulygintos5 vietų eilės ir2 išilginės viršuje; visos šoninės padėtys manevrų modelyje centruotos",
-      "Nauja trumpa pietinė jungtis sujungia esamą įstrižą taką su centrine erdve per atkurtą veją",
-      "Vartotojo pakeista EN/EM vidinė paskirtis aprašyta aiškiai; išoriniai takai ir likę bortų tęsiniai išsaugoti",
-      "Praėjo24 bazinio automobilio trasos,153 Python testai,15 peržiūros patikrų grupių, šaltinio ir zonų validavimas bei surinkimas"
+      "Viršutinė pora perkelta 0.75 m šiaurėn; siauras įstrižas krašto tarpas užpildytas tomis pačiomis parkavimo trinkelėmis.",
+      "Abi penkių vietų eilės perkeltos 0.75 m pietų kryptimi iki V20.05 vidinės bortelio briaunos.",
+      "Atlaisvintos ankstesnių eilių juostos sujungtos su pravažiavimo danga; paslėpti du atsivėrę seno grindinio fragmentai.",
+      "Išsaugoti visų 12 vietų matmenys, 15 cm pietinis bortas, veja, takai ir visi 6 konteineriai.",
+      "Pašalintos dvi matomos šviesaus apatinio sluoksnio siūlės virš vakarinės eilės ir po šiaurinės poros dešiniuoju kraštu, sujungiant esamus tos pačios pravažiavimo medžiagos fragmentus."
     ],
-    "quality_review": {
-      "scope": "Faktinis 2D vaizdas peržiūrėtas pagal 5195.jpg; ankstesnis 9/10 balas šiam pakeistam kontūrui automatiškai neperkeliamas.",
-      "user_marking_match": "passed",
-      "retired_footway_fragments_removed": "passed",
-      "continuous_south_lawn": "passed",
-      "aligned_side_rows": "passed",
-      "remaining_visual_must_fix": 0,
-      "reusable_design": "map_engine/benchmarks/COURTYARD-DNA.md",
-      "published_screenshot_match": "passed"
+    "remaining_real_world_evidence": [
+      "Reali riba, ankstesnis pietinio krašto pakeitimas ir adresas",
+      "Prieinamų vietų poreikis visame objekte, teisinga vieta ir maršrutas iki aptarnaujamo įėjimo",
+      "Gatvės pusės pėsčiųjų sauga, konteinerių aptarnavimo ir gaisrinės trajektorijos",
+      "Aukščiai, nuolydžiai, tinklai ir taikomi įrengimo reikalavimai",
+      "Rytinių EN/EM prieigų vidinė paskirtis pakeista į parkavimą; ankstesnis laisvas tęstinumas per užimtą eilę nepatvirtinamas."
+    ],
+    "geometry_event_id": "event-20261208T154633Z-5721e00e38e24f01",
+    "geometry_draft_id": "draft-20261208T154522Z-d342b441f7f34b0a",
+    "structure_event_id": "event-20261208T154838Z-6eaeba1611f943a6",
+    "structure_draft_id": "draft-20261208T154804Z-e3f46423f4bf4f5a",
+    "seam_event_id": "event-20261208T161550Z-5f46b6d4488d4538",
+    "seam_draft_id": "draft-20261208T161455Z-b8d082b18d514a64",
+    "review_branch": "codex/kl-z001-align-parking-edges",
+    "review_pull_request": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/pull/1",
+    "main_before_publication": "9a7220fd9fc4ad90a4f174957cdba338b4228e50",
+    "authorization_history": [
+      {
+        "date": "2026-12-08",
+        "status": "validated-awaiting-publication-approval",
+        "authorization": "Edgaro 2026-12-08 pavedimai šiame pokalbyje: paslinkti viršutines ir apatines vietas, kad gražiai susijungtų su aikštele; vėliau „sutvarkyk“ po dviejų konkrečių likusių dangos siūlių parodymo. Autorizuotos šios geometrijos ir apdailos pataisos. Po ankstesnio automatinio patvirtinimo peržiūros atsisakymo viešas paskelbimas į main lieka laukiamas atskirai; naujas publikavimo pritarimas negautas.",
+        "publication_review": "Automatic approval review rejected direct push to main because it immediately changes the published default-branch version. A separate review branch and draft PR are the safer continuation; no default-branch write was performed.",
+        "superseded_by": "explicit-user-publication-authorization-2026-12-08"
+      }
+    ],
+    "publication_authorization": {
+      "date": "2026-12-08",
+      "status": "explicit-user-authorization-received",
+      "user_quote": "taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus",
+      "context": "Tiesioginis atsakymas į asistento konkretų klausimą, ar paskelbti šią PR #1 pataisą viešame RAVYLUME žemėlapyje.",
+      "scope": "RAVYLUME vartotojo pavestos pataisos, įskaitant šią patikrintą PR #1 versiją, iki testuoto paskelbimo, gyvo puslapio patikros ir tikros ekrano nuotraukos. Kiti projektai ir savavališki nepavesti pakeitimai neįtraukti.",
+      "pull_request": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/pull/1",
+      "tested_map_hash": "49bb3b722458d9e1ff5d036fde3e8222306cd4dedc8b7708960e0d05ee8f45b5",
+      "deployment_verified": false
     }
   },
   "zone_system": {
@@ -931,6 +915,194 @@
       },
       "previous_status": "completed-conditional-project-proposal",
       "superseded_reason": "2026-12-08 Edgaras pateikė 5195.jpg su pažymėtais dangų ribų pakeitimais: apačia į veją, dešinė į parkavimą, viršus į bendrą važiuojamąją dangą."
+    },
+    {
+      "task": "KL-Z001 dangų ribų pataisa pagal Edgaro pažymėtą vaizdą: žalia apačia, parkavimas dešinėje ir vientisas viršutinis ruožas",
+      "date": "2026-12-08",
+      "status": "completed-conditional-project-proposal",
+      "source_status": "applied-and-published",
+      "before_hash": "017cfb82556d6d7ac241020479b3abcd18ac0469cb0b28a07657ea8482a28c80",
+      "authorization": "Edgaro naujas pavedimas su 5195.jpg: Pabraiziau, apatine zona turi but zole, o ne aikstele praplesta, po desine turi eit aikstwlw o je takelis, virsui irgi turi eit gatve, taip gausis grazi simetriska aikkstele, ir tada automobiliu juostas tvarkingai italpint ir viskas. Ankstesnis pavedimas apima darbo užbaigimą, paskelbimą ir tikro puslapio ekrano nuotrauką.",
+      "scope": "Pagal vartotojo pažymėtas S/E/N juostas tikslinamos dangų paskirtys ir senų pietinių bortų vidinės dalys; pagrindinė gatvė, pastatai, konteineriai ir išorinių takų geometrija išsaugomi.",
+      "design": {
+        "total_bays": 12,
+        "ordinary_bays": 12,
+        "perpendicular_rows": [
+          5,
+          5
+        ],
+        "parallel_bays": 2,
+        "perpendicular_bay_size_m": [
+          2.5,
+          6.5
+        ],
+        "parallel_bay_size_m": [
+          2.6,
+          8.9
+        ],
+        "central_aisle_m": 8.45,
+        "parallel_lane_m": 3.5,
+        "north_clear_paved_margin_m": 0.75,
+        "north_margin_is_independent_vehicle_lane": false,
+        "parking_south_v_m": 20.2,
+        "side_rows_v_m": [
+          6.8,
+          19.3
+        ],
+        "east_parking_edge_u_m": 26,
+        "south_connector_nominal_width_m": 1.5623,
+        "restored_lawn_gross_m2": 55.6896863,
+        "direct_south_connector_m2": 4.8066229,
+        "restored_lawn_net_m2": 50.8830634,
+        "accessibility_status": "needs-site-wide-assessment"
+      },
+      "acceptance": {
+        "actual_geometry_and_preservation": "passed",
+        "modelled_maneuvers": "passed",
+        "visual_review": "passed",
+        "regression_and_build": "passed",
+        "github_publication": "passed",
+        "live_browser_and_screenshot": "passed"
+      },
+      "acceptance_passed": 6,
+      "acceptance_total": 6,
+      "completed_percent": 100,
+      "completion_scope": "100% of this requested 2D contour-correction cycle: implemented, tested, published and visually verified. Real-world site approval remains outside this completion claim.",
+      "evidence": {
+        "review": "map_engine/reviews/KL-Z001-user-contour-2026-12-08.md",
+        "scope": "map_engine/reviews/KL-Z001-user-contour-scope-2026-12-08.json",
+        "preservation": "map_engine/reviews/KL-Z001-user-contour-preservation-2026-12-08.json",
+        "maneuver": "map_engine/reviews/KL-Z001-user-contour-maneuver-2026-12-08.json",
+        "reusable_design": "map_engine/benchmarks/COURTYARD-DNA.md"
+      },
+      "remaining_real_world_evidence": [
+        "Reali riba, ankstesnis pietinio krašto pakeitimas ir adresas",
+        "Prieinamų vietų poreikis visame objekte, teisinga vieta ir maršrutas iki aptarnaujamo įėjimo",
+        "Gatvės pusės pėsčiųjų sauga, konteinerių aptarnavimo ir gaisrinės trajektorijos",
+        "Aukščiai, nuolydžiai, tinklai ir taikomi įrengimo reikalavimai",
+        "Rytinių EN/EM prieigų vidinė paskirtis pakeista į parkavimą; ankstesnis laisvas tęstinumas per užimtą eilę nepatvirtinamas."
+      ],
+      "candidate_map_hash": "35eb397c397a4142cf3807a1919b53ddc45d01dc3540c75fbe231029153b8ba0",
+      "after_hash": "35eb397c397a4142cf3807a1919b53ddc45d01dc3540c75fbe231029153b8ba0",
+      "event_id": "event-20261208T114028Z-7f3c446475b4439d",
+      "draft_id": "draft-20261208T113757Z-31ae26d262f34d9c",
+      "scope_preparation_event": "event-20261208T113711Z-198fc6ccbf8a433c",
+      "editing_envelope_added_m2": 3.24457765,
+      "physical_parking_outline_reduced_m2": 55.6896863313,
+      "validation": {
+        "tested_map_hash": "35eb397c397a4142cf3807a1919b53ddc45d01dc3540c75fbe231029153b8ba0",
+        "modelled_routes": 24,
+        "modelled_bays": 12,
+        "modelled_vehicle_body_m": [
+          4.5,
+          1.8
+        ],
+        "manoeuvre_model": "passed-with-stated-assumptions",
+        "max_arrival_direction_changes": 3,
+        "max_departure_direction_changes": 3,
+        "parking_centres": "all-side-bays-centered",
+        "publication": "passed",
+        "live_browser": "passed",
+        "python_tests": 153,
+        "python_tests_result": "passed",
+        "viewer_acceptance_groups": 15,
+        "viewer_tests_result": "passed",
+        "source_validation": "passed",
+        "zone_metadata_validation": "passed",
+        "build": "passed",
+        "viewer_hash": "32995ae27b4c67128b7586cc8bd9dc41f8f8bfba113540bac5f5a41ea4341c61",
+        "independent_preservation_review": "passed",
+        "independent_visual_must_fix_remaining": 0,
+        "old_area_assertion_updated": "Historical 584.586505 m² remains asserted; editing-only +3.24457765 m² and smaller active parking 528.89681885 m² now checked separately. No validator or tolerance weakened.",
+        "verified_implementation_commit": "47b9e6ae446af0eadef6608baef6a05c23c77e53",
+        "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48053573288",
+        "github_actions_conclusion": "success",
+        "live_browser_evidence": {
+          "environment": "Cloud Chrome; vietinis naudotojo Chrome ryšys šiame pokalbyje neprieinamas",
+          "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#zone=KL-Z001&view=51.99466%2C265%2C49.51068%2C34",
+          "rendered_revision": "47b9e6ae446af0eadef6608baef6a05c23c77e53",
+          "map_hash_matches_tested_source": true,
+          "viewer_hash_matches_tested_build": true,
+          "observed_status": "Rodomas kvartalo planas.",
+          "view_box": "51.99465811965812,265,49.51068376068376,34",
+          "camera_matches_requested_view": true,
+          "visual_review": "passed",
+          "boundary_hidden": true,
+          "zone_panel_collapsed": true,
+          "automatic_update_observed": true,
+          "camera_preserved": true,
+          "screenshot": {
+            "file_name": "ravylume-kl-z001-pagal-pazymejima-2026-12-08.jpg",
+            "sha256": "1accc5b06897934fc2e54bd1609983a4bf025033d367cd65fe5aee212cdb3c86",
+            "dimensions_px": [
+              1363,
+              936
+            ],
+            "format": "JPEG",
+            "bytes": 108423,
+            "capture": "Actual published page via browser screenshot API"
+          }
+        }
+      },
+      "object_changes": {
+        "before": 882,
+        "after": 883,
+        "modified_existing": 8,
+        "added": [
+          "court-contour-south-lawn"
+        ],
+        "removed": [],
+        "unchanged_existing": 874,
+        "changed_ids": [
+          "c82651a6-37b9-4ed4-bbd7-f55e08f98948",
+          "court-capacity-row-north",
+          "court-clean-right-edge",
+          "court-redesign-row-east",
+          "court-redesign-row-west",
+          "court-redesign-walk-network",
+          "e8517428-9246-4f66-be03-84ab83ce01e8",
+          "f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0"
+        ],
+        "new_definition_ids": [
+          "court-contour-drive-boundary",
+          "zone-kl-z001-kerb-edit-envelope-20261208"
+        ]
+      },
+      "preserved": {
+        "historical_boundary": true,
+        "unchanged_protected_anchors": 22,
+        "trimmed_and_reprotected_kerb_groups": 2,
+        "protected_anchors_after_apply": 24,
+        "external_connection_geometry_references": 5,
+        "connection_function_preserved_claim": false,
+        "bins": 6,
+        "bin_primitives": 24,
+        "shared_material_definitions": true,
+        "buildings_and_street": true
+      },
+      "completed_items": [
+        "Apatinė ankstesnė aikštelės ir horizontalaus tako plėtra grąžinta į vientisą veją; pašalintas senas veją kertantis bortų stačiakampis",
+        "Rytinė 5 vietų eilė pasiekia buvusio vidinio takelio išorinį U26 kraštą; šiaurinis ruožas ir likęs EN fragmentas padengti bendra važiuojamąja danga",
+        "Išsaugotos 12 vietų: dvi sulygintos5 vietų eilės ir2 išilginės viršuje; visos šoninės padėtys manevrų modelyje centruotos",
+        "Nauja trumpa pietinė jungtis sujungia esamą įstrižą taką su centrine erdve per atkurtą veją",
+        "Vartotojo pakeista EN/EM vidinė paskirtis aprašyta aiškiai; išoriniai takai ir likę bortų tęsiniai išsaugoti",
+        "Praėjo24 bazinio automobilio trasos,153 Python testai,15 peržiūros patikrų grupių, šaltinio ir zonų validavimas bei surinkimas"
+      ],
+      "quality_review": {
+        "scope": "Faktinis 2D vaizdas peržiūrėtas pagal 5195.jpg; ankstesnis 9/10 balas šiam pakeistam kontūrui automatiškai neperkeliamas.",
+        "user_marking_match": "passed",
+        "retired_footway_fragments_removed": "passed",
+        "continuous_south_lawn": "passed",
+        "aligned_side_rows": "passed",
+        "remaining_visual_must_fix": 0,
+        "reusable_design": "map_engine/benchmarks/COURTYARD-DNA.md",
+        "published_screenshot_match": "passed"
+      },
+      "subsequent_review": {
+        "date": "2026-12-08",
+        "status": "superseded-by-row-edge-alignment",
+        "reason": "Edgaras nurodė neužbaigtus viršutinių ir apatinių vietų tarpus ir paprašė perkelti vietas iki aikštelės kraštų."
+      }
     }
   ]
 }
