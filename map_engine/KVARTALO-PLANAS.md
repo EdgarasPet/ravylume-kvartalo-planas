@@ -2,8 +2,8 @@
 
 Data: 2026-12-08. Būsena: A ir B etapai paskelbti ir patikrinti Chrome.
 B etapo geometrija, vaizdas, ribotas manevrų modelis ir publikavimas patikrinti.
-Kitas darbas — 3 etapas (C), likusios „Maximos“ aikštelės ir prieigos.
-3–12 etapai dar neužbaigti; viso kvartalo 9/10 priėmimas neatliktas.
+C etapas pritaikytas ir vietinės patikros praėjo; viešo paskelbimo priėmimas laukiamas.
+Po jo — 4 etapas (D), šiaurinis pastatas ir jo aikštelės. Viso kvartalo 9/10 priėmimas neatliktas.
 
 ## Audito pagrindas ir dabartinė būsena
 
@@ -39,8 +39,8 @@ inventorizacija.
 | Radinys | Vieta / atrama | Reikalingas veiksmas |
 | --- | --- | --- |
 | Pradiniame audite rytinės aikštelės šiaurinis galas baigėsi prie vejos, be jungties į esamą taką | `east-paver-west`, `east-paver-drive`, `east-paver-east`; peržiūros bbox `[91,194,116,210]` | B etapas užbaigtas: 6 m galva ir 1,80 m jungtis; galiniai manevrai ribotai patikrinti. Pritaikyto SVG ir viešo vaizdo sutapimas patvirtintas. |
-| Šiaurinės ilgos eilės galuose lieka tamsūs intarpai tarp trinkelių ir šoninių ribų | `row33-0`; `[37.2,185.8,84.2,194.4]` | Užbaigti eilių dangų kraštus pagal tikrus bortus ir pravažiavimo angą. |
-| Pietinėje gatvelėje didelis vientisos tamsios spalvos lopas nesutampa su aplinkine faktūra | `1e35016f-1918-45bb-9f9d-36ba749f9208`; `[1.1,258.2,46.2,265.9]` | Suderinti medžiagą bei sandūrą, nekeisti gatvės kontūro vien dėl spalvos. |
+| Šiaurinės ilgos eilės galuose lieka tamsūs intarpai tarp trinkelių ir šoninių ribų | `row33-0`; `[37.2,185.8,84.2,194.4]` | C etape abu galai pritaikyti iki esamų bortų; vietų ženklinimas išsaugotas. Laukia viešo vaizdo priėmimo. |
+| Pietinėje gatvelėje didelis vientisos tamsios spalvos lopas nesutampa su aplinkine faktūra | `1e35016f-1918-45bb-9f9d-36ba749f9208`; `[1.1,258.2,46.2,265.9]` | C etape pritaikytas gretimos gatvės raštas; pradinis kontūras tikslus. Laukia viešo vaizdo priėmimo. |
 | Šiauriau centro parkavimo linijų ritmas neužbaigtas; atskirai palikti trumpi brūkšniai | `[35,136,88,178]` | Suformuoti vieną prasmingą parkavimo schemą su aiškiomis pradžiomis ir pabaigomis. |
 | Šiaurinio pastato išpjovoje matomi balti paviršiaus tarpai | Apytikriai `[99,156,122,166]`; atviros „Aikštelė“ polilinijos `cc59de5d…`, `d93c0ae7…` | Nustatyti paviršiaus paskirtį, tada uždaryti tinkamą dangos poligoną. Balti plotai savaime nėra trūkstamas stogas. |
 | Apytikslio įėjimo anotacija vizualiai maišosi su architektūriniu elementu | `door-turgus`; violetinis `f7cdb796…` registre yra balkonas | Atskirti informacinį žymeklį nuo architektūros grafikos. Nepaversti balkono durimis pagal spalvą. |
@@ -54,7 +54,7 @@ perėjos ir rausvas dviračių takas bendrame vaizde turi tęstinę struktūrą.
 
 Etapai apima dabartinio kvartalo 2D planą. Kiekvienas etapas turi konkrečią
 peržiūrą, o jo pakeitimai pritaikomi per galiojančią Map Engine darbo eigą.
-1 ir 2 etapai **užbaigti, paskelbti ir patikrinti**. 3–12 etapai
+1 ir 2 etapai **užbaigti, paskelbti ir patikrinti**. C etapas **pritaikytas, vietinės programinės patikros praėjo; laukia publikavimo priėmimo**. 4–12 etapai
 **suplanuoti**. Viso kvartalo pradinis auditas nėra visų pataisų užbaigimas.
 
 ### 1. Etaloninis kiemas ir visa artimiausia jo aplinka — užbaigta
@@ -102,12 +102,15 @@ Vieši SVG baitai ir gyvas Chrome patikrinti;
 **Baigta, kai:** peržiūrėtas sprendinys pritaikytas audituota eiga,
 patikrintas naujas SVG, o paskelbta versija ir Chrome rodo tą patį hash.
 
-### 3. Likusios „Maximos“ aikštelės ir prieigos
+### 3. Likusios „Maximos“ aikštelės ir prieigos — pritaikyta, laukiama paskelbimo
 
-Užbaigti šiaurinės ilgos eilės galų intarpus, suderinti pietinės gatvelės
-dangos lopą, peržiūrėti įėjimo, pakrovimo ir pėsčiųjų paviršių sandūras.
-Vakarinės įstrižosios bei pietinės eilės naudojamos kaip jau veikiantys
-pavyzdžiai. Sutvarkyti konkrečias neatitiktis, išlaikant jų aiškią struktūrą.
+C etape užbaigti du šiaurinės eilės dangos galai (+8,9538 m²), išlaikant
+16 vietų ir 15 skyriklių. Pietinio gatvės praplatėjimo bei krovos įvažos
+faktūros suvienodintos su esama gretima danga; abiejų kontūrai nepakeisti.
+Penkios įėjimų, laiptų ir pietinių takų vietos peržiūrėtos — papildomų
+geometrijos pataisų poreikis nepatvirtintas. A/B sprendiniai ir visi kiti
+objektai išsaugoti. [C etapo peržiūra](reviews/C-maxima-finishes-2026-12-08.md)
+saugo konkrečius geometrijos, išsaugojimo ir publikavimo įrodymus.
 
 **Baigta, kai:** visas komercinis centras turi vientisą parkavimo ir
 pėsčiųjų dangų sistemą; galai, kampai ir įėjimų mazgai nepalieka atsitiktinių lopų.
@@ -221,8 +224,8 @@ atskirai. Viso kvartalo procentą skaičiuoti tik suskaidžius šiuos nevienodos
 apimties etapus į patikrinamus darbus; vien 1 iš 12 etapų nereiškia 8,3 %
 visos teritorijos darbo. Kokybės balas ir darbų baigtumas yra atskiri rodikliai.
 
-Kitas konkretus darbas: **3 etapas (C), likusios „Maximos“ aikštelės ir
-prieigos: šiaurinės eilės galai, pietinės dangos lopas ir paviršių sandūros.**
+Kitas konkretus darbas: **užbaigti C publikavimo priėmimą; po jo —
+4 etapas (D), šiaurinis pastatas ir jo aikštelės.**
 
 ## Šaltiniai projekte
 

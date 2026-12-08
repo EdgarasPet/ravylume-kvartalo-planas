@@ -1,0 +1,225 @@
+{
+  "status": "passed",
+  "applied_map_sha256": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+  "candidate_review": {
+    "record_type": "stage-c-independent-combined-candidate-review",
+    "status": "passed",
+    "reviewer": "review_site_sketch",
+    "draft_id": "draft-20261208T215257Z-86813afe2d1d42c5",
+    "baseline_sha256": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+    "candidate_sha256": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+    "candidate_exactly_matches_engine_canonicalized_six_operation_request": true,
+    "modified_owner_ids": [
+      "1e35016f-1918-45bb-9f9d-36ba749f9208",
+      "row33-0",
+      "service-yard-apron"
+    ],
+    "changed_visible_leaf_count": 3,
+    "unchanged_other_visible_owners": 882,
+    "added_owner_ids": [],
+    "removed_owner_ids": [],
+    "all_30_original_definitions_identical": true,
+    "north": {
+      "all_15_divider_owners_exact": true,
+      "bay_count_unchanged": 16,
+      "before_paving_area_m2": 203.84316099999933,
+      "after_paving_area_m2": 212.79694280443755,
+      "added_paving_area_m2": 8.953781804438222,
+      "west_added_area_from_geometry_evidence_m2": 1.6210409487423694,
+      "east_added_area_from_geometry_evidence_m2": 7.33274085569421,
+      "visual_result": "Both end paving pockets reach the unchanged visible curbs; no dark strip or white surface gap remains. Existing aisle, lawn, sidewalk and marking rhythm preserved.",
+      "curb_limit": "Inherited non-scaling curbs are unchanged; no new metre-width or accessibility claim."
+    },
+    "south": {
+      "original_footprint_exact": true,
+      "visual_result": "Street-widening surface now shares exact world-coordinate texture with adjacent road; former flat patch seam is gone, all external edges remain."
+    },
+    "loading": {
+      "original_footprint_exact": true,
+      "visual_result": "Approach texture reaches existing loading threshold continuously. Metal-grid staff landing/steps, threshold and balcony edge remain distinct and unchanged.",
+      "historical_basis_retained_in_new_metadata": true
+    },
+    "overall_visual_review": "The three local finishes are coherent in the full commercial-area view. Western and southern parking, existing entrances and east stair junction retain their prior appearance. A 13-space and B 38-space layouts are unchanged.",
+    "no_change_audit": "approach_review embedded in this report",
+    "must_fix_remaining": 0,
+    "render_evidence": {
+      "candidate-overview.png": {
+        "sha256": "ccdab4d5dd0902295ba26f00e15ddbeee64b3f1f82581a5d9d630dbea998b4c8"
+      },
+      "candidate-detail-north.png": {
+        "sha256": "dcf83127deace83da21616c7ea1c50a642b3df9b05319c8a3ea00a0210296883"
+      },
+      "candidate-detail-south.png": {
+        "sha256": "5999f5a75a960a3f7c5cfd94438a830b7f95ad9c0a83d9aca29223ea606f6d72"
+      },
+      "candidate-detail-loading.png": {
+        "sha256": "3af6023c69b1fb9488aba1f1337b3003f1088e4f6693895e373a404d6d656978"
+      }
+    },
+    "publication_verified": false,
+    "canonical_apply_certified_by_this_review": false,
+    "limits": [
+      "Candidate appearance and exact scoped changes reviewed; root separately owns apply, test suite and publication acceptance.",
+      "No new vehicle manoeuvre, loading transport, legal or real entrance-position claim."
+    ]
+  },
+  "approach_review": {
+    "record_type": "stage-c2-bounded-entrance-loading-south-audit",
+    "status": "candidate-review-passed-not-applied-or-published",
+    "baseline_sha256": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+    "candidate_sha256": "2a37882bd8706bcfb2dc4438b260800958b51a4d11dc766352b4783c5751242c",
+    "scope": "Remaining Maxima west/north entrances, east stair connection, loading threshold and south parking/walk/road finish seams; no full transport or real-world entrance audit.",
+    "actionable_repairs": [
+      {
+        "owner_id": "1e35016f-1918-45bb-9f9d-36ba749f9208",
+        "bbox": [
+          1.148,
+          258.218,
+          46.127,
+          265.852
+        ],
+        "defect": "Flat rgb(88,103,113) street-widening surface creates a hard material patch in the continuous textured street.",
+        "operation": "set_attributes target [0], fill -> url(#site-finish-pavement-_2362717a)",
+        "preserved": "Complete original multi-subpath d, curbs, lawn, adjacent walk and all world coordinates.",
+        "source_status_before": "user-drawing",
+        "source_note": "Asfaltuotas gatvės praplatėjimas pagal pradinį brėžinį",
+        "before_render": "before-south.png",
+        "after_render": "after-south.png"
+      },
+      {
+        "owner_id": "service-yard-apron",
+        "bbox": [
+          62.072,
+          229.999,
+          65.371,
+          232.702
+        ],
+        "defect": "The approach uses flat rgb(98,113,122) while its source note explicitly calls it the same yard surface; it creates a visible untextured rectangle at the loading gate.",
+        "operation": "set_attributes target [0], fill -> url(#site-finish-pavement-_2362717a)",
+        "preserved": "Exact four-corner apron, source title, loading gate/threshold, staff stairs, railings and all other objects.",
+        "source_status_before": "historical-source",
+        "source_note": "Vientisa įvaža iki vartų · ta pati kiemo danga, be skersinio borto",
+        "before_render": "inspect-loading.png",
+        "after_render": "after-loading.png"
+      }
+    ],
+    "reviewed_without_change": [
+      {
+        "location": "West covered entry, return ramp and south walk",
+        "bbox": [
+          11,
+          233,
+          27,
+          251
+        ],
+        "owner_ids": [
+          "maxima-covered-entry-apron",
+          "maxima-return-ramp-deck",
+          "maxima-south-attached-canopy",
+          "door-2",
+          "0ea6d938-7237-47b3-8bc0-5c4300b9941d",
+          "facade-paving-south-walk-0"
+        ],
+        "finding": "Paving joins visually continuously around the canopy and ramp; rail ends and arrows belong to the drawn ramp, not missing street paving. No surface gap confirmed.",
+        "render": "inspect-west-entry.png"
+      },
+      {
+        "location": "Approximate north entrance and attached canopy",
+        "bbox": [
+          23,
+          200,
+          34,
+          211
+        ],
+        "owner_ids": [
+          "door-7",
+          "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f"
+        ],
+        "finding": "Roof/canopy edge is a building feature, not a pavement hole. Surrounding paving remains continuous; door-7 stays needs-verification. No new door is inferred.",
+        "render": "inspect-north-entry.png"
+      },
+      {
+        "location": "East stair link between upper facade path and lower annex path",
+        "bbox": [
+          89,
+          212,
+          101,
+          228
+        ],
+        "owner_ids": [
+          "6a4abe4e-b8ba-4716-9d44-2ae171ce4478",
+          "31f33d27-40cb-4bdc-b267-5aa74b9d2ec2",
+          "b5d7febf-9b5b-4cf7-86dc-e2d862c0a819",
+          "annex-pave0",
+          "door-28"
+        ],
+        "finding": "Both stair ends meet drawn paving; no white or unpaved seam confirmed. Step nosings and curbs are intentional distinct elements. The stairs remain needs-verification; the nearby historical door glyph is not newly verified.",
+        "render": "inspect-east-stairs.png"
+      },
+      {
+        "location": "Loading staff stair, threshold and balcony edge",
+        "bbox": [
+          58,
+          228,
+          72,
+          235
+        ],
+        "owner_ids": [
+          "service-yard-stairs",
+          "service-yard-side-landing",
+          "service-yard-threshold",
+          "service-yard-staff-door",
+          "8fa292a6-eca6-4071-84ac-adc13eff1c78"
+        ],
+        "finding": "Metal-grid steps and landing intentionally differ from pavement; source notes describe a user assumption. The gate threshold and purple historical balcony edge remain exact. Only vehicle apron fill is proposed to change.",
+        "render": "inspect-loading.png"
+      },
+      {
+        "location": "South parking row and curved east sidewalk end",
+        "bbox": [
+          0,
+          245,
+          61,
+          258
+        ],
+        "owner_ids": [
+          "3e3ac520-4d4b-4d2c-98c7-f7be6dba8295",
+          "e57bb9ac-73ad-4f29-925e-9616806e03a3",
+          "facade-paving-south-walk-0",
+          "fc09108c-2c9d-4327-9862-f3b88127e17d"
+        ],
+        "finding": "Parking-paver boundary, curb and sidewalk meet without a confirmed gap. Existing marking rhythm and curved sidewalk turn are retained.",
+        "render": "before-south.png"
+      }
+    ],
+    "preservation": {
+      "owners_changed": 2,
+      "other_visible_owners_exact": 883,
+      "all_path_d_values_exact": true,
+      "all_definitions_exact": true,
+      "owner_count_unchanged": true,
+      "no_new_stroke_or_non_scaling_stroke": true,
+      "A_13_places_and_B_38_places_untouched": true
+    },
+    "candidate_request": "south-loading-request.json",
+    "candidate": "candidate-south-loading.svg",
+    "evidence": "south-loading-evidence.json",
+    "engine_validation_passed": true,
+    "limitations": [
+      "This is a bounded 2D visual/material review, not confirmation of current real entrance positions, ramps or accessibility.",
+      "No loading vehicle swept path, street-entry manoeuvre or height/slope check was performed.",
+      "Root will integrate metadata provenance and north request, then review the combined candidate through the formal engine flow."
+    ],
+    "canonical_writes": false,
+    "publication_verified": false
+  },
+  "root_application_verification": {
+    "status": "applied",
+    "event_id": "event-20261208T215642Z-59e31d81c0024d4c",
+    "applied_svg_sha256": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+    "applied_bytes_identical_to_reviewed_candidate": true,
+    "registry_bytes_identical_to_baseline": true,
+    "publication_verified": false
+  },
+  "evidence_note": "Candidate PNG names in the independent review identify temporary exact-SVG review outputs. The publication record will retain the live page screenshots."
+}

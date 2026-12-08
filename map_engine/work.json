@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "B etapas paskelbtas; viešo SVG baitai ir gyvas Chrome vaizdas patikrinti.",
-  "current_zone": "maxima-east-parking",
-  "next_action": "3 etapas (C): likusios Maximos aikštelės ir prieigos — šiaurinės eilės galai, pietinės dangos lopas ir paviršių sandūros.",
-  "checkpoint_map_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+  "current_task": "C etapas pritaikytas ir vietinės privalomos patikros praėjo; vyksta paskelbimas.",
+  "current_zone": "whole-district",
+  "next_action": "Patvirtinti paskelbtą C etapą ir gyvą Chrome; po jo D — šiaurinis pastatas ir jo aikštelės.",
+  "checkpoint_map_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,
@@ -49,174 +49,76 @@
     "scope": "Istorinis Engine 1.0 priėmimas prieš pirmą žemėlapio pakeitimą"
   },
   "last_map_change": {
-    "task": "B — ilgos rytinės aikštelės prie Maximos šiaurinis galas ir pėsčiųjų jungtis",
+    "task": "C — Maximos šiaurinės eilės galai, pietinės ir krovos dangų faktūra",
     "date": "2026-12-08",
-    "status": "completed-project-proposal",
+    "status": "applied-validated-awaiting-publication",
     "source_status": "proposal",
-    "baseline_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
-    "before_hash": "4b47bc2e3015514bda130eb5c49a3eedb3dd7bbc0c79e9af58b0dbe2689c9804",
-    "after_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
-    "candidate_map_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
-    "event_id": "event-20261208T212401Z-833b99a4ae2e4466",
-    "draft_id": "draft-20261208T212242Z-357ba48dfcda415b",
-    "authorization": "Tikra šio pokalbio autorizacija: Edgaro „tai viskas 9 balai cia? tesiam toliau“ ir ankstesnis „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“, tęsiant B etapą pagrindiniame mape pagal kvartalo planą. Operatorius peržiūrėjo tikslų bbc920f8 kandidatą, diff, PASS check, prieš/po vaizdus, pilno source išsaugojimo auditą ir nepriklausomą QA: 38 vietos, 6,00 m naudinga šiaurinė manevravimo erdvė, 1,80 m jungtis; 5 riboto automobilio modelio maršrutai patikrinti. Tai esamos konkrečiam projektui suteiktos autorizacijos užfiksavimas, ne naujas vartotojo atsakymas.",
-    "scope_preparation": {
-      "status": "applied",
-      "event_id": "event-20261208T212235Z-15c3d0a4ccb14783",
-      "source": "planas/map.svg",
-      "before_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
-      "after_hash": "4b47bc2e3015514bda130eb5c49a3eedb3dd7bbc0c79e9af58b0dbe2689c9804",
-      "touched_object_ids": [
-        "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
-        "svg:zone-kl-z002-stage-b-edit-envelope-20261208"
-      ],
-      "approval_reference": "Tikra šio pokalbio autorizacija: Edgaro „tai viskas 9 balai cia? tesiam toliau“ kartu su anksčiau duotu „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“, tęsiant sutartą kvartalo B etapą pagrindiniame mape. Operatorius peržiūrėjo tikslų 4b47bc2e kandidatą, diff ir PASS check: tik nematomas darbo apvalkalas bei ID esamam nepakeistam pastato kontūrui; visi piešimo įrašai ir A apsaugos išsaugoti. Tai esamos autorizacijos užfiksavimas, ne naujas vartotojo atsakymas."
-    },
+    "baseline_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+    "before_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+    "after_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+    "candidate_map_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+    "event_id": "event-20261208T215642Z-59e31d81c0024d4c",
+    "draft_id": "draft-20261208T215257Z-86813afe2d1d42c5",
+    "authorization": "Edgaro šiame pokalbyje pateiktas „tesl“ (tęsti) po konkretaus C etapo pristatymo: šiaurinės Maximos eilės galai, pietinės dangos lopas ir prieigų sandūros; kartu galioja jo ankstesnis „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“. Operatorius peržiūrėjo tikslų 61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7 kandidatą, visą diff, PASS check, tris prieš/po detales ir bendrą vaizdą. Nepriklausomi QA ir išsaugojimo auditai PASS: tik row33-0 dangos galai (+8,9537818044 m²), pietinio praplatėjimo bei krovos įvažos fill ir aiškūs proposal metaduomenys. Parkavimo linijos, bortai, 16 šiaurinių vietų, A/B zonos, 13 ir 38 vietų išdėstymai bei bendri definitions išsaugoti. Tai tikros esamos šio projekto autorizacijos užfiksavimas, ne naujas vartotojo atsakymas.",
     "design": {
-      "source_map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
-      "request_sha256": "a4c11c6acf4fd1b873f4e8e61719a58dc9ba9bfb86cc446472379c1ba5a63191",
-      "candidate_unvalidated_sha256": "9260eeb1f8273db4ad3361537b8b994557f06ce7e3b6c4380136f186032c0866",
-      "modified_object_ids": [
-        "east-paver-drive",
-        "court-concrete-north"
+      "north_row_bays_unchanged": 16,
+      "north_divider_owners_unchanged": 15,
+      "north_added_paving_m2": 8.953781804437183,
+      "north_west_added_paving_m2": 1.6210409487423694,
+      "north_east_added_paving_m2": 7.33274085569421,
+      "north_removed_existing_paving_m2": 0,
+      "fill_only_repairs": [
+        "1e35016f-1918-45bb-9f9d-36ba749f9208",
+        "service-yard-apron"
       ],
-      "removed_object_ids": [],
-      "added_object_ids": [
-        "stage-b-north-pedestrian-link",
-        "stage-b-north-walk-curbs",
-        "stage-b-terminal-bay-marks"
-      ],
-      "reordered_same_owner_ids": [
-        "east-paver-drive"
-      ],
-      "shared_definitions_changed": false,
-      "preserved_imported_curb_owner": "161d38cf-bd60-4e94-ace0-9d7a17491f85",
-      "imported_curb_treatment": "Exact source geometry/style retained. The new project walkway surface crosses and covers only its actual junction; historical curb removal is not claimed.",
-      "coordinate_frame": {
-        "origin_world": [
-          97.554,
-          202.194
-        ],
-        "angle_degrees": 3.625250998037756
-      },
-      "parking": {
-        "bay_count": 38,
-        "row_counts": [
-          19,
-          19
-        ],
-        "divider_counts": [
-          18,
-          18
-        ],
-        "row_length_m": 49.39083308671762,
-        "row_depth_m": 4.9759803923229,
-        "existing_drive_width_m": 4.989952377747572,
-        "unchanged_row_owner_ids": [
-          "east-paver-west",
-          "east-paver-east"
-        ],
-        "all_36_existing_divider_objects_unchanged": true
-      },
-      "head": {
-        "usable_north_v_m": -6.0,
-        "outer_north_v_m": -6.15,
-        "usable_u_limits_m": [
-          0.15,
-          14.791913162393373
-        ],
-        "usable_width_m": 14.641913162393372,
-        "outer_corner_radius_m": 1.0,
-        "inner_corner_radius_m": 0.85,
-        "corner_centres_uv": [
-          [
-            1.0,
-            -5.15
-          ],
-          [
-            13.941913162393373,
-            -5.15
-          ]
-        ],
-        "new_paving_area_m2": 91.46491010841495
-      },
-      "pedestrian": {
-        "clear_width_m": 1.8,
-        "main_v_limits_m": [
-          -7.95,
-          -6.15
-        ],
-        "head_opening_u_limits_m": [
-          6.570956581196686,
-          8.370956581196687
-        ],
-        "junction_anchor_world": [
-          [
-            92.712935001,
-            193.921343808
-          ],
-          [
-            94.34401954,
-            195.82829375
-          ]
-        ],
-        "overlap_into_existing_walk_local_u_m": 1.0,
-        "existing_corner_world": [
-          94.437,
-          195.937
-        ],
-        "corner_patch_area_m2": 0.03990843254138218,
-        "corner_tip_overlap_m": 0.075,
-        "retained_imported_corner_owners": [
-          "161d38cf-bd60-4e94-ace0-9d7a17491f85",
-          "6277648c-12e6-4eb2-ad1c-34c0c6bd593e"
-        ]
-      },
-      "maneuver_status": "Five bounded terminal-model paths independently verified; no all-38-bay or all-vehicle guarantee."
+      "material": "site-finish-pavement-_2362717a",
+      "reviewed_approach_locations_without_geometry_changes": 5,
+      "A_13_and_B_38_layouts_preserved": true,
+      "new_required_zones": 0
     },
-    "review_document": "map_engine/reviews/KL-Z002-stage-b-north-end-2026-12-08.md",
-    "scope_audit": "map_engine/reviews/KL-Z002-stage-b-scope-2026-12-08.json",
-    "preservation_audit": "map_engine/reviews/KL-Z002-stage-b-preservation-2026-12-08.json",
-    "qa_audit": "map_engine/reviews/KL-Z002-stage-b-qa-2026-12-08.json",
-    "maneuver_audit": "map_engine/reviews/KL-Z002-stage-b-maneuver-2026-12-08.json",
+    "review_document": "map_engine/reviews/C-maxima-finishes-2026-12-08.md",
+    "geometry_audit": "map_engine/reviews/C-maxima-finishes-geometry-2026-12-08.json",
+    "scope_audit": "map_engine/reviews/C-maxima-finishes-scope-2026-12-08.json",
+    "qa_audit": "map_engine/reviews/C-maxima-finishes-qa-2026-12-08.json",
+    "validation_audit": "map_engine/reviews/C-maxima-finishes-validation-2026-12-08.json",
+    "publication_audit": "map_engine/reviews/C-maxima-finishes-publication-2026-12-08.json",
     "acceptance": [
       {
-        "id": "geometry",
-        "description": "38 vietos, 6 m laisva manevravimo erdvė ir 1,8 m pėsčiųjų jungtis pritaikytos.",
+        "id": "north-row",
+        "description": "Abu dangos galai užbaigti; 16 vietų ir 15 skyriklių išsaugoti.",
+        "passed": true
+      },
+      {
+        "id": "surface-and-approaches",
+        "description": "Dvi faktūros sandūros sutvarkytos; penkios prieigų vietos peržiūrėtos.",
         "passed": true
       },
       {
         "id": "preservation",
-        "description": "Tikslūs B guard ir visas ankstesnis piešinys bei A zona išsaugoti.",
-        "passed": true
-      },
-      {
-        "id": "bounded-maneuvers",
-        "description": "Penki pasirinkto automobilio modelio maršrutai ir 8460 padėčių patikrinti.",
+        "description": "Tik trys peržiūrėti objektai pakeisti; A/B ir visi kiti objektai išsaugoti.",
         "passed": true
       },
       {
         "id": "local-gates",
-        "description": "Privalomi Python, viewer, validate, zones ir build patikrinimai praėjo.",
+        "description": "Privalomi vietiniai testai, source, zonos ir build praėjo.",
         "passed": true
       },
       {
         "id": "publication",
-        "description": "Sėkmingas GitHub leidinys, identiški viešo SVG baitai ir gyvas Chrome patikrinti.",
-        "passed": true
+        "description": "GitHub leidinys, viešo SVG baitai ir gyvas Chrome sutampa.",
+        "passed": false
       }
     ],
-    "acceptance_passed": 5,
+    "acceptance_passed": 4,
     "acceptance_total": 5,
-    "completed_percent": 100,
-    "completion_scope": "Only the B-stage project proposal and its recorded verification, not the whole quarter.",
+    "completed_percent": 80,
+    "completion_scope": "Only C-stage drawing finishes and their recorded checks; not whole-quarter or real-world completion.",
     "validation": {
-      "draft_check_passed": true,
-      "independent_preservation_passed": true,
-      "publication_verified": true,
       "status": "passed",
-      "map_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+      "scope": "Required local checks for the exact applied C source.",
+      "map_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
       "python_tests": 153,
+      "python_tests_result": "passed",
       "viewer_acceptance_groups": 15,
       "source_validation": true,
       "required_zones_validation": true,
@@ -226,23 +128,28 @@
         "status": "ready",
         "source": "planas/map.svg",
         "objects": 885,
-        "map_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+        "map_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
         "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
         "output": "public/planas/"
       },
-      "required_zone_omission_rejected": true,
-      "independent_model_reproducer_passed": true,
-      "live_browser_verified": true,
-      "published_bytes_identical_to_tested_source": true,
-      "verified_implementation_commit": "4adb4093a8d7965732f861d555a1470132b8ab28",
-      "publication_audit": "map_engine/reviews/KL-Z002-stage-b-publication-2026-12-08.json"
+      "commands": [
+        "python3 -m unittest discover -s tests -p 'test_map_*.py' -v",
+        "node tests/map-viewer.test.cjs",
+        "python3 -m map_engine.cli validate",
+        "python3 -m map_engine.cli zones --check",
+        "python3 scripts/build_pages.py"
+      ],
+      "draft_check_passed": true,
+      "independent_scope_and_visual_review_passed": true,
+      "publication_verified": false
     },
     "object_changes": {
-      "modified": 2,
-      "added": 3,
-      "removed": 0
-    },
-    "publication_audit": "map_engine/reviews/KL-Z002-stage-b-publication-2026-12-08.json"
+      "modified": 3,
+      "added": 0,
+      "removed": 0,
+      "operation_count": 6,
+      "changed_paint_leaves": 3
+    }
   },
   "zone_system": {
     "stage": "first-exact-zone-and-viewer",
@@ -1652,15 +1559,211 @@
         ]
       },
       "publication_audit": "map_engine/reviews/KL-Z001-stage-a-publication-2026-12-08.json"
+    },
+    {
+      "task": "B — ilgos rytinės aikštelės prie Maximos šiaurinis galas ir pėsčiųjų jungtis",
+      "date": "2026-12-08",
+      "status": "completed-project-proposal",
+      "source_status": "proposal",
+      "baseline_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+      "before_hash": "4b47bc2e3015514bda130eb5c49a3eedb3dd7bbc0c79e9af58b0dbe2689c9804",
+      "after_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+      "candidate_map_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+      "event_id": "event-20261208T212401Z-833b99a4ae2e4466",
+      "draft_id": "draft-20261208T212242Z-357ba48dfcda415b",
+      "authorization": "Tikra šio pokalbio autorizacija: Edgaro „tai viskas 9 balai cia? tesiam toliau“ ir ankstesnis „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“, tęsiant B etapą pagrindiniame mape pagal kvartalo planą. Operatorius peržiūrėjo tikslų bbc920f8 kandidatą, diff, PASS check, prieš/po vaizdus, pilno source išsaugojimo auditą ir nepriklausomą QA: 38 vietos, 6,00 m naudinga šiaurinė manevravimo erdvė, 1,80 m jungtis; 5 riboto automobilio modelio maršrutai patikrinti. Tai esamos konkrečiam projektui suteiktos autorizacijos užfiksavimas, ne naujas vartotojo atsakymas.",
+      "scope_preparation": {
+        "status": "applied",
+        "event_id": "event-20261208T212235Z-15c3d0a4ccb14783",
+        "source": "planas/map.svg",
+        "before_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+        "after_hash": "4b47bc2e3015514bda130eb5c49a3eedb3dd7bbc0c79e9af58b0dbe2689c9804",
+        "touched_object_ids": [
+          "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+          "svg:zone-kl-z002-stage-b-edit-envelope-20261208"
+        ],
+        "approval_reference": "Tikra šio pokalbio autorizacija: Edgaro „tai viskas 9 balai cia? tesiam toliau“ kartu su anksčiau duotu „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“, tęsiant sutartą kvartalo B etapą pagrindiniame mape. Operatorius peržiūrėjo tikslų 4b47bc2e kandidatą, diff ir PASS check: tik nematomas darbo apvalkalas bei ID esamam nepakeistam pastato kontūrui; visi piešimo įrašai ir A apsaugos išsaugoti. Tai esamos autorizacijos užfiksavimas, ne naujas vartotojo atsakymas."
+      },
+      "design": {
+        "source_map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+        "request_sha256": "a4c11c6acf4fd1b873f4e8e61719a58dc9ba9bfb86cc446472379c1ba5a63191",
+        "candidate_unvalidated_sha256": "9260eeb1f8273db4ad3361537b8b994557f06ce7e3b6c4380136f186032c0866",
+        "modified_object_ids": [
+          "east-paver-drive",
+          "court-concrete-north"
+        ],
+        "removed_object_ids": [],
+        "added_object_ids": [
+          "stage-b-north-pedestrian-link",
+          "stage-b-north-walk-curbs",
+          "stage-b-terminal-bay-marks"
+        ],
+        "reordered_same_owner_ids": [
+          "east-paver-drive"
+        ],
+        "shared_definitions_changed": false,
+        "preserved_imported_curb_owner": "161d38cf-bd60-4e94-ace0-9d7a17491f85",
+        "imported_curb_treatment": "Exact source geometry/style retained. The new project walkway surface crosses and covers only its actual junction; historical curb removal is not claimed.",
+        "coordinate_frame": {
+          "origin_world": [
+            97.554,
+            202.194
+          ],
+          "angle_degrees": 3.625250998037756
+        },
+        "parking": {
+          "bay_count": 38,
+          "row_counts": [
+            19,
+            19
+          ],
+          "divider_counts": [
+            18,
+            18
+          ],
+          "row_length_m": 49.39083308671762,
+          "row_depth_m": 4.9759803923229,
+          "existing_drive_width_m": 4.989952377747572,
+          "unchanged_row_owner_ids": [
+            "east-paver-west",
+            "east-paver-east"
+          ],
+          "all_36_existing_divider_objects_unchanged": true
+        },
+        "head": {
+          "usable_north_v_m": -6.0,
+          "outer_north_v_m": -6.15,
+          "usable_u_limits_m": [
+            0.15,
+            14.791913162393373
+          ],
+          "usable_width_m": 14.641913162393372,
+          "outer_corner_radius_m": 1.0,
+          "inner_corner_radius_m": 0.85,
+          "corner_centres_uv": [
+            [
+              1.0,
+              -5.15
+            ],
+            [
+              13.941913162393373,
+              -5.15
+            ]
+          ],
+          "new_paving_area_m2": 91.46491010841495
+        },
+        "pedestrian": {
+          "clear_width_m": 1.8,
+          "main_v_limits_m": [
+            -7.95,
+            -6.15
+          ],
+          "head_opening_u_limits_m": [
+            6.570956581196686,
+            8.370956581196687
+          ],
+          "junction_anchor_world": [
+            [
+              92.712935001,
+              193.921343808
+            ],
+            [
+              94.34401954,
+              195.82829375
+            ]
+          ],
+          "overlap_into_existing_walk_local_u_m": 1.0,
+          "existing_corner_world": [
+            94.437,
+            195.937
+          ],
+          "corner_patch_area_m2": 0.03990843254138218,
+          "corner_tip_overlap_m": 0.075,
+          "retained_imported_corner_owners": [
+            "161d38cf-bd60-4e94-ace0-9d7a17491f85",
+            "6277648c-12e6-4eb2-ad1c-34c0c6bd593e"
+          ]
+        },
+        "maneuver_status": "Five bounded terminal-model paths independently verified; no all-38-bay or all-vehicle guarantee."
+      },
+      "review_document": "map_engine/reviews/KL-Z002-stage-b-north-end-2026-12-08.md",
+      "scope_audit": "map_engine/reviews/KL-Z002-stage-b-scope-2026-12-08.json",
+      "preservation_audit": "map_engine/reviews/KL-Z002-stage-b-preservation-2026-12-08.json",
+      "qa_audit": "map_engine/reviews/KL-Z002-stage-b-qa-2026-12-08.json",
+      "maneuver_audit": "map_engine/reviews/KL-Z002-stage-b-maneuver-2026-12-08.json",
+      "acceptance": [
+        {
+          "id": "geometry",
+          "description": "38 vietos, 6 m laisva manevravimo erdvė ir 1,8 m pėsčiųjų jungtis pritaikytos.",
+          "passed": true
+        },
+        {
+          "id": "preservation",
+          "description": "Tikslūs B guard ir visas ankstesnis piešinys bei A zona išsaugoti.",
+          "passed": true
+        },
+        {
+          "id": "bounded-maneuvers",
+          "description": "Penki pasirinkto automobilio modelio maršrutai ir 8460 padėčių patikrinti.",
+          "passed": true
+        },
+        {
+          "id": "local-gates",
+          "description": "Privalomi Python, viewer, validate, zones ir build patikrinimai praėjo.",
+          "passed": true
+        },
+        {
+          "id": "publication",
+          "description": "Sėkmingas GitHub leidinys, identiški viešo SVG baitai ir gyvas Chrome patikrinti.",
+          "passed": true
+        }
+      ],
+      "acceptance_passed": 5,
+      "acceptance_total": 5,
+      "completed_percent": 100,
+      "completion_scope": "Only the B-stage project proposal and its recorded verification, not the whole quarter.",
+      "validation": {
+        "draft_check_passed": true,
+        "independent_preservation_passed": true,
+        "publication_verified": true,
+        "status": "passed",
+        "map_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+        "python_tests": 153,
+        "viewer_acceptance_groups": 15,
+        "source_validation": true,
+        "required_zones_validation": true,
+        "required_zone_count": 2,
+        "build_source_bytes_identical": true,
+        "build": {
+          "status": "ready",
+          "source": "planas/map.svg",
+          "objects": 885,
+          "map_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+          "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+          "output": "public/planas/"
+        },
+        "required_zone_omission_rejected": true,
+        "independent_model_reproducer_passed": true,
+        "live_browser_verified": true,
+        "published_bytes_identical_to_tested_source": true,
+        "verified_implementation_commit": "4adb4093a8d7965732f861d555a1470132b8ab28",
+        "publication_audit": "map_engine/reviews/KL-Z002-stage-b-publication-2026-12-08.json"
+      },
+      "object_changes": {
+        "modified": 2,
+        "added": 3,
+        "removed": 0
+      },
+      "publication_audit": "map_engine/reviews/KL-Z002-stage-b-publication-2026-12-08.json"
     }
   ],
   "quarter_roadmap": {
     "document": "map_engine/KVARTALO-PLANAS.md",
-    "active_stage": 2,
-    "active_label": "B — ilga rytinė aikštelė prie Maximos",
-    "status": "stage-b-completed",
-    "next_stage": 3,
-    "next_label": "C — likusios Maximos aikštelės ir prieigos",
+    "active_stage": 3,
+    "active_label": "C — likusios Maximos aikštelės ir prieigos",
+    "status": "stage-c-applied-publication-pending",
+    "next_stage": 4,
+    "next_label": "D — šiaurinis pastatas ir jo aikštelės",
     "whole_quarter_percent": null,
     "note": "Stages are not equally weighted; one completed stage does not define the whole-quarter percentage.",
     "completed_stages": [

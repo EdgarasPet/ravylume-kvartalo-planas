@@ -1,0 +1,224 @@
+{
+  "status": "applied-project-proposal",
+  "application": {
+    "status": "applied",
+    "event_id": "event-20261208T215642Z-59e31d81c0024d4c",
+    "applied_svg_sha256": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+    "applied_bytes_identical_to_reviewed_candidate": true,
+    "registry_bytes_identical_to_baseline": true,
+    "publication_verified": false
+  },
+  "baseline_sha256": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+  "applied_sha256": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+  "combined_request_file_sha256": "6709332385c945edc6fd57b3a84260bda8c3951b34e149f50aaabbc7dfdaa344",
+  "north_component_review": {
+    "scope": "C1 proposal only; canonical source not modified; engine guard is a separate root/scope review.",
+    "source_sha256": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+    "request_sha256": "3ffa00b0b8a36c3d78831ad0d8f6704bda3dd903ce4515e17dd0efb559d1a1f3",
+    "candidate_sha256": "d47a31d8c57907fa9eee1277496dff97aaddd542c1a3f4b4317a46816ac27c75",
+    "modified_object_ids": [
+      "row33-0"
+    ],
+    "added_object_ids": [],
+    "removed_object_ids": [],
+    "changed_leaves": [
+      {
+        "object_id": "row33-0",
+        "target": [
+          0
+        ],
+        "changed_attributes": [
+          "d"
+        ],
+        "material": "url(#court-bond)",
+        "old_d": "M81.452 194.146 L81.828 189.26 L40.349 186.068 L39.973 190.951 L40.741 191.012 L81.452 194.146 Z",
+        "new_d": "M81.452000000000 194.146000000000 L40.741000000000 191.012000000000 L39.973000000000 190.951000000000 L39.973017359487 190.950774557510 L39.567000000000 190.918000000000 L39.874000000000 187.419000000000 L40.349000000000 186.068000000000 L81.828000000000 189.260000000000 L82.482816202744 189.310391121270 L82.136000000000 191.789000000000 L84.187000000000 191.956000000000 L83.800000000000 194.321000000000 Z"
+      }
+    ],
+    "areas_m2": {
+      "before_paving": 203.84316099999967,
+      "after_paving": 212.79694280443684,
+      "added": 8.953781804437183,
+      "west_infill": 1.6210409487423694,
+      "east_infill": 7.33274085569421,
+      "removed": 0.0,
+      "added_outside_existing_courtyard": 1.0314393078274782e-13
+    },
+    "end_contacts_world": {
+      "west_nose_endpoint": [
+        39.874,
+        187.419
+      ],
+      "west_south_corner": [
+        39.567,
+        190.918
+      ],
+      "west_bottom_precise_join": [
+        39.97301735948727,
+        190.95077455750967
+      ],
+      "east_front_join": [
+        82.48281620274398,
+        189.31039112127002
+      ],
+      "east_step": [
+        [
+          82.136,
+          191.789
+        ],
+        [
+          84.187,
+          191.956
+        ]
+      ],
+      "east_south_corner": [
+        83.8,
+        194.321
+      ]
+    },
+    "invariants": {
+      "existing_owner_count": 885,
+      "unchanged_owner_count": 884,
+      "shared_definitions_byte_serialization_unchanged": true,
+      "object_order_unchanged": true,
+      "all_15_divider_owners_unchanged": true,
+      "bay_count": 16,
+      "bay_count_basis": "15 unchanged divider objects separate the same original 16 bays; end margins receive paving, not new stalls.",
+      "all_existing_curb_owners_unchanged": true,
+      "all_existing_building_owners_unchanged": true,
+      "all_existing_A_and_B_owners_unchanged": true,
+      "original_paving_area_preserved": true,
+      "original_front_segment_preserved": true,
+      "unchanged_pattern_phase_and_inherited_transform": true
+    },
+    "curb_interface": "Fill reaches existing curb centreline below its unchanged paint. Imported non-scaling stroke does not define a metre width; no physical-width claim or new curb is introduced.",
+    "camera_viewbox": [
+      35,
+      181,
+      52,
+      17
+    ],
+    "before_preview_sha256": "af1ee313888096b1cee5ee909d18823f41008131ac1d35051b1dec2e1015eeae",
+    "after_preview_sha256": "1d042cc143a6b1129c5aed9eac4d243c6142c2bf998b46d2d477918e7a739080",
+    "canonical_source_unchanged": true,
+    "visual_review": {
+      "status": "pass",
+      "reviewed_file": "candidate-review.png",
+      "reviewed_sha256": "1d042cc143a6b1129c5aed9eac4d243c6142c2bf998b46d2d477918e7a739080",
+      "findings": [
+        "Both former dark end pockets join the existing kerb line without a visible material seam.",
+        "Shared world-coordinate court-bond texture remains continuous.",
+        "All unchanged divider stripes, surrounding curbs, lawn, asphalt apron and building edge remain visibly intact."
+      ],
+      "remaining_must_fix": 0
+    }
+  },
+  "two_finish_component_review": {
+    "record_type": "stage-c-two-fill-seams-proposal",
+    "baseline_sha256": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+    "candidate_sha256": "2a37882bd8706bcfb2dc4438b260800958b51a4d11dc766352b4783c5751242c",
+    "modified_owner_ids": [
+      "1e35016f-1918-45bb-9f9d-36ba749f9208",
+      "service-yard-apron"
+    ],
+    "only_changed_attribute": "fill",
+    "unchanged_other_visible_owners": 883,
+    "all_original_definitions_identical": true,
+    "geometries_exact": true,
+    "added_owners": [],
+    "removed_owners": [],
+    "changed_owner_non_scaling_stroke": false,
+    "loading_source_basis": {
+      "source_status": "historical-source",
+      "notes": "Vientisa įvaža iki vartų · ta pati kiemo danga, be skersinio borto",
+      "historical_geometry_retained": true,
+      "new_finish": "proposal",
+      "new_real_world_confirmation": false
+    },
+    "south_source_basis": {
+      "source_status": "user-drawing",
+      "notes": "Asfaltuotas gatvės praplatėjimas pagal pradinį brėžinį",
+      "existing_geometry_retained": true,
+      "new_finish": "proposal"
+    },
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        {
+          "code": "zone_conservative_envelope",
+          "message": "Analytic enclosing rectangles or stroke envelopes were used; passing proves containment of that enclosure.",
+          "object_count": 1
+        }
+      ],
+      "checks": {
+        "local_xml_safety_and_references": true,
+        "shared": {
+          "xml": true,
+          "ids_and_references": true,
+          "geometry_parsing": true,
+          "semantic_coverage": true,
+          "materials": true,
+          "source_safety": true,
+          "zones": {
+            "zone_metadata_and_references": true
+          }
+        },
+        "zones": {
+          "zone_guards": true
+        }
+      },
+      "zone_validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          {
+            "code": "zone_conservative_envelope",
+            "message": "Analytic enclosing rectangles or stroke envelopes were used; passing proves containment of that enclosure.",
+            "object_count": 1
+          }
+        ],
+        "checks": {
+          "zone_guards": true
+        },
+        "limits": [
+          "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+          "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+          "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+          "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+          "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+        ],
+        "selected_zone_id": null,
+        "affected_zone_ids": [],
+        "changed_shape_count": 2,
+        "required_zone_count": 2
+      },
+      "limits": [
+        "This validates drawing integrity, not the current real-world position of every feature.",
+        "Geographic gaps and overlaps need explicit local constraints and a before/after visual review; ordinary roof/paint/surface overlaps are intentional.",
+        "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+        "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+        "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+        "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+        "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+      ]
+    },
+    "canonical_unchanged": true,
+    "visual_status": "candidate-review-passed",
+    "publication_verified": false,
+    "canonical_applied": false,
+    "finish_provenance_note": "New finish is a project proposal. Existing footprint and historical/user-drawing geometry basis are retained. Root integration will add explicit owner metadata for that distinction."
+  },
+  "combined_preservation": {
+    "modified_owners": 3,
+    "changed_paint_leaves": 3,
+    "added_owners": 0,
+    "removed_owners": 0,
+    "unchanged_other_native_owners": 882,
+    "unchanged_other_paint_records": 1897,
+    "all_shared_definitions_identical": true,
+    "all_parking_marks_identical": true,
+    "A_13_and_B_38_layouts_identical": true
+  },
+  "component_note": "Individual component hashes precede combined integration and proposal metadata. Applied north d and both material fills match their reviewed component values exactly."
+}

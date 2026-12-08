@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "status": "PASS_NOT_APPLIED_BY_THIS_AUDIT",
+  "baseline_source_sha256": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+  "candidate_sha256": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+  "candidate_path": "/workspace/scratch/8a112f4f9639/ravylume-kvartalo-planas/.map-work/drafts/draft-20261208T215257Z-86813afe2d1d42c5/candidate.svg",
+  "request_sha256": "6709332385c945edc6fd57b3a84260bda8c3951b34e149f50aaabbc7dfdaa344",
+  "canonical_engine_request_sha256": "5050cb1220a79749c68a6bb9b56dd22d6d4a3e93d4e26d21610d8e6220f0ee18",
+  "allowed_attribute_changes": [
+    {
+      "owner": "row33-0",
+      "leaf_index": 0,
+      "attribute": "d",
+      "old_value_sha256": "849398aa5a657ba32416de013ee53c2a8055ad4c8f9c4349b8017a3c73f7563b",
+      "new_value_sha256": "363420fc01d0fd60e94d30cd700d00e23c645002e4c449e929a60032ed45478a",
+      "geometry_unchanged": false,
+      "old_value": null,
+      "new_value": null
+    },
+    {
+      "owner": "1e35016f-1918-45bb-9f9d-36ba749f9208",
+      "leaf_index": 0,
+      "attribute": "fill",
+      "old_value_sha256": "9c99982fe2dac7a40aaaffaacd093f2bc7dada05dd303e1fa12535958b1c5527",
+      "new_value_sha256": "50929f003299f0d125c0198823dd1a5a78f577d2af7128a9ad596bd3da6b8db9",
+      "geometry_unchanged": true,
+      "old_value": "rgb(88, 103, 113)",
+      "new_value": "url(#site-finish-pavement-_2362717a)"
+    },
+    {
+      "owner": "service-yard-apron",
+      "leaf_index": 0,
+      "attribute": "fill",
+      "old_value_sha256": "050e7e475f51ff7063c22bda6cc884292649c6799ee7b9d6b8e0f5ae7b815b00",
+      "new_value_sha256": "50929f003299f0d125c0198823dd1a5a78f577d2af7128a9ad596bd3da6b8db9",
+      "geometry_unchanged": true,
+      "old_value": "rgb(98, 113, 122)",
+      "new_value": "url(#site-finish-pavement-_2362717a)"
+    }
+  ],
+  "changed_owner_count": 3,
+  "proposal_owner_metadata_exactly_matches_reviewed_request": {
+    "1e35016f-1918-45bb-9f9d-36ba749f9208": {
+      "data-source": "2026-12-08 C etapo projektinis apdailos pasiūlymas: ankstesnio naudotojo gatvės praplatėjimo kontūras visiškai išsaugotas, pakeistas tik fill į esamą gretimos gatvės site-finish-pavement-_2362717a raštą.",
+      "data-source-status": "proposal"
+    },
+    "row33-0": {
+      "data-source": "2026-12-08 C etapo projektinis pasiūlymas: du esamos šiaurinės parkavimo eilės trinkelių galai pratęsti iki esamų bortų; vietų ženklinimas ir bortai išsaugoti.",
+      "data-source-status": "proposal"
+    },
+    "service-yard-apron": {
+      "data-source": "2026-12-08 C etapo projektinis apdailos pasiūlymas: istorinis įvažos iki vartų kontūras ir paskirtis išsaugoti, pakeistas tik fill į tą pačią esamą kiemo site-finish-pavement-_2362717a faktūrą.",
+      "data-source-status": "proposal"
+    }
+  },
+  "unchanged_owner_count": 882,
+  "unchanged_paint_record_count": 1897,
+  "all_bytes_outside_allowed_owners_identical": true,
+  "all_shared_definitions_identical": true,
+  "all_other_render_signatures_identical": true,
+  "A_B_zone_contracts_identical": {
+    "KL-Z001": true,
+    "KL-Z002": true
+  },
+  "A_B_boundary_definitions_identical": {
+    "KL-Z001": true,
+    "KL-Z002": true
+  },
+  "A_B_anchor_geometry_preserved": {
+    "KL-Z001": {
+      "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a": true,
+      "f7333572-7a38-4ef9-a66c-a70ec214fefd": true,
+      "svg:stage-a-fixed-northwest-garden-south-curb-finish": true,
+      "svg:court-fixed-east-middle-connection": true,
+      "c82651a6-37b9-4ed4-bbd7-f55e08f98948": true,
+      "facade-paving-c637a063-3168-516f-9294-14629afb0cd9": true,
+      "d1404555-9f35-4da3-9b2f-e4de92ead552": true,
+      "auto-building-0682bbb0-a884-561b-8101-28094eec32c2": true,
+      "74f21f99-48dd-4845-bbd0-9ed76a4af49f": true,
+      "a851f9a6-cf2a-449a-8802-b460b4f1b665": true,
+      "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee": true,
+      "svg:court-fixed-east-north-connection": true,
+      "e8517428-9246-4f66-be03-84ab83ce01e8": true,
+      "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f": true,
+      "svg:stage-a-fixed-northwest-garden-south-curb-base": true,
+      "auto-building-37b9c739-532c-556a-8230-0181429f0756": true,
+      "fb9a0582-ec81-4dbc-925e-c34b358653b5": true,
+      "e30fb92c-7ec1-4d6d-8cf5-92a420f5d273": true,
+      "court-redesign-west-road-edge": true,
+      "door-081E37ED": true,
+      "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3": true,
+      "svg:court-fixed-north-connection": true,
+      "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0": true,
+      "auto-building-d345e56d-5ba2-5161-99c7-0bfe3e89935a": true,
+      "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc": true,
+      "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf": true
+    },
+    "KL-Z002": {
+      "door-26": true,
+      "161d38cf-bd60-4e94-ace0-9d7a17491f85": true,
+      "svg:stage-b-fixed-maxima-building-outline": true,
+      "9a13894d-2531-44be-ade9-a186a388a989": true,
+      "be351347-ce0f-419a-9a55-614a2d6ddb37": true,
+      "15b4fdd6-9d78-43ba-855b-3f20d017f720": true,
+      "6277648c-12e6-4eb2-ad1c-34c0c6bd593e": true,
+      "door-21": true,
+      "4723d082-18f4-4f47-a819-9407dac90d39": true,
+      "facade-paving-ebd56251-7e6f-5cb8-b856-2edc111e3851": true,
+      "11c19a2b-9aed-4d8b-8204-a37c31aa7e5b": true,
+      "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f": true,
+      "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf": true
+    }
+  },
+  "A_B_connections_preserved": {
+    "KL-Z001": {
+      "KL-Z001-W-ENTRY": true,
+      "KL-Z001-N-WALK": true,
+      "KL-Z001-EN-WALK": true,
+      "KL-Z001-EM-WALK": true,
+      "KL-Z001-S-WALK": true
+    },
+    "KL-Z002": {
+      "KL-Z002-NW-WALK": true,
+      "KL-Z002-S-ROAD": true
+    }
+  },
+  "shared_policies_and_engine_implementation_unchanged": true,
+  "changed_before_after_proved_paint": [
+    {
+      "state": "before",
+      "owner": "1e35016f-1918-45bb-9f9d-36ba749f9208",
+      "leaf_index": 0,
+      "bbox": [
+        1.148,
+        258.218,
+        46.127,
+        265.852
+      ],
+      "radius_m": 0.0,
+      "conservative_enclosure": true,
+      "intersects_required_zones": {
+        "KL-Z001": false,
+        "KL-Z002": false
+      }
+    },
+    {
+      "state": "before",
+      "owner": "row33-0",
+      "leaf_index": 0,
+      "bbox": [
+        39.973,
+        186.068,
+        81.828,
+        194.146
+      ],
+      "radius_m": 0.0,
+      "conservative_enclosure": false,
+      "intersects_required_zones": {
+        "KL-Z001": false,
+        "KL-Z002": false
+      }
+    },
+    {
+      "state": "before",
+      "owner": "service-yard-apron",
+      "leaf_index": 0,
+      "bbox": [
+        62.072,
+        229.999,
+        65.371,
+        232.702
+      ],
+      "radius_m": 0.0,
+      "conservative_enclosure": false,
+      "intersects_required_zones": {
+        "KL-Z001": false,
+        "KL-Z002": false
+      }
+    },
+    {
+      "state": "after",
+      "owner": "1e35016f-1918-45bb-9f9d-36ba749f9208",
+      "leaf_index": 0,
+      "bbox": [
+        1.148,
+        258.218,
+        46.127,
+        265.852
+      ],
+      "radius_m": 0.0,
+      "conservative_enclosure": true,
+      "intersects_required_zones": {
+        "KL-Z001": false,
+        "KL-Z002": false
+      }
+    },
+    {
+      "state": "after",
+      "owner": "row33-0",
+      "leaf_index": 0,
+      "bbox": [
+        39.567,
+        186.068,
+        84.187,
+        194.321
+      ],
+      "radius_m": 0.0,
+      "conservative_enclosure": false,
+      "intersects_required_zones": {
+        "KL-Z001": false,
+        "KL-Z002": false
+      }
+    },
+    {
+      "state": "after",
+      "owner": "service-yard-apron",
+      "leaf_index": 0,
+      "bbox": [
+        62.072,
+        229.999,
+        65.371,
+        232.702
+      ],
+      "radius_m": 0.0,
+      "conservative_enclosure": false,
+      "intersects_required_zones": {
+        "KL-Z001": false,
+        "KL-Z002": false
+      }
+    }
+  ],
+  "mandatory_guard": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      {
+        "code": "zone_conservative_envelope",
+        "message": "Analytic enclosing rectangles or stroke envelopes were used; passing proves containment of that enclosure.",
+        "object_count": 1
+      }
+    ],
+    "checks": {
+      "zone_guards": true
+    },
+    "limits": [
+      "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+      "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+      "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+      "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+      "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+    ],
+    "selected_zone_id": null,
+    "affected_zone_ids": [],
+    "changed_shape_count": 3,
+    "required_zone_count": 2
+  },
+  "scope_decision": "No new required C zone or scope preparation. These exact local repairs are outside both declared A/B work boundaries, and all their existing guards remain active. This audit additionally limits mutations to the three reviewed owner/leaf/attribute pairs and proves byte preservation everywhere else.",
+  "canonical_registry_work_ledger_engine_writes_performed": false,
+  "root_application_verification": {
+    "status": "applied",
+    "event_id": "event-20261208T215642Z-59e31d81c0024d4c",
+    "applied_svg_sha256": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+    "applied_bytes_identical_to_reviewed_candidate": true,
+    "registry_bytes_identical_to_baseline": true,
+    "publication_verified": false
+  }
+}

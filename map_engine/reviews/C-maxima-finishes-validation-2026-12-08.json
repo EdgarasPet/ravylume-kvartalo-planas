@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "scope": "Required local checks for the exact applied C source.",
+  "map_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+  "python_tests": 153,
+  "python_tests_result": "passed",
+  "viewer_acceptance_groups": 15,
+  "source_validation": true,
+  "required_zones_validation": true,
+  "required_zone_count": 2,
+  "build_source_bytes_identical": true,
+  "build": {
+    "status": "ready",
+    "source": "planas/map.svg",
+    "objects": 885,
+    "map_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+    "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+    "output": "public/planas/"
+  },
+  "commands": [
+    "python3 -m unittest discover -s tests -p 'test_map_*.py' -v",
+    "node tests/map-viewer.test.cjs",
+    "python3 -m map_engine.cli validate",
+    "python3 -m map_engine.cli zones --check",
+    "python3 scripts/build_pages.py"
+  ]
+}
