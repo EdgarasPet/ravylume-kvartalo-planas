@@ -2,9 +2,9 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "KL-Z001: perkelti Edgaro patvirtintą 13 vietų koncepciją į pagrindinį žemėlapį ir paskelbti.",
+  "current_task": "KL-Z001: patvirtinta 13 vietų koncepcija pritaikyta pagrindiniame žemėlapyje, paskelbta ir patikrinta.",
   "current_zone": "small-courtyard",
-  "next_action": "Paskelbti patikrintą 13 vietų variantą, sutikrinti gyvo puslapio source hash ir parodyti tikrą Chrome ekrano nuotrauką.",
+  "next_action": "Laukti kitos Edgaro nurodytos vietos; dabartinė 13 vietų aikštelė užbaigta kaip projektinis 2D sprendinys.",
   "checkpoint_map_hash": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -51,7 +51,7 @@
   "last_map_change": {
     "task": "KL-Z001: patvirtintos 13 vietų koncepcijos perkėlimas į pagrindinį žemėlapį",
     "date": "2026-12-08",
-    "status": "validated-awaiting-deployment",
+    "status": "completed-project-proposal",
     "source_status": "proposal",
     "before_hash": "a696067ebdc9d3bda8c5d7bb6cc5db3a6098f768da18e2c04b508fd1f68fd412",
     "candidate_map_hash": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
@@ -109,12 +109,12 @@
       "geometry_and_preservation": "passed",
       "before_after_visual_review": "passed",
       "regression_and_build": "passed",
-      "github_publication": "pending",
-      "live_browser_and_screenshot": "pending"
+      "github_publication": "passed",
+      "live_browser_and_screenshot": "passed"
     },
-    "acceptance_passed": 3,
+    "acceptance_passed": 5,
     "acceptance_total": 5,
-    "completed_percent": 60,
+    "completed_percent": 100,
     "completion_scope": "Tik šios patvirtintos 13 vietų koncepcijos perkėlimas, patikra ir paskelbimas pagrindiniame žemėlapyje.",
     "validation": {
       "tested_map_hash": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
@@ -122,8 +122,8 @@
       "independent_geometry_and_visual_review": "passed",
       "remaining_visual_must_fix": 0,
       "maneuver_review": "Exact parking rectangles match the previously verified 26-route concept; no new street-entry or whole-site accessibility claim.",
-      "publication": "pending",
-      "live_browser": "pending",
+      "publication": "passed",
+      "live_browser": "passed",
       "local_chrome_connection": "unavailable: browser connector requires originating context; public page will be checked in Cloud Chrome.",
       "python_tests": 153,
       "python_tests_result": "passed",
@@ -133,7 +133,53 @@
       "zone_metadata_validation": "passed",
       "build": "passed",
       "viewer_hash": "87ff409d2169437e9bc3632868f45ce462b4889c35d0d06dde68bb1445252514",
-      "initial_integration_fixture_issue": "The current-pilot read-only test referenced the superseded editing-envelope definition. Updated the expected active ref and added separate assertions retaining the old kerb envelope, exact approved pedestrian addition, unchanged historical boundary and unchanged physical parking boundary. No guard implementation, policy or protection weakened."
+      "initial_integration_fixture_issue": "The current-pilot read-only test referenced the superseded editing-envelope definition. Updated the expected active ref and added separate assertions retaining the old kerb envelope, exact approved pedestrian addition, unchanged historical boundary and unchanged physical parking boundary. No guard implementation, policy or protection weakened.",
+      "verified_implementation_commit": "db71708fea2bcfdde7f65c5fbf490d7d0ab21916",
+      "verified_merge_commit": "69eea8df308845d5e98d3a6ae21428b1931e2184",
+      "pull_request": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/pull/2",
+      "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48130071420",
+      "github_actions_conclusion": "success",
+      "published_source_verification": {
+        "status": "passed",
+        "checked_at_utc": "2026-12-08T18:27:07Z",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/",
+        "manifest": {
+          "revision": "69eea8df308845d5e98d3a6ae21428b1931e2184",
+          "map_hash": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
+          "viewer_hash": "87ff409d2169437e9bc3632868f45ce462b4889c35d0d06dde68bb1445252514",
+          "build_time": 1796754376495
+        },
+        "published_svg_bytes": 974941,
+        "published_svg_sha256": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
+        "published_bytes_identical_to_tested_source": true
+      },
+      "live_browser_evidence": {
+        "environment": "Cloud Chrome",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#zone=KL-Z001&view=51.99466%2C265%2C49.51068%2C34",
+        "rendered_revision": "69eea8df308845d5e98d3a6ae21428b1931e2184",
+        "map_hash_matches_tested_source": true,
+        "viewer_hash_matches_tested_build": true,
+        "source_objects": 884,
+        "row_counts": [
+          4,
+          8,
+          1
+        ],
+        "view_box": "51.99465811965812,265,49.51068376068376,34",
+        "boundary_hidden_for_screenshot": true,
+        "zone_panel_collapsed_for_screenshot": true,
+        "visual_result": "13 spaces, continuous west diagonal and east footway connections, single rear kerbs and no rear white lines; matches reviewed candidate.",
+        "screenshot_filename": "ravylume-aikstele-13-vietu-2026-12-08.jpg",
+        "screenshot_sha256": "446558526e6cb59859b14b3f7e5486098821cf0596bffde5feecf8e14e10a526",
+        "screenshot_size_px": [
+          1363,
+          936
+        ],
+        "screenshot_library_file_id": "libfile_a60286cb8b9c8191a32411155a453e29",
+        "screenshot_library_version": 0,
+        "user_local_chrome_opened": false,
+        "user_local_chrome_limit": "Originating browser-extension context unavailable; actual public site was verified in Cloud Chrome."
+      }
     },
     "object_changes": {
       "count_basis": "Elements carrying data-object-id; supplementary SVG IDs are excluded.",
