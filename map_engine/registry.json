@@ -14989,8 +14989,8 @@
       "name": "Mažojo kiemo aikštelė",
       "bbox": [
         58,
-        263,
-        96,
+        260,
+        105,
         301
       ],
       "aliases": [
@@ -15006,20 +15006,22 @@
       "code": "KL-Z001",
       "purpose": "Parkavimas, konteinerių prieiga ir pėsčiųjų ryšiai viename kieme.",
       "parent_zone_id": "whole-district",
-      "boundary_ref": "zone-kl-z001-13-space-walk-envelope-20261208",
+      "boundary_ref": "zone-kl-z001-stage-a-edit-envelope-20261208",
       "boundary_kind": "work-area",
       "boundary_status": "needs-verification",
       "enforcement": "required",
       "boundary_source": {
-        "type": "user-authorized-pedestrian-connection-edit-envelope",
+        "type": "user-authorized-stage-a-landscape-edit-envelope",
         "path": "planas/map.svg",
-        "predecessor_boundary_ref": "zone-kl-z001-kerb-edit-envelope-20261208",
+        "predecessor_boundary_ref": "zone-kl-z001-13-space-walk-envelope-20261208",
         "historical_boundary_ref": "zone-kl-z001-boundary",
-        "preparation_event": "event-20261208T181219Z-d8af27ce76364719",
+        "preparation_event": "event-20261208T201855Z-71a8091fbea9425f",
         "recorded_on": "2026-12-08",
-        "editing_area_addition_m2": 9.191101599872127,
+        "editing_area_addition_m2": 168.1291625472428,
         "physical_parking_outline_ref": "court-contour-drive-boundary",
-        "note": "Tik ankstesnio darbo apvalkalo ir naujo rytinio pėsčiųjų tako su apatine jungtimi tikslaus dažo sąjunga. Takas U24,35–26,15, V0,00–20,20 palieka 1,80 m laisvą plotį už naujo 0,15 m borto ir prieigą už visos E8 vietos, todėl siaura jo dalis viršija U26. Apatinė jungtis pritaikyta šiauriau saugomo e851 borto ir pratęsta iki matomo išorinio tako. Visa danga pateikiama vienu sujungtu poligonu. Pirminė riba, ankstesnis apvalkalas, visos šešios politikos, 24 saugomos atramos ir penkios jungtys lieka. Parkavimas neplečiamas; tai darbo, ne kadastrinė riba."
+        "note": "Tik ankstesnio darbo apvalkalo ir konkretaus A etapo before/after dažo įrodomų apvalkalų sąjunga. Atskiri plotai sujungti deklaruotais 0,02 m techniniais redagavimo koridoriais, nes engine riba turi būti vienas paprastas žiedas; tai nėra takai ar nauja danga. Visos 13 vietų geometrija, pirminė riba, ankstesni apvalkalai, pastatai, gatvė ir penkių jungčių geometrija išlieka. D140 pirmi du leaf atskirai saugomi; tik child2/3 galas trumpinamas iki U14,45. Po layout apply atkuriama viso d140 apsauga, išlaikant dvi naujas stiprias nuorodas.",
+        "layout_event": "event-20261208T202137Z-faa551da48264120",
+        "d140_protection_restored": true
       },
       "address_anchor": {
         "label": "",
@@ -15062,10 +15064,13 @@
         "f7333572-7a38-4ef9-a66c-a70ec214fefd",
         "fb9a0582-ec81-4dbc-925e-c34b358653b5",
         "c82651a6-37b9-4ed4-bbd7-f55e08f98948",
-        "e8517428-9246-4f66-be03-84ab83ce01e8"
+        "e8517428-9246-4f66-be03-84ab83ce01e8",
+        "svg:stage-a-fixed-northwest-garden-south-curb-base",
+        "svg:stage-a-fixed-northwest-garden-south-curb-finish"
       ],
       "protected_footprint_ids": [
-        "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3"
+        "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3",
+        "74f21f99-48dd-4845-bbd0-9ed76a4af49f"
       ],
       "connections": [
         {
@@ -15498,8 +15503,37 @@
           },
           "preparation_event": "event-20261208T181219Z-d8af27ce76364719",
           "status": "applied-editing-scope-metadata"
+        },
+        {
+          "date": "2026-12-08",
+          "boundary_ref": "zone-kl-z001-13-space-walk-envelope-20261208",
+          "replaced_by": "zone-kl-z001-stage-a-edit-envelope-20261208",
+          "previous_boundary_source": {
+            "type": "user-authorized-pedestrian-connection-edit-envelope",
+            "path": "planas/map.svg",
+            "predecessor_boundary_ref": "zone-kl-z001-kerb-edit-envelope-20261208",
+            "historical_boundary_ref": "zone-kl-z001-boundary",
+            "preparation_event": "event-20261208T181219Z-d8af27ce76364719",
+            "recorded_on": "2026-12-08",
+            "editing_area_addition_m2": 9.191101599872127,
+            "physical_parking_outline_ref": "court-contour-drive-boundary",
+            "note": "Tik ankstesnio darbo apvalkalo ir naujo rytinio pėsčiųjų tako su apatine jungtimi tikslaus dažo sąjunga. Takas U24,35–26,15, V0,00–20,20 palieka 1,80 m laisvą plotį už naujo 0,15 m borto ir prieigą už visos E8 vietos, todėl siaura jo dalis viršija U26. Apatinė jungtis pritaikyta šiauriau saugomo e851 borto ir pratęsta iki matomo išorinio tako. Visa danga pateikiama vienu sujungtu poligonu. Pirminė riba, ankstesnis apvalkalas, visos šešios politikos, 24 saugomos atramos ir penkios jungtys lieka. Parkavimas neplečiamas; tai darbo, ne kadastrinė riba."
+          },
+          "preparation_event": "event-20261208T201855Z-71a8091fbea9425f",
+          "reason": "Autorizuotas peržiūrėtas 1/A etapo keturių šiaurinių želdynų, trijų medžių ir techninio pastato prieigos sprendinys."
         }
-      ]
+      ],
+      "surroundings_review": {
+        "stage": "A",
+        "date": "2026-12-08",
+        "status": "applied-awaiting-publication-verification",
+        "review_document": "map_engine/reviews/KL-Z001-stage-a-surroundings-2026-12-08.md",
+        "layout_event": "event-20261208T202137Z-faa551da48264120",
+        "map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+        "north_gardens": 4,
+        "additional_proposed_trees": 3,
+        "parking_layout": "unchanged: 4 west + 8 east + A reserve"
+      }
     },
     {
       "id": "maxima-building",

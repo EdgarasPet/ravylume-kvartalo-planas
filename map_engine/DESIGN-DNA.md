@@ -284,6 +284,34 @@ Koordinatės bei skaitinės reikšmės turi būti baigtinės, ne didesnės kaip
 Susikertantys, pasikartojantys ar išsigimę poligonai, neigiami matmenys,
 nežinomos medžiagos ir pasikartojantys objektų ID atmetami.
 
+## KL-Z001 A etapas — platesnė kiemo aplinka
+
+2026-12-08 į pagrindinį SVG pritaikyta peržiūrėto vektorinio etalono
+aplinka: keturi šiauriniai želdynai ir trys papildomi projektiniai medžiai.
+Naudojami esami vejos, takų bei bortų medžiagų aprašai ir esamo kiemo
+medžių piešinys. 4 + 8 + A parkavimo schema, pastatai, gatvė, konteineriai,
+keturi ankstesni medžiai ir penkios jungtys išlieka.
+
+Vieno fizinio borto naujos dalys yra 0,15 m pločio ir telpa želdyno
+viduje. Pirmų dviejų želdynų tarpas lieka 1,80 m. Ketvirtas šiaurinis
+želdynas išlaiko 2,40 m projektinį tarpą nuo gatvės. Techninio pastato
+rytinis dangų plyšys uždarytas tiksliu atlaisvintos ankstesnės dangos
+užpildu; naujas lygiagretus bortas nepridėtas. Durų prieigai naudojama
+esama tako danga.
+
+D140 pirmos šakos geometrija nepakitusi; antros šakos galas sutrumpintas
+iki U14,45. Po audituoto pritaikymo atkurta viso objekto apsauga ir
+palikti du papildomi pirmos šakos ID. Dabartinės 26 saugomos atramos,
+du pastatų footprint, šešios privalomos politikos ir penkios jungtys
+aprašyti [aprėpties audite](reviews/KL-Z001-stage-a-scope-2026-12-08.json).
+
+Dabartinis `zone-kl-z001-stage-a-edit-envelope-20261208` apima
+765,151347 m². Papildomi 168,129163 m² ir keturi deklaruoti 0,02 m
+techniniai koridoriai yra redagavimo aprėptis; jie nekuria fizinių takų
+ir neplečia parkavimo ar kadastrinės teritorijos. Ankstesnės trys ribų
+definitions paliktos. Geometrijos, vaizdo ir paskelbimo būsena pateikiama
+[A etapo peržiūroje](reviews/KL-Z001-stage-a-surroundings-2026-12-08.md).
+
 ## Registro patikra
 
 ```bash

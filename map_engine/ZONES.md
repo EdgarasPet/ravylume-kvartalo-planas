@@ -21,8 +21,8 @@ Vartotojui pakanka pasirinkti zoną, priartinti ją ir nurodyti tikslą.
 
 **KL-Z001 — Mažojo kiemo aikštelė**, ID `small-courtyard`.
 
-Darbo riba yra užfiksuotas esamo projektinio aikštelės paviršiaus išorinis
-kontūras. Jos kilmė: `fcf28bed58a3ef9796fa67ae726e205de4aecd68`, objekto
+Pradinė darbo riba yra užfiksuotas esamo projektinio aikštelės paviršiaus
+išorinis kontūras. Jos kilmė: `fcf28bed58a3ef9796fa67ae726e205de4aecd68`, objekto
 `f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0` dalis `court-footprint`.
 
 Šis paskelbtas pasiūlymas jau apima 2026-12-07 atliktą maždaug 2,4–2,8 m
@@ -34,8 +34,60 @@ išorines sąlygas reikia sutikrinti. Ribos statusas
 Zonų sistemos įvedimas matomos geometrijos nekeitė. Vėlesniu 2026-12-08
 „Go all in“ pavedimu pasirinktas 11 vietų projektinis pasiūlymas tame pačiame
 kontūre. To varianto pastatai, takai, jungtys ir konteinerių figūros buvo išsaugoti.
-Vėlesnis pavedimas tikslina vidaus takų paskirtį ir didina talpą; išorinės
-jungtys lieka. Dabartinę eigą nurodo work.json ir DESIGN-DNA.md.
+Vėlesni pavedimai tikslino vidaus takų paskirtį ir talpą; šių etapų istorija
+išsaugota peržiūrose.
+
+**Aktualus 2026-12-08 rezultatas — 13 vietų: 4 įprastos vakaruose,
+8 rytuose ir viena A tipo rezervacija.** Įprastos vietos yra 5,10 × 2,50 m,
+centrinis pravažiavimas 6,00 m, abipus eilių numatyti 1,80 m takai su
+konkrečiomis išorinėmis jungtimis. Šiaurinių lygiagrečių vietų nebėra.
+Tai pagrindiniame SVG įgyvendintas projektinis sprendinys; jo parametrai
+ir ribos aprašyti [DESIGN-DNA.md](DESIGN-DNA.md) bei
+[13 vietų peržiūroje](reviews/KL-Z001-concept13-2026-12-08.md).
+Dabartinę darbų būseną nurodo `work.json`.
+
+13 vietų varianto darbo apvalkalas
+`zone-kl-z001-13-space-walk-envelope-20261208` išsaugo pirminę zoną ir
+ankstesnį bortų redagavimo apvalkalą. Jo papildomi 9,191101600 m² apima
+tik konkretaus rytinio pėsčiųjų tako dažą; tai nėra parkavimo arba
+kadastrinės teritorijos plėtra. Visos 24 saugomos atramos, penkių jungčių
+geometrija ir šešios privalomos politikos išliko. Pagrindas —
+[aprėpties auditas](reviews/KL-Z001-concept13-scope-2026-12-08.json) ir
+[išsaugojimo patikra](reviews/KL-Z001-concept13-preservation-2026-12-08.json).
+
+[12 vietų 5 + 5 + 2 variantas](reviews/KL-Z001-user-contour-2026-12-08.md)
+ir jo matmenys lieka istorija. Dabartinis 4 + 8 + A nėra universalus
+kitų zonų šablonas; jų kontūrai ir veikiantys ryšiai nustatomi atskirai.
+
+## A etapo aplinkos aprėptis
+
+2026-12-08 pagrindiniame SVG pritaikytas platesnės kiemo aplinkos A etapas:
+keturi šiauriniai želdynai, jų viengubi bortai, vietinės techninio pastato
+prieigos sandūros ir trys siūlomi medžiai. 13 vietų išdėstymas išsaugotas.
+**Šio etapo viešo paskelbimo patikra dar laukiama.**
+
+Aktualus `boundary_ref` yra
+`zone-kl-z001-stage-a-edit-envelope-20261208`; apvalkalo plotas
+765,1513469744325 m², prie ankstesnio apvalkalo pridėta
+168,1291625472428 m². Ankstesni ribų aprašai išsaugoti. Keturios 0,02 m
+pločio techninės jungtys sujungia redagavimo kontūro dalis. Jos nėra
+fiziniai takai ir nesukuria SVG dangos ar naujo judėjimo maršruto.
+Aprėpties plotas nepervadinamas parkavimo arba kadastrinės teritorijos
+plėtra.
+
+Ribotam `d140…` antros atkarpos galo trumpinimui pirmos atkarpos dažymo
+elementai parengimo metu gavo atskirus ID ir išliko saugomi. Po matomo
+pakeitimo atkurta viso d140 objekto apsauga. Galutinis rinkinys —
+26 atramos (ankstesnės 24 ir du pirmos atkarpos elementai) bei du
+`protected_footprint_ids` pastatų kontūrai. Šešios privalomos politikos
+ir penkios deklaruotos jungtys išliko.
+
+Pagrindas ir priėmimo būsena —
+[A etapo peržiūra](reviews/KL-Z001-stage-a-surroundings-2026-12-08.md),
+[aprėpties auditas](reviews/KL-Z001-stage-a-scope-2026-12-08.json) ir
+[išsaugojimo patikra](reviews/KL-Z001-stage-a-preservation-2026-12-08.json).
+Pritaikyto originalo ir paskelbto vaizdo sutapimas tikrinamas atskirai;
+aktuali patikrų bei paskelbimo būsena lieka `work.json`.
 
 ## Išsaugomos atramos ir jungtys
 
@@ -115,7 +167,8 @@ skaičiaus įrodymas. Pilnas pagrindimas —
    pastūmimą ir oficialaus adreso ryšį.
 2. Nustatyti prieinamų vietų poreikį visame objekte ir teisingą vietą prie
    aptarnaujamo įėjimo, prieinamą maršrutą, nuolydžius ir aukščius.
-   Ankstesnės A lokacijos pašalinimas nepatvirtina teisinės išimties.
+   Ankstesnio varianto A lokacijos pašalinimas nepatvirtino teisinės
+   išimties; dabartinė A rezervacija savaime nepatvirtina viso maršruto.
 3. Patikrinti atliekų aptarnavimą, gaisrinę prieigą, tinklus ir kitus
    realiai taikomus reikalavimus.
 4. Kitą vartotojo parodytą vietą pradėti nuo atskiro kontūro ir jungčių,

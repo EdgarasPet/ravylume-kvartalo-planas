@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "record_type": "stage-a-independent-preservation",
+  "status": "passed",
+  "baseline_sha256": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
+  "candidate_sha256": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+  "unchanged_visible_owners": 880,
+  "unchanged_shape_count": 1868,
+  "untouched_relative_paint_order_preserved": true,
+  "modified_object_ids": [
+    "016bd838-1271-4f06-a402-38e2e5278d1b",
+    "75675c48-73ad-4538-ba2b-fde01e3b15de",
+    "court-engine-north-apron-01",
+    "d1404555-9f35-4da3-9b2f-e4de92ead552"
+  ],
+  "removed_object_ids": [
+    "1674ed62-7fd5-422e-93cc-0fdf8f2b50e8",
+    "716f2e6b-6c00-4313-9ac4-00cbf02bf877",
+    "8a59b4ab-1232-4f6f-b187-06e38b003dc8",
+    "b134c8a2-d0c2-54ba-90e0-2d3c6dd7ac77",
+    "cd2f2019-ff5d-43aa-a5ed-9bf4c9860a80",
+    "facade-edge-762501c0-35d3-514f-ac8d-8426782150cd"
+  ],
+  "added_object_ids": [
+    "stage-a-north-building-garden",
+    "stage-a-tree-front-east",
+    "stage-a-tree-front-west",
+    "stage-a-tree-north"
+  ],
+  "original_definition_count": 28,
+  "all_original_definitions_preserved": true,
+  "new_definitions": [
+    "zone-kl-z001-stage-a-edit-envelope-20261208"
+  ],
+  "key_parking_building_street_and_walk_owners_preserved": [
+    "court-redesign-row-west",
+    "court-redesign-row-east",
+    "court-concept13-accessible-a",
+    "court-redesign-walk-network",
+    "court-13-space-east-south-walk",
+    "court61-service-strip",
+    "court-contour-south-lawn",
+    "f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0",
+    "court-redesign-west-road-edge",
+    "court-redesign-trees",
+    "a851f9a6-cf2a-449a-8802-b460b4f1b665",
+    "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+    "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3",
+    "74f21f99-48dd-4845-bbd0-9ed76a4af49f"
+  ],
+  "unchanged_protected_anchors": [
+    "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+    "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3",
+    "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0",
+    "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
+    "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc",
+    "auto-building-0682bbb0-a884-561b-8101-28094eec32c2",
+    "auto-building-37b9c739-532c-556a-8230-0181429f0756",
+    "74f21f99-48dd-4845-bbd0-9ed76a4af49f",
+    "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee",
+    "auto-building-d345e56d-5ba2-5161-99c7-0bfe3e89935a",
+    "door-081E37ED",
+    "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+    "court-redesign-west-road-edge",
+    "a851f9a6-cf2a-449a-8802-b460b4f1b665",
+    "svg:court-fixed-north-connection",
+    "svg:court-fixed-east-north-connection",
+    "svg:court-fixed-east-middle-connection",
+    "facade-paving-c637a063-3168-516f-9294-14629afb0cd9",
+    "e30fb92c-7ec1-4d6d-8cf5-92a420f5d273",
+    "f7333572-7a38-4ef9-a66c-a70ec214fefd",
+    "fb9a0582-ec81-4dbc-925e-c34b358653b5",
+    "c82651a6-37b9-4ed4-bbd7-f55e08f98948",
+    "e8517428-9246-4f66-be03-84ab83ce01e8"
+  ],
+  "d140_first_pair_geometry_and_paint_preserved": true,
+  "d140_second_pair_only_endpoint_changed": true,
+  "preserved_connection_ids": [
+    "KL-Z001-W-ENTRY",
+    "KL-Z001-N-WALK",
+    "KL-Z001-EN-WALK",
+    "KL-Z001-EM-WALK",
+    "KL-Z001-S-WALK"
+  ],
+  "source_editing_performed_by_this_audit": false,
+  "geometry_review": {
+    "source_map_hash": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
+    "new_curbs": {
+      "proposal-north-garden-west": {
+        "base_area_m2": 2.68511890325153,
+        "outside_outer_area_m2": 0.0,
+        "physical_width_m": 0.15,
+        "south_border": "retained-source-curb"
+      },
+      "proposal-north-garden-middle": {
+        "base_area_m2": 2.6838964121637012,
+        "outside_outer_area_m2": 0.0,
+        "physical_width_m": 0.15,
+        "south_border": "retained-source-curb"
+      },
+      "proposal-tech-east-garden": {
+        "base_area_m2": 2.947504818273085,
+        "outside_outer_area_m2": 0.0,
+        "physical_width_m": 0.15,
+        "south_border": "inward"
+      },
+      "stage-a-north-building-garden": {
+        "base_area_m2": 2.8237342589999486,
+        "outside_outer_area_m2": 0.0,
+        "physical_width_m": 0.15,
+        "south_border": "inward"
+      }
+    },
+    "preserved_south_first_curbs": [
+      {
+        "d": "M62.759 271.847 L68.948933 272.213651",
+        "fill": "none",
+        "stroke": "#74736c",
+        "stroke-width": "0.15",
+        "stroke-linejoin": "round"
+      },
+      {
+        "d": "M62.759 271.847 L68.948933 272.213651",
+        "fill": "none",
+        "stroke": "#bcb9ae",
+        "stroke-width": "0.134",
+        "stroke-linejoin": "round",
+        "stroke-dasharray": "0.982 0.018"
+      }
+    ],
+    "east_vacated_paving": {
+      "area_m2": 1.1598285316792585,
+      "source_object_ids": [
+        "016bd838-1271-4f06-a402-38e2e5278d1b",
+        "716f2e6b-6c00-4313-9ac4-00cbf02bf877",
+        "b134c8a2-d0c2-54ba-90e0-2d3c6dd7ac77",
+        "cd2f2019-ff5d-43aa-a5ed-9bf4c9860a80",
+        "facade-edge-762501c0-35d3-514f-ac8d-8426782150cd"
+      ],
+      "rule": "Exact union of the old island fill and four removed curb paints, minus the new island outline.",
+      "outside_old_paint_union_area_m2": 0.0
+    },
+    "fourth_garden_road_clearance_m": 2.3999999995311527,
+    "fourth_garden_corner_setback_m": 0.45,
+    "technical_door_approach": {
+      "reservation_width_m": 3.6,
+      "door_anchor_object_id": "door-081E37ED",
+      "surface": "existing walkway-bond; no new forecourt object",
+      "existing_paving_object_ids": [
+        "a851f9a6-cf2a-449a-8802-b460b4f1b665",
+        "facade-paving-c637a063-3168-516f-9294-14629afb0cd9"
+      ]
+    },
+    "new_trees": [
+      {
+        "id": "stage-a-tree-north",
+        "centre_uv": [
+          36.8,
+          -11.35
+        ],
+        "centre_world": [
+          100.306421463,
+          263.288165882
+        ],
+        "scale": 1.0,
+        "template_id": "court-redesign-trees",
+        "template_children": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "id": "stage-a-tree-front-west",
+        "centre_uv": [
+          36.7,
+          9.1
+        ],
+        "centre_world": [
+          98.673387986,
+          283.67310399
+        ],
+        "scale": 1.1,
+        "template_id": "court-redesign-trees",
+        "template_children": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "id": "stage-a-tree-front-east",
+        "centre_uv": [
+          40.8,
+          14.1
+        ],
+        "centre_world": [
+          102.3869534,
+          288.966442437
+        ],
+        "scale": 1.1,
+        "template_id": "court-redesign-trees",
+        "template_children": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "candidate_unvalidated_sha256": "cdbe6d27f1f81e6f81f98ca142ebe0ef9eca5f4577ebdc7fdf151cfd5d3fbd3f",
+    "operation_count": 17,
+    "modified_object_ids": [
+      "75675c48-73ad-4538-ba2b-fde01e3b15de",
+      "016bd838-1271-4f06-a402-38e2e5278d1b",
+      "d1404555-9f35-4da3-9b2f-e4de92ead552",
+      "court-engine-north-apron-01"
+    ],
+    "removed_object_ids": [
+      "8a59b4ab-1232-4f6f-b187-06e38b003dc8",
+      "1674ed62-7fd5-422e-93cc-0fdf8f2b50e8",
+      "716f2e6b-6c00-4313-9ac4-00cbf02bf877",
+      "b134c8a2-d0c2-54ba-90e0-2d3c6dd7ac77",
+      "cd2f2019-ff5d-43aa-a5ed-9bf4c9860a80",
+      "facade-edge-762501c0-35d3-514f-ac8d-8426782150cd"
+    ],
+    "added_object_ids": [
+      "stage-a-north-building-garden",
+      "stage-a-tree-north",
+      "stage-a-tree-front-west",
+      "stage-a-tree-front-east"
+    ],
+    "reordered_same_owner_ids": [
+      "75675c48-73ad-4538-ba2b-fde01e3b15de",
+      "016bd838-1271-4f06-a402-38e2e5278d1b"
+    ],
+    "shared_definitions_changed": false,
+    "canonical_changed": false,
+    "validation_status": "request-only: pending separately audited scope preparation and engine draft"
+  },
+  "local_geometric_review": {
+    "existing_forecourt_uncovered_area_m2": 0.0,
+    "template_enclosing_radius_m": 1.596655701480678,
+    "new_tree_checks": [
+      {
+        "name": "north",
+        "inside": true,
+        "boundary_distance_m": 1.8387558480901873,
+        "enclosing_radius_m": 1.596655701480678,
+        "fits_including_shadow": true
+      },
+      {
+        "name": "front-west",
+        "inside": true,
+        "boundary_distance_m": 3.7280203259269116,
+        "enclosing_radius_m": 1.756321271628746,
+        "fits_including_shadow": true
+      },
+      {
+        "name": "front-east",
+        "inside": true,
+        "boundary_distance_m": 3.166943556903879,
+        "enclosing_radius_m": 1.756321271628746,
+        "fits_including_shadow": true
+      }
+    ]
+  },
+  "independent_visual_and_geometry_review": {
+    "schema_version": 1,
+    "record_type": "stage-a-independent-svg-and-visual-qa",
+    "review_date": "2026-12-08",
+    "reviewer": "review_site_sketch",
+    "status": "passed-for-reviewed-candidate",
+    "baseline_sha256": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
+    "rendered_geometry_candidate_sha256": "cdbe6d27f1f81e6f81f98ca142ebe0ef9eca5f4577ebdc7fdf151cfd5d3fbd3f",
+    "formal_draft_id": "draft-20261208T201919Z-0658782554af4124",
+    "formal_candidate_sha256": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+    "formal_candidate_visual_equivalence": {
+      "passed": true,
+      "method": "Recursive XML semantic equality after removing only the one non-rendered stage-A scope definition and the two newly assigned d140 path IDs; tags, all other attributes, text and child order remain equal.",
+      "preparation_only_ids": [
+        "zone-kl-z001-stage-a-edit-envelope-20261208",
+        "stage-a-fixed-northwest-garden-south-curb-base",
+        "stage-a-fixed-northwest-garden-south-curb-finish"
+      ]
+    },
+    "render": {
+      "path": ".map-work/stage-a/candidate-review.png",
+      "width_px": 2000,
+      "svg_view_box": [
+        53,
+        256,
+        81,
+        51
+      ],
+      "visually_inspected": true
+    },
+    "visual_checks": {
+      "four_garden_edges_coherent": true,
+      "one_physical_kerb_per_garden_edge": true,
+      "north_connector_open": true,
+      "new_trees_fit_their_lawns": true,
+      "parking_and_pedestrian_routes_remain_visible": true,
+      "no_new_material_or_layering_defect_observed": true
+    },
+    "resolved_issue": {
+      "description": "White background slit between technical-building east forecourt and narrow garden.",
+      "first_candidate_sha256": "1f89f05050112dcd9fd5094e94a74f261aa8f7eed5284f47510070dc71a77c4c",
+      "cause": "Removal of facade-edge-762501c0-35d3-514f-ac8d-8426782150cd combined with eastward movement of the 016bd838 garden edge left the fixed facade paving disconnected.",
+      "first_slit_width_approx_m": [
+        0.08,
+        0.14
+      ],
+      "resolution_owner": "016bd838-1271-4f06-a402-38e2e5278d1b",
+      "resolution_part": "vacated-old-garden-and-curbs-paving",
+      "resolution_material": "walkway-bond",
+      "resolution_visually_confirmed": true,
+      "duplicate_forecourt_overlay_removed": true
+    },
+    "north_connector": {
+      "method": "Shortest distance between actual straight side segments extracted from the two SVG garden footprints; curbs lie inward.",
+      "target_m": 1.8,
+      "measured_m": 1.7999997296975634,
+      "numerical_tolerance_m": 1e-06,
+      "passed": true
+    },
+    "tree_fit": {
+      "method": "Sample all six glyph primitives, including the shadow, after SVG transforms; 720 samples per circle and path-curve sampling at about 0.01 m. Compare against sampled lawn boundaries using point-in-polygon and point-segment distance. This is drawing containment, not real tree-growth or planting verification.",
+      "paint_margin_m": 0.02,
+      "trees": [
+        {
+          "id": "stage-a-tree-north",
+          "sampled_points": 3625,
+          "outside_points": 0,
+          "minimum_distance_to_lawn_outer_boundary_m": 0.5272247134533167,
+          "distance_after_paint_margin_m": 0.5072247134533167
+        },
+        {
+          "id": "stage-a-tree-front-west",
+          "sampled_points": 3625,
+          "outside_points": 0,
+          "minimum_distance_to_lawn_outer_boundary_m": 2.3027333349314674,
+          "distance_after_paint_margin_m": 2.2827333349314674
+        },
+        {
+          "id": "stage-a-tree-front-east",
+          "sampled_points": 3625,
+          "outside_points": 0,
+          "minimum_distance_to_lawn_outer_boundary_m": 1.4619363961395064,
+          "distance_after_paint_margin_m": 1.4419363961395064
+        }
+      ]
+    },
+    "preservation": {
+      "method": "Exact full-object ElementTree serialization and exact ancestor tag/attribute-chain comparison between baseline and rendered geometry candidate. Formal candidate then checked for visual equivalence.",
+      "identical_core_object_and_ancestor_ids": [
+        "court-redesign-row-west",
+        "court-redesign-row-east",
+        "court-concept13-accessible-a",
+        "court-redesign-walk-network",
+        "court-13-space-east-south-walk",
+        "court-redesign-trees",
+        "f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0",
+        "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3",
+        "a851f9a6-cf2a-449a-8802-b460b4f1b665"
+      ],
+      "total_bays_preserved": 13,
+      "layout_preserved": "4 west ordinary + 8 east ordinary + one A reserve",
+      "original_shared_definitions_identical_in_geometry_candidate": true,
+      "first_d140_path_pair_identical_in_geometry_candidate": true,
+      "second_d140_path_pair_only_d_changed": true
+    },
+    "data_object_id_inventory": {
+      "basis": "Objects bearing data-object-id only; supplementary svg IDs excluded.",
+      "modified_count": 4,
+      "removed_count": 6,
+      "added_count": 4,
+      "modified_ids": [
+        "016bd838-1271-4f06-a402-38e2e5278d1b",
+        "75675c48-73ad-4538-ba2b-fde01e3b15de",
+        "court-engine-north-apron-01",
+        "d1404555-9f35-4da3-9b2f-e4de92ead552"
+      ],
+      "added_ids": [
+        "stage-a-north-building-garden",
+        "stage-a-tree-front-east",
+        "stage-a-tree-front-west",
+        "stage-a-tree-north"
+      ]
+    },
+    "scope_of_result": "Independent SVG/drawing review for these candidate hashes. Engine checks, apply, final protection restoration, regression tests and public deployment are separate records and are not certified here.",
+    "canonical_mutated_by_this_review": false,
+    "publication_performed_by_this_review": false
+  },
+  "formal_draft_id": "draft-20261208T201919Z-0658782554af4124",
+  "applied_event_id": "event-20261208T202137Z-faa551da48264120"
+}

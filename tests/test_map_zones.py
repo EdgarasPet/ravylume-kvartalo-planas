@@ -338,9 +338,9 @@ class CurrentPilotReadOnlyTests(unittest.TestCase):
         rules = json.loads((REPO/'map_engine/registry.json').read_text())
         card = next(zone for zone in load_zones(REPO) if zone['id'] == 'small-courtyard')
         self.assertEqual(card['code'], 'KL-Z001')
-        self.assertEqual(card['boundary_ref'], 'zone-kl-z001-13-space-walk-envelope-20261208')
-        # Both authorized editing-envelope stages retain their old definitions.
-        # The added pedestrian paint is not an enlargement of the parking area.
+        self.assertEqual(card['boundary_ref'], 'zone-kl-z001-stage-a-edit-envelope-20261208')
+        # Every authorized editing-envelope stage retains its old definition.
+        # The landscape editing scope does not enlarge the parking area.
         historical_rules = copy.deepcopy(rules)
         pilot = next(zone for zone in historical_rules['zones'] if zone['id'] == 'small-courtyard')
         pilot['boundary_ref'] = 'zone-kl-z001-boundary'
@@ -351,13 +351,22 @@ class CurrentPilotReadOnlyTests(unittest.TestCase):
         kerb_envelope = next(zone for zone in resolve_zones(data, historical_rules)
                              if zone['id'] == 'small-courtyard')
         self.assertAlmostEqual(kerb_envelope['area_m2'] - historical['area_m2'], 3.2445776485, places=6)
-        self.assertAlmostEqual(card['area_m2'] - kerb_envelope['area_m2'], 9.1911015999, places=6)
+        pilot['boundary_ref'] = 'zone-kl-z001-13-space-walk-envelope-20261208'
+        walk_envelope = next(zone for zone in resolve_zones(data, historical_rules)
+                             if zone['id'] == 'small-courtyard')
+        self.assertAlmostEqual(walk_envelope['area_m2'] - kerb_envelope['area_m2'], 9.1911015999, places=6)
+        self.assertAlmostEqual(card['area_m2'] - walk_envelope['area_m2'], 168.1291625472, places=6)
         pilot['boundary_ref'] = 'court-contour-drive-boundary'
         parking = next(zone for zone in resolve_zones(data, historical_rules)
                        if zone['id'] == 'small-courtyard')
         self.assertAlmostEqual(parking['area_m2'], 528.8968188496, places=6)
         self.assertLess(parking['area_m2'], historical['area_m2'])
         self.assertEqual(len(card['connections']), 5)
+        self.assertEqual(len(card['protected_object_ids']), 26)
+        self.assertIn('d1404555-9f35-4da3-9b2f-e4de92ead552', card['protected_object_ids'])
+        self.assertIn('svg:stage-a-fixed-northwest-garden-south-curb-base', card['protected_object_ids'])
+        self.assertIn('svg:stage-a-fixed-northwest-garden-south-curb-finish', card['protected_object_ids'])
+        self.assertIn('74f21f99-48dd-4845-bbd0-9ed76a4af49f', card['protected_footprint_ids'])
         self.assertTrue(validate_zone_change(data, data, rules, {})['ok'])
         self.assertEqual((REPO/'planas/map.svg').read_bytes(), data)
 

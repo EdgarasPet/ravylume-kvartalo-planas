@@ -1,6 +1,7 @@
 # RAVYLUME — kvartalo užbaigimo planas iki vientiso 9/10 vaizdo
 
-Data: 2026-12-08. Būsena: darbų planas po viso dabartinio 2D kvartalo audito.
+Data: 2026-12-08. Būsena: A etapas pritaikytas ir lokaliai patikrintas;
+vyksta viešo paskelbimo patikra. Likę etapai suplanuoti.
 
 ## Audito pagrindas ir dabartinė būsena
 
@@ -11,14 +12,17 @@ taisyklės. GitHub `main` audito metu sutapo su vietine versija:
 Žemėlapio SHA-256:
 `60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604`.
 
-Šis dokumentas nekeičia žemėlapio geometrijos. Radiniai aprašo dabartinį
-brėžinį, o ne naują realios vietos inventorizaciją.
+Pradinis auditas užfiksuotas aukščiau nurodytoje versijoje. Toliau
+atskirai sekamas etapų įgyvendinimas; tai nėra nauja realios vietos
+inventorizacija.
 
 - KL-Z001 13 vietų perkėlimas, patikra ir paskelbimas užbaigti: 4 vakarinės,
   8 rytinės vietos ir A rezervacija. To konkretaus ciklo būsena — 100 %.
 - Atskirame 2026-12-08 vektoriniame eskize pasiūlyta platesnė mažojo kiemo
-  aplinka: keturi šiauriniai želdynai, techninio pastato prieiga ir trys
-  papildomi medžiai. Šie aplinkos pakeitimai dar nepritaikyti pagrindiniame SVG.
+  aplinka jau pritaikyta pagrindiniame SVG: keturi šiauriniai želdynai,
+  techninio pastato prieiga ir trys papildomi medžiai. Geometrijos,
+  vaizdo, 153 Python testų ir 15 viewer grupių patikros praėjo;
+  viešo leidinio patikra dar vyksta.
 - „Maximos“ vakarinė įstrižoji, šiaurinė ir pietinė parkavimo eilės jau turi
   aiškią dangų sistemą. Jas tobuliname pagal konkrečius radinius.
 - Visam kvartalui dar nėra patvirtinto baigtumo procento. Engine priėmimo,
@@ -46,26 +50,31 @@ perėjos ir rausvas dviračių takas bendrame vaizde turi tęstinę struktūrą.
 
 Etapai apima dabartinio kvartalo 2D planą. Kiekvienas etapas turi konkrečią
 peržiūrą, o jo pakeitimai pritaikomi per galiojančią Map Engine darbo eigą.
-Visų etapų būsena šiame plane: **suplanuota**. Viso kvartalo pradinis auditas
-atliktas; jis nėra šių fizinių pataisų užbaigimas.
+Pirmas etapas pritaikytas ir lokaliai patikrintas; 2–12 etapai
+**suplanuoti**. Viso kvartalo pradinis auditas atliktas; jis nėra visų
+šių pataisų užbaigimas.
 
-### 1. Etaloninis kiemas ir visa artimiausia jo aplinka — kitas darbas
+### 1. Etaloninis kiemas ir visa artimiausia jo aplinka — pritaikyta
 
-Į pagrindinį mapą perkelti atskirame eskize parengtą aplinkos sprendinį:
-šiaurinius želdynus, techninio pastato prieigą, medžius bei didžiojo rytinio
-pastato aplinkos kompoziciją. Naudoti esamas projekto medžiagas ir jų mastelį;
-eskizo plokščia apžvalgos grafika nėra automatinis visų mapo faktūrų pakeitimas.
+**A etapo įgyvendinimas:** keturi želdynai, trys medžiai, viengubi bortai
+ir konkrečios dangų sandūros jau pagrindiniame SVG. 4 + 8 + A geometrija,
+pastatai, gatvė, konteineriai ir jungtys išsaugoti. Aktualizuotas
+`benchmarks/COURTYARD-DNA.md`. Patikrintas SVG:
+`1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9`.
+Pagrindimas ir publikavimo būsena —
+[A etapo peržiūroje](reviews/KL-Z001-stage-a-surroundings-2026-12-08.md).
 
-Išsaugoti 4 + 8 + A geometriją, konteinerius, pastatų kontūrus ir veikiančias
-takų jungtis. Platesnei aplinkai parengti tikslų darbo kontūrą.
-Tuo pačiu aktualizuoti `benchmarks/COURTYARD-DNA.md`, kuriame aktyvus pavyzdys
-dar klaidingai aprašytas kaip 5 + 5 + 2. Istoriniai variantai lieka istorija.
+Į pagrindinį mapą perkeltas atskirame eskize parengtas aplinkos sprendinys,
+naudojant esamas projekto medžiagas ir jų mastelį. Platesnei aplinkai
+parengtas tikslus darbo kontūras. Etapo pradžioje pasenęs 5 + 5 + 2
+COURTYARD-DNA pavyzdys pakeistas dabartiniu 4 + 8 + A; istoriniai variantai
+išsaugoti atskirai.
 
 **Baigta, kai:** aikštelė, techninis pastatas, šiauriniai sodai ir rytinė
 aplinka sudaro vieną sutvarkytą fragmentą pagrindiniame mape; peržiūra ir
 paskelbta versija sutampa.
 
-### 2. Ilga rytinė aikštelė prie „Maximos“
+### 2. Ilga rytinė aikštelė prie „Maximos“ — kitas darbas
 
 Sutvarkyti akliną šiaurinį galą, suprojektuoti pėsčiųjų jungtį į esamą taką,
 patikrinti galinių vietų naudojimą ir išvažiavimą. Sulyginti eilių pradžias,
