@@ -206,3 +206,17 @@ skaičiaus įrodymas. Pilnas pagrindimas —
    realiai taikomus reikalavimus.
 4. Kitą vartotojo parodytą vietą pradėti nuo atskiro kontūro ir jungčių,
    naudojant išsaugotus DNR principus bei šio piloto patirtį.
+
+## C etapas — vietinės pataisos už A/B darbo kontūrų
+
+C etapo trijų objektų prieš / po dažo apvalkalai nesikerta su KL-Z001
+ar KL-Z002. Naujo tikslaus kontūro nekurta ir bbox paieškos langui
+nesuteikta redagavimo zonos reikšmė. Užklausa nenurodo `zone_id`;
+engine toliau tikrina abi privalomas zonas, visas jų ribas, atramas,
+bendrų jungčių geometriją ir pastatų kontūrus.
+
+Nepriklausomas [C aprėpties auditas](reviews/C-maxima-finishes-scope-2026-12-08.json)
+leidžia tik vieną `d`, du `fill` ir tikslius trijų objektų kilmės
+metaduomenis. Visi kiti SVG baitai, registras bei A/B sutartys identiški.
+Tai konkrečios trijų objektų pataisos apimtis, ne leidimas kitoms
+kvartalo pertvarkoms. Publikavimo priėmimas dar laukiamas.

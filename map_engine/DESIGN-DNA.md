@@ -369,3 +369,18 @@ pašalinti objektai yra leidžiama katalogo gyvavimo dalis.
 Registro testas nėra vizualios kokybės ar faktinės vietos būklės patvirtinimas.
 Pakeitus geometriją arba bendrą stilių, tikrinamas dabartinis SVG ir konkretaus
 pakeitimo vaizdas.
+
+## C etapas — šiaurinės eilės galai ir vietinės dangų faktūros
+
+2026-12-08 pagrindiniame SVG pritaikyti trys tikslūs „Maximos“ aplinkos
+pataisymai: `row33-0` galai iki esamų bortų ir dviejų dangų `fill` į
+esamą `site-finish-pavement-_2362717a` raštą. Šiaurinė eilė išlaiko
+16 vietų, 15 skyriklių, tą patį `court-bond` ir jo fazę; papildyta tik
+8,9537818044 m² galų danga. Bortų piešinys ir visi ankstesni dangos plotai
+išsaugoti. Pietinis praplatėjimas bei krovos įvaža išlaiko tikslius kontūrus.
+
+Bendrų medžiagų aprašų nekeista: vientisumas atkurtas priskiriant esamą
+pasaulio koordinatėse veikiantį raštą konkretiems objektams. Įėjimų,
+laiptų ir kitų istorinių detalių tikrumas naujai nepatvirtinamas.
+[C etapo peržiūra](reviews/C-maxima-finishes-2026-12-08.md) seka pritaikymą
+ir publikavimą; paskelbimo priėmimas dar laukiamas.
