@@ -219,4 +219,5 @@ Nepriklausomas [C aprėpties auditas](reviews/C-maxima-finishes-scope-2026-12-08
 leidžia tik vieną `d`, du `fill` ir tikslius trijų objektų kilmės
 metaduomenis. Visi kiti SVG baitai, registras bei A/B sutartys identiški.
 Tai konkrečios trijų objektų pataisos apimtis, ne leidimas kitoms
-kvartalo pertvarkoms. Publikavimo priėmimas dar laukiamas.
+kvartalo pertvarkoms. Publikavimo priėmimas užbaigtas: vieši SVG baitai
+ir gyvas Chrome sutampa su patikrintu C šaltiniu.

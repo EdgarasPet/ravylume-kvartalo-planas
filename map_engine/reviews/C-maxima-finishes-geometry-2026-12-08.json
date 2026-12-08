@@ -6,7 +6,9 @@
     "applied_svg_sha256": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
     "applied_bytes_identical_to_reviewed_candidate": true,
     "registry_bytes_identical_to_baseline": true,
-    "publication_verified": false
+    "publication_verified": true,
+    "publication_audit": "map_engine/reviews/C-maxima-finishes-publication-2026-12-08.json",
+    "verified_implementation_revision": "161479b8401ada1751c23a3efc72629b04aa5320"
   },
   "baseline_sha256": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
   "applied_sha256": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",

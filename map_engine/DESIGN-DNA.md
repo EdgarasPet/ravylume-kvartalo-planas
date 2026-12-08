@@ -382,5 +382,5 @@ išsaugoti. Pietinis praplatėjimas bei krovos įvaža išlaiko tikslius kontūr
 Bendrų medžiagų aprašų nekeista: vientisumas atkurtas priskiriant esamą
 pasaulio koordinatėse veikiantį raštą konkretiems objektams. Įėjimų,
 laiptų ir kitų istorinių detalių tikrumas naujai nepatvirtinamas.
-[C etapo peržiūra](reviews/C-maxima-finishes-2026-12-08.md) seka pritaikymą
-ir publikavimą; paskelbimo priėmimas dar laukiamas.
+[C etapo peržiūra](reviews/C-maxima-finishes-2026-12-08.md) saugo pritaikymo
+ir užbaigto publikavimo įrodymus; vieši SVG baitai ir gyvas Chrome patikrinti.

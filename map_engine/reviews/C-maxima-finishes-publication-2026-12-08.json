@@ -1,5 +1,101 @@
 {
-  "status": "pending",
-  "map_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
-  "note": "Publication and live Chrome acceptance will be recorded only after the actual release is observed."
+  "schema_version": 1,
+  "status": "passed",
+  "recorded_at_utc": "2026-12-08T22:07:58+00:00",
+  "scope": "C-stage drawing finishes and their observed publication; no whole-quarter quality or real-entrance certification.",
+  "implementation_pull_request": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/pull/5",
+  "verified_implementation_revision": "161479b8401ada1751c23a3efc72629b04aa5320",
+  "github_actions": {
+    "commit": "161479b8401ada1751c23a3efc72629b04aa5320",
+    "workflow_runs": [
+      {
+        "id": 48171770332,
+        "name": "Publish map",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 61,
+        "jobs_url": "https://api.github.com/repos/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48171770332/jobs",
+        "logs_url": "https://api.github.com/repos/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48171770332/logs",
+        "workflow_id": 443401092
+      }
+    ]
+  },
+  "verified_publish_workflow": {
+    "id": 48171770332,
+    "run_number": 61,
+    "url": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48171770332",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "public_bytes": {
+    "status": "passed",
+    "checked_at_utc": "2026-12-08T22:05:11Z",
+    "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/",
+    "manifest": {
+      "revision": "161479b8401ada1751c23a3efc72629b04aa5320",
+      "map_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+      "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+      "build_time": 1796767430203
+    },
+    "published_svg_bytes": 1155067,
+    "published_svg_sha256": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+    "published_bytes_identical_to_tested_source": true
+  },
+  "live_browser": {
+    "browser": "Chrome (cloud)",
+    "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-6.98504%2C180%2C133.97009%2C92",
+    "revision": "161479b8401ada1751c23a3efc72629b04aa5320",
+    "map_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+    "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+    "view_box": "-6.985042735042725,180,133.97008547008545,92",
+    "native_object_count": 885,
+    "north_path_d": "M81.452000000000 194.146000000000 L40.741000000000 191.012000000000 L39.973000000000 190.951000000000 L39.973017359487 190.950774557510 L39.567000000000 190.918000000000 L39.874000000000 187.419000000000 L40.349000000000 186.068000000000 L81.828000000000 189.260000000000 L82.482816202744 189.310391121270 L82.136000000000 191.789000000000 L84.187000000000 191.956000000000 L83.800000000000 194.321000000000 Z",
+    "south_fill": "url(#site-finish-pavement-_2362717a)",
+    "loading_fill": "url(#site-finish-pavement-_2362717a)",
+    "north_url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=34.78846%2C173%2C52.42308%2C36",
+    "north_view_box": "34.78846153846154,173,52.42307692307692,36",
+    "screenshots": [
+      {
+        "view": "overview",
+        "repository_path": "map_engine/reviews/C-maxima-finishes-live-overview-2026-12-08.jpg",
+        "sha256": "7e44924cb17cf75b50cc5fcf1ce8ce60f4e501f7c806c16d2621611e7a2c7956",
+        "bytes": 127919,
+        "width": 1363,
+        "height": 936,
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-6.98504%2C180%2C133.97009%2C92",
+        "view_box": [
+          -6.985042735042725,
+          180.0,
+          133.97008547008545,
+          92.0
+        ],
+        "source": "Actual published page screenshot from cloud Chrome; original JPEG bytes unchanged."
+      },
+      {
+        "view": "north",
+        "repository_path": "map_engine/reviews/C-maxima-finishes-live-north-2026-12-08.jpg",
+        "sha256": "d0410fe99671264d5c6be9c91851039d5c62b34640aa18093d4138290b178487",
+        "bytes": 110042,
+        "width": 1363,
+        "height": 936,
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=34.78846%2C173%2C52.42308%2C36",
+        "view_box": [
+          34.78846153846154,
+          173.0,
+          52.42307692307692,
+          36.0
+        ],
+        "source": "Actual published page screenshot from cloud Chrome; original JPEG bytes unchanged."
+      }
+    ]
+  },
+  "verified_map_sha256": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+  "verified_viewer_sha256": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+  "dom_source_verification": {
+    "native_object_count": 885,
+    "north_path_matches_source": true,
+    "south_fill_matches_source": true,
+    "loading_fill_matches_source": true
+  },
+  "note": "Records the observed PR #5 implementation release. A later metadata-only commit may carry the same map and viewer bytes."
 }

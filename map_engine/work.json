@@ -2,9 +2,9 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "C etapas pritaikytas ir vietinės privalomos patikros praėjo; vyksta paskelbimas.",
+  "current_task": "C etapas paskelbtas; viešo SVG baitai ir gyvas Chrome vaizdas patikrinti.",
   "current_zone": "whole-district",
-  "next_action": "Patvirtinti paskelbtą C etapą ir gyvą Chrome; po jo D — šiaurinis pastatas ir jo aikštelės.",
+  "next_action": "4 etapas (D): šiaurinis pastatas ir jo aikštelės — paviršių tarpai, parkavimo ritmas ir aiškios anotacijos.",
   "checkpoint_map_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -51,7 +51,7 @@
   "last_map_change": {
     "task": "C — Maximos šiaurinės eilės galai, pietinės ir krovos dangų faktūra",
     "date": "2026-12-08",
-    "status": "applied-validated-awaiting-publication",
+    "status": "completed-project-proposal",
     "source_status": "proposal",
     "baseline_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
     "before_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
@@ -106,12 +106,12 @@
       {
         "id": "publication",
         "description": "GitHub leidinys, viešo SVG baitai ir gyvas Chrome sutampa.",
-        "passed": false
+        "passed": true
       }
     ],
-    "acceptance_passed": 4,
+    "acceptance_passed": 5,
     "acceptance_total": 5,
-    "completed_percent": 80,
+    "completed_percent": 100,
     "completion_scope": "Only C-stage drawing finishes and their recorded checks; not whole-quarter or real-world completion.",
     "validation": {
       "status": "passed",
@@ -141,7 +141,11 @@
       ],
       "draft_check_passed": true,
       "independent_scope_and_visual_review_passed": true,
-      "publication_verified": false
+      "publication_verified": true,
+      "live_browser_verified": true,
+      "published_bytes_identical_to_tested_source": true,
+      "verified_implementation_commit": "161479b8401ada1751c23a3efc72629b04aa5320",
+      "publication_audit": "map_engine/reviews/C-maxima-finishes-publication-2026-12-08.json"
     },
     "object_changes": {
       "modified": 3,
@@ -1761,14 +1765,15 @@
     "document": "map_engine/KVARTALO-PLANAS.md",
     "active_stage": 3,
     "active_label": "C — likusios Maximos aikštelės ir prieigos",
-    "status": "stage-c-applied-publication-pending",
+    "status": "stage-c-completed",
     "next_stage": 4,
     "next_label": "D — šiaurinis pastatas ir jo aikštelės",
     "whole_quarter_percent": null,
     "note": "Stages are not equally weighted; one completed stage does not define the whole-quarter percentage.",
     "completed_stages": [
       1,
-      2
+      2,
+      3
     ]
   }
 }

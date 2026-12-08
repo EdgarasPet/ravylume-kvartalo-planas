@@ -1,6 +1,6 @@
 # C etapas — Maximos parkavimo ir prieigų dangų užbaigimas
 
-**2026-12-08. Būsena: peržiūrėtas C variantas pritaikytas pagrindiniame SVG. Privalomos vietinės patikros praėjo; viešo paskelbimo priėmimas dar laukiamas.**
+**2026-12-08. Būsena: C etapas pritaikytas, paskelbtas ir patikrintas gyvame Chrome. Priėmimas — 5 iš 5 kriterijų, 100 % šio konkretaus etapo.**
 
 Šis etapas užbaigia šiaurinės parkavimo eilės dangos galus ir suvienodina du matomus dangų faktūros pertrūkius. Papildomai apžiūrėtos penkios prieigų vietos; jų geometrijos taisymo poreikis nepatvirtintas.
 
@@ -53,7 +53,7 @@ Abiejų objektų visi kontūrai ir koordinatės išsaugoti. Esamo naudotojo brė
 
 Pakeitimų sritys nesikerta su A ir B darbo kontūrais. Abi privalomos zonos ir visos jų apsaugos išlieka aktyvios; nauja zona ar taisyklių išimtis nereikalinga. Išsaugoti bendri SVG aprašai (`definitions`), registras, visi kiti objektai, A etapo 13 vietų sistema ir B etapo 38 vietų aikštelė. Bendras `check` patvirtino 3 pakeistus piešimo elementus, be klaidų. Vieno elemento konservatyvaus apvalkalo įspėjimas nepanaikina PASS rezultato.
 
-Vietinių prieš / po vaizdų peržiūra ir nepriklausomas auditas praėjo. Pritaikymo įvykis `event-20261208T215642Z-59e31d81c0024d4c` įrašytas į ledger; pagrindinio SVG baitai identiški peržiūrėtam kandidatui. Praėjo 153 Python testai, 15 viewer patikrų grupių, source bei dviejų zonų validavimas ir publikavimo build. Išsaugoti 882 kiti objektai, 1897 kitos piešimo figūros ir visi 30 bendrų aprašų. Viešo paskelbimo ir gyvo Chrome priėmimas įrašomas atskirai.
+Vietinių prieš / po vaizdų peržiūra ir nepriklausomas auditas praėjo. Pritaikymo įvykis `event-20261208T215642Z-59e31d81c0024d4c` įrašytas į ledger; pagrindinio SVG baitai identiški peržiūrėtam kandidatui. Praėjo 153 Python testai, 15 viewer patikrų grupių, source bei dviejų zonų validavimas ir publikavimo build. Išsaugoti 882 kiti objektai, 1897 kitos piešimo figūros ir visi 30 bendrų aprašų. Viešo paskelbimo ir gyvo Chrome priėmimas taip pat patvirtintas; jo įrodymai pateikti žemiau.
 
 ## Audito paketas
 
@@ -63,10 +63,14 @@ Vietinių prieš / po vaizdų peržiūra ir nepriklausomas auditas praėjo. Prit
 - [Darbo apimtis ir zonų apsaugos](C-maxima-finishes-scope-2026-12-08.json)
 - [Vaizdo ir prieigų peržiūra](C-maxima-finishes-qa-2026-12-08.json)
 - [Validavimas ir galutiniai patikrinimai](C-maxima-finishes-validation-2026-12-08.json)
-- [Publikavimo patikra — pildoma po paskelbimo](C-maxima-finishes-publication-2026-12-08.json)
+- [Publikavimo ir gyvo Chrome patikra](C-maxima-finishes-publication-2026-12-08.json)
 
 Tai konkrečių 2D dangų užbaigimo ir išsaugojimo peržiūra. Ji nesuteikia visam kvartalui bendro kokybės balo ir nepatvirtina faktinių įėjimų, prieinamumo, aukščių, nuolydžių ar krovos transporto trajektorijų.
 
 ## Publikavimo priėmimas
 
-Viešas leidinys ir gyvas Chrome šioje redakcijoje dar nepatvirtinti.
+C etapas paskelbtas per [PR #5](https://github.com/EdgarasPet/ravylume-kvartalo-planas/pull/5), leidinys `161479b8401ada1751c23a3efc72629b04aa5320`. [GitHub Actions #61](https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48171770332) baigėsi sėkmingai. Visi 1,155,067 paskelbto SVG baitai sutampa su patikrintu šaltiniu. Gyvame Chrome sutapo leidinio, žemėlapio ir viewer tapatybės, 885 objektų skaičius, šiaurinės eilės kontūras bei abi pataisytos dangų faktūros.
+
+[Publikavimo įrodymai](C-maxima-finishes-publication-2026-12-08.json) apima [bendrą vaizdą](C-maxima-finishes-live-overview-2026-12-08.jpg) ir [šiaurinės eilės vaizdą](C-maxima-finishes-live-north-2026-12-08.jpg). Tai originalios paskelbto puslapio JPEG ekrano nuotraukos.
+
+C priėmimas užbaigtas: **5/5, 100 % šio etapo**. Viso kvartalo procentas ir 9/10 priėmimas nenustatyti. Kitas darbas — **4 etapas (D), šiaurinis pastatas ir jo aikštelės**.
