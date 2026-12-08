@@ -1,0 +1,692 @@
+{
+  "record_type": "historical-concept-maneuver-reference",
+  "date": "2026-12-08",
+  "status": "26-reference-routes-verified; canonical-bay-rectangles-matched",
+  "scope": "Original independent concept calculation; not a new whole-map or street-entry maneuver certification. Actual pedestrian connections were adapted to preserved map anchors.",
+  "layout": {
+    "east_bays": {
+      "u": [
+        19.1,
+        24.2
+      ],
+      "v": [
+        0.05,
+        20.05
+      ],
+      "count": 8,
+      "size_m": [
+        5.1,
+        2.5
+      ]
+    },
+    "west_bays": {
+      "u": [
+        8,
+        13.1
+      ],
+      "v": [
+        10.05,
+        20.05
+      ],
+      "count": 4,
+      "size_m": [
+        5.1,
+        2.5
+      ]
+    },
+    "a_parking_rectangle": {
+      "u": [
+        7.9,
+        13.1
+      ],
+      "v": [
+        6.6,
+        10
+      ]
+    },
+    "a_full_reserved_obstacle_for_other_cars": {
+      "u": [
+        4.9,
+        13.1
+      ],
+      "v": [
+        5.1,
+        10
+      ]
+    },
+    "central_aisle": {
+      "u": [
+        13.1,
+        19.1
+      ],
+      "width_m": 6
+    },
+    "southern_driving_edge_v": 20.05
+  },
+  "vehicle": {
+    "body_length_m": 4.5,
+    "body_width_m": 1.8,
+    "wheelbase_m": 2.7,
+    "rear_overhang_m": 0.9,
+    "front_overhang_m": 0.9,
+    "minimum_rear_axle_radius_m": 4.2,
+    "maximum_steer_deg": 32.7352262721076,
+    "mirrors_included": false
+  },
+  "entry_pose": {
+    "rear_axle": [
+      1.1,
+      2.525
+    ],
+    "heading_rad": 0
+  },
+  "exit_goal_pose": {
+    "rear_axle": [
+      4,
+      2.525
+    ],
+    "heading_rad": 3.141592653589793
+  },
+  "obstacles": "All other entire parking bay rectangles are occupied. Rear walks, planted/container side, A full side/rear reserve, and outside the drivable boundary are forbidden. The entry pedestrian crossing is assumed empty.",
+  "method": {
+    "type": "bounded hybrid A*; reversible ideal bicycle model; constant-curvature primitives",
+    "position_deduplication_grid_m": 0.16,
+    "heading_deduplication_deg": 3,
+    "primitive_length_m": 0.43982297150257105,
+    "curvature_options_per_m": [
+      -0.23809523809523808,
+      -0.11904761904761904,
+      0,
+      0.11904761904761904,
+      0.23809523809523808
+    ],
+    "arrival_departure_gear_changes_limit": 3,
+    "node_expansion_limit": 1200000,
+    "collision_test": "Full moving oriented body against rectangles by separating-axis theorem.",
+    "body_clearance_reserve_m": 0.1,
+    "dense_validation_max_rear_axle_step_m": 0.01,
+    "additional_between_sample_enclosure_m": 0.011,
+    "continuity_bound": "At half a <=0.01 m step, a body point moves by <=0.005*(1+hypot(3.7,1.0)/4.2)=0.009563 m; 0.011 m encloses the intermediate moving body, in addition to the 0.10 m reserve.",
+    "goal_position_tolerance_m": 0.25,
+    "goal_requirement": "The reached complete body including 0.10 m reserve must fit within its own bay. Departure starts at that exact reached arrival pose.",
+    "goal_lateral_centering_tolerance_m": 0.075,
+    "goal_angle_tolerance_rad": 0.02
+  },
+  "limitations": [
+    "This is a low-speed 2D ideal bicycle model, not road-design certification or a real-world compliance assessment.",
+    "Entry begins inside the court at rear axle (1.1,2.525); the turn from the actual street is NOT tested.",
+    "Only one 4.5 x 1.8 m passenger car is modelled. No van/SUV/fire/service vehicle or accessible-vehicle manoeuvrability claim follows.",
+    "Body includes neither mirrors nor door opening, ramps, occupants, pedestrians, crossing priority, slope or vertical clearances.",
+    "Steering may change at sample boundaries without steering-rate constraints; driver tracking errors beyond the reserved 0.10 m are not modelled.",
+    "A failed bounded/discretized search is not proof of mathematical impossibility; a found path is not a globally optimal or most comfortable path.",
+    "Parking bay rectangles treated as fully occupied are stricter than just centred parked-car bodies; limited one-change alternatives also tested centred 4.5 x 1.8 m cars and were not found.",
+    "The 23.20 m southern extension trial exceeds the stated V23 concept boundary and is an analysis sensitivity case, not an authorized proposal."
+  ],
+  "verification": {
+    "result": "passed",
+    "routes_passed": 26,
+    "routes_total": 26,
+    "dense_pose_samples": 77334,
+    "scope": "Independent reconstruction of saved controls, full oriented body + 0.111 m enclosure, actual reached arrival pose reused for departure; same ideal 2D vehicle and stated fixed obstacles.",
+    "source_search_sha256": "0550d55c4e3eff9ea339fb41b5dd0a317a981e83c039a1f8905325976f5a11f3",
+    "checks": [
+      {
+        "passed": true,
+        "dense_pose_samples": 2597,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 5.039634984305948e-09,
+        "id": "A1",
+        "direction": "arrival",
+        "path": "maneuver_selected_A1_arrival.json",
+        "sha256": "9b6046bbe34be695c40ac31cd8770f063d6f8a3846ef29b491c85a5054908bd9"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 2201,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 4.695553335540038e-09,
+        "id": "A1",
+        "direction": "departure",
+        "path": "maneuver_selected_A1_departure.json",
+        "sha256": "1b56d48ebb5b8ed3784edfff89a5b8b48a2dec446b5256d10e15bb3c75c0ce63"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 2773,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 4.893864082900056e-09,
+        "id": "E1",
+        "direction": "arrival",
+        "path": "maneuver_selected_E1_arrival.json",
+        "sha256": "e8f770fa40508703e03c808b375136cb2c69f63e604a31b4dbf975ce9b741de7"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 1937,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 5.0038333533967695e-09,
+        "id": "E1",
+        "direction": "departure",
+        "path": "maneuver_selected_E1_departure.json",
+        "sha256": "cf1f1b346bd7edc638d14352d3fefedc76d97112200b29c61b4c5aec57b668a1"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 2685,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 4.814637383001872e-09,
+        "id": "E2",
+        "direction": "arrival",
+        "path": "maneuver_selected_E2_arrival.json",
+        "sha256": "e253faf34e5b61b4482d5c7d8a64c5a8398782988d3395eacba257c49d7413be"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 1937,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 5.003836912078404e-09,
+        "id": "E2",
+        "direction": "departure",
+        "path": "maneuver_selected_E2_departure.json",
+        "sha256": "317832e71b7217dec1a682d3ef9f8410dd186282549a96ce9c6805f3cd0daf2a"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 2773,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 5.119040081501438e-09,
+        "id": "E3",
+        "direction": "arrival",
+        "path": "maneuver_selected_E3_arrival.json",
+        "sha256": "5a8d96d4a315596569d374ad1f8aace1767d025920f739e3600b6bc52a0d7ad2"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 2025,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 4.892660299633759e-09,
+        "id": "E3",
+        "direction": "departure",
+        "path": "maneuver_selected_E3_departure.json",
+        "sha256": "a7daef7b5a6cce9237890edb16b066c5aee5580251d84ee2314915169c21aaa1"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 2861,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 6.797795754149206e-09,
+        "id": "E4",
+        "direction": "arrival",
+        "path": "maneuver_selected_E4_arrival.json",
+        "sha256": "9a988fb5d2221c1e550643895fd732a7449028159b010ddc703e4021adc8f13b"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 2157,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 4.877568597124462e-09,
+        "id": "E4",
+        "direction": "departure",
+        "path": "maneuver_selected_E4_departure.json",
+        "sha256": "c046b59622503607b523aabde28dc3a396cf9cfcb1c6cb9271dad695f4fc2bdb"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 3081,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 6.4023633139673665e-09,
+        "id": "E5",
+        "direction": "arrival",
+        "path": "maneuver_selected_E5_arrival.json",
+        "sha256": "9e2d48aea0f39ff9a40c2cf6e5ef6509fd1f51bf0bcfb069cfa7d3e41b7a427a"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 2421,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 4.739834238544027e-09,
+        "id": "E5",
+        "direction": "departure",
+        "path": "maneuver_selected_E5_departure.json",
+        "sha256": "66cdd3653a925557e0e164710393e2cd345af4c53520ca74850efe013ce26283"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 3301,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 7.1624524469635475e-09,
+        "id": "E6",
+        "direction": "arrival",
+        "path": "maneuver_selected_E6_arrival.json",
+        "sha256": "9130913a27572f3488e7b1e0146b1edd213790b806624baf700ca05df4fe6346"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 2641,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 6.626446293879824e-09,
+        "id": "E6",
+        "direction": "departure",
+        "path": "maneuver_selected_E6_departure.json",
+        "sha256": "ef933e47dc0fbef5f58f6d0d562d7d1a58c061e8a3e8603985a529cd868d87d8"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 4489,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 6.354474437238096e-09,
+        "id": "E7",
+        "direction": "arrival",
+        "path": "maneuver_selected_E7_arrival.json",
+        "sha256": "c38d448ee9c66d975f39312426644fe17c7a3cfc7dd70c1d2658b9060bf22d81"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 2861,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 5.81708769311902e-09,
+        "id": "E7",
+        "direction": "departure",
+        "path": "maneuver_selected_E7_departure.json",
+        "sha256": "7095e3ec2c679e97e8ab553737c5aff4b397c3f0c615d3a48679326e8eb5cd8d"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 4753,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 5.705061222859849e-09,
+        "id": "E8",
+        "direction": "arrival",
+        "path": "maneuver_selected_E8_arrival.json",
+        "sha256": "481167a68032b330195c57c221011739def484d87186da9e08c0b2850a1a843d"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 3125,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 6.411282672250271e-09,
+        "id": "E8",
+        "direction": "departure",
+        "path": "maneuver_selected_E8_departure.json",
+        "sha256": "820968f0c6cb361d71895c6a58e985210e7fefbe4ac30755c7058925f2e4add9"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 2905,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 6.835602647535337e-09,
+        "id": "W1",
+        "direction": "arrival",
+        "path": "maneuver_selected_W1_arrival.json",
+        "sha256": "697ef1694721b9ccc38f18ca9b3f8d55034aef8f723273c417031824df82c318"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 2421,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 6.0616881280635025e-09,
+        "id": "W1",
+        "direction": "departure",
+        "path": "maneuver_selected_W1_departure.json",
+        "sha256": "836f578fc0149e837f7ddf44955fe675972c6aa73bc840b827026f9037b0a2aa"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 3213,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 6.201023128727203e-09,
+        "id": "W2",
+        "direction": "arrival",
+        "path": "maneuver_selected_W2_arrival.json",
+        "sha256": "b7e1dd59b6fcde5dca429724c6e796b01391f152807683b2afd6ebe3b83d8723"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 2685,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 6.708397407218571e-09,
+        "id": "W2",
+        "direction": "departure",
+        "path": "maneuver_selected_W2_departure.json",
+        "sha256": "5db9ba1b15119d43a1c43c48e29e981edde128fe1bb4734cf2a788dd60badb30"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 4577,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 6.235306012616059e-09,
+        "id": "W3",
+        "direction": "arrival",
+        "path": "maneuver_selected_W3_arrival.json",
+        "sha256": "a866c38d53ed7314d72c4842aa9a9f9e6ddf998bbfb69ace8e58c94fbd04a47f"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 2905,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 6.5313632461055186e-09,
+        "id": "W3",
+        "direction": "departure",
+        "path": "maneuver_selected_W3_departure.json",
+        "sha256": "8cea3842916a1e92ef66289039fc115152ac468b7ff4f468073d8045ead8c1e6"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 4885,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 6.469213770830587e-09,
+        "id": "W4",
+        "direction": "arrival",
+        "path": "maneuver_selected_W4_arrival.json",
+        "sha256": "65a934db3ab3946107270140436057e626e1355f2255c689e2e8f094aa3bd941"
+      },
+      {
+        "passed": true,
+        "dense_pose_samples": 3125,
+        "collision_samples": 0,
+        "outside_samples": 0,
+        "maximum_control_reconstruction_error_m_or_rad": 6.122882435094778e-09,
+        "id": "W4",
+        "direction": "departure",
+        "path": "maneuver_selected_W4_departure.json",
+        "sha256": "69fbd5a177d99fdd666074d62c56610a3c377a90cbce65ceac68a9353210352d"
+      }
+    ]
+  },
+  "outcomes": [
+    {
+      "id": "A1",
+      "orientation": 0,
+      "arrival_file": "maneuver_selected_A1_arrival.json",
+      "arrival_result": "witness-found",
+      "arrival_changes": 1,
+      "arrival_dense_validation": true,
+      "departure_file": "maneuver_selected_A1_departure.json",
+      "departure_result": "witness-found",
+      "departure_changes": 2,
+      "departure_dense_validation": true,
+      "same_parked_pose": true,
+      "parked_pose": [
+        9.162288367,
+        8.257283333,
+        0
+      ],
+      "elapsed_s": 0.86,
+      "round_trip_witness": true
+    },
+    {
+      "id": "E1",
+      "orientation": 1,
+      "arrival_file": "maneuver_selected_E1_arrival.json",
+      "arrival_result": "witness-found",
+      "arrival_changes": 3,
+      "arrival_dense_validation": true,
+      "departure_file": "maneuver_selected_E1_departure.json",
+      "departure_result": "witness-found",
+      "departure_changes": 0,
+      "departure_dense_validation": true,
+      "same_parked_pose": true,
+      "parked_pose": [
+        23.05367659,
+        1.36856895,
+        3.141592654
+      ],
+      "elapsed_s": 0.76,
+      "round_trip_witness": true
+    },
+    {
+      "id": "E2",
+      "orientation": 1,
+      "arrival_file": "maneuver_selected_E2_arrival.json",
+      "arrival_result": "witness-found",
+      "arrival_changes": 1,
+      "arrival_dense_validation": true,
+      "departure_file": "maneuver_selected_E2_departure.json",
+      "departure_result": "witness-found",
+      "departure_changes": 0,
+      "departure_dense_validation": true,
+      "same_parked_pose": true,
+      "parked_pose": [
+        22.92347455,
+        3.797112261,
+        3.141592654
+      ],
+      "elapsed_s": 0.16,
+      "round_trip_witness": true
+    },
+    {
+      "id": "E3",
+      "orientation": 1,
+      "arrival_file": "maneuver_selected_E3_arrival.json",
+      "arrival_result": "witness-found",
+      "arrival_changes": 1,
+      "arrival_dense_validation": true,
+      "departure_file": "maneuver_selected_E3_departure.json",
+      "departure_result": "witness-found",
+      "departure_changes": 0,
+      "departure_dense_validation": true,
+      "same_parked_pose": true,
+      "parked_pose": [
+        22.84430933,
+        6.335583712,
+        3.141592654
+      ],
+      "elapsed_s": 0.45,
+      "round_trip_witness": true
+    },
+    {
+      "id": "E4",
+      "orientation": 1,
+      "arrival_file": "maneuver_selected_E4_arrival.json",
+      "arrival_result": "witness-found",
+      "arrival_changes": 1,
+      "arrival_dense_validation": true,
+      "departure_file": "maneuver_selected_E4_departure.json",
+      "departure_result": "witness-found",
+      "departure_changes": 0,
+      "departure_dense_validation": true,
+      "same_parked_pose": true,
+      "parked_pose": [
+        22.87895054,
+        8.779958016,
+        3.141592654
+      ],
+      "elapsed_s": 0.23,
+      "round_trip_witness": true
+    },
+    {
+      "id": "E5",
+      "orientation": 1,
+      "arrival_file": "maneuver_selected_E5_arrival.json",
+      "arrival_result": "witness-found",
+      "arrival_changes": 1,
+      "arrival_dense_validation": true,
+      "departure_file": "maneuver_selected_E5_departure.json",
+      "departure_result": "witness-found",
+      "departure_changes": 0,
+      "departure_dense_validation": true,
+      "same_parked_pose": true,
+      "parked_pose": [
+        23.05903243,
+        11.30537289,
+        3.141592654
+      ],
+      "elapsed_s": 0.37,
+      "round_trip_witness": true
+    },
+    {
+      "id": "E6",
+      "orientation": 1,
+      "arrival_file": "maneuver_selected_E6_arrival.json",
+      "arrival_result": "witness-found",
+      "arrival_changes": 1,
+      "arrival_dense_validation": true,
+      "departure_file": "maneuver_selected_E6_departure.json",
+      "departure_result": "witness-found",
+      "departure_changes": 0,
+      "departure_dense_validation": true,
+      "same_parked_pose": true,
+      "parked_pose": [
+        22.84187599,
+        13.77725373,
+        3.141592654
+      ],
+      "elapsed_s": 0.31,
+      "round_trip_witness": true
+    },
+    {
+      "id": "E7",
+      "orientation": 1,
+      "arrival_file": "maneuver_selected_E7_arrival.json",
+      "arrival_result": "witness-found",
+      "arrival_changes": 3,
+      "arrival_dense_validation": true,
+      "departure_file": "maneuver_selected_E7_departure.json",
+      "departure_result": "witness-found",
+      "departure_changes": 0,
+      "departure_dense_validation": true,
+      "same_parked_pose": true,
+      "parked_pose": [
+        22.82834491,
+        16.31507103,
+        3.141592654
+      ],
+      "elapsed_s": 2.29,
+      "round_trip_witness": true
+    },
+    {
+      "id": "E8",
+      "orientation": 1,
+      "arrival_file": "maneuver_selected_E8_arrival.json",
+      "arrival_result": "witness-found",
+      "arrival_changes": 3,
+      "arrival_dense_validation": true,
+      "departure_file": "maneuver_selected_E8_departure.json",
+      "departure_result": "witness-found",
+      "departure_changes": 0,
+      "departure_dense_validation": true,
+      "same_parked_pose": true,
+      "parked_pose": [
+        23.09318103,
+        18.78052175,
+        3.141592654
+      ],
+      "elapsed_s": 2.53,
+      "round_trip_witness": true
+    },
+    {
+      "id": "W1",
+      "orientation": 0,
+      "arrival_file": "maneuver_selected_W1_arrival.json",
+      "arrival_result": "witness-found",
+      "arrival_changes": 1,
+      "arrival_dense_validation": true,
+      "departure_file": "maneuver_selected_W1_departure.json",
+      "departure_result": "witness-found",
+      "departure_changes": 0,
+      "departure_dense_validation": true,
+      "same_parked_pose": true,
+      "parked_pose": [
+        9.28329145,
+        11.31469676,
+        0
+      ],
+      "elapsed_s": 0.61,
+      "round_trip_witness": true
+    },
+    {
+      "id": "W2",
+      "orientation": 0,
+      "arrival_file": "maneuver_selected_W2_arrival.json",
+      "arrival_result": "witness-found",
+      "arrival_changes": 1,
+      "arrival_dense_validation": true,
+      "departure_file": "maneuver_selected_W2_departure.json",
+      "departure_result": "witness-found",
+      "departure_changes": 0,
+      "departure_dense_validation": true,
+      "same_parked_pose": true,
+      "parked_pose": [
+        9.087546482,
+        13.84549521,
+        2.775557562e-17
+      ],
+      "elapsed_s": 0.65,
+      "round_trip_witness": true
+    },
+    {
+      "id": "W3",
+      "orientation": 0,
+      "arrival_file": "maneuver_selected_W3_arrival.json",
+      "arrival_result": "witness-found",
+      "arrival_changes": 3,
+      "arrival_dense_validation": true,
+      "departure_file": "maneuver_selected_W3_departure.json",
+      "departure_result": "witness-found",
+      "departure_changes": 0,
+      "departure_dense_validation": true,
+      "same_parked_pose": true,
+      "parked_pose": [
+        9.156818288,
+        16.29722962,
+        6.283185307
+      ],
+      "elapsed_s": 1.53,
+      "round_trip_witness": true
+    },
+    {
+      "id": "W4",
+      "orientation": 0,
+      "arrival_file": "maneuver_selected_W4_arrival.json",
+      "arrival_result": "witness-found",
+      "arrival_changes": 3,
+      "arrival_dense_validation": true,
+      "departure_file": "maneuver_selected_W4_departure.json",
+      "departure_result": "witness-found",
+      "departure_changes": 0,
+      "departure_dense_validation": true,
+      "same_parked_pose": true,
+      "parked_pose": [
+        9.068386488,
+        18.81098839,
+        6.283185307
+      ],
+      "elapsed_s": 1.69,
+      "round_trip_witness": true
+    }
+  ],
+  "source_hashes": {
+    "maneuver_report.json": "054a975f8f9ea943dc80f332ecdf1081f2e28c66734b1e44a0190ad090d7eba3",
+    "maneuver_verification.json": "34fc79ff926fb4f891b9df1c50d52352ac0b14241fe4b838a42b795dac066965",
+    "layout_refined.json": "5e587726e609ecdf81da2bbb780de01fb2dc2046bfe869016b33c16a11c367e5",
+    "maneuver_search.cpp": "0550d55c4e3eff9ea339fb41b5dd0a317a981e83c039a1f8905325976f5a11f3",
+    "maneuver_verify.py": "0080b430761da45a87b2445fe42461f5be89d124da6ec24b7d9c9a1e770ebbe9"
+  },
+  "reference_report_library_file_id": "libfile_9e5b88d39b1081918c041963db52e6d8",
+  "applied_map_sha256": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604"
+}

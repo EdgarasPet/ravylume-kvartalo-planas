@@ -338,16 +338,20 @@ class CurrentPilotReadOnlyTests(unittest.TestCase):
         rules = json.loads((REPO/'map_engine/registry.json').read_text())
         card = next(zone for zone in load_zones(REPO) if zone['id'] == 'small-courtyard')
         self.assertEqual(card['code'], 'KL-Z001')
-        self.assertEqual(card['boundary_ref'], 'zone-kl-z001-kerb-edit-envelope-20261208')
-        # The user's kerb-removal correction needs a small editing envelope.
-        # It must not be confused with permission to enlarge the parking area.
+        self.assertEqual(card['boundary_ref'], 'zone-kl-z001-13-space-walk-envelope-20261208')
+        # Both authorized editing-envelope stages retain their old definitions.
+        # The added pedestrian paint is not an enlargement of the parking area.
         historical_rules = copy.deepcopy(rules)
         pilot = next(zone for zone in historical_rules['zones'] if zone['id'] == 'small-courtyard')
         pilot['boundary_ref'] = 'zone-kl-z001-boundary'
         historical = next(zone for zone in resolve_zones(data, historical_rules)
                           if zone['id'] == 'small-courtyard')
         self.assertAlmostEqual(historical['area_m2'], 584.5865051788314, places=6)
-        self.assertAlmostEqual(card['area_m2'] - historical['area_m2'], 3.2445776485, places=6)
+        pilot['boundary_ref'] = 'zone-kl-z001-kerb-edit-envelope-20261208'
+        kerb_envelope = next(zone for zone in resolve_zones(data, historical_rules)
+                             if zone['id'] == 'small-courtyard')
+        self.assertAlmostEqual(kerb_envelope['area_m2'] - historical['area_m2'], 3.2445776485, places=6)
+        self.assertAlmostEqual(card['area_m2'] - kerb_envelope['area_m2'], 9.1911015999, places=6)
         pilot['boundary_ref'] = 'court-contour-drive-boundary'
         parking = next(zone for zone in resolve_zones(data, historical_rules)
                        if zone['id'] == 'small-courtyard')

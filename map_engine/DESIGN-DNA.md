@@ -82,82 +82,96 @@ toks pakeitimas gali paveikti daugiau negu vieną darbo zoną.
 
 ## Mažojo kiemo projektiniai parametrai
 
-2026-12-08 pagal naują Edgaro nurodymą ir pažymėtą `5195.jpg` parengtas
-**12 įprastų vietų pasiūlymas: 5 vakaruose, 5 rytuose ir 2 išilginės
-šiaurėje**. Naudotojas aiškiai pakeitė dangų paskirtį: apatinė juosta tampa
-veja, buvęs vidinis rytinis takelis įtraukiamas į aikštelę, o šiaurinis
-pakraštys naudoja bendrą pilką pravažiavimo dangą. Fizinė aikštelė sumažinta
-55,6897 m²; redagavimo apvalkalas atskirai patikslintas tik senų bortų dažui
-apimti. Aktualios patikros ir sąlygos pateikiamos
-[dangų ribų peržiūroje](reviews/KL-Z001-user-contour-2026-12-08.md).
+2026-12-08 pagal Edgaro patvirtintą koncepciją pagrindiniame SVG pritaikyta
+**13 vietų schema: 4 įprastos vakaruose, 8 rytuose ir viena A tipo rezervacija**.
+Šiaurinės lygiagrečios vietos pašalintos. Šio varianto faktai ir ribos pateikiami
+[13 vietų peržiūroje](reviews/KL-Z001-concept13-2026-12-08.md),
+[aprėpties audite](reviews/KL-Z001-concept13-scope-2026-12-08.json) ir
+[išsaugojimo patikroje](reviews/KL-Z001-concept13-preservation-2026-12-08.json).
+Tai projektinis 2D sprendinys, ne faktinės būklės ar statybos atitikties patvirtinimas.
 
 Vienas vietinis projektavimo rėmas: pradžia `[62.759, 271.847]`, ašies
-posūkis 4,3°. U didėja į rytus, V į pietus. Abi šoninės eilės vienodo
-žingsnio ir sulygintais galais: po 6,50 m gylio ir 2,50 m pločio,
-nuo V = 6,80 iki V = 19,30 m. Dvi išilginės vietos po 8,90 m ilgio ir
-2,60 m pločio. Tarp šoninių eilių lieka 8,45 m manevravimo erdvė,
-prie išilginių — 3,50 m juosta. Šiaurinis 0,75 m laisvas pakraštys
-perspalvintas `court-weave`; jis išlieka atskirai vertinamas išlipimo ir
-apsaugos plotas, o ne papildoma automobilio vieta. Šie dydžiai yra šio
-piloto parametrai, ne universalios kitų kiemų geometrijos ar teisės normos.
+posūkis 4,3°. U didėja į rytus, V į pietus. Visos 12 įprastų vietų yra
+2,50 × 5,10 m. Vakarinė eilė užima U8,00–13,10 ir V10,05–20,05;
+rytinė – U19,10–24,20 ir V0,05–20,05. Tarp jų lieka 6,00 m centrinis
+pravažiavimas. Šie dydžiai yra šio piloto parametrai, ne universalios
+kitų kiemų geometrijos ar teisės normos.
 
-Vakarinės eilės nugarėlė lieka ties konteinerių grindinio briauna
-U = 4,55 m, rytinės eilės nugarėlė ir šiaurinės eilės dešinysis galas
-pasiekia U = 26,00 m. Konteinerių platforma ir visi šeši konteineriai
-nejudinami; jų naudojimo pusė lieka vakaruose, nuo pagrindinės gatvės.
-Atskira tamsi juosta už konteinerių ir nauja grįsta įvažos iškyša
-neformuojamos. Įvažos realus laisvas plotis ir aptarnavimo sąlygos
-vertinami atskirai nuo 3,50 m šiaurinių vietų manevravimo juostos.
+A automobilio dalis U7,90–13,10, V6,60–10,00 yra 3,40 × 5,20 m.
+Bendras rezervas U4,90–13,10, V5,10–10,00 yra 4,90 × 8,20 m;
+šoninei prieigai palikta 1,50 m, galinei – 3,00 m. Galinė prieiga bendra
+su pėsčiųjų maršrutu; tie patys plotai nesumuojami kaip atskiros
+nesikertančios juostos. A rezervacijos poreikis visame objekte, tinkama
+vieta prie aptarnaujamo įėjimo ir visas prieinamas maršrutas dar nepatvirtinti.
 
-Pagrindinės aikštelės danga baigiasi ties V = 20,20 m. Toliau iki pradinio
-kontūro atkuriama veja; ankstesnis horizontalus pietinis takas ir
-platus jo grindinys nebeformuojami. Senas įstrižas takas už darbo zonos
-lieka savo vietoje. Su aikštelės centrine erdve jis sujungiamas trumpa
-lenkta jungtimi per veją, pradedama esamoje angoje ties V = 23. Jos
-projektinis plotis apie 1,56 m išvestas iš SVG pavaizduoto seno tako pločio
-statmenai jo krypčiai; 2,292 m įstrižos angos ilgis palei ribą nėra tako
-plotis. Šis matmuo nepatvirtina realaus prieinamumo ar dangų aukščių.
+Galiniai bortai dedami už automobilių stačiakampių: vakaruose U7,85–8,00,
+rytuose U24,20–24,35. Naujų baltų galinių linijų ir ratų ribotuvų nėra;
+vietas skiria 0,12 m pločio ženklinimas. Pietinė automobilių vietų briauna
+yra V20,05, už jos 0,15 m bortas iki V20,20. Toliau išlieka veja su
+konkrečiomis pėsčiųjų jungtimis; centrinė manevravimo kišenė į pietinę veją
+nepratęsta.
 
-Išoriniai pastatai, pagrindinė gatvė, konteineriai ir keturi projektiniai
-medžiai išsaugomi. Paveiksle pažymėtų vidinių dangų apsaugos bei funkcijos
-atnaujintos pagal naują pavedimą; jų apimtį pagrindžia
-[pakeitimo apimties auditas](reviews/KL-Z001-user-contour-scope-2026-12-08.json).
-Pradinis `zone-kl-z001-boundary` aprašas nepakeistas. Dabartinis redagavimo
-apvalkalas `zone-kl-z001-kerb-edit-envelope-20261208` prideda 3,24458 m² tik
-tam, kad apimtų už pradinės linijos patekusį senų bortų dažą ir leistų jį
-tiksliai nukirpti. Tai nėra fizinės aikštelės plėtimas. Apvalkalo aprašas
-pridėtas atskiru vaizdo nekeičiančiu įvykiu, tada pakeista registro nuoroda.
-Visos šešios privalomos politikos liko nepakeistos ir taikomos.
+Vakarinis 1,80 m projektinio pločio takas jungia saugomą šiaurinę prieigą,
+A galinį rezervą, keturių vietų eilę ir seną pietinį įstrižą taką.
+Ties vakarine įvaža jo danga tęstinė; vien ši danga nereiškia pėsčiųjų
+prioriteto, pakeltos perėjos ar patvirtintų aukščių. Už įprastos vakarinės
+eilės laisvas tako ruožas yra U6,05–7,85. Pietinė lenkta jungtis prasideda
+1,80 m pločiu ir prisitaiko prie išsaugotos maždaug 1,5623 m pločio
+įstrižos trasos. 2,292 m angos ilgis palei V23 ribą nėra tako plotis.
+Seno įstrižo tako geometrija už darbo zonos nepakeista.
 
-Iš dabartinių 24 saugomų atramų 22 liko nepakeistos; dviejų bortų grupės
-buvo tiksliai apkarpytos ir vėl apsaugotos. Išsaugota
-`c82651a6-37b9-4ed4-bbd7-f55e08f98948` vakarinė aptarnavimo dalis ir
-`e8517428-9246-4f66-be03-84ab83ce01e8` išorinis tęsinys. Senas vejos rėmas
-pašalintas. Galutinio pritaikymo įvykis —
-`event-20261208T114028Z-7f3c446475b4439d`.
+Rytinis takas U24,35–26,15 tęsiasi nuo V0,00 iki V20,20 ir turi 1,80 m
+dangos plotį už galinio borto, įskaitant visą paskutinės vietos galą.
+Atkurtas jo tęstinumas su saugomomis šiaurės rytų ir vidurine rytine
+jungtimis; maršrutas neina per užimtų parkavimo vietų plotą. Apatinė
+jungtis pasuka į rytus iki U29,65 ir prisitaiko prie tikro saugomo e851
+borto šiaurinio dažo krašto bei matomo išorinio tako. Nauja danga tik savo
+konkrečiame plote uždengia ankstesnio želdyno ir jo nereikalingų bortų
+fragmentus; likusios išorinės geometrijos neperprojektuoja.
 
-**Ankstesnių pėsčiųjų ryšių negalima laikyti nepakeistais.** Rytinės ir
-šiaurės rytų išorinių jungčių geometrija lieka, tačiau jų ankstesnis laisvas
-tęsinys per U = 24,20–26,00 m vidinę juostą pagal naudotojo piešinį pakeistas
-parkavimo plotu. Nepatvirtinamas praeinamas maršrutas per užimtą stovėjimo
-eilę. Išoriniai takai už želdynų lieka; viso objekto pėsčiųjų bei prieinamas
-maršrutas, prieinamų vietų poreikis ir teisinga jų lokacija dar vertintini.
-Vidinio kiemo paskirtis pati savaime nesuteikia prieinamumo išimties.
+Šeši konteineriai ir jų platforma, pastatai, pagrindinė gatvė, keturi
+projektiniai medžiai, visos 24 saugomos atramos ir penkių deklaruotų
+jungčių geometrija išsaugomi. Konteinerių naudojimo pusė lieka vakaruose,
+nuo pagrindinės gatvės; realus laisvas plotis ir aptarnavimo sąlygos
+vertinami atskirai nuo centrinio pravažiavimo pločio.
+
+Dabartinis redagavimo apvalkalas
+`zone-kl-z001-13-space-walk-envelope-20261208` apima 597,022184427 m².
+Palyginti su ankstesniu darbo apvalkalu, pridedama tik 9,191101600 m²
+konkretaus rytinio pėsčiųjų tako dažo. Pirminė `zone-kl-z001-boundary`,
+ankstesnis `zone-kl-z001-kerb-edit-envelope-20261208` ir deklaruotas
+fizinės aikštelės kontūras išlieka. Tai darbo aprėptis, ne kadastrinės
+arba parkavimo teritorijos plėtra. Nematomas parengimo įvykis –
+`event-20261208T181219Z-d8af27ce76364719`; pagrindinio išdėstymo apply –
+`event-20261208T181925Z-52d44edba2d8487a`. Šešios privalomos politikos ir
+`required` enforcement nepakeisti. Šie įvykiai savaime nepatvirtina viešo paskelbimo.
+
+Atskiroje šios koncepcijos analizėje patikrinti 26 atvykimo ir išvykimo
+maršrutai vienam 4,5 × 1,8 m kėbului su 0,10 m rezervu, laikant kitas
+vietas užimtomis. Kai kuriems atvykimams reikia trijų krypties pakeitimų.
+Tikslūs parkavimo stačiakampiai perkelti į pagrindinį variantą; jo galutinės
+geometrijos ir išsaugojimo patikros įrodymai registruojami atskirai.
+Modelio pradžia yra aikštelės viduje: posūkis iš pačios gatvės,
+mikroautobusas ir aptarnavimo transportas šiuo modeliu nepatikrinti.
+Ši analizė nepatvirtina viso objekto prieinamumo ar teisės aktų atitikties.
 
 [COURTYARD-DNA siūlomas standartas](benchmarks/COURTYARD-DNA.md) saugo darbo
 principus, o `planas/map.svg` išlieka tikslios geometrijos šaltinis.
-Ankstesnio varianto trajektorijos ir vizualinis balas automatiškai
-neperkeliami šiam išdėstymui. Dabartinis rezultatas vertinamas pagal jo
-konkrečią geometriją, vaizdą ir aiškiai įvardytas funkcines sąlygas;
-kompozicijos balas nėra teisinės ar realios įrengimo parengties patvirtinimas.
+Ankstesnių variantų trajektorijos, plotai ir vizualiniai balai automatiškai
+neperkeliami šiam išdėstymui. Kompozicijos balas nėra teisinės ar realios
+įrengimo parengties patvirtinimas.
 
-Istorija išsaugota: [ankstesnis 12 vietų etalono pasiūlymas](reviews/KL-Z001-benchmark-2026-12-08.md),
-[13 vietų variantas](reviews/KL-Z001-clean-edges-2026-12-08.md),
+Istorija išsaugota: [12 vietų dangų kontūro variantas](reviews/KL-Z001-user-contour-2026-12-08.md),
+[jo aprėpties auditas](reviews/KL-Z001-user-contour-scope-2026-12-08.json),
+[ankstesnis 12 vietų etalono pasiūlymas](reviews/KL-Z001-benchmark-2026-12-08.md),
+[ankstesnis 13 įprastų vietų variantas](reviews/KL-Z001-clean-edges-2026-12-08.md),
 [14 vietų variantas](reviews/KL-Z001-capacity-2026-12-08.md) ir
 [11 vietų variantas](reviews/KL-Z001-2026-12-08.md).
-`PARKING-DNA.md` ir jo 24 × 24 m schema nėra galiojantis šablonas.
-Kitos zonos projektuojamos pagal savo kontūrus ir sąlygas, nekopijuojant
-šio kiemo absoliučių koordinačių ar vietų skaičiaus.
+Ankstesni 55,6897 m² fizinio kontūro sumažinimo ir 3,24458 m² senų bortų
+redagavimo apvalkalo dydžiai priklauso tų etapų istorijai, ne dabartiniam
+13 vietų pakeitimui. `PARKING-DNA.md` ir jo 24 × 24 m schema nėra galiojantis
+šablonas. Kitos zonos projektuojamos pagal savo kontūrus ir sąlygas,
+nekopijuojant šio kiemo absoliučių koordinačių ar vietų skaičiaus.
 
 ## Darbo zonos ir priklausomybės
 
@@ -177,7 +191,7 @@ Zonų sistemos įvedimas pats geometrijos nekeitė. Vėlesni aikštelės variant
 Zona paveldi profilį `ravylume-klaipeda-courtyard`: bendros pėsčiųjų
 trinkelės `walkway-pavers`, parkavimo trinkelės `parking-pavers`, pravažiavimo
 danga `drive-pavers`, veja `lawn-main`. Vietų skaičius, takų ir pravažiavimo
-matmenys parenkami konkrečiam kontūrui; dabartiniai 5 + 5 + 2 nėra universalus
+matmenys parenkami konkrečiam kontūrui; dabartinis 4 + 8 + A išdėstymas nėra universalus
 generavimo šablonas. Šablonų šeima saugo projektavimo principą ir jo taikymo
 sąlygas. Jos būsimas pritaikymas turi savą peržiūrą ir patikras.
 
