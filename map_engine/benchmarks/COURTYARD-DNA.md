@@ -1,10 +1,13 @@
 # COURTYARD-DNA — siūlomas kiemų projektavimo standartas
 
-**Statusas: `selected-conditional-proposal`.** Pirmasis taikymas — KL-Z001,
-Mažojo kiemo 12 vietų pasiūlymas. Šis dokumentas saugo projektavimo principus;
-jis nesuteikia 9/10 balo ir nėra statybos, prieinamumo ar teisės aktų
-atitikties patvirtinimas. Konkretaus rezultato įrodymai ir vertinimo ribos
-pateikiami [piloto peržiūroje](../reviews/KL-Z001-benchmark-2026-12-08.md).
+**Statusas: siūlomas projektavimo standartas.** Aktualus KL-Z001 pavyzdys —
+12 vietų pasiūlymas pagal naujas naudotojo `5195.jpg` dangų žymas. Šis
+dokumentas saugo darbo principus; jis nesuteikia 9/10 balo ir nėra statybos,
+prieinamumo ar teisės aktų atitikties patvirtinimas. Dabartinio rezultato
+įrodymai ir sąlygos pateikiami
+[piloto dangų ribų peržiūroje](../reviews/KL-Z001-user-contour-2026-12-08.md).
+[Ankstesnis 12 vietų etalono variantas](../reviews/KL-Z001-benchmark-2026-12-08.md)
+lieka istorinis palyginimas.
 
 ## Bendras pagrindas
 
@@ -80,26 +83,56 @@ nesuteikia. Vietoje nepatvirtinti aukščiai, nuolydžiai, prieinamumas,
 gaisrinė prieiga ir aptarnavimas lieka atvirais klausimais. Projektinio
 vaizdo įvertinimas neturi būti pateikiamas kaip jų patvirtinimas.
 
-## KL-Z001 piloto parametrai
+## KL-Z001 piloto parametrai pagal naudotojo dangų žymas
 
-| Pasirinktas parametras | Šio piloto pasiūlymas |
+| Pasirinktas parametras | Dabartinis pasiūlymas |
 | --- | --- |
 | Vietų išdėstymas | 5 vakaruose + 5 rytuose + 2 šiaurėje = 12 |
-| Statmenos vietos | 6,00 m gylis × 2,50 m plotis |
-| Išilginės vietos | 8,00 m ilgis × 2,60 m plotis |
-| Centrinė manevravimo erdvė | 7,65 m |
+| Statmenos vietos | 6,50 m gylis × 2,50 m plotis |
+| Išilginės vietos | 8,90 m ilgis × 2,60 m plotis |
+| Centrinė manevravimo erdvė | 8,45 m |
 | Juosta prie šiaurinių vietų | 3,50 m |
-| Šiaurinis išlipimo pakraštys | 0,75 m |
-| Kraštinių statmenų vietų išlipimo pakraštis | 0,60 m |
+| Šiaurinis laisvas pakraštys | 0,75 m, bendros `court-weave` dangos |
+| Kraštinių statmenų vietų išlipimo pakraštis | 0,60 m, tikrinamas pagal kliūčių kraštus |
+| Šoninių eilių pradžia ir pabaiga | Vietinio rėmo V = 6,80–19,30 m |
+| Pagrindinės aikštelės pietinis kraštas | V = 20,20 m; toliau atkuriama veja |
+| Rytinis eilės kraštas | U = 26,00 m, įtraukiant naudotojo pažymėtą vidinį takelį |
 
-Šoninės eilės baigiasi ties vietinio rėmo V = 19,30 m. Sumažinus vienos
-vietos plotį 0,05 m, penkių vietų eilė sutrumpėjo 0,25 m: prie pietvakarinio
-borto lieka apie 0,869 m, įskaitant apie 0,269 m atsargą virš 0,60 m
-projektuojamo išlipimo pakraščio.
+Fizinės aikštelės plotas sumažintas 55,6897 m², iki V = 20,20 m.
+Pradinis `zone-kl-z001-boundary` aprašas nepakeistas. Atskiras redagavimo
+apvalkalas `zone-kl-z001-kerb-edit-envelope-20261208` apima papildomus
+3,24458 m² tik senų bortų dažui tiksliai nukirpti; šio skirtumo negalima
+vadinti parkavimo plėtra. Jis įvestas vaizdo nekeičiančiu aprašo įvykiu ir
+registro nuorodos pakeitimu, išlaikant visas šešias privalomas politikas.
 
-Šie skaičiai priklauso KL-Z001 kontūrui ir pasirinktam pasiūlymui. Jie nėra
-universalūs teisės aktų minimumai, programos numatytieji dydžiai ar į kitas
-zonas kopijuotina geometrija. Naujam kiemui pirmiausia nustatomas jo
+Dabartinės 24 saugomos atramos reiškia 22 nepakeistas atramas ir dvi
+apkarpytas bei vėl apsaugotas bortų grupes. Išliko `c826…` vakarinė
+aptarnavimo dalis ir `e851…` išorinis tęsinys; senas vejos rėmas pašalintas.
+Tikslūs objektų ID bei audito eiga pateikti piloto peržiūroje.
+
+Apatinis horizontalus takas pakeistas veja. Seną įstrižą taką su aikštelės
+centrine erdve jungia trumpa lenkta grindinio juosta, išlaikant seną angą.
+Apie 1,56 m jos projektinis plotis paremtas skersai krypties pamatuota
+esamo tako geometrija. Angos ilgis palei kontūrą nėra tako plotis, o esamo
+tako matmuo savaime neįrodo prieinamumo reikalavimų atitikties.
+
+Rytinės vidinės juostos paskirtis pakeista aiškiu naudotojo pavedimu.
+EN ir EM išorinės jungtys lieka, bet jų buvęs laisvas tęsinys per naują
+parkavimo eilę nepatvirtinamas. Šis pasikeitimas turi būti matomas darbų
+apimtyje ir peržiūros sąlygose; jo negalima paslėpti teiginiu, kad tie patys
+jungčių ID reiškia nepakitusius pėsčiųjų maršrutus. Išorinių takų ir viso
+objekto prieinamo maršruto vertinimas lieka atskiras klausimas.
+
+Ankstesnis piloto žingsnio sumažinimas 0,05 m sutrumpino penkių vietų eilę
+0,25 m ir parodė praktinės atsargos vertę. Dabartiniame variante galutinė
+atsarga skaičiuojama iš naujos pietinės dangos ir bortų geometrijos;
+ankstesnio varianto laisvo tarpo skaičius automatiškai neperkeliamas.
+Taip pat iš naujo vertinami manevrai ir kompozicija — ankstesnis balas
+nėra naujos versijos patvirtinimas.
+
+Šie skaičiai priklauso KL-Z001 kontūrui ir naudotojo pasirinktam pasiūlymui.
+Jie nėra universalūs teisės aktų minimumai, programos numatytieji dydžiai ar
+į kitas zonas kopijuotina geometrija. Naujam kiemui pirmiausia nustatomas jo
 kontūras, paskirtis, taikomi reikalavimai ir veikiantys ryšiai; tik tada
 parenkami matmenys bei talpa. Prieinamų vietų poreikis sprendžiamas pagal
 visą aptarnaujamą objektą; šio piloto nepatvirtinta lokacija nesukuria

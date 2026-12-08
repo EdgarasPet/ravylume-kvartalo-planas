@@ -1,0 +1,557 @@
+{
+  "ok": true,
+  "review": "Independent actual applied-source preservation and visual review",
+  "status": "Applied source reviewed; publication and live screenshot are separate gates",
+  "before_sha256": "017cfb82556d6d7ac241020479b3abcd18ac0469cb0b28a07657ea8482a28c80",
+  "prepared_source_sha256": "db30313326c1e249f5ec93daa0b8333c2a99c43f502d998441c7f4d7075d962f",
+  "candidate_sha256": "35eb397c397a4142cf3807a1919b53ddc45d01dc3540c75fbe231029153b8ba0",
+  "current_source_equals_reviewed_candidate": true,
+  "candidate_draft_id": "draft-20261208T113757Z-31ae26d262f34d9c",
+  "preparation_event_id": "event-20261208T113711Z-198fc6ccbf8a433c",
+  "apply_event_id": "event-20261208T114028Z-7f3c446475b4439d",
+  "ledger_reconstruction_of_preparation_and_baseline_passed": true,
+  "final_reprotected_registry_sha256": "aeaa371abd83f6f7829db16295cfc2db6d4da3864774960453d4500a576c1e52",
+  "preview": {
+    "file": "preview-final.png",
+    "sha256": "aaf24cc86de0e9938b823424ad15a4528fc8709ecb771778329f717581c381c0",
+    "all_1896_render_records_match_source": true
+  },
+  "preservation": {
+    "unchanged_anchor_count": 22,
+    "unchanged_anchors": [
+      {
+        "ref": "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+        "fragment_sha256": "55dd54c53c9ff8f6e444f588265c4d6a2bf701b1e3be94b518c7096042b820cd",
+        "inherited_geometry_paint_effects_sha256": "c32c608b76c76e8e4b428c66ed31ea4674dc3c56bd5197da98ad7f7fba78d788",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3",
+        "fragment_sha256": "7321b7530f7390900a94e7f5aa28a13af12e3bcc91740d5550be63897724d1d8",
+        "inherited_geometry_paint_effects_sha256": "6a3c665da03013759cdfe7f7a5163577eb78bafbcc279b2879b0f0a7ed79f184",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0",
+        "fragment_sha256": "70a634922a4dba5d96c46f648b3e71df70dd48b3192215521bf6495cdfe11125",
+        "inherited_geometry_paint_effects_sha256": "b71ebed0fd2252885540ecd2c8c8439b2321119691e6df18b31f08063ca58265",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
+        "fragment_sha256": "862f66796e8dc3569b413eb2519eebfbc46870dd7dc15c2ea04b4752fb13b4e7",
+        "inherited_geometry_paint_effects_sha256": "149b775708203d609c708053efcbee06b39af75ea5b306355244c6a93106a30b",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc",
+        "fragment_sha256": "80caf8ee8f71d338273acbb88b4a5d8cfbaf1c1a8c62b80bd7d2344a4df7f69f",
+        "inherited_geometry_paint_effects_sha256": "71a3c2f2930cd00dd647feae88ee06434d3eb949b12c77cfc54ac525a90b6f3a",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "auto-building-0682bbb0-a884-561b-8101-28094eec32c2",
+        "fragment_sha256": "97836ce2203bc3735ce10620ad735ca5cfbeb84102ea25662bf12433199f1e96",
+        "inherited_geometry_paint_effects_sha256": "f2a12617ddc822e97b77d60bc9e311be02616f90fba5e4234dff08495498c267",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "auto-building-37b9c739-532c-556a-8230-0181429f0756",
+        "fragment_sha256": "c2e0d0913600a27aa29faed2d4e553788aeecfd1f902f7f57c8a9d45878d5897",
+        "inherited_geometry_paint_effects_sha256": "a6f4ae924c636793d3700ff0d2148749feb77054befb5e75c5bd511f6335ad0d",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "74f21f99-48dd-4845-bbd0-9ed76a4af49f",
+        "fragment_sha256": "7fb7185d35025da720048edb1a19761488d09e0d5a616313ba3c3a1bd1ae3c2f",
+        "inherited_geometry_paint_effects_sha256": "df539ca65bbd47aded89b693e6fef089b6c4b5348b65c1e4e557e3e218c32586",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee",
+        "fragment_sha256": "77632f5a468680e6359822f0a60f76db546ac904e5a6dd46333c312044dd4ff1",
+        "inherited_geometry_paint_effects_sha256": "6d1059c00998de8f5d0c0b5a4b14e06035713d4f1801bb64837999de7daf71f8",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "auto-building-d345e56d-5ba2-5161-99c7-0bfe3e89935a",
+        "fragment_sha256": "2b31210a588f5cdc2d043b4422d49a4268003232d3db89ad6bf35f280aae42f0",
+        "inherited_geometry_paint_effects_sha256": "2d5ec7f3573abf1b94bfa7a93f841fca24cbaa49651dc95808e4e156574d516c",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "door-081E37ED",
+        "fragment_sha256": "2bcfe3b58a958cc506472b320cf92b70c46a0c1b3b916c193a3beb53709f896c",
+        "inherited_geometry_paint_effects_sha256": "0be437ec442ab0aba8bdd0075b0592d2d384316af985fc19b796001a8438eb5e",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+        "fragment_sha256": "105c28a5c16dd95afb26fa43fe5748e56fce2dd5934d356991960ecaaba9cc24",
+        "inherited_geometry_paint_effects_sha256": "a873304c9e88ebabe26c4a6b8264ec35d1bca89e9f96e61a2893608fe97e98eb",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "court-redesign-west-road-edge",
+        "fragment_sha256": "fe9cfb6a2eac4eec7a4bd9392ac10341150f6acf0a6e0dca7d00332c2fb1b070",
+        "inherited_geometry_paint_effects_sha256": "d6acf2b8ac82bf10fe2e9f1a0c2b4d48fc295165ffa1be15b045c225bb39879b",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "a851f9a6-cf2a-449a-8802-b460b4f1b665",
+        "fragment_sha256": "1fd658222ecef0abea42e96eee895e193c92052b3b93ca89788cf5eefe46ce51",
+        "inherited_geometry_paint_effects_sha256": "0ca775663b6998856ba38b7c03b444c212fe264ea685ba2e735f7b86fe5e87ea",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "svg:court-fixed-north-connection",
+        "fragment_sha256": "56ea4bb66dd2cb7e03cdceb29d948404ebb86347d154342b4975312bcedde09e",
+        "inherited_geometry_paint_effects_sha256": "f431b037285975cf1e37e7597124e53d0f402f799033e21329048b1f3e53518e",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "svg:court-fixed-east-north-connection",
+        "fragment_sha256": "d6da759f8d1fe105661fd698fa3f20cb4a39d10c2b990f0557e1c129fca5dbc7",
+        "inherited_geometry_paint_effects_sha256": "6b6e01afc5572d5a24a1583b6c30cc789596c3a425ab18deb357f6abdd6da899",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "svg:court-fixed-east-middle-connection",
+        "fragment_sha256": "b91d7cd4919b084fd8d6a92f08cacd987eae344ecb0bc373bcf826b1db637c0b",
+        "inherited_geometry_paint_effects_sha256": "45b3a6cc46f4a77d01c1961df5dd31dd4c32f429808ef8b5f4a2d89019c9c19c",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "facade-paving-c637a063-3168-516f-9294-14629afb0cd9",
+        "fragment_sha256": "3f6a5a327248f67e0f84e147bbee0a67e058bdc482d19859782203c85ca3ad62",
+        "inherited_geometry_paint_effects_sha256": "3c65eb50072ac0afcf1250a16f6b592b538879c9298f71c55645993abf8756e9",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "e30fb92c-7ec1-4d6d-8cf5-92a420f5d273",
+        "fragment_sha256": "5efe909526860fd1027ac89fe5b428f7b59ee91eab13ff6eeb90e98142859c4b",
+        "inherited_geometry_paint_effects_sha256": "4a071bf77df522c6c1f775d01d43a4dc11a4fd4b14fed36cb1bd77bf90ef3dc7",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "d1404555-9f35-4da3-9b2f-e4de92ead552",
+        "fragment_sha256": "da8163bfe0a969e725c4a5fafdc076f38dd426e8e23b0dd05bc8c8aba8f0c904",
+        "inherited_geometry_paint_effects_sha256": "6b67674241446dbc4fd67b9360b3e0d3505f69ada30cd10b0a00422185cbd61c",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "f7333572-7a38-4ef9-a66c-a70ec214fefd",
+        "fragment_sha256": "2b6be42e0595a3f567501ffe58b84496bc723d964021c1b9619df73a5bd95c8c",
+        "inherited_geometry_paint_effects_sha256": "ce5d123103e0f34d4bd7b0b5c65b1f44bf7b1584d213140fb656f4a360e4d86f",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      },
+      {
+        "ref": "fb9a0582-ec81-4dbc-925e-c34b358653b5",
+        "fragment_sha256": "0b9d7480de5779ebaaade2ecbb2868fa94afa4623107d80b74ce9c704180a822",
+        "inherited_geometry_paint_effects_sha256": "167e477c9fba29326544fa3a53d5acdf918424b024b0eb8f3ad66a71f2714dc3",
+        "byte_identical": true,
+        "inherited_geometry_and_paint_identical": true
+      }
+    ],
+    "trimmed_kerb_group_count": 2,
+    "trimmed_kerb_parts": [
+      {
+        "object_id": "c82651a6-37b9-4ed4-bbd7-f55e08f98948",
+        "reviewed_replacement_byte_identical": true,
+        "before_fragment_sha256": "4eebd57842e0568fda666d4289d86743555818193af65347a394cacda56c5943",
+        "after_fragment_sha256": "46667a1c730797952bdcff59313d821c24448e4a1c4ed6c06c7a2c2e88c36b9e",
+        "retained": "original first segment from its start to U4.55",
+        "cut_world": [
+          65.77830291387848,
+          292.3754363421712
+        ],
+        "cut_uv": [
+          4.5499999999999945,
+          20.24426804654423
+        ],
+        "dash_phase_m": 0,
+        "path_start_unchanged": true,
+        "removed": "remaining first-segment tail, SW drop and south edge",
+        "endpoint_change": "new butt cap at the authorized cut; original upstream paint and phase retained"
+      },
+      {
+        "object_id": "e8517428-9246-4f66-be03-84ab83ce01e8",
+        "reviewed_replacement_byte_identical": true,
+        "before_fragment_sha256": "c651e2e768d3907e5eaeede8a7aaa9b1e7b7cd5e722e801952a9a3147eb9302e",
+        "after_fragment_sha256": "0454d6779f6be4a7729790af104ee529c830cb99d0943e8f91342676f8af4a5f",
+        "retained": "original suffix from world(87.144773,294.291632) through unchanged remaining vertices",
+        "retained_world_vertices": [
+          [
+            87.144773,
+            294.291632
+          ],
+          [
+            88.354,
+            294.399
+          ],
+          [
+            93.69,
+            294.873
+          ]
+        ],
+        "removed_prefix_length_m": 15.61523883283175,
+        "dash_pattern_period_m": 1.0,
+        "new_positive_stroke_dashoffset_m": 0.61523883283175,
+        "phase_basis_url": "https://www.w3.org/TR/SVG2/painting.html#StrokeDashoffsetProperty",
+        "phase_formula": "offset = old_offset + removed_prefix_length modulo sum(dasharray)",
+        "removed": "old south edge and SE vertical leg; their old round join becomes an explicit butt end at the suffix start",
+        "preservation_limit": "Retained line vertices, widths, colours and dash positions are exact. The removed incoming join at the cut is intentionally not claimed pixel-identical."
+      }
+    ],
+    "current_protected_anchor_count_after_reprotection": 24,
+    "connection_geometry_count": 5,
+    "connections": [
+      {
+        "id": "KL-Z001-W-ENTRY",
+        "geometry_ref": "zone-kl-z001-entry-west",
+        "byte_identical": true,
+        "geometry_and_original_paint_identical": true,
+        "fragment_sha256": "a685e9c606d58e0935eb27214498831a419c7656cb6d183b5303e6512bf53909"
+      },
+      {
+        "id": "KL-Z001-N-WALK",
+        "geometry_ref": {
+          "object_id": "court-redesign-walk-network",
+          "data_part": "north-connection"
+        },
+        "byte_identical": true,
+        "geometry_and_original_paint_identical": true,
+        "fragment_sha256": "56ea4bb66dd2cb7e03cdceb29d948404ebb86347d154342b4975312bcedde09e"
+      },
+      {
+        "id": "KL-Z001-EN-WALK",
+        "geometry_ref": {
+          "object_id": "court-redesign-walk-network",
+          "data_part": "east-north-connection"
+        },
+        "byte_identical": true,
+        "geometry_and_original_paint_identical": true,
+        "fragment_sha256": "d6da759f8d1fe105661fd698fa3f20cb4a39d10c2b990f0557e1c129fca5dbc7"
+      },
+      {
+        "id": "KL-Z001-EM-WALK",
+        "geometry_ref": {
+          "object_id": "court-redesign-walk-network",
+          "data_part": "east-middle-connection"
+        },
+        "byte_identical": true,
+        "geometry_and_original_paint_identical": true,
+        "fragment_sha256": "b91d7cd4919b084fd8d6a92f08cacd987eae344ecb0bc373bcf826b1db637c0b"
+      },
+      {
+        "id": "KL-Z001-S-WALK",
+        "geometry_ref": "f7333572-7a38-4ef9-a66c-a70ec214fefd",
+        "byte_identical": true,
+        "geometry_and_original_paint_identical": true,
+        "fragment_sha256": "2b6be42e0595a3f567501ffe58b84496bc723d964021c1b9619df73a5bd95c8c"
+      }
+    ],
+    "connection_function_limit": "EN/EM inner U24.2..26 is now parking/vehicle surface; preserved outside geometry is not proof of preserved through pedestrian access.",
+    "underground_bins": 6,
+    "bin_primitives_byte_and_full_paint_identical": 24,
+    "entire_bin_service_group_byte_identical": true,
+    "historical_boundary_fragment_byte_identical": true,
+    "old_definitions_byte_identical": 25,
+    "old_patterns_byte_identical": 13,
+    "new_nonrendering_definitions": [
+      "court-contour-drive-boundary",
+      "zone-kl-z001-kerb-edit-envelope-20261208"
+    ],
+    "retired_old_surface_leaves": [
+      {
+        "ref": "svg:court-fixed-east-walk",
+        "original_coordinates_and_identity_retained": true,
+        "fill_and_stroke_none": true
+      },
+      {
+        "ref": "svg:court-fixed-south-walk",
+        "original_coordinates_and_identity_retained": true,
+        "fill_and_stroke_none": true
+      },
+      {
+        "ref": "svg:court-fixed-south-curb-base",
+        "original_coordinates_and_identity_retained": true,
+        "fill_and_stroke_none": true
+      },
+      {
+        "ref": "svg:court-fixed-south-curb-finish",
+        "original_coordinates_and_identity_retained": true,
+        "fill_and_stroke_none": true
+      }
+    ],
+    "unchanged_native_groups": 874,
+    "modified_native_groups": [
+      "f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0",
+      "court-clean-right-edge",
+      "court-redesign-walk-network",
+      "court-capacity-row-north",
+      "court-redesign-row-west",
+      "court-redesign-row-east",
+      "c82651a6-37b9-4ed4-bbd7-f55e08f98948",
+      "e8517428-9246-4f66-be03-84ab83ce01e8"
+    ],
+    "added_native_groups": [
+      "court-contour-south-lawn"
+    ],
+    "removed_native_groups": [],
+    "all_six_policy_ids_and_definitions_identical": true,
+    "required_enforcement_unchanged": true
+  },
+  "boundary_and_paint_scope": {
+    "historical_polygon_area_m2": 584.5865051788267,
+    "editing_envelope_area_m2": 587.8310828273177,
+    "added_editing_area_m2": 3.244577648491031,
+    "active_parking_envelope_area_m2": 528.8968188495808,
+    "active_parking_south_limit_v_m": 20.2,
+    "active_envelope_is_not_net_drivable_surface_area": true,
+    "changed_render_leaf_count": 113,
+    "changed_paint_envelopes_outside_historical_boundary": {
+      "before": [
+        [
+          "c82651a6-37b9-4ed4-bbd7-f55e08f98948",
+          0
+        ],
+        [
+          "c82651a6-37b9-4ed4-bbd7-f55e08f98948",
+          1
+        ],
+        [
+          "e8517428-9246-4f66-be03-84ab83ce01e8",
+          0
+        ],
+        [
+          "e8517428-9246-4f66-be03-84ab83ce01e8",
+          1
+        ]
+      ],
+      "after": [
+        [
+          "c82651a6-37b9-4ed4-bbd7-f55e08f98948",
+          0
+        ],
+        [
+          "c82651a6-37b9-4ed4-bbd7-f55e08f98948",
+          1
+        ],
+        [
+          "e8517428-9246-4f66-be03-84ab83ce01e8",
+          0
+        ],
+        [
+          "e8517428-9246-4f66-be03-84ab83ce01e8",
+          1
+        ]
+      ]
+    },
+    "all_other_changed_before_after_paint_inside_historical_boundary": true,
+    "only_outside_changes_are_explicit_two_old_kerb_trims": true,
+    "retained_kerb_endcuts": "New butt caps intentionally replace the removed incoming joins; cut pixels are not claimed unchanged.",
+    "expanded_parking_or_cadastral_authorization": false
+  },
+  "actual_geometry": {
+    "rows": {
+      "west": {
+        "count": 5,
+        "bay_uv_boxes": [
+          [
+            4.5499999998778,
+            6.799999999601934,
+            11.050000000016151,
+            9.300000000160315
+          ],
+          [
+            4.549999999957477,
+            9.299999999783708,
+            11.05000000009581,
+            11.800000000342033
+          ],
+          [
+            4.550000000037137,
+            11.799999999965426,
+            11.050000000175489,
+            14.300000000147197
+          ],
+          [
+            4.5500000000418375,
+            14.29999999952663,
+            11.050000000255153,
+            16.800000000328975
+          ],
+          [
+            4.550000000121498,
+            16.799999999708348,
+            11.05000000025985,
+            19.299999999890122
+          ]
+        ],
+        "dimension_u_m": 6.5,
+        "dimension_v_m": 2.5
+      },
+      "east": {
+        "count": 5,
+        "bay_uv_boxes": [
+          [
+            19.49998999950966,
+            6.799999999739113,
+            25.99998999964801,
+            9.299999999920887
+          ],
+          [
+            19.49998999958934,
+            9.29999999954428,
+            25.99998999972769,
+            11.80000000010266
+          ],
+          [
+            19.499989999669015,
+            11.799999999726051,
+            25.999989999807347,
+            14.300000000284376
+          ],
+          [
+            19.499989999748674,
+            14.299999999907769,
+            25.999989999887028,
+            16.80000000046615
+          ],
+          [
+            19.499989999828355,
+            16.800000000089543,
+            25.999989999966694,
+            19.300000000271318
+          ]
+        ],
+        "dimension_u_m": 6.5,
+        "dimension_v_m": 2.5
+      },
+      "north": {
+        "count": 2,
+        "bay_uv_boxes": [
+          [
+            8.199989999750372,
+            0.6999999995644093,
+            17.099990000318517,
+            3.3000000004156047
+          ],
+          [
+            17.099990000130262,
+            0.6999999995644093,
+            25.999989999964463,
+            3.3000000004156047
+          ]
+        ],
+        "dimension_u_m": 8.9,
+        "dimension_v_m": 2.6
+      }
+    },
+    "total_bays": 12,
+    "side_row_alignment_v_m": [
+      6.8,
+      19.3
+    ],
+    "side_bay_size_m": [
+      2.5,
+      6.5
+    ],
+    "north_bay_size_m": [
+      2.6,
+      8.9
+    ],
+    "central_aisle_m": 8.44999,
+    "north_adjacent_lane_m": 3.5,
+    "north_clear_strip_m": 0.75,
+    "north_strip_is_separate_vehicle_lane": false,
+    "south_bay_end_to_new_curb_near_edge_m": 0.75,
+    "south_lawn_gross_area_m2": 55.689686331319,
+    "south_direct_connector_area_m2": 4.806622945930274,
+    "south_lawn_net_area_m2": 50.88306338538873,
+    "south_connector_width_basis": "Approximately 1.5623 m perpendicular to the retained diagonal route; site levels/accessibility unverified.",
+    "lawn_pattern": "surveyed-turf-819a78"
+  },
+  "paint_coverage": {
+    "scoped_targets": "24 bin primitives and unchanged north-connection path",
+    "later_paint_comparisons": 2823,
+    "overlap_hits": [],
+    "technical_building_protection": "Passed existing required full-candidate protected-footprint guard",
+    "broad_city_overlap_claim": false
+  },
+  "zone_validation": {
+    "ok": true,
+    "errors": [],
+    "changed_shape_count": 113,
+    "replay_scope": "In-memory reconstruction of temporary 22-anchor application scope; final registry on disk has 24.",
+    "saved_exact_draft_check_ok": true,
+    "approved_registry_sha256": "4218fcc79b7d04dfbbed8f5925b5ca0e4f91fb9f02e500b1981c4cbb9fbd4251"
+  },
+  "current_map_validation": {
+    "ok": true,
+    "errors": []
+  },
+  "visual_review": {
+    "must_fix_findings": [],
+    "observations": [
+      "The southern paved extension is now continuous grass matching the original lawn material.",
+      "The obsolete rectangular southern kerb outline is gone; retained external kerb runs remain.",
+      "Both five-place side rows have matching starts, ends, pitch and bay depth.",
+      "The right row occupies the former inner walkway strip; the retained outer walks and gardens stay visible.",
+      "The small EN beige stub is covered with the common driving material, while the NE area outside U26 remains walkway.",
+      "The northern edge uses common grey material; its 0.75 m clear strip is not independently a road lane.",
+      "The direct southern connector crosses the new lawn and meets the existing diagonal path."
+    ],
+    "rating_assigned": false,
+    "reason_no_rating": "This review verifies the requested surface corrections and preserved geometry; it does not carry forward the previous variant's subjective score."
+  },
+  "limits": [
+    "The two existing EN/EM reference paths remain geometrically unchanged, but their former internal pedestrian continuation is repurposed; no preserved through-walk claim.",
+    "Vehicle manoeuvres require their separate exact-source test; this audit does not substitute for it.",
+    "Real-world limits, levels, drainage, servicing, accessibility and regulatory compliance remain unverified.",
+    "The source, registry, Engine, rules and DNA were not edited by this review."
+  ],
+  "required_verification": {
+    "tested_source_sha256": "35eb397c397a4142cf3807a1919b53ddc45d01dc3540c75fbe231029153b8ba0",
+    "python_tests": 153,
+    "python_tests_result": "passed",
+    "python_runtime_seconds": 20.052,
+    "viewer_acceptance_groups": 15,
+    "viewer_tests_result": "passed",
+    "source_validation": "passed",
+    "zone_validation": "passed",
+    "build": "passed",
+    "viewer_hash": "32995ae27b4c67128b7586cc8bd9dc41f8f8bfba113540bac5f5a41ea4341c61",
+    "verification_basis": "Independent inspection of root-run log files and final public version manifest; no repeated test run by this reviewer.",
+    "test_adjustment": "Existing area assertion now preserves historical 584.58650518 m² and separately checks editing-only +3.24457765 m² and active envelope 528.89681885 m²; full 153-test rerun passed, validator implementation unchanged.",
+    "log_sha256": {
+      "python-tests.log": "4d85d254b6c8cf6b1e31ed7ca90d691327f5cf10e2ee3de522b306ce130826a7",
+      "viewer-tests.log": "5c48ebcd8c87902f7ba740de142cb65bde9c35f34db54bc7a4b0478396716076",
+      "source-validation.log": "63d9c1b53321681256a9928450bb1c8a2892c3522d0bb62bf91c9ee062323a7d",
+      "zones-validation.log": "3eaf7493b2687294a9c4ba361f3417a26256dabd0bce3d4799cafdfb70d30632",
+      "build.log": "f9007fd0d414ea394b4d569b29614af9d8888d30131afcc36eca4e3d250ece07"
+    }
+  }
+}

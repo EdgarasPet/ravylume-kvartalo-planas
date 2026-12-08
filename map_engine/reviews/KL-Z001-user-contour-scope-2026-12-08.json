@@ -1,0 +1,778 @@
+{
+  "audit_schema": "ravylume.user-scope-amendment-audit.v1",
+  "record_type": "human-instruction-backed metadata amendment record; not an Engine exception token",
+  "status": "Applied and independently reviewed on exact source 35eb397c397a4142cf3807a1919b53ddc45d01dc3540c75fbe231029153b8ba0; final 24-anchor protection restored",
+  "zone_code": "KL-Z001",
+  "zone_id": "small-courtyard",
+  "baseline": {
+    "svg_sha256": "017cfb82556d6d7ac241020479b3abcd18ac0469cb0b28a07657ea8482a28c80",
+    "git_revision": "269de67bd03a900dc7c68d9ace1d7c6f890fbd28",
+    "previous_apply_event_id": "event-20261208T095829Z-09ac325cdcb64598",
+    "old_scope_metadata_sha256": "9c5002084a26718935198997a938ecf3800b51711d08d2f4e1b1bbbf13bd294d",
+    "old_scope_metadata_matches_git_revision": true,
+    "registry_path": "map_engine/registry.json"
+  },
+  "user_instruction": {
+    "quote_verbatim": "Pabraiziau, apatine zona turi but zole, o ne aikstele praplesta, po desine turi eit aikstwlw o je takelis, virsui irgi turi eit gatve, taip gausis grazi simetriska aikkstele, ir tada automobiliu juostas tvarkingai italpint ir viskas",
+    "language": "lt",
+    "quote_spelling_preserved": true,
+    "received_in_current_conversation": true,
+    "quote_provided_verbatim_to_reviewer_by_parent_agent": true,
+    "attached_image_name": "5195.jpg",
+    "attached_image_sha256": "5c305a11e232ccce7c0f5968ad7cc4096b82d64034aaff78e871d974bbf78c13",
+    "meaning": "Authorizes the marked southern grass band, eastern parking surface, northern road-surface change and a tidy symmetric parking layout. It does not certify cadastral, legal, real-world or accessibility compliance."
+  },
+  "scope": {
+    "released_protected_refs": [
+      "svg:court-fixed-east-walk",
+      "svg:court-fixed-south-walk",
+      "svg:court-fixed-south-curb-base",
+      "svg:court-fixed-south-curb-finish"
+    ],
+    "released_count": 4,
+    "remaining_protected_refs": [
+      "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+      "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3",
+      "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0",
+      "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
+      "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc",
+      "auto-building-0682bbb0-a884-561b-8101-28094eec32c2",
+      "auto-building-37b9c739-532c-556a-8230-0181429f0756",
+      "74f21f99-48dd-4845-bbd0-9ed76a4af49f",
+      "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee",
+      "auto-building-d345e56d-5ba2-5161-99c7-0bfe3e89935a",
+      "door-081E37ED",
+      "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+      "court-redesign-west-road-edge",
+      "a851f9a6-cf2a-449a-8802-b460b4f1b665",
+      "svg:court-fixed-north-connection",
+      "svg:court-fixed-east-north-connection",
+      "svg:court-fixed-east-middle-connection",
+      "facade-paving-c637a063-3168-516f-9294-14629afb0cd9",
+      "e30fb92c-7ec1-4d6d-8cf5-92a420f5d273",
+      "e8517428-9246-4f66-be03-84ab83ce01e8",
+      "c82651a6-37b9-4ed4-bbd7-f55e08f98948",
+      "d1404555-9f35-4da3-9b2f-e4de92ead552",
+      "f7333572-7a38-4ef9-a66c-a70ec214fefd",
+      "fb9a0582-ec81-4dbc-925e-c34b358653b5"
+    ],
+    "remaining_count": 24,
+    "coordinate_frame": {
+      "svg_origin": [
+        62.759,
+        271.847
+      ],
+      "rotation_clockwise_degrees": 4.3,
+      "units": "metres",
+      "mapping": "x=origin_x+cos(a)*U-sin(a)*V; y=origin_y+sin(a)*U+cos(a)*V"
+    },
+    "new_main_parking_floor_limit_v_m": 20.2,
+    "new_southern_lawn": {
+      "v_min_m": 20.2,
+      "v_max_m": 23.0,
+      "clip_to": "unchanged svg:zone-kl-z001-boundary",
+      "exception": "A separately reviewed narrow direct pedestrian connector from the existing southern diagonal opening into the central aisle. No restored wide horizontal parking/pavement band."
+    },
+    "former_eastern_walk_surface": {
+      "u_min_m": 24.2,
+      "u_max_m": 26.0,
+      "change": "May become parking/vehicle surface inside the unchanged work boundary; the southern part follows the new lawn edge."
+    },
+    "northern_surface_change": {
+      "parts": [
+        "court-capacity-row-north:door-clear-strip",
+        "court-capacity-row-north:north-edge-completion"
+      ],
+      "intent": "Recompose the indicated strip as road-surface space; material colour alone does not establish a usable vehicle lane."
+    },
+    "released_southern_curbs": "Only svg:court-fixed-south-curb-base and svg:court-fixed-south-curb-finish; they lie in the newly grassed southern area.",
+    "not_authorized_by_this_record": [
+      "Expansion or movement of the historical physical work/parking footprint; the subsequent explicit editing-only envelope adds no physical parking area.",
+      "Unlisted changes to remaining protected anchors; only the two exact kerb trims in the subsequent amendment are additional exceptions.",
+      "Changes to existing building footprints, roofs, doors, the main street or bin primitives",
+      "Changing or deleting the portions of EN/EM crossing paths outside the work boundary",
+      "Disabling required policies, changing boundary tolerances, or bypassing the normal patch workflow"
+    ],
+    "record_scope_note": "Initial four-ID surface amendment. The subsequent two-kerb editing-only amendment below explicitly extends this record; the initial snapshots remain historical evidence."
+  },
+  "required_invariants": {
+    "boundary_ref": "zone-kl-z001-kerb-edit-envelope-20261208",
+    "boundary_fragment_sha256": "a2e6745f650d037460219c8dd5b7ff785ac612caa79bd7788a8a082e7a099bbe",
+    "enforcement": "required",
+    "policy_ids": [
+      "work-boundary-fixed",
+      "work-inside-zone",
+      "city-frame-fixed",
+      "building-footprint-protected",
+      "connection-references",
+      "connection-shape-fixed"
+    ],
+    "policy_definitions": {
+      "work-boundary-fixed": {
+        "id": "work-boundary-fixed",
+        "type": "boundary_fixed",
+        "enforcement": "required",
+        "name": "Išorinė darbo riba išsaugoma"
+      },
+      "work-inside-zone": {
+        "id": "work-inside-zone",
+        "type": "inside_zone",
+        "enforcement": "required",
+        "name": "Keičiami ir nauji vietiniai objektai telpa tikrame kontūre"
+      },
+      "city-frame-fixed": {
+        "id": "city-frame-fixed",
+        "type": "immutable_geometry",
+        "enforcement": "required",
+        "name": "Pastatų, pagrindinės gatvės ir bendrų atramų geometrija išsaugoma"
+      },
+      "building-footprint-protected": {
+        "id": "building-footprint-protected",
+        "type": "protected_footprint",
+        "enforcement": "required",
+        "name": "Saugomas pastatas neuždengiamas naujais paviršiais"
+      },
+      "connection-references": {
+        "id": "connection-references",
+        "type": "connections_exist",
+        "enforcement": "required",
+        "name": "Konkrečios jungtys turi gyvus geometrijos šaltinius",
+        "limits": "Patikra savaime neįrodo maršruto, manevro ar norminio pločio."
+      },
+      "connection-shape-fixed": {
+        "id": "connection-shape-fixed",
+        "type": "connection_preserved",
+        "enforcement": "required",
+        "name": "Sutartų jungčių kontūrai ir padėtys išsaugomi"
+      }
+    },
+    "protected_footprint_ids": [
+      "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3"
+    ],
+    "connections_geometry_ref_count": 5,
+    "initial_boundary_ref": "zone-kl-z001-boundary",
+    "historical_boundary_ref": "zone-kl-z001-boundary",
+    "historical_boundary_fragment_sha256": "a2e6745f650d037460219c8dd5b7ff785ac612caa79bd7788a8a082e7a099bbe",
+    "historical_boundary_byte_identical_in_final_source": true,
+    "current_protected_count": 24
+  },
+  "connection_function_amendment": {
+    "KL-Z001-EN-WALK": {
+      "geometry_fixed": "The whole existing crossing path, including the exterior portion, remains geometrically unchanged.",
+      "internal_use_change": "Its U24.2..26 segment is now inside the authorized parking-surface area.",
+      "not_claimed": "Preserved through pedestrian access along the old internal route."
+    },
+    "KL-Z001-EM-WALK": {
+      "geometry_fixed": "The whole existing crossing path, including the exterior portion, remains geometrically unchanged.",
+      "internal_use_change": "Its U24.2..26 segment is now inside the authorized parking-surface area.",
+      "not_claimed": "Preserved through pedestrian access along the old internal route."
+    },
+    "KL-Z001-S-WALK": {
+      "geometry_fixed": "Existing diagonal path and its opening remain unchanged.",
+      "internal_use_change": "A new short connector through the lawn is proposed; the former horizontal southern walk is retired.",
+      "not_claimed": "Unchanged old internal walking layout, verified grades or accessibility."
+    },
+    "general_limit": "Five surviving reference geometries are not evidence of five unchanged functioning pedestrian routes."
+  },
+  "baseline_released_anchor_snapshots": [
+    {
+      "ref": "svg:court-fixed-east-walk",
+      "fragment_sha256": "8668b7527cfa6201c788a18ddb94586fff5a088aacbe9cfa55040658e5e58a1f",
+      "geometry_signature_sha256": "5976b4898709ea5c189fc61806d1a0d568ac5a9c55ee59f26334d7e6e46501fa",
+      "inherited_paint_signature_sha256": "c71b10b58497cf6de5c4918b0d5af42d64c2a554fe8cfe3fb84fbfb8481f0226",
+      "before_fragment_xml": "<path id=\"court-fixed-east-walk\" d=\"M86.725927 275.855292 L88.52086 275.990254 L86.961303 296.731705 L85.16637 296.596743 Z\" fill=\"url(#walkway-bond)\" data-part=\"east-walk\" />"
+    },
+    {
+      "ref": "svg:court-fixed-south-walk",
+      "fragment_sha256": "f54763e9fe01dad6e570a6ca3d3b9377c73f2bda798187a38e67c3d285b1f4a8",
+      "geometry_signature_sha256": "0d2e28903757532e6bc00cc31ddfb8b8022352d671f4f3bbd8ac2c4538c55786",
+      "inherited_paint_signature_sha256": "54b673c690fdbd17780e102008b3991073993e5712e3978061d1c61c6d0c6e9d",
+      "before_fragment_xml": "<path id=\"court-fixed-south-walk\" d=\"M67.351999 293.452193 L87.096264 294.936772 L86.961303 296.731705 L67.217037 295.247126 Z\" fill=\"url(#walkway-bond)\" data-part=\"south-walk\" />"
+    },
+    {
+      "ref": "svg:court-fixed-south-curb-base",
+      "fragment_sha256": "90148fc5238b82a24a64bc37053399bbc7c56d42cfc43f2d64c9179b4b6527f6",
+      "geometry_signature_sha256": "6e9955b919a810e13f6108a9bf6777b9898a433d121134eb007cfce923faa8a0",
+      "inherited_paint_signature_sha256": "3d4b8ac1a03c4289df1bc81a9104ca1cea9c7b8dd3116df40a6581a74045862e",
+      "before_fragment_xml": "<path id=\"court-fixed-south-curb-base\" d=\"M74.138481 293.887259 L80.321029 294.352128\" fill=\"none\" stroke=\"#74736c\" stroke-width=\"0.15\" stroke-linejoin=\"round\" />"
+    },
+    {
+      "ref": "svg:court-fixed-south-curb-finish",
+      "fragment_sha256": "95b9b4741fca57457dd2bb0114c68dca4e0ab0e2be7c8e2a40fa53419a1fcd8d",
+      "geometry_signature_sha256": "8b961efd316ba2c1cd30ae907438a4eb32768226cd0f1602d6f7dd7f9cd1ebd7",
+      "inherited_paint_signature_sha256": "5f0d71bb2335ea60ef68dfeb5a6cde97ff944c92d9c4c2adee30a5b62023097d",
+      "before_fragment_xml": "<path id=\"court-fixed-south-curb-finish\" d=\"M74.138481 293.887259 L80.321029 294.352128\" fill=\"none\" stroke=\"#bcb9ae\" stroke-width=\"0.134\" stroke-linejoin=\"round\" stroke-dasharray=\"0.982 0.018\" />"
+    }
+  ],
+  "baseline_remaining_anchor_snapshots": [
+    {
+      "ref": "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+      "fragment_sha256": "55dd54c53c9ff8f6e444f588265c4d6a2bf701b1e3be94b518c7096042b820cd",
+      "geometry_signature_sha256": "6ee3a3d941d1717fe5971a3a1e8287175f09e378ad4c95924d4f0c56e9f45e05",
+      "inherited_paint_signature_sha256": "c32c608b76c76e8e4b428c66ed31ea4674dc3c56bd5197da98ad7f7fba78d788"
+    },
+    {
+      "ref": "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3",
+      "fragment_sha256": "7321b7530f7390900a94e7f5aa28a13af12e3bcc91740d5550be63897724d1d8",
+      "geometry_signature_sha256": "964df2ff2e4d4549ff68f7c21e4ab6e93069cea5e23f4aaf03b2a1957a16f8a8",
+      "inherited_paint_signature_sha256": "6a3c665da03013759cdfe7f7a5163577eb78bafbcc279b2879b0f0a7ed79f184"
+    },
+    {
+      "ref": "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0",
+      "fragment_sha256": "70a634922a4dba5d96c46f648b3e71df70dd48b3192215521bf6495cdfe11125",
+      "geometry_signature_sha256": "c3c7520549b0f38e844c4d12e9d9c6face1ca2da22c760931249bb9f45b15662",
+      "inherited_paint_signature_sha256": "b71ebed0fd2252885540ecd2c8c8439b2321119691e6df18b31f08063ca58265"
+    },
+    {
+      "ref": "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
+      "fragment_sha256": "862f66796e8dc3569b413eb2519eebfbc46870dd7dc15c2ea04b4752fb13b4e7",
+      "geometry_signature_sha256": "9176593f78c78a27798b70a016399118d9081d784a3a5a64f0a110c21875f7de",
+      "inherited_paint_signature_sha256": "149b775708203d609c708053efcbee06b39af75ea5b306355244c6a93106a30b"
+    },
+    {
+      "ref": "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc",
+      "fragment_sha256": "80caf8ee8f71d338273acbb88b4a5d8cfbaf1c1a8c62b80bd7d2344a4df7f69f",
+      "geometry_signature_sha256": "ec503e7004e507ca129ba26f050041f072cf4136be1f09a1685b7524a3823262",
+      "inherited_paint_signature_sha256": "71a3c2f2930cd00dd647feae88ee06434d3eb949b12c77cfc54ac525a90b6f3a"
+    },
+    {
+      "ref": "auto-building-0682bbb0-a884-561b-8101-28094eec32c2",
+      "fragment_sha256": "97836ce2203bc3735ce10620ad735ca5cfbeb84102ea25662bf12433199f1e96",
+      "geometry_signature_sha256": "d2caaca65121562ad62bc7f20f46be9f37ab721d92872769e40493e7048689c6",
+      "inherited_paint_signature_sha256": "f2a12617ddc822e97b77d60bc9e311be02616f90fba5e4234dff08495498c267"
+    },
+    {
+      "ref": "auto-building-37b9c739-532c-556a-8230-0181429f0756",
+      "fragment_sha256": "c2e0d0913600a27aa29faed2d4e553788aeecfd1f902f7f57c8a9d45878d5897",
+      "geometry_signature_sha256": "4affc48991ea2ffa2ff0a193f487da37880533eaaf108c838e57c4919601269f",
+      "inherited_paint_signature_sha256": "a6f4ae924c636793d3700ff0d2148749feb77054befb5e75c5bd511f6335ad0d"
+    },
+    {
+      "ref": "74f21f99-48dd-4845-bbd0-9ed76a4af49f",
+      "fragment_sha256": "7fb7185d35025da720048edb1a19761488d09e0d5a616313ba3c3a1bd1ae3c2f",
+      "geometry_signature_sha256": "3a7ed47a5be1522d9243f17cc585e65015e66fcdb623b2dba61b1976c4d66517",
+      "inherited_paint_signature_sha256": "df539ca65bbd47aded89b693e6fef089b6c4b5348b65c1e4e557e3e218c32586"
+    },
+    {
+      "ref": "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee",
+      "fragment_sha256": "77632f5a468680e6359822f0a60f76db546ac904e5a6dd46333c312044dd4ff1",
+      "geometry_signature_sha256": "bfdb17046985690a76e1eafd2f49737d9f6455e2510e3d49bb9a162a796619e2",
+      "inherited_paint_signature_sha256": "6d1059c00998de8f5d0c0b5a4b14e06035713d4f1801bb64837999de7daf71f8"
+    },
+    {
+      "ref": "auto-building-d345e56d-5ba2-5161-99c7-0bfe3e89935a",
+      "fragment_sha256": "2b31210a588f5cdc2d043b4422d49a4268003232d3db89ad6bf35f280aae42f0",
+      "geometry_signature_sha256": "fce94de155ae4007312f4600c1a1261b1e2f0187d1f3198b5a5825e47c3914ce",
+      "inherited_paint_signature_sha256": "2d5ec7f3573abf1b94bfa7a93f841fca24cbaa49651dc95808e4e156574d516c"
+    },
+    {
+      "ref": "door-081E37ED",
+      "fragment_sha256": "2bcfe3b58a958cc506472b320cf92b70c46a0c1b3b916c193a3beb53709f896c",
+      "geometry_signature_sha256": "a632062d2bbb8adebb4395627a698fcb654e0735bd9acff596703392e8e3eb1f",
+      "inherited_paint_signature_sha256": "0be437ec442ab0aba8bdd0075b0592d2d384316af985fc19b796001a8438eb5e"
+    },
+    {
+      "ref": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+      "fragment_sha256": "105c28a5c16dd95afb26fa43fe5748e56fce2dd5934d356991960ecaaba9cc24",
+      "geometry_signature_sha256": "6f25691fb7c7253180d0434b3d9472c539291dc7d9690de196cfce0216f7dcd8",
+      "inherited_paint_signature_sha256": "a873304c9e88ebabe26c4a6b8264ec35d1bca89e9f96e61a2893608fe97e98eb"
+    },
+    {
+      "ref": "court-redesign-west-road-edge",
+      "fragment_sha256": "fe9cfb6a2eac4eec7a4bd9392ac10341150f6acf0a6e0dca7d00332c2fb1b070",
+      "geometry_signature_sha256": "0109e3fa7f96d663f58a7d10af9eb4cda06354280dd47894c1caf179de047229",
+      "inherited_paint_signature_sha256": "d6acf2b8ac82bf10fe2e9f1a0c2b4d48fc295165ffa1be15b045c225bb39879b"
+    },
+    {
+      "ref": "a851f9a6-cf2a-449a-8802-b460b4f1b665",
+      "fragment_sha256": "1fd658222ecef0abea42e96eee895e193c92052b3b93ca89788cf5eefe46ce51",
+      "geometry_signature_sha256": "4ea295ad4d90990bb6376ff056d8c208b069bf9211b7451e58ed6c2ad1fcb87e",
+      "inherited_paint_signature_sha256": "0ca775663b6998856ba38b7c03b444c212fe264ea685ba2e735f7b86fe5e87ea"
+    },
+    {
+      "ref": "svg:court-fixed-north-connection",
+      "fragment_sha256": "56ea4bb66dd2cb7e03cdceb29d948404ebb86347d154342b4975312bcedde09e",
+      "geometry_signature_sha256": "e7ace81df34eb2758baf8b4fcef0a6184b63da45755116001942cf531c502c25",
+      "inherited_paint_signature_sha256": "f431b037285975cf1e37e7597124e53d0f402f799033e21329048b1f3e53518e"
+    },
+    {
+      "ref": "svg:court-fixed-east-north-connection",
+      "fragment_sha256": "d6da759f8d1fe105661fd698fa3f20cb4a39d10c2b990f0557e1c129fca5dbc7",
+      "geometry_signature_sha256": "37693d465b279f74238994ab725d825bb3cf827ce74341eaa670d57c50ad1822",
+      "inherited_paint_signature_sha256": "6b6e01afc5572d5a24a1583b6c30cc789596c3a425ab18deb357f6abdd6da899"
+    },
+    {
+      "ref": "svg:court-fixed-east-middle-connection",
+      "fragment_sha256": "b91d7cd4919b084fd8d6a92f08cacd987eae344ecb0bc373bcf826b1db637c0b",
+      "geometry_signature_sha256": "2b4d0ac78e17f3e261fcba63141286aff498499555afd3136b775ad36570a64c",
+      "inherited_paint_signature_sha256": "45b3a6cc46f4a77d01c1961df5dd31dd4c32f429808ef8b5f4a2d89019c9c19c"
+    },
+    {
+      "ref": "facade-paving-c637a063-3168-516f-9294-14629afb0cd9",
+      "fragment_sha256": "3f6a5a327248f67e0f84e147bbee0a67e058bdc482d19859782203c85ca3ad62",
+      "geometry_signature_sha256": "c43e92dccf079170694b0f4ef832b563fb638e146d4633a1729d5096ec0a2d3d",
+      "inherited_paint_signature_sha256": "3c65eb50072ac0afcf1250a16f6b592b538879c9298f71c55645993abf8756e9"
+    },
+    {
+      "ref": "e30fb92c-7ec1-4d6d-8cf5-92a420f5d273",
+      "fragment_sha256": "5efe909526860fd1027ac89fe5b428f7b59ee91eab13ff6eeb90e98142859c4b",
+      "geometry_signature_sha256": "defbc5080987265cfb4282ea7df3660655d0610082ca2a713788e9da260d8cb7",
+      "inherited_paint_signature_sha256": "4a071bf77df522c6c1f775d01d43a4dc11a4fd4b14fed36cb1bd77bf90ef3dc7"
+    },
+    {
+      "ref": "e8517428-9246-4f66-be03-84ab83ce01e8",
+      "fragment_sha256": "c651e2e768d3907e5eaeede8a7aaa9b1e7b7cd5e722e801952a9a3147eb9302e",
+      "geometry_signature_sha256": "e04c660ca41bf3a14f6d02652dd675f5086093dc44afdc61d5a9feb4f6f5f010",
+      "inherited_paint_signature_sha256": "0b8a9db9a1ce1b17a3623517d4f0f97d5394f3d8d23e83a32f8537a3693022e3"
+    },
+    {
+      "ref": "c82651a6-37b9-4ed4-bbd7-f55e08f98948",
+      "fragment_sha256": "4eebd57842e0568fda666d4289d86743555818193af65347a394cacda56c5943",
+      "geometry_signature_sha256": "399c467dc7a1144afa3c07f2fd601c691d0e21624cfb571878fee1988b03a02d",
+      "inherited_paint_signature_sha256": "1aeb7095d21cc2033785b02588a2f07b282edf152edf37c88f476d1a16347f16"
+    },
+    {
+      "ref": "d1404555-9f35-4da3-9b2f-e4de92ead552",
+      "fragment_sha256": "da8163bfe0a969e725c4a5fafdc076f38dd426e8e23b0dd05bc8c8aba8f0c904",
+      "geometry_signature_sha256": "e290415cd0befacd9b0fad7dfdc8b98a8a89daec8fd828b2dd61d1509e17076e",
+      "inherited_paint_signature_sha256": "6b67674241446dbc4fd67b9360b3e0d3505f69ada30cd10b0a00422185cbd61c"
+    },
+    {
+      "ref": "f7333572-7a38-4ef9-a66c-a70ec214fefd",
+      "fragment_sha256": "2b6be42e0595a3f567501ffe58b84496bc723d964021c1b9619df73a5bd95c8c",
+      "geometry_signature_sha256": "57e5d50fb7aec76797f921ee07e3879f031be281140482cfc482559e83d2a2e2",
+      "inherited_paint_signature_sha256": "ce5d123103e0f34d4bd7b0b5c65b1f44bf7b1584d213140fb656f4a360e4d86f"
+    },
+    {
+      "ref": "fb9a0582-ec81-4dbc-925e-c34b358653b5",
+      "fragment_sha256": "0b9d7480de5779ebaaade2ecbb2868fa94afa4623107d80b74ce9c704180a822",
+      "geometry_signature_sha256": "078549846c429d5328aed40c27f3da3a9088ba86bca687dc3489e0eb63ff3612",
+      "inherited_paint_signature_sha256": "167e477c9fba29326544fa3a53d5acdf918424b024b0eb8f3ad66a71f2714dc3"
+    }
+  ],
+  "baseline_connection_geometry_snapshots": [
+    {
+      "id": "KL-Z001-W-ENTRY",
+      "geometry_ref": "zone-kl-z001-entry-west",
+      "fragment_sha256": "a685e9c606d58e0935eb27214498831a419c7656cb6d183b5303e6512bf53909",
+      "geometry_signature_sha256": "e931723eda957eb745968892dcfe27174866922575e90146c4034e3772f20c3d"
+    },
+    {
+      "id": "KL-Z001-N-WALK",
+      "geometry_ref": {
+        "object_id": "court-redesign-walk-network",
+        "data_part": "north-connection"
+      },
+      "fragment_sha256": "56ea4bb66dd2cb7e03cdceb29d948404ebb86347d154342b4975312bcedde09e",
+      "geometry_signature_sha256": "e7ace81df34eb2758baf8b4fcef0a6184b63da45755116001942cf531c502c25"
+    },
+    {
+      "id": "KL-Z001-EN-WALK",
+      "geometry_ref": {
+        "object_id": "court-redesign-walk-network",
+        "data_part": "east-north-connection"
+      },
+      "fragment_sha256": "d6da759f8d1fe105661fd698fa3f20cb4a39d10c2b990f0557e1c129fca5dbc7",
+      "geometry_signature_sha256": "37693d465b279f74238994ab725d825bb3cf827ce74341eaa670d57c50ad1822"
+    },
+    {
+      "id": "KL-Z001-EM-WALK",
+      "geometry_ref": {
+        "object_id": "court-redesign-walk-network",
+        "data_part": "east-middle-connection"
+      },
+      "fragment_sha256": "b91d7cd4919b084fd8d6a92f08cacd987eae344ecb0bc373bcf826b1db637c0b",
+      "geometry_signature_sha256": "2b4d0ac78e17f3e261fcba63141286aff498499555afd3136b775ad36570a64c"
+    },
+    {
+      "id": "KL-Z001-S-WALK",
+      "geometry_ref": "f7333572-7a38-4ef9-a66c-a70ec214fefd",
+      "fragment_sha256": "2b6be42e0595a3f567501ffe58b84496bc723d964021c1b9619df73a5bd95c8c",
+      "geometry_signature_sha256": "57e5d50fb7aec76797f921ee07e3879f031be281140482cfc482559e83d2a2e2"
+    }
+  ],
+  "metadata_amendment_observed": {
+    "registry_sha256": "b446f1a7fa290e4ec72a1a06ba9225636981b6adf7c9a4e271cae18ca7f752c5",
+    "before_scope_fields": {
+      "boundary_ref": "zone-kl-z001-boundary",
+      "enforcement": "required",
+      "protected_object_ids": [
+        "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+        "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3",
+        "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0",
+        "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
+        "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc",
+        "auto-building-0682bbb0-a884-561b-8101-28094eec32c2",
+        "auto-building-37b9c739-532c-556a-8230-0181429f0756",
+        "74f21f99-48dd-4845-bbd0-9ed76a4af49f",
+        "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee",
+        "auto-building-d345e56d-5ba2-5161-99c7-0bfe3e89935a",
+        "door-081E37ED",
+        "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+        "court-redesign-west-road-edge",
+        "a851f9a6-cf2a-449a-8802-b460b4f1b665",
+        "svg:court-fixed-north-connection",
+        "svg:court-fixed-east-walk",
+        "svg:court-fixed-south-walk",
+        "svg:court-fixed-east-north-connection",
+        "svg:court-fixed-east-middle-connection",
+        "svg:court-fixed-south-curb-base",
+        "svg:court-fixed-south-curb-finish",
+        "facade-paving-c637a063-3168-516f-9294-14629afb0cd9",
+        "e30fb92c-7ec1-4d6d-8cf5-92a420f5d273",
+        "e8517428-9246-4f66-be03-84ab83ce01e8",
+        "c82651a6-37b9-4ed4-bbd7-f55e08f98948",
+        "d1404555-9f35-4da3-9b2f-e4de92ead552",
+        "f7333572-7a38-4ef9-a66c-a70ec214fefd",
+        "fb9a0582-ec81-4dbc-925e-c34b358653b5"
+      ],
+      "protected_footprint_ids": [
+        "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3"
+      ],
+      "policy_ids": [
+        "work-boundary-fixed",
+        "work-inside-zone",
+        "city-frame-fixed",
+        "building-footprint-protected",
+        "connection-references",
+        "connection-shape-fixed"
+      ],
+      "connections": [
+        {
+          "id": "KL-Z001-W-ENTRY",
+          "name": "Vakarinė įvaža",
+          "geometry_ref": "zone-kl-z001-entry-west",
+          "mode": "vehicle-access",
+          "status": "proposal",
+          "note": "Esamo kontūro anga į gatvę. Segmento ilgis nėra automatiškai laisvas ar norminis pravažiavimo plotis."
+        },
+        {
+          "id": "KL-Z001-N-WALK",
+          "name": "Šiaurinė pėsčiųjų jungtis",
+          "geometry_ref": {
+            "object_id": "court-redesign-walk-network",
+            "data_part": "north-connection"
+          },
+          "mode": "pedestrian",
+          "status": "proposal",
+          "neighbor_object_id": "a851f9a6-cf2a-449a-8802-b460b4f1b665"
+        },
+        {
+          "id": "KL-Z001-EN-WALK",
+          "name": "Šiaurės rytų tako jungtis",
+          "geometry_ref": {
+            "object_id": "court-redesign-walk-network",
+            "data_part": "east-north-connection"
+          },
+          "mode": "pedestrian",
+          "status": "proposal",
+          "neighbor_object_id": "a851f9a6-cf2a-449a-8802-b460b4f1b665"
+        },
+        {
+          "id": "KL-Z001-EM-WALK",
+          "name": "Vidurinė rytinė tako jungtis",
+          "geometry_ref": {
+            "object_id": "court-redesign-walk-network",
+            "data_part": "east-middle-connection"
+          },
+          "mode": "pedestrian",
+          "status": "proposal",
+          "neighbor_object_id": "a851f9a6-cf2a-449a-8802-b460b4f1b665"
+        },
+        {
+          "id": "KL-Z001-S-WALK",
+          "name": "Pietinio įstrižo tako jungtis",
+          "geometry_ref": "f7333572-7a38-4ef9-a66c-a70ec214fefd",
+          "mode": "pedestrian",
+          "status": "proposal",
+          "neighbor_object_id": "fb9a0582-ec81-4dbc-925e-c34b358653b5",
+          "note": "Įstrižos angos ilgis palei ribą nėra statmenai matuojamas tako plotis."
+        }
+      ]
+    },
+    "after_scope_fields": {
+      "boundary_ref": "zone-kl-z001-boundary",
+      "enforcement": "required",
+      "protected_object_ids": [
+        "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+        "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3",
+        "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0",
+        "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
+        "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc",
+        "auto-building-0682bbb0-a884-561b-8101-28094eec32c2",
+        "auto-building-37b9c739-532c-556a-8230-0181429f0756",
+        "74f21f99-48dd-4845-bbd0-9ed76a4af49f",
+        "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee",
+        "auto-building-d345e56d-5ba2-5161-99c7-0bfe3e89935a",
+        "door-081E37ED",
+        "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+        "court-redesign-west-road-edge",
+        "a851f9a6-cf2a-449a-8802-b460b4f1b665",
+        "svg:court-fixed-north-connection",
+        "svg:court-fixed-east-north-connection",
+        "svg:court-fixed-east-middle-connection",
+        "facade-paving-c637a063-3168-516f-9294-14629afb0cd9",
+        "e30fb92c-7ec1-4d6d-8cf5-92a420f5d273",
+        "e8517428-9246-4f66-be03-84ab83ce01e8",
+        "c82651a6-37b9-4ed4-bbd7-f55e08f98948",
+        "d1404555-9f35-4da3-9b2f-e4de92ead552",
+        "f7333572-7a38-4ef9-a66c-a70ec214fefd",
+        "fb9a0582-ec81-4dbc-925e-c34b358653b5"
+      ],
+      "protected_footprint_ids": [
+        "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3"
+      ],
+      "policy_ids": [
+        "work-boundary-fixed",
+        "work-inside-zone",
+        "city-frame-fixed",
+        "building-footprint-protected",
+        "connection-references",
+        "connection-shape-fixed"
+      ],
+      "connections": [
+        {
+          "id": "KL-Z001-W-ENTRY",
+          "name": "Vakarinė įvaža",
+          "geometry_ref": "zone-kl-z001-entry-west",
+          "mode": "vehicle-access",
+          "status": "proposal",
+          "note": "Esamo kontūro anga į gatvę. Segmento ilgis nėra automatiškai laisvas ar norminis pravažiavimo plotis."
+        },
+        {
+          "id": "KL-Z001-N-WALK",
+          "name": "Šiaurinė pėsčiųjų jungtis",
+          "geometry_ref": {
+            "object_id": "court-redesign-walk-network",
+            "data_part": "north-connection"
+          },
+          "mode": "pedestrian",
+          "status": "proposal",
+          "neighbor_object_id": "a851f9a6-cf2a-449a-8802-b460b4f1b665"
+        },
+        {
+          "id": "KL-Z001-EN-WALK",
+          "name": "Šiaurės rytų tako jungtis",
+          "geometry_ref": {
+            "object_id": "court-redesign-walk-network",
+            "data_part": "east-north-connection"
+          },
+          "mode": "pedestrian",
+          "status": "proposal",
+          "neighbor_object_id": "a851f9a6-cf2a-449a-8802-b460b4f1b665",
+          "functional_status": "internal-continuation-revised-by-user-drawing",
+          "note": "Išorinė tako geometrija išlieka. Ankstesnė U24,2–26 vidinė juosta pagal naują Edgaro brėžinį tampa parkavimo plotu; šios nuorodos buvimas nepatvirtina ankstesnės laisvos pėsčiųjų trasos per stovėjimo eilę. Prieiga vertinama bendrame išorinių takų tinkle."
+        },
+        {
+          "id": "KL-Z001-EM-WALK",
+          "name": "Vidurinė rytinė tako jungtis",
+          "geometry_ref": {
+            "object_id": "court-redesign-walk-network",
+            "data_part": "east-middle-connection"
+          },
+          "mode": "pedestrian",
+          "status": "proposal",
+          "neighbor_object_id": "a851f9a6-cf2a-449a-8802-b460b4f1b665",
+          "functional_status": "internal-continuation-revised-by-user-drawing",
+          "note": "Išorinė tako geometrija išlieka. Ankstesnė U24,2–26 vidinė juosta pagal naują Edgaro brėžinį tampa parkavimo plotu; šios nuorodos buvimas nepatvirtina ankstesnės laisvos pėsčiųjų trasos per stovėjimo eilę. Prieiga vertinama bendrame išorinių takų tinkle."
+        },
+        {
+          "id": "KL-Z001-S-WALK",
+          "name": "Pietinio įstrižo tako jungtis",
+          "geometry_ref": "f7333572-7a38-4ef9-a66c-a70ec214fefd",
+          "mode": "pedestrian",
+          "status": "proposal",
+          "neighbor_object_id": "fb9a0582-ec81-4dbc-925e-c34b358653b5",
+          "note": "Senas įstrižas takas ir jo anga išlieka. Panaikinus horizontalų pietinį taką, numatoma trumpa tiesioginė jungtis per atkurtą veją į centrinę aikštelės erdvę; aukščiai ir realus prieinamumas nepatvirtinti.",
+          "functional_status": "new-direct-connector-proposed"
+        }
+      ]
+    },
+    "exact_four_releases_confirmed": true,
+    "no_new_protected_references_added": true,
+    "all_six_policy_definitions_unchanged": true,
+    "boundary_and_enforcement_unchanged": true,
+    "all_five_connection_geometry_references_unchanged": true,
+    "scope_note": "Human-readable decisions/design-state/history fields were updated by root. The Engine has no separate scope_change authorization schema; this audit is evidence of the concrete metadata revision, not executable permission."
+  },
+  "implementation_constraints": [
+    "Use a new request and draft after the registry revision; previous request/approval policy hashes are stale.",
+    "Preserve the EN/EM leaf locations or explicitly account for leaf-index matching: deleting earlier E/S leaves can make unchanged crossing paths appear changed and correctly trigger before/after outside-zone checks.",
+    "Repurpose or retire released E/S leaves in place where appropriate; do not silently repurpose remaining protected geometry.",
+    "Do not change the historical retained western underlay merely to eliminate coordinate-rounding artifacts; new visible paint stays within the actual unchanged work boundary.",
+    "The candidate review must distinguish the four released elements and explicit EN/EM interior use changes from geometry/paint that must remain unchanged."
+  ],
+  "rollback_order": [
+    "First obtain explicit rollback authorization and verify the exact current source lease; do not overwrite intervening edits.",
+    "Auditedly restore the temporary 22-anchor scope by releasing only c826/e851; retain the editing envelope, all six policies and required enforcement while geometry rollback runs.",
+    "Rollback the final apply event event-20261208T114028Z-7f3c446475b4439d through Engine, restoring prepared source db30313326c1e249f5ec93daa0b8333c2a99c43f502d998441c7f4d7075d962f.",
+    "Restore pre-envelope metadata with old boundary_ref and the initial four-ID surface amendment before removing the now-unused envelope.",
+    "Rollback neutral preparation event-20261208T113711Z-198fc6ccbf8a433c through Engine; original source 017cfb82556d6d7ac241020479b3abcd18ac0469cb0b28a07657ea8482a28c80 must result.",
+    "If undoing the entire user-contour task, restore the original 28-anchor metadata snapshot only after the original geometry is restored. Record all metadata transitions."
+  ],
+  "review_limit": "Exact applied 2D source and stated scope verified. This is not a cadastral, legal, real-world, accessibility or vehicle-manoeuvre certification.",
+  "reviewer_writes": [
+    "map_engine/reviews/KL-Z001-user-contour-scope-2026-12-08.json",
+    "map_engine/reviews/KL-Z001-user-contour-preservation-2026-12-08.json",
+    "map_engine/reviews/KL-Z001-user-contour-2026-12-08.md"
+  ],
+  "initial_required_invariants": {
+    "boundary_ref": "zone-kl-z001-boundary",
+    "boundary_fragment_sha256": "a2e6745f650d037460219c8dd5b7ff785ac612caa79bd7788a8a082e7a099bbe",
+    "enforcement": "required",
+    "policy_ids": [
+      "work-boundary-fixed",
+      "work-inside-zone",
+      "city-frame-fixed",
+      "building-footprint-protected",
+      "connection-references",
+      "connection-shape-fixed"
+    ],
+    "policy_definitions": {
+      "work-boundary-fixed": {
+        "id": "work-boundary-fixed",
+        "type": "boundary_fixed",
+        "enforcement": "required",
+        "name": "Išorinė darbo riba išsaugoma"
+      },
+      "work-inside-zone": {
+        "id": "work-inside-zone",
+        "type": "inside_zone",
+        "enforcement": "required",
+        "name": "Keičiami ir nauji vietiniai objektai telpa tikrame kontūre"
+      },
+      "city-frame-fixed": {
+        "id": "city-frame-fixed",
+        "type": "immutable_geometry",
+        "enforcement": "required",
+        "name": "Pastatų, pagrindinės gatvės ir bendrų atramų geometrija išsaugoma"
+      },
+      "building-footprint-protected": {
+        "id": "building-footprint-protected",
+        "type": "protected_footprint",
+        "enforcement": "required",
+        "name": "Saugomas pastatas neuždengiamas naujais paviršiais"
+      },
+      "connection-references": {
+        "id": "connection-references",
+        "type": "connections_exist",
+        "enforcement": "required",
+        "name": "Konkrečios jungtys turi gyvus geometrijos šaltinius",
+        "limits": "Patikra savaime neįrodo maršruto, manevro ar norminio pločio."
+      },
+      "connection-shape-fixed": {
+        "id": "connection-shape-fixed",
+        "type": "connection_preserved",
+        "enforcement": "required",
+        "name": "Sutartų jungčių kontūrai ir padėtys išsaugomi"
+      }
+    },
+    "protected_footprint_ids": [
+      "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3"
+    ],
+    "connections_geometry_ref_count": 5
+  },
+  "subsequent_kerb_scope_amendment": {
+    "authorization": "Same explicit user instruction and 5195.jpg recorded above: the former southern paved band becomes grass. Retire only obsolete grass-to-grass contour, preserving service and external route kerbs.",
+    "preparation_event_id": "event-20261208T113711Z-198fc6ccbf8a433c",
+    "preparation_before_sha256": "017cfb82556d6d7ac241020479b3abcd18ac0469cb0b28a07657ea8482a28c80",
+    "preparation_after_sha256": "db30313326c1e249f5ec93daa0b8333c2a99c43f502d998441c7f4d7075d962f",
+    "preparation_render_record_count": 1846,
+    "preparation_render_records_unchanged": true,
+    "editing_envelope": {
+      "id": "zone-kl-z001-kerb-edit-envelope-20261208",
+      "area_m2": 587.8310828273177,
+      "added_editing_area_m2": 3.244577648491031,
+      "vertices": 154,
+      "construction": "union(original polygon, radius-.076 segment rectangles and 64-gon vertex discs around two exact original kerb paths)",
+      "buffer_radius_m": 0.076,
+      "largest_stroke_radius_m": 0.075,
+      "disc_apothem_m": 0.0759084546715931,
+      "rounding_world_decimals": 9,
+      "before_paint_envelopes_contained": 4,
+      "union_seam_simplification_max_short_edge_m": 0.0001,
+      "simple_ring_without_holes": true,
+      "original_polygon_contained": true
+    },
+    "historical_boundary_preserved": true,
+    "physical_parking_outline": "Original polygon clipped at V<=20.2; editing scope is not parking or cadastral scope.",
+    "temporarily_released_refs": [
+      "c82651a6-37b9-4ed4-bbd7-f55e08f98948",
+      "e8517428-9246-4f66-be03-84ab83ce01e8"
+    ],
+    "temporary_protected_count": 22,
+    "exact_trimmed_parts": [
+      {
+        "object_id": "c82651a6-37b9-4ed4-bbd7-f55e08f98948",
+        "reviewed_replacement_byte_identical": true,
+        "before_fragment_sha256": "4eebd57842e0568fda666d4289d86743555818193af65347a394cacda56c5943",
+        "after_fragment_sha256": "46667a1c730797952bdcff59313d821c24448e4a1c4ed6c06c7a2c2e88c36b9e",
+        "retained": "original first segment from its start to U4.55",
+        "cut_world": [
+          65.77830291387848,
+          292.3754363421712
+        ],
+        "cut_uv": [
+          4.5499999999999945,
+          20.24426804654423
+        ],
+        "dash_phase_m": 0,
+        "path_start_unchanged": true,
+        "removed": "remaining first-segment tail, SW drop and south edge",
+        "endpoint_change": "new butt cap at the authorized cut; original upstream paint and phase retained"
+      },
+      {
+        "object_id": "e8517428-9246-4f66-be03-84ab83ce01e8",
+        "reviewed_replacement_byte_identical": true,
+        "before_fragment_sha256": "c651e2e768d3907e5eaeede8a7aaa9b1e7b7cd5e722e801952a9a3147eb9302e",
+        "after_fragment_sha256": "0454d6779f6be4a7729790af104ee529c830cb99d0943e8f91342676f8af4a5f",
+        "retained": "original suffix from world(87.144773,294.291632) through unchanged remaining vertices",
+        "retained_world_vertices": [
+          [
+            87.144773,
+            294.291632
+          ],
+          [
+            88.354,
+            294.399
+          ],
+          [
+            93.69,
+            294.873
+          ]
+        ],
+        "removed_prefix_length_m": 15.61523883283175,
+        "dash_pattern_period_m": 1.0,
+        "new_positive_stroke_dashoffset_m": 0.61523883283175,
+        "phase_basis_url": "https://www.w3.org/TR/SVG2/painting.html#StrokeDashoffsetProperty",
+        "phase_formula": "offset = old_offset + removed_prefix_length modulo sum(dasharray)",
+        "removed": "old south edge and SE vertical leg; their old round join becomes an explicit butt end at the suffix start",
+        "preservation_limit": "Retained line vertices, widths, colours and dash positions are exact. The removed incoming join at the cut is intentionally not claimed pixel-identical."
+      }
+    ],
+    "restored_protected_count": 24,
+    "both_surviving_groups_reprotected": true,
+    "all_six_policies_and_required_enforcement_retained": true,
+    "approved_metadata_sha256": "4218fcc79b7d04dfbbed8f5925b5ca0e4f91fb9f02e500b1981c4cbb9fbd4251",
+    "final_reprotected_metadata_sha256": "aeaa371abd83f6f7829db16295cfc2db6d4da3864774960453d4500a576c1e52",
+    "approval_kind": "operator_attestation",
+    "approval_reference": "Edgaro 2026-12-08 konkretus pavedimas su 5195.jpg: apatinę pažymėtą aikštelės/tako zoną pakeisti veja, dešinį takelį įtraukti į aikštelę, viršutinį ruožą į bendrą važiuojamąją dangą ir sulyginti vietas. Ankstesnis Go all in suteikia užbaigimo, paskelbimo ir ekrano nuotraukos autonomiją. Operatorius peržiūrėjo tikslų 35eb397c kandidato vaizdą, diff ir check; 24 iš 24 bazinio automobilio trasų patikrintos. Senų pietinių bortų pašalinimo redagavimo apvalkalas paruoštas audituotu event-20261208T113711Z-198fc6ccbf8a433c; fizinis parkavimas susiaurinamas, išoriniai bortų tęsiniai išsaugomi. Tai esamo realaus pavedimo taikymas konkrečiai jo apimčiai, ne išgalvotas naujas vartotojo sutikimas.",
+    "apply_event_id": "event-20261208T114028Z-7f3c446475b4439d",
+    "applied_source_sha256": "35eb397c397a4142cf3807a1919b53ddc45d01dc3540c75fbe231029153b8ba0",
+    "approval_meaning": "Operator attestation of the existing user instruction; not invented consent or user authentication."
+  },
+  "final_state": {
+    "source_sha256": "35eb397c397a4142cf3807a1919b53ddc45d01dc3540c75fbe231029153b8ba0",
+    "registry_sha256": "aeaa371abd83f6f7829db16295cfc2db6d4da3864774960453d4500a576c1e52",
+    "unchanged_anchors": 22,
+    "trimmed_then_reprotected_kerb_groups": 2,
+    "protected_anchors": 24,
+    "connection_geometries_preserved": 5,
+    "bin_primitives_preserved": 24,
+    "old_definitions_preserved": 25,
+    "old_patterns_preserved": 13,
+    "preservation_evidence": "map_engine/reviews/KL-Z001-user-contour-preservation-2026-12-08.json",
+    "independent_preservation_review_ok": true,
+    "required_regression_and_build": "153 Python tests, 15 viewer groups, source validation, zones validation and build passed on the applied source."
+  }
+}

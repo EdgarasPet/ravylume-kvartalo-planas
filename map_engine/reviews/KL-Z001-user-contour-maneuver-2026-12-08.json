@@ -1,0 +1,3105 @@
+{
+  "result": "PASS",
+  "candidate_sha256": "35eb397c397a4142cf3807a1919b53ddc45d01dc3540c75fbe231029153b8ba0",
+  "audit_script_sha256": "89ffd045753224828adda2621e1294067097e68232175e5603cc13e0c5276e7d",
+  "polygon_library_sha256": "b437a7eb0978289ae51c66d99b640a8898449fec9b71dc3c225e9ac54622e63f",
+  "coordinate_frame": {
+    "origin": [
+      62.759,
+      271.847
+    ],
+    "clockwise_angle_deg": 4.3,
+    "units": "metres"
+  },
+  "vehicle": {
+    "body_length_m": 4.5,
+    "body_width_m": 1.8,
+    "wheelbase_m": 2.7,
+    "rear_overhang_m": 0.9,
+    "front_overhang_m": 0.8999999999999999,
+    "minimum_rear_axle_radius_m": 4.2,
+    "mirrors_included": false,
+    "tyre_rectangle_m": [
+      0.6,
+      0.2
+    ],
+    "track_m": 1.5,
+    "front_tyre_steering_enclosure": "circumcircle square for all steering angles"
+  },
+  "proof": {
+    "body_clearance_reserve_m": 0.1,
+    "constant_additional_continuity_enclosure_m": 0.011,
+    "maximum_required_continuity_enclosure_m": 0.009562811880175428,
+    "max_rear_axle_step_m": 0.01,
+    "other_bays_fully_occupied": 11,
+    "all_footprints_read_from_candidate": true,
+    "actual_active_drivable_outline_enforced": "court-contour-drive-boundary",
+    "southern_grass_and_connector_forbidden_to_body": true,
+    "southern_filled_curb_driving_side_v": 20.05,
+    "east_conservative_driving_limit_u": 25.999989999966694,
+    "former_east_connector_scope": "U24.2..26 explicitly reassigned by user; retained outer U>=26 is forbidden",
+    "north_safety_strip_forbidden_to_body": true,
+    "side_bay_vehicle_centres_used": true,
+    "second_side_bays_parked_forward_and_centred": true,
+    "wheel_stop_tyre_crossing_checked": true
+  },
+  "active_outline_bbox_uv": [
+    -0.31812777736045406,
+    -0.42407761644642594,
+    27.167007852148764,
+    20.19999999970411
+  ],
+  "fixed_obstacles": [
+    {
+      "name": "court61-service-strip:service-apron",
+      "bbox_uv": [
+        -0.32337700863631214,
+        6.799999999954335,
+        4.550000000108332,
+        20.244268046364386
+      ]
+    },
+    {
+      "name": "court-capacity-row-north:door-clear-strip",
+      "bbox_uv": [
+        8.199989999641746,
+        -0.050000000010202994,
+        25.999989999964463,
+        0.7000000003635466
+      ]
+    },
+    {
+      "name": "court-capacity-row-north:north-edge-completion",
+      "bbox_uv": [
+        8.199999999730965,
+        -0.25865205917737644,
+        24.200000000385817,
+        -0.04999999954848389
+      ]
+    },
+    {
+      "name": "court-redesign-walk-network:north-connection",
+      "bbox_uv": [
+        6.200000163687737,
+        -5.499999885386784,
+        7.999999965913725,
+        1.899811481465008e-07
+      ]
+    },
+    {
+      "name": "court-contour-south-lawn:restored-lawn-footprint",
+      "bbox_uv": [
+        -0.32337700863631214,
+        20.19999999950584,
+        26.00000024701906,
+        23.0000000129531
+      ]
+    },
+    {
+      "name": "court-contour-south-lawn:south-direct-connector",
+      "bbox_uv": [
+        10.539716641412795,
+        20.1999999996653,
+        13.062754911737404,
+        22.999999887561124
+      ]
+    },
+    {
+      "name": "court-redesign-walk-network:east-north-connection:retained-outer-part",
+      "bbox_uv": [
+        26.0,
+        2.199999659024536,
+        30.049999934150954,
+        4.000000131586966
+      ]
+    },
+    {
+      "name": "court-redesign-walk-network:east-middle-connection:retained-outer-part",
+      "bbox_uv": [
+        26.0,
+        12.400000191569776,
+        29.800000254299214,
+        14.200000048750866
+      ]
+    },
+    {
+      "name": "court-redesign-row-west:rear-curb",
+      "bbox_uv": [
+        4.5499999998778,
+        6.799999999956817,
+        4.700000000170688,
+        19.299999999890122
+      ]
+    },
+    {
+      "name": "court-redesign-row-east:rear-curb",
+      "bbox_uv": [
+        25.849989999673806,
+        6.800000000359737,
+        25.999989999966694,
+        19.30000000029304
+      ]
+    },
+    {
+      "name": "court-contour-south-lawn:south-parking-curb:0",
+      "bbox_uv": [
+        4.550000000309802,
+        20.049999999737693,
+        11.248974436941936,
+        20.200000000410018
+      ]
+    },
+    {
+      "name": "court-contour-south-lawn:south-parking-curb:1",
+      "bbox_uv": [
+        13.062754911715679,
+        20.049999999695775,
+        25.999990000097046,
+        20.200000000088412
+      ]
+    },
+    {
+      "name": "retained-west-service-curb:1",
+      "bbox_uv": [
+        -0.39837700863631215,
+        20.151180393497114,
+        4.6249999999994955,
+        20.31926804654404
+      ]
+    },
+    {
+      "name": "retained-west-service-curb:2",
+      "bbox_uv": [
+        -0.39037700863631214,
+        20.159180393497113,
+        4.6169999999994955,
+        20.31126804654404
+      ]
+    },
+    {
+      "name": "conservative-east-driving-limit-at-actual-bay-edge",
+      "bbox_uv": [
+        25.999989999966694,
+        -1.424077616446426,
+        28.167007852148764,
+        21.19999999970411
+      ]
+    }
+  ],
+  "bay_count": 12,
+  "route_count": 24,
+  "routes_passed": 24,
+  "max_arrival_gear_changes": 3,
+  "max_departure_gear_changes": 3,
+  "limitations": [
+    "Ideal low-speed bicycle model with piecewise constant curvature; steering can change at rest.",
+    "One 4.5 x 1.8 m passenger-car body; no mirrors, SUVs, vans, service or emergency vehicles.",
+    "Each north arrival uses one uninterrupted reverse movement, without a preceding three-point turn.",
+    "Lower side arrivals use a three-point turn; side bay 3 departures have one short alignment correction.",
+    "Side bay 2 uses forward parking after a reverse approach and a gentle 0.20 m centring shift; departure uses three changes of travel direction.",
+    "The shortened southern court changes the manoeuvres; this report does not transfer the older benchmark comfort finding.",
+    "N1 faces east and needs a three-point turnaround after departure into the centre; N2 faces west and departs entirely forward.",
+    "Existing road turn, traffic conflicts, pedestrians, visibility, gradients and vertical clearances are not simulated.",
+    "Wheel stops are assumed low enough for bumper overhang; real vehicle underbody clearance remains unverified.",
+    "This is a 2D capacity concept, not statutory compliance or accessibility certification."
+  ],
+  "routes": [
+    {
+      "bay": "W1",
+      "direction": "arrival",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        1.6,
+        4.45,
+        0.0
+      ],
+      "end_rear_axle_uv_rad": [
+        5.8,
+        8.05,
+        0.0
+      ],
+      "body_final_bbox_uv": [
+        4.8999999999999995,
+        7.15,
+        9.4,
+        8.950000000000001
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.589,
+        3.3418360150748825,
+        17.847346477553014,
+        15.961
+      ],
+      "gear_changes": 1,
+      "samples": 3235,
+      "distance_m": 32.29468914507713,
+      "reverse_distance_m": 12.247344572538566,
+      "segments": [
+        {
+          "label": "entry lead-in",
+          "signed_distance_m": 9.85,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            11.45,
+            4.45,
+            0.0
+          ]
+        },
+        {
+          "label": "entry right turn",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            15.649999999999999,
+            8.65,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "drive past target bay",
+          "signed_distance_m": 3.5999999999999996,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            15.649999999999999,
+            12.25,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "reverse quarter-turn into bay",
+          "signed_distance_m": -6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            11.45,
+            8.05,
+            0.0
+          ]
+        },
+        {
+          "label": "reverse final alignment before wheel stop",
+          "signed_distance_m": -5.6499999999999995,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            5.8,
+            8.05,
+            0.0
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "W1",
+      "direction": "departure",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        5.8,
+        8.05,
+        0.0
+      ],
+      "end_rear_axle_uv_rad": [
+        4.25,
+        4.449999999999999,
+        -3.141592653589793
+      ],
+      "body_final_bbox_uv": [
+        4.8999999999999995,
+        7.15,
+        9.4,
+        8.950000000000001
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.5389999999999996,
+        2.285455591988724,
+        18.999764966757834,
+        19.836211279698738
+      ],
+      "gear_changes": 2,
+      "samples": 4224,
+      "distance_m": 42.06405499306732,
+      "reverse_distance_m": 4.5360000000000005,
+      "segments": [
+        {
+          "label": "forward out of bay",
+          "signed_distance_m": 5.6499999999999995,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            11.45,
+            8.05,
+            0.0
+          ]
+        },
+        {
+          "label": "forward turn into central aisle",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            15.649999999999999,
+            12.25,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "central turnaround approach",
+          "signed_distance_m": 1.7499999999999991,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            15.649999999999999,
+            14.0,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "three-point: first forward arc",
+          "signed_distance_m": 2.2260000000000004,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            16.226210303838002,
+            16.123240033060355,
+            1.0407963267948965
+          ]
+        },
+        {
+          "label": "three-point: reverse arc",
+          "signed_distance_m": -4.5360000000000005,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            12.437807354229456,
+            14.049707201550873,
+            -0.03920367320510354
+          ]
+        },
+        {
+          "label": "three-point: final forward arc",
+          "signed_distance_m": 6.43268914507713,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            16.47319410078291,
+            9.852934336981034,
+            -1.5707963267948963
+          ]
+        },
+        {
+          "label": "north aisle alignment",
+          "signed_distance_m": 0.0029343369810348463,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            16.47319410078291,
+            9.85,
+            -1.5707963267948963
+          ]
+        },
+        {
+          "label": "turn west toward exit",
+          "signed_distance_m": 6.754424205218055,
+          "curvature_per_m": -0.23255813953488372,
+          "end_rear_axle_uv_rad": [
+            12.173194100782908,
+            5.549999999999999,
+            -3.141592653589793
+          ]
+        },
+        {
+          "label": "clear occupied north bay before exit merge",
+          "signed_distance_m": 1.1731941007829079,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            11.0,
+            5.549999999999999,
+            -3.141592653589793
+          ]
+        },
+        {
+          "label": "merge toward entrance centre",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            8.922140524481986,
+            4.999999999999999,
+            -2.624070322220072
+          ]
+        },
+        {
+          "label": "finish entrance alignment",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            6.844281048963971,
+            4.449999999999999,
+            -3.141592653589793
+          ]
+        },
+        {
+          "label": "finish at inner western mouth",
+          "signed_distance_m": 2.594281048963971,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            4.25,
+            4.449999999999999,
+            -3.141592653589793
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "W2",
+      "direction": "arrival",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        1.6,
+        4.45,
+        0.0
+      ],
+      "end_rear_axle_uv_rad": [
+        8.500000000000014,
+        10.550000000000004,
+        3.141592653589793
+      ],
+      "body_final_bbox_uv": [
+        4.900000000000015,
+        9.650000000000004,
+        9.400000000000015,
+        11.450000000000005
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.589,
+        3.3418360150748825,
+        19.40816507254393,
+        16.295283176858167
+      ],
+      "gear_changes": 2,
+      "samples": 3970,
+      "distance_m": 39.563634378525144,
+      "reverse_distance_m": 7.329620368831629,
+      "segments": [
+        {
+          "label": "entry lead-in",
+          "signed_distance_m": 9.500000000000002,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            11.100000000000001,
+            4.45,
+            0.0
+          ]
+        },
+        {
+          "label": "entry right turn",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            15.3,
+            8.65,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "central reverse approach",
+          "signed_distance_m": 3.934283176858166,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            15.3,
+            12.584283176858166,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "reverse shift toward forward-parking approach",
+          "signed_distance_m": -3.6648101844158143,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            16.8,
+            9.367141588429083,
+            2.4433701802272334
+          ]
+        },
+        {
+          "label": "finish reverse shift",
+          "signed_distance_m": -3.6648101844158143,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            18.3,
+            6.15,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "forward turn toward target bay",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            14.100000000000001,
+            10.350000000000001,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "gentle forward shift to exact bay centre",
+          "signed_distance_m": 2.646381657159581,
+          "curvature_per_m": -0.02857142857142857,
+          "end_rear_axle_uv_rad": [
+            11.456139186719536,
+            10.450000000000003,
+            3.0659817490995196
+          ]
+        },
+        {
+          "label": "finish centred alignment",
+          "signed_distance_m": 2.646381657159581,
+          "curvature_per_m": 0.02857142857142857,
+          "end_rear_axle_uv_rad": [
+            8.81227837343907,
+            10.550000000000004,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "forward final alignment before wheel stop",
+          "signed_distance_m": 0.31227837343905573,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            8.500000000000014,
+            10.550000000000004,
+            3.141592653589793
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "W2",
+      "direction": "departure",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        8.500000000000014,
+        10.550000000000004,
+        3.141592653589793
+      ],
+      "end_rear_axle_uv_rad": [
+        4.25,
+        4.449999999999999,
+        -3.141592653589793
+      ],
+      "body_final_bbox_uv": [
+        4.900000000000015,
+        9.650000000000004,
+        9.400000000000015,
+        11.450000000000005
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.5389999999999996,
+        2.285455591988724,
+        19.408166154456737,
+        19.836211279698738
+      ],
+      "gear_changes": 3,
+      "samples": 4911,
+      "distance_m": 48.857083250320805,
+      "reverse_distance_m": 16.738386260296785,
+      "segments": [
+        {
+          "label": "reverse centred alignment out of bay",
+          "signed_distance_m": -0.31227837343905573,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            8.81227837343907,
+            10.550000000000004,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "reverse centred alignment out of bay",
+          "signed_distance_m": -2.646381657159581,
+          "curvature_per_m": 0.02857142857142857,
+          "end_rear_axle_uv_rad": [
+            11.456139186719536,
+            10.450000000000003,
+            3.0659817490995196
+          ]
+        },
+        {
+          "label": "reverse centred alignment out of bay",
+          "signed_distance_m": -2.646381657159581,
+          "curvature_per_m": -0.02857142857142857,
+          "end_rear_axle_uv_rad": [
+            14.100000000000001,
+            10.350000000000001,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "reverse quarter-turn into central aisle",
+          "signed_distance_m": -6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            18.3,
+            6.150000000000001,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "forward shift toward turnaround centre",
+          "signed_distance_m": 3.4307533994528985,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            16.975,
+            9.211760114705267,
+            2.387642374283682
+          ]
+        },
+        {
+          "label": "finish central shift",
+          "signed_distance_m": 3.4307533994528985,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            15.650000000000002,
+            12.273520229410533,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "central turnaround approach",
+          "signed_distance_m": 1.7264797705894672,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            15.650000000000002,
+            14.0,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "three-point: first forward arc",
+          "signed_distance_m": 2.2260000000000004,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            16.226210303838005,
+            16.123240033060355,
+            1.0407963267948965
+          ]
+        },
+        {
+          "label": "three-point: reverse arc",
+          "signed_distance_m": -4.5360000000000005,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            12.43780735422946,
+            14.049707201550873,
+            -0.03920367320510354
+          ]
+        },
+        {
+          "label": "three-point: final forward arc",
+          "signed_distance_m": 6.43268914507713,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            16.473194100782912,
+            9.852934336981034,
+            -1.5707963267948963
+          ]
+        },
+        {
+          "label": "north aisle alignment",
+          "signed_distance_m": 0.0029343369810348463,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            16.473194100782912,
+            9.85,
+            -1.5707963267948963
+          ]
+        },
+        {
+          "label": "turn west toward exit",
+          "signed_distance_m": 6.754424205218055,
+          "curvature_per_m": -0.23255813953488372,
+          "end_rear_axle_uv_rad": [
+            12.173194100782911,
+            5.549999999999999,
+            -3.141592653589793
+          ]
+        },
+        {
+          "label": "clear occupied north bay before exit merge",
+          "signed_distance_m": 1.1731941007829114,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            11.0,
+            5.549999999999999,
+            -3.141592653589793
+          ]
+        },
+        {
+          "label": "merge toward entrance centre",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            8.922140524481986,
+            4.999999999999999,
+            -2.624070322220072
+          ]
+        },
+        {
+          "label": "finish entrance alignment",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            6.844281048963971,
+            4.449999999999999,
+            -3.141592653589793
+          ]
+        },
+        {
+          "label": "finish at inner western mouth",
+          "signed_distance_m": 2.594281048963971,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            4.25,
+            4.449999999999999,
+            -3.141592653589793
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "W3",
+      "direction": "arrival",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        1.6,
+        4.45,
+        0.0
+      ],
+      "end_rear_axle_uv_rad": [
+        5.8,
+        13.049999999999999,
+        2.220446049250313e-16
+      ],
+      "body_final_bbox_uv": [
+        4.8999999999999995,
+        12.149999999999999,
+        9.4,
+        13.95
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.589,
+        3.3418360150748825,
+        18.999764966757834,
+        19.836211279698738
+      ],
+      "gear_changes": 3,
+      "samples": 4919,
+      "distance_m": 49.065506727918205,
+      "reverse_distance_m": 17.606538673321474,
+      "segments": [
+        {
+          "label": "entry lead-in",
+          "signed_distance_m": 9.85,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            11.45,
+            4.45,
+            0.0
+          ]
+        },
+        {
+          "label": "entry right turn",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            15.649999999999999,
+            8.65,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "central turnaround approach",
+          "signed_distance_m": 5.35,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            15.649999999999999,
+            14.0,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "three-point: first forward arc",
+          "signed_distance_m": 2.2260000000000004,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            16.226210303838002,
+            16.123240033060355,
+            1.0407963267948965
+          ]
+        },
+        {
+          "label": "three-point: reverse arc",
+          "signed_distance_m": -4.5360000000000005,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            12.437807354229456,
+            14.049707201550873,
+            -0.03920367320510354
+          ]
+        },
+        {
+          "label": "three-point: final forward arc",
+          "signed_distance_m": 6.43268914507713,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            16.47319410078291,
+            9.852934336981034,
+            -1.5707963267948963
+          ]
+        },
+        {
+          "label": "align north-facing for reverse parking",
+          "signed_distance_m": 1.002934336981033,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            16.47319410078291,
+            8.850000000000001,
+            -1.5707963267948963
+          ]
+        },
+        {
+          "label": "reverse quarter-turn into bay",
+          "signed_distance_m": -6.5973445725385655,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            12.273194100782908,
+            13.05,
+            2.220446049250313e-16
+          ]
+        },
+        {
+          "label": "reverse final alignment before wheel stop",
+          "signed_distance_m": -6.473194100782908,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            5.8,
+            13.049999999999999,
+            2.220446049250313e-16
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "W3",
+      "direction": "departure",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        5.8,
+        13.049999999999999,
+        2.220446049250313e-16
+      ],
+      "end_rear_axle_uv_rad": [
+        4.25,
+        4.449999999999999,
+        -3.141592653589793
+      ],
+      "body_final_bbox_uv": [
+        4.8999999999999995,
+        12.149999999999999,
+        9.4,
+        13.95
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.5389999999999996,
+        2.285455591988724,
+        17.497346477553016,
+        14.158163984925118
+      ],
+      "gear_changes": 2,
+      "samples": 2656,
+      "distance_m": 26.43615777754676,
+      "reverse_distance_m": 0.8999999999999986,
+      "segments": [
+        {
+          "label": "forward out of bay",
+          "signed_distance_m": 5.300000000000002,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            11.100000000000001,
+            13.05,
+            2.220446049250313e-16
+          ]
+        },
+        {
+          "label": "forward turn north",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            15.300000000000002,
+            8.850000000000001,
+            -1.5707963267948963
+          ]
+        },
+        {
+          "label": "north aisle alignment",
+          "signed_distance_m": -0.8999999999999986,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            15.300000000000002,
+            9.75,
+            -1.5707963267948963
+          ]
+        },
+        {
+          "label": "turn west toward exit",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            11.100000000000001,
+            5.549999999999999,
+            -3.141592653589793
+          ]
+        },
+        {
+          "label": "clear occupied north bay before exit merge",
+          "signed_distance_m": 0.10000000000000142,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            11.0,
+            5.549999999999999,
+            -3.141592653589793
+          ]
+        },
+        {
+          "label": "merge toward entrance centre",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            8.922140524481986,
+            4.999999999999999,
+            -2.624070322220072
+          ]
+        },
+        {
+          "label": "finish entrance alignment",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            6.844281048963971,
+            4.449999999999999,
+            -3.141592653589793
+          ]
+        },
+        {
+          "label": "finish at inner western mouth",
+          "signed_distance_m": 2.594281048963971,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            4.25,
+            4.449999999999999,
+            -3.141592653589793
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "W4",
+      "direction": "arrival",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        1.6,
+        4.45,
+        0.0
+      ],
+      "end_rear_axle_uv_rad": [
+        5.8,
+        15.549999999999999,
+        2.220446049250313e-16
+      ],
+      "body_final_bbox_uv": [
+        4.8999999999999995,
+        14.649999999999999,
+        9.4,
+        16.45
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.589,
+        3.3418360150748825,
+        18.999764966757834,
+        19.836211279698738
+      ],
+      "gear_changes": 3,
+      "samples": 4968,
+      "distance_m": 49.559638053956135,
+      "reverse_distance_m": 19.10360433634044,
+      "segments": [
+        {
+          "label": "entry lead-in",
+          "signed_distance_m": 9.85,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            11.45,
+            4.45,
+            0.0
+          ]
+        },
+        {
+          "label": "entry right turn",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            15.649999999999999,
+            8.65,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "central turnaround approach",
+          "signed_distance_m": 5.35,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            15.649999999999999,
+            14.0,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "three-point: first forward arc",
+          "signed_distance_m": 2.2260000000000004,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            16.226210303838002,
+            16.123240033060355,
+            1.0407963267948965
+          ]
+        },
+        {
+          "label": "three-point: reverse arc",
+          "signed_distance_m": -4.5360000000000005,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            12.437807354229456,
+            14.049707201550873,
+            -0.03920367320510354
+          ]
+        },
+        {
+          "label": "three-point: final forward arc",
+          "signed_distance_m": 6.43268914507713,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            16.47319410078291,
+            9.852934336981034,
+            -1.5707963267948963
+          ]
+        },
+        {
+          "label": "align north-facing for reverse parking",
+          "signed_distance_m": -1.497065663018967,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            16.47319410078291,
+            11.350000000000001,
+            -1.5707963267948963
+          ]
+        },
+        {
+          "label": "reverse quarter-turn into bay",
+          "signed_distance_m": -6.5973445725385655,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            12.273194100782908,
+            15.55,
+            2.220446049250313e-16
+          ]
+        },
+        {
+          "label": "reverse final alignment before wheel stop",
+          "signed_distance_m": -6.473194100782908,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            5.8,
+            15.549999999999999,
+            2.220446049250313e-16
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "W4",
+      "direction": "departure",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        5.8,
+        15.549999999999999,
+        2.220446049250313e-16
+      ],
+      "end_rear_axle_uv_rad": [
+        4.25,
+        4.449999999999999,
+        -3.141592653589793
+      ],
+      "body_final_bbox_uv": [
+        4.8999999999999995,
+        14.649999999999999,
+        9.4,
+        16.45
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.5389999999999996,
+        2.285455591988724,
+        17.497346477553016,
+        16.658163984925118
+      ],
+      "gear_changes": 0,
+      "samples": 2727,
+      "distance_m": 27.136157777546764,
+      "reverse_distance_m": 0,
+      "segments": [
+        {
+          "label": "forward out of bay",
+          "signed_distance_m": 5.300000000000002,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            11.100000000000001,
+            15.55,
+            2.220446049250313e-16
+          ]
+        },
+        {
+          "label": "forward turn north",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            15.300000000000002,
+            11.350000000000001,
+            -1.5707963267948963
+          ]
+        },
+        {
+          "label": "north aisle alignment",
+          "signed_distance_m": 1.6000000000000014,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            15.300000000000002,
+            9.75,
+            -1.5707963267948963
+          ]
+        },
+        {
+          "label": "turn west toward exit",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            11.100000000000001,
+            5.549999999999999,
+            -3.141592653589793
+          ]
+        },
+        {
+          "label": "clear occupied north bay before exit merge",
+          "signed_distance_m": 0.10000000000000142,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            11.0,
+            5.549999999999999,
+            -3.141592653589793
+          ]
+        },
+        {
+          "label": "merge toward entrance centre",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            8.922140524481986,
+            4.999999999999999,
+            -2.624070322220072
+          ]
+        },
+        {
+          "label": "finish entrance alignment",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            6.844281048963971,
+            4.449999999999999,
+            -3.141592653589793
+          ]
+        },
+        {
+          "label": "finish at inner western mouth",
+          "signed_distance_m": 2.594281048963971,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            4.25,
+            4.449999999999999,
+            -3.141592653589793
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "W5",
+      "direction": "arrival",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        1.6,
+        4.45,
+        0.0
+      ],
+      "end_rear_axle_uv_rad": [
+        5.8,
+        18.05,
+        2.220446049250313e-16
+      ],
+      "body_final_bbox_uv": [
+        4.8999999999999995,
+        17.150000000000002,
+        9.4,
+        18.95
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.589,
+        3.3418360150748825,
+        18.999764966757834,
+        19.836211279698738
+      ],
+      "gear_changes": 3,
+      "samples": 5218,
+      "distance_m": 52.059638053956135,
+      "reverse_distance_m": 21.60360433634044,
+      "segments": [
+        {
+          "label": "entry lead-in",
+          "signed_distance_m": 9.85,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            11.45,
+            4.45,
+            0.0
+          ]
+        },
+        {
+          "label": "entry right turn",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            15.649999999999999,
+            8.65,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "central turnaround approach",
+          "signed_distance_m": 5.35,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            15.649999999999999,
+            14.0,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "three-point: first forward arc",
+          "signed_distance_m": 2.2260000000000004,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            16.226210303838002,
+            16.123240033060355,
+            1.0407963267948965
+          ]
+        },
+        {
+          "label": "three-point: reverse arc",
+          "signed_distance_m": -4.5360000000000005,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            12.437807354229456,
+            14.049707201550873,
+            -0.03920367320510354
+          ]
+        },
+        {
+          "label": "three-point: final forward arc",
+          "signed_distance_m": 6.43268914507713,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            16.47319410078291,
+            9.852934336981034,
+            -1.5707963267948963
+          ]
+        },
+        {
+          "label": "align north-facing for reverse parking",
+          "signed_distance_m": -3.997065663018967,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            16.47319410078291,
+            13.850000000000001,
+            -1.5707963267948963
+          ]
+        },
+        {
+          "label": "reverse quarter-turn into bay",
+          "signed_distance_m": -6.5973445725385655,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            12.273194100782908,
+            18.05,
+            2.220446049250313e-16
+          ]
+        },
+        {
+          "label": "reverse final alignment before wheel stop",
+          "signed_distance_m": -6.473194100782908,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            5.8,
+            18.05,
+            2.220446049250313e-16
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "W5",
+      "direction": "departure",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        5.8,
+        18.05,
+        2.220446049250313e-16
+      ],
+      "end_rear_axle_uv_rad": [
+        4.25,
+        4.449999999999999,
+        -3.141592653589793
+      ],
+      "body_final_bbox_uv": [
+        4.8999999999999995,
+        17.150000000000002,
+        9.4,
+        18.95
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.5389999999999996,
+        2.285455591988724,
+        17.497346477553016,
+        19.158163984925118
+      ],
+      "gear_changes": 0,
+      "samples": 2977,
+      "distance_m": 29.636157777546767,
+      "reverse_distance_m": 0,
+      "segments": [
+        {
+          "label": "forward out of bay",
+          "signed_distance_m": 5.300000000000002,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            11.100000000000001,
+            18.05,
+            2.220446049250313e-16
+          ]
+        },
+        {
+          "label": "forward turn north",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            15.300000000000002,
+            13.850000000000001,
+            -1.5707963267948963
+          ]
+        },
+        {
+          "label": "north aisle alignment",
+          "signed_distance_m": 4.100000000000001,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            15.300000000000004,
+            9.75,
+            -1.5707963267948963
+          ]
+        },
+        {
+          "label": "turn west toward exit",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            11.100000000000005,
+            5.549999999999999,
+            -3.141592653589793
+          ]
+        },
+        {
+          "label": "clear occupied north bay before exit merge",
+          "signed_distance_m": 0.10000000000000497,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            11.0,
+            5.549999999999999,
+            -3.141592653589793
+          ]
+        },
+        {
+          "label": "merge toward entrance centre",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            8.922140524481986,
+            4.999999999999999,
+            -2.624070322220072
+          ]
+        },
+        {
+          "label": "finish entrance alignment",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            6.844281048963971,
+            4.449999999999999,
+            -3.141592653589793
+          ]
+        },
+        {
+          "label": "finish at inner western mouth",
+          "signed_distance_m": 2.594281048963971,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            4.25,
+            4.449999999999999,
+            -3.141592653589793
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "E1",
+      "direction": "arrival",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        1.6,
+        4.45,
+        0.0
+      ],
+      "end_rear_axle_uv_rad": [
+        24.75,
+        8.05,
+        3.141592653589793
+      ],
+      "body_final_bbox_uv": [
+        21.15,
+        7.15,
+        25.65,
+        8.950000000000001
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.589,
+        3.3418360150748825,
+        25.761,
+        15.961
+      ],
+      "gear_changes": 1,
+      "samples": 3161,
+      "distance_m": 31.544689145077133,
+      "reverse_distance_m": 12.247344572538568,
+      "segments": [
+        {
+          "label": "entry lead-in",
+          "signed_distance_m": 9.1,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            10.7,
+            4.45,
+            0.0
+          ]
+        },
+        {
+          "label": "entry right turn",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            14.899999999999999,
+            8.65,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "drive past target bay",
+          "signed_distance_m": 3.5999999999999996,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            14.899999999999999,
+            12.25,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "reverse quarter-turn into bay",
+          "signed_distance_m": -6.5973445725385655,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            19.099999999999998,
+            8.05,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "reverse final alignment before wheel stop",
+          "signed_distance_m": -5.650000000000002,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            24.75,
+            8.05,
+            3.141592653589793
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "E1",
+      "direction": "departure",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        24.75,
+        8.05,
+        3.141592653589793
+      ],
+      "end_rear_axle_uv_rad": [
+        4.25,
+        4.450000000000001,
+        3.141592653589793
+      ],
+      "body_final_bbox_uv": [
+        21.15,
+        7.15,
+        25.65,
+        8.950000000000001
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.5389999999999996,
+        2.2854555919887267,
+        25.761,
+        19.836211279698738
+      ],
+      "gear_changes": 2,
+      "samples": 3988,
+      "distance_m": 39.710587158822015,
+      "reverse_distance_m": 4.5360000000000005,
+      "segments": [
+        {
+          "label": "forward out of bay",
+          "signed_distance_m": 5.650000000000002,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            19.099999999999998,
+            8.05,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "forward turn into central aisle",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            14.899999999999999,
+            12.25,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "central turnaround approach",
+          "signed_distance_m": 1.7499999999999991,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            14.899999999999999,
+            14.0,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "three-point: first forward arc",
+          "signed_distance_m": 2.2260000000000004,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            14.323789696161995,
+            16.12324003306036,
+            2.100796326794897
+          ]
+        },
+        {
+          "label": "three-point: reverse arc",
+          "signed_distance_m": -4.5360000000000005,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            18.11219264577054,
+            14.049707201550877,
+            3.180796326794897
+          ]
+        },
+        {
+          "label": "three-point: final forward arc",
+          "signed_distance_m": 6.43268914507713,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            14.07680589921709,
+            9.852934336981036,
+            4.71238898038469
+          ]
+        },
+        {
+          "label": "north aisle alignment",
+          "signed_distance_m": 0.10293433698103627,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            14.07680589921709,
+            9.75,
+            4.71238898038469
+          ]
+        },
+        {
+          "label": "turn west toward exit",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            9.87680589921709,
+            5.550000000000001,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "merge toward entrance centre",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            7.798946423699075,
+            5.000000000000001,
+            3.659114984959514
+          ]
+        },
+        {
+          "label": "finish entrance alignment",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            5.7210869481810604,
+            4.450000000000001,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "finish at inner western mouth",
+          "signed_distance_m": 1.4710869481810604,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            4.25,
+            4.450000000000001,
+            3.141592653589793
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "E2",
+      "direction": "arrival",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        1.6,
+        4.45,
+        0.0
+      ],
+      "end_rear_axle_uv_rad": [
+        22.05,
+        10.550000000000004,
+        0.0
+      ],
+      "body_final_bbox_uv": [
+        21.150000000000002,
+        9.650000000000004,
+        25.650000000000002,
+        11.450000000000005
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.589,
+        3.3418360150748825,
+        25.761000000000003,
+        16.336916923494314
+      ],
+      "gear_changes": 2,
+      "samples": 3980,
+      "distance_m": 39.67033263180524,
+      "reverse_distance_m": 7.394684875475579,
+      "segments": [
+        {
+          "label": "entry lead-in",
+          "signed_distance_m": 9.500000000000002,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            11.100000000000001,
+            4.45,
+            0.0
+          ]
+        },
+        {
+          "label": "entry right turn",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            15.3,
+            8.65,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "central reverse approach",
+          "signed_distance_m": 3.975916923494312,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            15.3,
+            12.625916923494312,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "reverse shift toward forward-parking approach",
+          "signed_distance_m": -3.6973424377377895,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            13.775,
+            9.387958461747157,
+            0.6904766987620896
+          ]
+        },
+        {
+          "label": "finish reverse shift",
+          "signed_distance_m": -3.6973424377377895,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            12.25,
+            6.150000000000002,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "forward turn toward target bay",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            16.45,
+            10.350000000000001,
+            0.0
+          ]
+        },
+        {
+          "label": "gentle forward shift to exact bay centre",
+          "signed_distance_m": 2.646381657159581,
+          "curvature_per_m": 0.02857142857142857,
+          "end_rear_axle_uv_rad": [
+            19.09386081328047,
+            10.450000000000003,
+            0.07561090449027373
+          ]
+        },
+        {
+          "label": "finish centred alignment",
+          "signed_distance_m": 2.646381657159581,
+          "curvature_per_m": -0.02857142857142857,
+          "end_rear_axle_uv_rad": [
+            21.737721626560944,
+            10.550000000000004,
+            0.0
+          ]
+        },
+        {
+          "label": "forward final alignment before wheel stop",
+          "signed_distance_m": 0.31227837343905573,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            22.05,
+            10.550000000000004,
+            0.0
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "E2",
+      "direction": "departure",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        22.05,
+        10.550000000000004,
+        0.0
+      ],
+      "end_rear_axle_uv_rad": [
+        4.25,
+        4.450000000000001,
+        3.141592653589793
+      ],
+      "body_final_bbox_uv": [
+        21.150000000000002,
+        9.650000000000004,
+        25.650000000000002,
+        11.450000000000005
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.5389999999999996,
+        2.2854555919887267,
+        25.761000000000003,
+        19.836211279698738
+      ],
+      "gear_changes": 3,
+      "samples": 4674,
+      "distance_m": 46.5036154160755,
+      "reverse_distance_m": 16.738386260296785,
+      "segments": [
+        {
+          "label": "reverse centred alignment out of bay",
+          "signed_distance_m": -0.31227837343905573,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            21.737721626560944,
+            10.550000000000004,
+            0.0
+          ]
+        },
+        {
+          "label": "reverse centred alignment out of bay",
+          "signed_distance_m": -2.646381657159581,
+          "curvature_per_m": -0.02857142857142857,
+          "end_rear_axle_uv_rad": [
+            19.09386081328047,
+            10.450000000000003,
+            0.07561090449027373
+          ]
+        },
+        {
+          "label": "reverse centred alignment out of bay",
+          "signed_distance_m": -2.646381657159581,
+          "curvature_per_m": 0.02857142857142857,
+          "end_rear_axle_uv_rad": [
+            16.45,
+            10.350000000000001,
+            0.0
+          ]
+        },
+        {
+          "label": "reverse quarter-turn into central aisle",
+          "signed_distance_m": -6.5973445725385655,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            12.25,
+            6.150000000000001,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "forward shift toward turnaround centre",
+          "signed_distance_m": 3.4307533994528985,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            13.575000000000001,
+            9.211760114705267,
+            0.7539502793061112
+          ]
+        },
+        {
+          "label": "finish central shift",
+          "signed_distance_m": 3.4307533994528985,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            14.900000000000002,
+            12.273520229410533,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "central turnaround approach",
+          "signed_distance_m": 1.7264797705894672,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            14.900000000000002,
+            14.0,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "three-point: first forward arc",
+          "signed_distance_m": 2.2260000000000004,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            14.323789696161999,
+            16.12324003306036,
+            2.100796326794897
+          ]
+        },
+        {
+          "label": "three-point: reverse arc",
+          "signed_distance_m": -4.5360000000000005,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            18.112192645770545,
+            14.049707201550877,
+            3.180796326794897
+          ]
+        },
+        {
+          "label": "three-point: final forward arc",
+          "signed_distance_m": 6.43268914507713,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            14.076805899217094,
+            9.852934336981036,
+            4.71238898038469
+          ]
+        },
+        {
+          "label": "north aisle alignment",
+          "signed_distance_m": 0.10293433698103627,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            14.076805899217094,
+            9.75,
+            4.71238898038469
+          ]
+        },
+        {
+          "label": "turn west toward exit",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            9.876805899217093,
+            5.550000000000001,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "merge toward entrance centre",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            7.798946423699078,
+            5.000000000000001,
+            3.659114984959514
+          ]
+        },
+        {
+          "label": "finish entrance alignment",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            5.721086948181064,
+            4.450000000000001,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "finish at inner western mouth",
+          "signed_distance_m": 1.471086948181064,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            4.25,
+            4.450000000000001,
+            3.141592653589793
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "E3",
+      "direction": "arrival",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        1.6,
+        4.45,
+        0.0
+      ],
+      "end_rear_axle_uv_rad": [
+        24.75,
+        13.05,
+        3.141592653589793
+      ],
+      "body_final_bbox_uv": [
+        21.15,
+        12.15,
+        25.65,
+        13.950000000000001
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.589,
+        3.3418360150748825,
+        25.761,
+        19.836211279698738
+      ],
+      "gear_changes": 3,
+      "samples": 4844,
+      "distance_m": 48.315506727918205,
+      "reverse_distance_m": 17.606538673321474,
+      "segments": [
+        {
+          "label": "entry lead-in",
+          "signed_distance_m": 9.1,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            10.7,
+            4.45,
+            0.0
+          ]
+        },
+        {
+          "label": "entry right turn",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            14.899999999999999,
+            8.65,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "central turnaround approach",
+          "signed_distance_m": 5.35,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            14.899999999999999,
+            14.0,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "three-point: first forward arc",
+          "signed_distance_m": 2.2260000000000004,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            14.323789696161995,
+            16.12324003306036,
+            2.100796326794897
+          ]
+        },
+        {
+          "label": "three-point: reverse arc",
+          "signed_distance_m": -4.5360000000000005,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            18.11219264577054,
+            14.049707201550877,
+            3.180796326794897
+          ]
+        },
+        {
+          "label": "three-point: final forward arc",
+          "signed_distance_m": 6.43268914507713,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            14.07680589921709,
+            9.852934336981036,
+            4.71238898038469
+          ]
+        },
+        {
+          "label": "align north-facing for reverse parking",
+          "signed_distance_m": 1.0029343369810348,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            14.07680589921709,
+            8.850000000000001,
+            4.71238898038469
+          ]
+        },
+        {
+          "label": "reverse quarter-turn into bay",
+          "signed_distance_m": -6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            18.27680589921709,
+            13.05,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "reverse final alignment before wheel stop",
+          "signed_distance_m": -6.473194100782909,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            24.75,
+            13.05,
+            3.141592653589793
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "E3",
+      "direction": "departure",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        24.75,
+        13.05,
+        3.141592653589793
+      ],
+      "end_rear_axle_uv_rad": [
+        4.25,
+        4.450000000000001,
+        3.141592653589793
+      ],
+      "body_final_bbox_uv": [
+        21.15,
+        12.15,
+        25.65,
+        13.950000000000001
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.5389999999999996,
+        2.2854555919887267,
+        25.761,
+        14.158163984925118
+      ],
+      "gear_changes": 2,
+      "samples": 2649,
+      "distance_m": 26.386157777546757,
+      "reverse_distance_m": 0.8999999999999986,
+      "segments": [
+        {
+          "label": "forward out of bay",
+          "signed_distance_m": 5.25,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            19.5,
+            13.05,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "forward turn north",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            15.299999999999999,
+            8.850000000000001,
+            4.71238898038469
+          ]
+        },
+        {
+          "label": "north aisle alignment",
+          "signed_distance_m": -0.8999999999999986,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            15.299999999999999,
+            9.75,
+            4.71238898038469
+          ]
+        },
+        {
+          "label": "turn west toward exit",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            11.099999999999998,
+            5.550000000000001,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "clear occupied north bay before exit merge",
+          "signed_distance_m": 0.09999999999999787,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            11.0,
+            5.550000000000001,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "merge toward entrance centre",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            8.922140524481986,
+            5.000000000000001,
+            3.659114984959514
+          ]
+        },
+        {
+          "label": "finish entrance alignment",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            6.844281048963971,
+            4.450000000000001,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "finish at inner western mouth",
+          "signed_distance_m": 2.594281048963971,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            4.25,
+            4.450000000000001,
+            3.141592653589793
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "E4",
+      "direction": "arrival",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        1.6,
+        4.45,
+        0.0
+      ],
+      "end_rear_axle_uv_rad": [
+        24.75,
+        15.55,
+        3.141592653589793
+      ],
+      "body_final_bbox_uv": [
+        21.15,
+        14.65,
+        25.65,
+        16.45
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.589,
+        3.3418360150748825,
+        25.761,
+        19.836211279698738
+      ],
+      "gear_changes": 3,
+      "samples": 4893,
+      "distance_m": 48.809638053956135,
+      "reverse_distance_m": 19.10360433634044,
+      "segments": [
+        {
+          "label": "entry lead-in",
+          "signed_distance_m": 9.1,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            10.7,
+            4.45,
+            0.0
+          ]
+        },
+        {
+          "label": "entry right turn",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            14.899999999999999,
+            8.65,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "central turnaround approach",
+          "signed_distance_m": 5.35,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            14.899999999999999,
+            14.0,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "three-point: first forward arc",
+          "signed_distance_m": 2.2260000000000004,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            14.323789696161995,
+            16.12324003306036,
+            2.100796326794897
+          ]
+        },
+        {
+          "label": "three-point: reverse arc",
+          "signed_distance_m": -4.5360000000000005,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            18.11219264577054,
+            14.049707201550877,
+            3.180796326794897
+          ]
+        },
+        {
+          "label": "three-point: final forward arc",
+          "signed_distance_m": 6.43268914507713,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            14.07680589921709,
+            9.852934336981036,
+            4.71238898038469
+          ]
+        },
+        {
+          "label": "align north-facing for reverse parking",
+          "signed_distance_m": -1.4970656630189652,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            14.07680589921709,
+            11.350000000000001,
+            4.71238898038469
+          ]
+        },
+        {
+          "label": "reverse quarter-turn into bay",
+          "signed_distance_m": -6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            18.27680589921709,
+            15.55,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "reverse final alignment before wheel stop",
+          "signed_distance_m": -6.473194100782909,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            24.75,
+            15.55,
+            3.141592653589793
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "E4",
+      "direction": "departure",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        24.75,
+        15.55,
+        3.141592653589793
+      ],
+      "end_rear_axle_uv_rad": [
+        4.25,
+        4.450000000000001,
+        3.141592653589793
+      ],
+      "body_final_bbox_uv": [
+        21.15,
+        14.65,
+        25.65,
+        16.45
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.5389999999999996,
+        2.2854555919887267,
+        25.761,
+        16.658163984925118
+      ],
+      "gear_changes": 0,
+      "samples": 2720,
+      "distance_m": 27.08615777754676,
+      "reverse_distance_m": 0,
+      "segments": [
+        {
+          "label": "forward out of bay",
+          "signed_distance_m": 5.25,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            19.5,
+            15.55,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "forward turn north",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            15.299999999999999,
+            11.350000000000001,
+            4.71238898038469
+          ]
+        },
+        {
+          "label": "north aisle alignment",
+          "signed_distance_m": 1.6000000000000014,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            15.299999999999999,
+            9.75,
+            4.71238898038469
+          ]
+        },
+        {
+          "label": "turn west toward exit",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            11.099999999999998,
+            5.550000000000001,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "clear occupied north bay before exit merge",
+          "signed_distance_m": 0.09999999999999787,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            11.0,
+            5.550000000000001,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "merge toward entrance centre",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            8.922140524481986,
+            5.000000000000001,
+            3.659114984959514
+          ]
+        },
+        {
+          "label": "finish entrance alignment",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            6.844281048963971,
+            4.450000000000001,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "finish at inner western mouth",
+          "signed_distance_m": 2.594281048963971,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            4.25,
+            4.450000000000001,
+            3.141592653589793
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "E5",
+      "direction": "arrival",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        1.6,
+        4.45,
+        0.0
+      ],
+      "end_rear_axle_uv_rad": [
+        24.75,
+        18.05,
+        3.141592653589793
+      ],
+      "body_final_bbox_uv": [
+        21.15,
+        17.150000000000002,
+        25.65,
+        18.95
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.589,
+        3.3418360150748825,
+        25.761,
+        19.836211279698738
+      ],
+      "gear_changes": 3,
+      "samples": 5143,
+      "distance_m": 51.309638053956135,
+      "reverse_distance_m": 21.60360433634044,
+      "segments": [
+        {
+          "label": "entry lead-in",
+          "signed_distance_m": 9.1,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            10.7,
+            4.45,
+            0.0
+          ]
+        },
+        {
+          "label": "entry right turn",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            14.899999999999999,
+            8.65,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "central turnaround approach",
+          "signed_distance_m": 5.35,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            14.899999999999999,
+            14.0,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "three-point: first forward arc",
+          "signed_distance_m": 2.2260000000000004,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            14.323789696161995,
+            16.12324003306036,
+            2.100796326794897
+          ]
+        },
+        {
+          "label": "three-point: reverse arc",
+          "signed_distance_m": -4.5360000000000005,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            18.11219264577054,
+            14.049707201550877,
+            3.180796326794897
+          ]
+        },
+        {
+          "label": "three-point: final forward arc",
+          "signed_distance_m": 6.43268914507713,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            14.07680589921709,
+            9.852934336981036,
+            4.71238898038469
+          ]
+        },
+        {
+          "label": "align north-facing for reverse parking",
+          "signed_distance_m": -3.997065663018965,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            14.07680589921709,
+            13.850000000000001,
+            4.71238898038469
+          ]
+        },
+        {
+          "label": "reverse quarter-turn into bay",
+          "signed_distance_m": -6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            18.27680589921709,
+            18.05,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "reverse final alignment before wheel stop",
+          "signed_distance_m": -6.473194100782909,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            24.75,
+            18.05,
+            3.141592653589793
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "E5",
+      "direction": "departure",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        24.75,
+        18.05,
+        3.141592653589793
+      ],
+      "end_rear_axle_uv_rad": [
+        4.25,
+        4.450000000000001,
+        3.141592653589793
+      ],
+      "body_final_bbox_uv": [
+        21.15,
+        17.150000000000002,
+        25.65,
+        18.95
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.5389999999999996,
+        2.2854555919887267,
+        25.761,
+        19.158163984925118
+      ],
+      "gear_changes": 0,
+      "samples": 2970,
+      "distance_m": 29.58615777754676,
+      "reverse_distance_m": 0,
+      "segments": [
+        {
+          "label": "forward out of bay",
+          "signed_distance_m": 5.25,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            19.5,
+            18.05,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "forward turn north",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            15.299999999999999,
+            13.850000000000001,
+            4.71238898038469
+          ]
+        },
+        {
+          "label": "north aisle alignment",
+          "signed_distance_m": 4.100000000000001,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            15.299999999999999,
+            9.75,
+            4.71238898038469
+          ]
+        },
+        {
+          "label": "turn west toward exit",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            11.099999999999998,
+            5.550000000000001,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "clear occupied north bay before exit merge",
+          "signed_distance_m": 0.09999999999999787,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            11.0,
+            5.550000000000001,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "merge toward entrance centre",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            8.922140524481986,
+            5.000000000000001,
+            3.659114984959514
+          ]
+        },
+        {
+          "label": "finish entrance alignment",
+          "signed_distance_m": 2.1735937917528285,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            6.844281048963971,
+            4.450000000000001,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "finish at inner western mouth",
+          "signed_distance_m": 2.594281048963971,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            4.25,
+            4.450000000000001,
+            3.141592653589793
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "N1",
+      "direction": "arrival",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        1.6,
+        4.45,
+        0.0
+      ],
+      "end_rear_axle_uv_rad": [
+        9.3,
+        2.25,
+        0.0
+      ],
+      "body_final_bbox_uv": [
+        8.4,
+        1.35,
+        12.9,
+        3.15
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.589,
+        1.1418360150748836,
+        15.697346477553017,
+        12.361
+      ],
+      "gear_changes": 1,
+      "samples": 2315,
+      "distance_m": 23.094689145077133,
+      "reverse_distance_m": 8.797344572538567,
+      "segments": [
+        {
+          "label": "entry lead-in",
+          "signed_distance_m": 7.700000000000001,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            9.3,
+            4.45,
+            0.0
+          ]
+        },
+        {
+          "label": "entry right turn",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            13.5,
+            8.65,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "reverse north through central aisle",
+          "signed_distance_m": -2.2,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            13.5,
+            6.45,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "reverse directly into west north bay",
+          "signed_distance_m": -6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            9.3,
+            2.25,
+            0.0
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "N1",
+      "direction": "departure",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        9.3,
+        2.25,
+        0.0
+      ],
+      "end_rear_axle_uv_rad": [
+        4.25,
+        4.45,
+        -3.141592653589793
+      ],
+      "body_final_bbox_uv": [
+        8.4,
+        1.35,
+        12.9,
+        3.15
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.5389999999999996,
+        1.1418360150748832,
+        19.11984523741712,
+        19.859995368841673
+      ],
+      "gear_changes": 2,
+      "samples": 4307,
+      "distance_m": 42.92917372352655,
+      "reverse_distance_m": 4.2,
+      "segments": [
+        {
+          "label": "forward from north bay into central aisle",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            13.5,
+            6.45,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "forward shift toward turnaround centre",
+          "signed_distance_m": 3.924027332474217,
+          "curvature_per_m": -0.11904761904761904,
+          "end_rear_axle_uv_rad": [
+            14.4,
+            10.232856063875548,
+            1.1036502157860613
+          ]
+        },
+        {
+          "label": "finish central shift",
+          "signed_distance_m": 3.924027332474217,
+          "curvature_per_m": 0.11904761904761904,
+          "end_rear_axle_uv_rad": [
+            15.3,
+            14.015712127751097,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "central turnaround approach",
+          "signed_distance_m": 0.089287872248903,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            15.3,
+            14.105,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "three-point: first forward arc",
+          "signed_distance_m": 2.1,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            15.814153240060435,
+            16.118587262137652,
+            1.0707963267948966
+          ]
+        },
+        {
+          "label": "three-point: reverse arc",
+          "signed_distance_m": -4.2,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            12.42540272712522,
+            13.942695580538276,
+            0.07079632679489656
+          ]
+        },
+        {
+          "label": "three-point: final forward arc",
+          "signed_distance_m": 6.894689145077131,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            16.922498974129574,
+            9.753216636801248,
+            -1.5707963267948966
+          ]
+        },
+        {
+          "label": "turn west toward exit",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            12.722498974129575,
+            5.553216636801248,
+            -3.141592653589793
+          ]
+        },
+        {
+          "label": "merge toward entrance centre",
+          "signed_distance_m": 3.167343476166003,
+          "curvature_per_m": 0.1111111111111111,
+          "end_rear_axle_uv_rad": [
+            9.620132458986262,
+            5.001608318400624,
+            -2.7896656006824596
+          ]
+        },
+        {
+          "label": "finish entrance alignment",
+          "signed_distance_m": 3.167343476166003,
+          "curvature_per_m": -0.1111111111111111,
+          "end_rear_axle_uv_rad": [
+            6.51776594384295,
+            4.45,
+            -3.141592653589793
+          ]
+        },
+        {
+          "label": "finish at inner western mouth",
+          "signed_distance_m": 2.2677659438429503,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            4.25,
+            4.45,
+            -3.141592653589793
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "N2",
+      "direction": "arrival",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        1.6,
+        4.45,
+        0.0
+      ],
+      "end_rear_axle_uv_rad": [
+        24.9,
+        2.2499999999999982,
+        3.141592653589793
+      ],
+      "body_final_bbox_uv": [
+        21.299999999999997,
+        1.3499999999999983,
+        25.799999999999997,
+        3.1499999999999986
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.589,
+        1.1762346120928604,
+        25.910999999999998,
+        19.040130371550696
+      ],
+      "gear_changes": 1,
+      "samples": 4067,
+      "distance_m": 40.58242747298621,
+      "reverse_distance_m": 17.805952528896952,
+      "segments": [
+        {
+          "label": "entry lead-in",
+          "signed_distance_m": 9.500000000000002,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            11.100000000000001,
+            4.45,
+            0.0
+          ]
+        },
+        {
+          "label": "entry right turn",
+          "signed_distance_m": 6.5973445725385655,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            15.3,
+            8.65,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "central reverse approach",
+          "signed_distance_m": 6.679130371550695,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            15.3,
+            15.329130371550695,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "reverse shift toward east bay",
+          "signed_distance_m": -3.3266493043265934,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            16.55,
+            12.339565185775346,
+            2.362855684967895
+          ]
+        },
+        {
+          "label": "finish reverse shift",
+          "signed_distance_m": -3.3266493043265934,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            17.8,
+            9.349999999999998,
+            1.5707963267948966
+          ]
+        },
+        {
+          "label": "reverse directly into east north bay",
+          "signed_distance_m": -11.152653920243765,
+          "curvature_per_m": -0.14084507042253522,
+          "end_rear_axle_uv_rad": [
+            24.9,
+            2.2499999999999982,
+            3.141592653589793
+          ]
+        }
+      ],
+      "failures": []
+    },
+    {
+      "bay": "N2",
+      "direction": "departure",
+      "pass": true,
+      "start_rear_axle_uv_rad": [
+        24.9,
+        2.2499999999999982,
+        3.141592653589793
+      ],
+      "end_rear_axle_uv_rad": [
+        4.25,
+        4.450000000000001,
+        3.141592653589793
+      ],
+      "body_final_bbox_uv": [
+        21.299999999999997,
+        1.3499999999999983,
+        25.799999999999997,
+        3.1499999999999986
+      ],
+      "swept_body_with_reserve_bbox_uv": [
+        0.5389999999999996,
+        1.1418335634698367,
+        25.910999999999998,
+        6.647345048092084
+      ],
+      "gear_changes": 0,
+      "samples": 2126,
+      "distance_m": 21.203198339104887,
+      "reverse_distance_m": 0,
+      "segments": [
+        {
+          "label": "forward out of north bay",
+          "signed_distance_m": 3.1103246326133944,
+          "curvature_per_m": -0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            22.066274536939048,
+            3.3499999999999988,
+            2.401039169634223
+          ]
+        },
+        {
+          "label": "finish forward alignment",
+          "signed_distance_m": 3.1103246326133944,
+          "curvature_per_m": 0.23809523809523808,
+          "end_rear_axle_uv_rad": [
+            19.232549073878097,
+            4.449999999999999,
+            3.141592653589793
+          ]
+        },
+        {
+          "label": "forward to inner western mouth",
+          "signed_distance_m": 14.982549073878097,
+          "curvature_per_m": 0.0,
+          "end_rear_axle_uv_rad": [
+            4.25,
+            4.450000000000001,
+            3.141592653589793
+          ]
+        }
+      ],
+      "failures": []
+    }
+  ],
+  "failures": []
+}
