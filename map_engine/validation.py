@@ -171,6 +171,13 @@ def validate_map(repo: Path, map_path: Path | None = None) -> dict:
             problem("advisory_constraint", f"Constraint {constraint.get('id', kind)} is descriptive, not an automatically proven spatial relationship", warning=True)
     report["checks"]["materials"] = not any(e["code"] == "material_definition" for e in report["errors"])
     report["checks"]["source_safety"] = not any(e["code"] in {"active_svg", "foreign_namespace", "unsupported_presentation", "event_handler", "external_resource", "external_style", "invalid_number"} for e in report["errors"])
+    from .zones import validate_zone_metadata
+    zones = validate_zone_metadata(data, registry)
+    report["errors"].extend(zones["errors"])
+    report["warnings"].extend(zones["warnings"])
+    report["checks"]["zones"] = zones["checks"]
+    report["zone_count"] = zones.get("zone_count", 0)
+    report["required_zone_count"] = zones.get("required_zone_count", 0)
     report["ok"] = not report["errors"]
-    report["limits"] = ["This validates drawing integrity, not the current real-world position of every feature.", "Geographic gaps and overlaps need explicit local constraints and a before/after visual review; ordinary roof/paint/surface overlaps are intentional."]
+    report["limits"] = ["This validates drawing integrity, not the current real-world position of every feature.", "Geographic gaps and overlaps need explicit local constraints and a before/after visual review; ordinary roof/paint/surface overlaps are intentional."] + zones["limits"]
     return report

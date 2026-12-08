@@ -21,6 +21,8 @@ Pagrindinis adresas: https://edgaraspet.github.io/ravylume-kvartalo-planas/plana
 python -m map_engine.cli status
 python -m map_engine.cli find "mažasis kiemas" --limit 5
 python -m map_engine.cli zones
+python -m map_engine.cli zones KL-Z001 --check
+python -m map_engine.cli zones KL-Z001 --geometry
 python -m map_engine.cli context --zone small-courtyard --limit 15
 python -m map_engine.cli inspect f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0
 python -m map_engine.cli inspect f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0 --geometry
@@ -28,6 +30,23 @@ python -m map_engine.cli materials walkway-pavers
 ```
 
 Paieška supranta lietuviškus vardus su diakritikais ir be jų, ID, sinonimus ir zonas. Pagal nutylėjimą grąžinami riboti rezultatai. `context` atskiria atrinktus objektus nuo artimų bbox kandidatų; kaimynystė savaime nereiškia bendros briaunos ar patvirtinto funkcinio ryšio.
+
+## Darbas su tiksliomis zonomis
+
+Zonos kortelę ir jos projektavimo apribojimus aprašo [ZONES.md](ZONES.md).
+`KL-Z001` yra pirmoji tikslų darbo kontūrą turinti zona. Senasis ID
+`small-courtyard` ir vardų sinonimai išlieka. Likusios bbox sritys kol kas
+naudojamos paieškai ir kamerai. `context --zone KL-Z001` ir
+`export --zone KL-Z001` naudoja iš gyvo SVG kontūro išvestą aprėptį.
+
+Peržiūros mygtukas „Zonos“ leidžia pasirinkti vietą, priartinti ir parodyti
+jos darbo ribą. Nuoroda `#zone=KL-Z001` atveria pasirinktą zoną; kartu pateiktas
+galiojantis `#view=` išsaugo konkrečią kamerą. Vartotojas braižymo įrankių neturi.
+
+Zoną keičianti užklausa papildoma `"zone_id": "KL-Z001"`. Tai leidimo
+identifikatorius, o ne jo pakaitalas: išsaugomi pastatų/gatvės kontūrai,
+konkrečios bendros jungtys ir išorinė darbo riba. Privalomų patikrų rezultatas
+nereiškia patvirtintos realios būklės ar statybos normų atitikties.
 
 Chrome peržiūra saugo tikslų kameros rėmą DOM `data-view-box`, o nuorodos `#view=x,y,width,height` išsaugo dalijamą vaizdą. `data-map-hash` leidžia sutikrinti žiūrimą brėžinį su originalu. URL kameros reikšmės suapvalinamos iki 0,00001 m; tai keičia tik kamerą, ne geometriją.
 

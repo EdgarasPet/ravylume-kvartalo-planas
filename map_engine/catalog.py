@@ -217,7 +217,10 @@ def catalog_from_svg(svg_bytes: bytes | str, registry: dict | None = None) -> di
     except GeometryError as error:
         raise CatalogError(f"Unsupported or invalid document geometry: {error}") from error
     registered = registry.get("objects", {})
-    zones = [{**zone, "bbox": _bbox(zone["bbox"])} for zone in registry.get("zones", [])]
+    # Exact work-area bounds come from the same SVG as the drawing. Legacy
+    # windows remain useful search candidates, never permission to edit.
+    from .zones import resolve_zones
+    zones = resolve_zones(data, registry)
     try:
         contexts = list(_walk(root))
     except GeometryError as error:
@@ -384,7 +387,7 @@ def find_objects(catalog: dict, query: str = "", zone: str | None = None,
         zone_query = normalize_query(zone)
         selected_zones = {item["id"] for item in catalog.get("zones", []) if zone_query in
                           {normalize_query(value) for value in
-                           [item["id"], item.get("name", ""), *item.get("aliases", [])]}}
+                           [item["id"], item.get("code", ""), item.get("name", ""), *item.get("aliases", [])]}}
         if not selected_zones:
             raise CatalogError(f"Unknown zone: {zone}")
     matches = []

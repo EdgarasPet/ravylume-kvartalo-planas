@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "engine_version": "1.0.0",
-  "phase": "map_work",
-  "current_task": "Mažojo kiemo aikštelė perprojektuota: 10 vienodų vietų, keturios žalios salelės ir sujungti takai",
+  "engine_version": "1.1.0",
+  "phase": "zone_system",
+  "current_task": "Zonų sistemos ir KL-Z001 piloto įdiegimas: darbo kontūras, atramos, jungtys, DNR ir peržiūra",
   "current_zone": "small-courtyard",
-  "next_action": "Peržiūrėti naują aikštelę su Edgaru ir tęsti jo parodytą vietą ar konkretų patikslinimą",
-  "checkpoint_map_hash": "6bf1d5dece4753acd9f4f392b674d1a3911c7a7b9d4b94282eb123feebcf449d",
+  "next_action": "Paskelbti patikrintą zonų versiją ir patikrinti gyvą peržiūrą; tada sutikrinti KL-Z001 realios vietos ribas prieš aikštelės variantus",
+  "checkpoint_map_hash": "03838176204a2c46e2afa26714120775bef74fa232fdae782d2c28028eca9b6a",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,
@@ -120,5 +120,70 @@
     },
     "measurements_note": "1.80 m reiškia projektinį takų dangos plotį; kai kurių išorinių bortų centre braižomas 0.15 m kontūras palieka maždaug 1.725 m matomą laisvą tarpą. Tai nėra realaus sklypo matavimas.",
     "recovery": "Tikslūs pakeisti fragmentai, tikros užduoties autorizacijos pagrindas ir atkūrimo duomenys saugomi map_engine/ledger.jsonl"
+  },
+  "zone_system": {
+    "stage": "first-exact-zone-and-viewer",
+    "date": "2026-12-08",
+    "scope": "Pirmojo tikslaus darbo kontūro ir zonų darbo eigos parengimas; ne visų miesto zonų sukūrimas ar normų atitikties patvirtinimas",
+    "pilot_code": "KL-Z001",
+    "pilot_zone_id": "small-courtyard",
+    "exact_work_zones": 1,
+    "legacy_search_windows": 9,
+    "protected_primary_building_groups": 10,
+    "protected_anchors": 22,
+    "connections": 5,
+    "acceptance": {
+      "zone_identity_and_single_source_boundary": "passed",
+      "protected_geometry_and_connections": "passed",
+      "dna_profiles_and_evidence_status": "passed",
+      "zone_navigation_and_state_preservation": "passed",
+      "integration_and_regression_tests": "passed",
+      "github_publication_and_live_review": "pending"
+    },
+    "source_event": {
+      "event_id": "event-20261208T052328Z-6766998aaed14a0e",
+      "before_hash": "6bf1d5dece4753acd9f4f392b674d1a3911c7a7b9d4b94282eb123feebcf449d",
+      "after_hash": "03838176204a2c46e2afa26714120775bef74fa232fdae782d2c28028eca9b6a",
+      "touched_object_ids": [
+        "svg:zone-kl-z001-boundary",
+        "svg:zone-kl-z001-entry-west"
+      ]
+    },
+    "rendered_map_changed": false,
+    "boundary_basis": "Esamas 2026-12-07 projektinis pasiūlymas, įskaitant ankstesnį pietinės ribos pastūmimą. Reali riba ir kadastras nepatikrinti.",
+    "remaining": [
+      "Patikrinti realios vietos ribas ir adreso ryšį",
+      "Nustatyti taikytinus STR punktus ir matavimo metodus",
+      "Patikrinti manevrus ir konteinerių aptarnavimą",
+      "Palyginti aikštelės variantus vienodame kontūre",
+      "Tikslinti gretimų zonų kontūrus"
+    ],
+    "verification": {
+      "date": "2026-12-08",
+      "python_tests": 153,
+      "python_tests_result": "passed",
+      "zone_tests": 32,
+      "zone_cli_tests": 5,
+      "viewer_acceptance_groups": 15,
+      "viewer_tests_result": "passed",
+      "source_validation": "passed",
+      "zone_metadata_validation": "passed",
+      "build": "passed",
+      "independent_review": "passed",
+      "independent_review_must_fix_remaining": 0,
+      "tested_map_hash": "03838176204a2c46e2afa26714120775bef74fa232fdae782d2c28028eca9b6a",
+      "viewer_hash": "e8d9ce2591d4fa0e32a59543f7980c920fc51801dec7f2e61a58675c63843c61",
+      "publication": "pending",
+      "live_browser": "pending",
+      "source_preservation": {
+        "ok": true,
+        "before_hash": "6bf1d5dece4753acd9f4f392b674d1a3911c7a7b9d4b94282eb123feebcf449d",
+        "after_hash": "03838176204a2c46e2afa26714120775bef74fa232fdae782d2c28028eca9b6a",
+        "native_groups_unchanged": 884,
+        "patterns_unchanged": 13,
+        "new_hidden_definitions": 2,
+        "proof": "Removing exactly the inserted non-rendered definitions recovers the previous source byte-for-byte."
+      }
+    }
   }
 }

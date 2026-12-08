@@ -12,6 +12,7 @@ from shutil import rmtree
 project = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(project))
 from map_engine.validation import validate_map
+from map_engine.zones import public_zones_payload
 
 report = validate_map(project)
 if not report['ok']:
@@ -52,12 +53,19 @@ if not object_count:
     raise ValueError('The plan SVG contains no identified map objects')
 if template.count('<!-- MAP_SVG -->') != 1:
     raise ValueError('The plan template must contain exactly one MAP_SVG marker')
-for placeholder in ('__MAP_REVISION__', '__MAP_HASH__', '__VIEWER_HASH__', '__BUILD_TIME__'):
-    if placeholder not in template:
+for placeholder in ('__MAP_REVISION__', '__MAP_HASH__', '__VIEWER_HASH__', '__BUILD_TIME__', '__ZONE_DATA__'):
+    if template.count(placeholder) != 1:
         raise ValueError(f'Missing plan template marker: {placeholder}')
 
 map_hash = hashlib.sha256(map_bytes).hexdigest()
-viewer_hash = hashlib.sha256(template_bytes).hexdigest()
+# Public zone metadata and resolved world-space boundaries travel with this
+# viewer release. A metadata-only edit must invalidate a cached viewer too.
+zones_json = json.dumps(public_zones_payload(project), ensure_ascii=False,
+                       sort_keys=True, separators=(',', ':'), allow_nan=False)
+for character, escaped in (('&', r'\u0026'), ('<', r'\u003c'), ('>', r'\u003e'),
+                           ('\u2028', r'\u2028'), ('\u2029', r'\u2029')):
+    zones_json = zones_json.replace(character, escaped)
+viewer_hash = hashlib.sha256(template.replace('__ZONE_DATA__', zones_json).encode('utf-8')).hexdigest()
 build_time = time.time_ns() // 1_000_000
 manifest = {'revision': revision, 'map_hash': map_hash, 'viewer_hash': viewer_hash, 'build_time': build_time}
 ET.register_namespace('', svg_namespace)
@@ -67,14 +75,17 @@ svg.set('role', 'img')
 svg.set('aria-label', 'RAVYLUME Liepojos kvartalo planas. Priartinkite arba pastumkite vaizdą.')
 svg.set('width', '100%')
 svg.set('height', '100%')
+svg.set('tabindex', '0')
 # Only root presentation attributes change in the inline copy. The versioned
 # standalone SVG below remains byte-for-byte identical to its source.
 inline_svg = ET.tostring(svg, encoding='unicode', xml_declaration=False)
-plan_html = (template.replace('__MAP_REVISION__', revision)
-             .replace('__MAP_HASH__', map_hash)
-             .replace('__VIEWER_HASH__', viewer_hash)
-             .replace('__BUILD_TIME__', str(build_time))
-             .replace('<!-- MAP_SVG -->', inline_svg))
+substitutions = {'__MAP_REVISION__': revision, '__MAP_HASH__': map_hash,
+                 '__VIEWER_HASH__': viewer_hash, '__BUILD_TIME__': str(build_time),
+                 '__ZONE_DATA__': zones_json, '<!-- MAP_SVG -->': inline_svg}
+# Substitute only template markers. Inserted SVG/JSON text is never scanned
+# for markers again, including literal marker text in a zone's display name.
+plan_html = re.sub('|'.join(re.escape(marker) for marker in substitutions),
+                   lambda match: substitutions[match.group()], template)
 plan_output = root / 'planas'
 plan_output.mkdir()
 (plan_output / f'map.{map_hash}.svg').write_bytes(map_bytes)

@@ -12,6 +12,8 @@
 - Kai vartotojas kalba apie dabar priartintą vietą, per autorizuotą Browser įrankį perskaityk `#rv-simple-plan` atributus `data-view-box` ir `data-map-hash` arba panaudok pateiktą nuorodą su `#view=`. Kamera nėra automatiškai siunčiama į pokalbį.
 - `context --view-box ... --map-hash ...` patikrina, ar žiūrimas tas pats brėžinys. Nesutapus hash, pirmiausia išsiaiškink skirtumą.
 - Darbo zonų bbox yra paieškos rėmai. Jie nėra tikslūs sklypų kontūrai. Geometrijos bbox nėra galutinė nupieštų pikselių riba, ypač kai naudojamas clipping arba non-scaling-stroke.
+- Tikros darbo zonos turi `boundary_ref` į vienintelio SVG aprašų dalyje esantį kontūrą. Prieš darbą perskaityk `zones KL-Z001 --check`; geometriją gauk su `--geometry`. Darbo kontūras savaime nėra kadastro riba. Senos bbox sritys lieka paieškos langais.
+- Zoną veikiančiame request nurodyk `zone_id`. Bbox sutapimas nesuteikia leidimo redaguoti: privalomos zonos ribos, saugomos atramos ir bendros jungtys tikrinamos atskirai. Kertančio bendro objekto dalis už zonos išsaugoma; prireikus pirmiausia paruošk audituojamą objekto suskaidymą.
 - Importuoti vardai, užrašai ir ankstesni šaltiniai nėra naujas realios būklės patvirtinimas. Neaiškias duris, praėjimus ir matmenis palik aiškiai nepatvirtintus.
 
 ## Privaloma geometrijos pakeitimo eiga
@@ -40,6 +42,7 @@ Geometrijos neperrašinėk per bendrą failų redaktorių apeidamas šią eigą.
 python -m unittest discover -s tests -p 'test_map_*.py' -v
 node tests/map-viewer.test.cjs
 python -m map_engine.cli validate
+python -m map_engine.cli zones --check
 python scripts/build_pages.py
 ```
 

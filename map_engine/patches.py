@@ -607,8 +607,9 @@ def _constraint_errors(registry, operations, impact=None):
     return errors
 
 
-def _validate(repo, path, operations):
+def _validate(repo, path, operations, request=None):
     errors, warnings = [], []
+    zone_report = None
     try:
         document = _Document(path.read_bytes())
         for reference in _references(document):
@@ -619,6 +620,11 @@ def _validate(repo, path, operations):
                        for constraint in registry.get("constraints", []))
         impact = _impact(_path(repo, SOURCE).read_bytes(), document.data, operations, registry) if required else None
         errors.extend(_constraint_errors(registry, operations, impact))
+        from .zones import validate_zone_change
+        zone_report = validate_zone_change(_path(repo, SOURCE).read_bytes(), document.data,
+                                           registry, request or {"operations": operations})
+        errors.extend(zone_report["errors"])
+        warnings.extend(zone_report["warnings"])
     except (OSError, ValueError, PatchError) as exc:
         errors.append({"code": getattr(exc, "code", "candidate"), "message": str(exc)})
     shared = None
@@ -633,8 +639,11 @@ def _validate(repo, path, operations):
     except (OSError, ValueError, TypeError) as exc:
         errors.append({"code": "shared_validation", "message": str(exc)})
     return {"ok": not errors, "errors": errors, "warnings": warnings,
-            "checks": {"local_xml_safety_and_references": not errors, "shared": shared.get("checks", {}) if shared else {}},
-            "limits": shared.get("limits", []) if shared else []}
+            "checks": {"local_xml_safety_and_references": not errors, "shared": shared.get("checks", {}) if shared else {},
+                       "zones": zone_report.get("checks", {}) if zone_report else {}},
+            "zone_validation": zone_report,
+            "limits": list(dict.fromkeys((shared.get("limits", []) if shared else []) +
+                                          (zone_report.get("limits", []) if zone_report else [])))}
 
 
 def _draft_dir(repo, draft_id):
@@ -746,7 +755,7 @@ def validate_draft(repo: Path, draft_id: str) -> dict:
     original = _path(repo, SOURCE).read_bytes()
     candidate_path = _path(repo, str((folder / "candidate.svg").relative_to(repo)))
     candidate = candidate_path.read_bytes()
-    report = _validate(repo, candidate_path, draft["request"].get("operations", []))
+    report = _validate(repo, candidate_path, draft["request"].get("operations", []), draft["request"])
     errors = report["errors"]
     if _sha(original) != draft["base_hash"]:
         errors.append({"code": "stale_base", "message": "The authoritative SVG changed; create a new draft"})
@@ -941,6 +950,7 @@ def apply_draft(repo: Path, draft_id: str) -> dict:
         event = {"event_id": _identifier("event"), "kind": "apply", "draft_id": draft_id,
                  "title": draft["request"]["title"], "reason": draft["request"]["reason"], "patch_digest": draft["patch_digest"],
                  "approval": approval, "changes": draft["changes"], "impact": draft["impact"],
+                 "zone_id": draft["request"].get("zone_id"),
                  "touched_object_ids": draft["impact"]["touched_object_ids"]}
         return _commit(repo, current, candidate, event)
 
@@ -978,7 +988,8 @@ def rollback(repo: Path, event_id: str, approval_reference: str) -> dict:
             raise PatchError("ledger_fragment", "Fragments did not reconstruct the original SVG")
         path = _path(repo, ".map-work/rollback/" + _identifier("candidate") + ".svg")
         _atomic(path, candidate)
-        report = _validate(repo, path, [{"op": "rollback", "object_id": c["object_id"]} for c in inverse])
+        operations = [{"op": "rollback", "object_id": c["object_id"]} for c in inverse]
+        report = _validate(repo, path, operations, {"operations": operations, "zone_id": original_event.get("zone_id")})
         if not report["ok"]:
             raise PatchError("validation_failed", "Rollback candidate failed current validation rules", validation=report)
         approval = {"kind": "operator_attestation", "approval_reference": reference, "approved_at": _utc(),
@@ -986,6 +997,7 @@ def rollback(repo: Path, event_id: str, approval_reference: str) -> dict:
         event = {"event_id": _identifier("event"), "kind": "rollback", "reverts_event_id": event_id,
                  "title": "Rollback: " + original_event.get("title", event_id), "reason": "Explicitly approved exact-state rollback",
                  "patch_digest": _sha(_json(inverse)), "approval": approval, "changes": inverse,
+                 "zone_id": original_event.get("zone_id"),
                  "touched_object_ids": sorted({c["object_id"] for c in inverse}),
                  "impact": _impact(original, candidate, inverse, _registry(repo)),
                  "recovered_prepared_event": original_event["status"] == "prepared"}

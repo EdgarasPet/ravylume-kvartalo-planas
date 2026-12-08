@@ -14986,7 +14986,7 @@
     },
     {
       "id": "small-courtyard",
-      "name": "Mažasis kiemas",
+      "name": "Mažojo kiemo aikštelė",
       "bbox": [
         58,
         263,
@@ -14997,7 +14997,173 @@
         "mažoji aikštelė",
         "mazasis kiemas",
         "small court",
-        "courtyard parking"
+        "courtyard parking",
+        "KL-Z001",
+        "Mažasis kiemas",
+        "mažojo kiemo aikštelė",
+        "aikštelė prie techninio pastato"
+      ],
+      "code": "KL-Z001",
+      "purpose": "Parkavimas, konteinerių prieiga ir pėsčiųjų ryšiai viename kieme.",
+      "parent_zone_id": "whole-district",
+      "boundary_ref": "zone-kl-z001-boundary",
+      "boundary_kind": "work-area",
+      "boundary_status": "needs-verification",
+      "enforcement": "required",
+      "boundary_source": {
+        "type": "existing-project-proposal",
+        "path": "planas/map.svg",
+        "object_id": "f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0",
+        "data_part": "court-footprint",
+        "commit": "fcf28bed58a3ef9796fa67ae726e205de4aecd68",
+        "map_hash": "6bf1d5dece4753acd9f4f392b674d1a3911c7a7b9d4b94282eb123feebcf449d",
+        "recorded_on": "2026-12-08",
+        "previous_south_shift_m_approx": [
+          2.4,
+          2.8
+        ],
+        "note": "Užfiksuotas dabartinis projektinis kontūras, įskaitant ankstesnę pietinio krašto pertvarką. Ne kadastrinė riba ir ne realaus dangos krašto matavimas. Nauji darbai negali jo plėsti."
+      },
+      "address_anchor": {
+        "label": "",
+        "status": "needs-verification",
+        "source": "https://www.registrucentras.lt/atviri-duomenys-ir-statistika/adresu-registro-pirminiai-duomenys-raw-data",
+        "note": "Oficialus aikštelės adresas ir ryšys su konkrečiu namu dar nepatvirtinti. Vardas yra darbinis vietos aprašas."
+      },
+      "object_ids": [
+        "f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0",
+        "court61-service-strip",
+        "court-redesign-row-west",
+        "court-redesign-row-east",
+        "court-redesign-garden-west-north",
+        "court-redesign-garden-west-south",
+        "court-redesign-garden-east-north",
+        "court-redesign-garden-east-south"
+      ],
+      "protected_object_ids": [
+        "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+        "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3",
+        "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0",
+        "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
+        "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc",
+        "auto-building-0682bbb0-a884-561b-8101-28094eec32c2",
+        "auto-building-37b9c739-532c-556a-8230-0181429f0756",
+        "74f21f99-48dd-4845-bbd0-9ed76a4af49f",
+        "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee",
+        "auto-building-d345e56d-5ba2-5161-99c7-0bfe3e89935a",
+        "door-081E37ED",
+        "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+        "court-redesign-west-road-edge",
+        "a851f9a6-cf2a-449a-8802-b460b4f1b665",
+        "court-redesign-walk-network",
+        "facade-paving-c637a063-3168-516f-9294-14629afb0cd9",
+        "e30fb92c-7ec1-4d6d-8cf5-92a420f5d273",
+        "e8517428-9246-4f66-be03-84ab83ce01e8",
+        "c82651a6-37b9-4ed4-bbd7-f55e08f98948",
+        "d1404555-9f35-4da3-9b2f-e4de92ead552",
+        "f7333572-7a38-4ef9-a66c-a70ec214fefd",
+        "fb9a0582-ec81-4dbc-925e-c34b358653b5"
+      ],
+      "protected_footprint_ids": [
+        "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3"
+      ],
+      "connections": [
+        {
+          "id": "KL-Z001-W-ENTRY",
+          "name": "Vakarinė įvaža",
+          "geometry_ref": "zone-kl-z001-entry-west",
+          "mode": "vehicle-access",
+          "status": "proposal",
+          "note": "Esamo kontūro anga į gatvę. Segmento ilgis nėra automatiškai laisvas ar norminis pravažiavimo plotis."
+        },
+        {
+          "id": "KL-Z001-N-WALK",
+          "name": "Šiaurinė pėsčiųjų jungtis",
+          "geometry_ref": {
+            "object_id": "court-redesign-walk-network",
+            "data_part": "north-connection"
+          },
+          "mode": "pedestrian",
+          "status": "proposal",
+          "neighbor_object_id": "a851f9a6-cf2a-449a-8802-b460b4f1b665"
+        },
+        {
+          "id": "KL-Z001-EN-WALK",
+          "name": "Šiaurės rytų tako jungtis",
+          "geometry_ref": {
+            "object_id": "court-redesign-walk-network",
+            "data_part": "east-north-connection"
+          },
+          "mode": "pedestrian",
+          "status": "proposal",
+          "neighbor_object_id": "a851f9a6-cf2a-449a-8802-b460b4f1b665"
+        },
+        {
+          "id": "KL-Z001-EM-WALK",
+          "name": "Vidurinė rytinė tako jungtis",
+          "geometry_ref": {
+            "object_id": "court-redesign-walk-network",
+            "data_part": "east-middle-connection"
+          },
+          "mode": "pedestrian",
+          "status": "proposal",
+          "neighbor_object_id": "a851f9a6-cf2a-449a-8802-b460b4f1b665"
+        },
+        {
+          "id": "KL-Z001-S-WALK",
+          "name": "Pietinio įstrižo tako jungtis",
+          "geometry_ref": "f7333572-7a38-4ef9-a66c-a70ec214fefd",
+          "mode": "pedestrian",
+          "status": "proposal",
+          "neighbor_object_id": "fb9a0582-ec81-4dbc-925e-c34b358653b5",
+          "note": "Įstrižos angos ilgis palei ribą nėra statmenai matuojamas tako plotis."
+        }
+      ],
+      "policy_ids": [
+        "work-boundary-fixed",
+        "work-inside-zone",
+        "city-frame-fixed",
+        "building-footprint-protected",
+        "connection-references",
+        "connection-shape-fixed"
+      ],
+      "dna_profile_id": "ravylume-klaipeda-courtyard",
+      "template_family": "compact-courtyard",
+      "rule_profile_id": "lt-courtyard-review",
+      "required_functions": [
+        "Automobilių stovėjimas ir pagrįstas manevravimas tose pačiose ribose.",
+        "Šešių esamų konteinerių prieinamumas ir aptarnavimas.",
+        "Nenutrūkstantis pėsčiųjų ryšys su pastato prieigomis ir gretimais takais.",
+        "Nuosekli bendrų medžiagų paletė ir funkcionalūs želdynai."
+      ],
+      "priorities": [
+        "Leistina riba ir išsaugomos atramos",
+        "Taikomi reikalavimai ir veikiančios jungtys",
+        "Pagrįsta parkavimo talpa",
+        "Pėsčiųjų patogumas ir aptarnavimas",
+        "Želdynai ir vientisas vaizdas"
+      ],
+      "design_state": "baseline-awaiting-variant-review",
+      "decisions": [
+        {
+          "date": "2026-12-08",
+          "decision": "Pirma sutvarkoma zonos darbo sutartis; šiuo etapu fizinė aikštelė neperprojektuojama."
+        },
+        {
+          "date": "2026-12-08",
+          "decision": "Dabartinės 10 vietų yra palyginimo pradžia. 12 ar 14 vietų talpa dar neįrodyta vienodame kontūre."
+        },
+        {
+          "date": "2026-12-08",
+          "decision": "Šiaurinis sodas, rytinis išorinis želdynas ir visą kiemą kertantys bendri takai nėra laisvai keičiami dėl bbox sankirtos."
+        }
+      ],
+      "pending_evidence": [
+        "Darbo ribos santykis su realia teritorija ir sklypais",
+        "Oficialaus adreso / orientyro ryšys",
+        "Transporto manevrų ir konteinerių aptarnavimo trajektorijos",
+        "Taikytini STR punktai ir tikri laisvi pločiai",
+        "Nuolydžiai ir tinklai, jei aktualu konkrečiam sprendimui"
       ]
     },
     {
@@ -16017,6 +16183,139 @@
         "basis": "url-reference-at-import",
         "snapshot_sha256": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b"
       }
+    }
+  ],
+  "zone_policies": [
+    {
+      "id": "work-boundary-fixed",
+      "type": "boundary_fixed",
+      "enforcement": "required",
+      "name": "Išorinė darbo riba išsaugoma"
+    },
+    {
+      "id": "work-inside-zone",
+      "type": "inside_zone",
+      "enforcement": "required",
+      "name": "Keičiami ir nauji vietiniai objektai telpa tikrame kontūre"
+    },
+    {
+      "id": "city-frame-fixed",
+      "type": "immutable_geometry",
+      "enforcement": "required",
+      "name": "Pastatų, pagrindinės gatvės ir bendrų atramų geometrija išsaugoma"
+    },
+    {
+      "id": "building-footprint-protected",
+      "type": "protected_footprint",
+      "enforcement": "required",
+      "name": "Saugomas pastatas neuždengiamas naujais paviršiais"
+    },
+    {
+      "id": "connection-references",
+      "type": "connections_exist",
+      "enforcement": "required",
+      "name": "Konkrečios jungtys turi gyvus geometrijos šaltinius",
+      "limits": "Patikra savaime neįrodo maršruto, manevro ar norminio pločio."
+    },
+    {
+      "id": "connection-shape-fixed",
+      "type": "connection_preserved",
+      "enforcement": "required",
+      "name": "Sutartų jungčių kontūrai ir padėtys išsaugomi"
+    }
+  ],
+  "dna_profiles": [
+    {
+      "id": "ravylume-klaipeda-courtyard",
+      "name": "RAVYLUME · Klaipėdos kiemas",
+      "status": "proposal",
+      "material_roles": {
+        "walkways": "walkway-pavers",
+        "parking": "parking-pavers",
+        "drive": "drive-pavers",
+        "lawn": "lawn-main"
+      },
+      "marking_color": "#faf4df",
+      "curb_color": "#bcb9ae",
+      "principles": [
+        "Vienodos medžiagos vienodai funkcijai",
+        "Aiški eilių kryptis ir ritmas",
+        "Tiesūs reikalingi pėsčiųjų ryšiai",
+        "Želdiniai turi aiškią erdvinę funkciją",
+        "Konteinerių aikštelė projektuojama kartu su aptarnavimu"
+      ],
+      "dimension_policy": "Matmenys nustatomi pagal konkrečią vietą ir taikomus patikrintus reikalavimus; dabartiniai numatytieji parametrai nėra normos.",
+      "source": {
+        "path": "map_engine/DESIGN-DNA.md"
+      }
+    }
+  ],
+  "layout_templates": [
+    {
+      "id": "compact-courtyard",
+      "name": "Kompaktiškas kiemas su dviem parkavimo eilėmis",
+      "status": "proposal",
+      "readiness": "design-family-awaiting-approved-example",
+      "components": [
+        "Dvi parkavimo eilės",
+        "Manevravimo erdvė",
+        "Pėsčiųjų ryšiai",
+        "Konteinerių aptarnavimo vieta",
+        "Želdinti pakraščiai"
+      ],
+      "inputs": [
+        "Tikras darbo kontūras",
+        "Išsaugomi pastatai",
+        "Sutartos įvažos ir takai",
+        "Taikomi matmenys",
+        "Talpos ir želdynų prioritetai"
+      ],
+      "fit_policy": "Kiekvienoje vietoje įvertinti iš naujo. Netelpantis variantas atmetamas; teritorija neplečiama ir matmenys automatiškai nemažinami.",
+      "accepted_examples": []
+    }
+  ],
+  "rule_profiles": [
+    {
+      "id": "lt-courtyard-review",
+      "name": "Lietuvos kiemo reikalavimų patikros planas",
+      "status": "unchecked",
+      "rules": [
+        {
+          "id": "street-parking-str",
+          "name": "Gatvės, parkavimas ir jungtys",
+          "source": "https://e-tar.lt/rs/actualedition/TAR.4DB4BDB4B44C/AauRyLmbZG/format/ISO_PDF",
+          "document": "STR 2.06.04:2014",
+          "edition": "2026-06-02–2028-12-31",
+          "source_checked_on": "2026-12-07",
+          "applicability": "needs-verification",
+          "clause": null,
+          "result": "unchecked",
+          "evidence_needed": "Nustatyti taikytinus punktus, matavimo metodus, įvažos ir manevravimo sąlygas."
+        },
+        {
+          "id": "accessibility-str",
+          "name": "Prieinamumas ir laisvi pėsčiųjų ryšiai",
+          "source": "https://e-tar.lt/rs/actualedition/103022d0ffbe11e99681cd81dcdca52c/gJcSwgTBZi/",
+          "document": "STR 2.03.01:2019",
+          "edition": "nuo 2023-06-09",
+          "source_checked_on": "2026-12-07",
+          "applicability": "needs-verification",
+          "clause": null,
+          "result": "unchecked",
+          "evidence_needed": "Taikomumas, tikras laisvas plotis, aukščiai, nuolydžiai ir reikalingos prieinamos vietos."
+        },
+        {
+          "id": "site-service-planning",
+          "name": "Vietos sąlygos, aptarnavimas ir planavimo dokumentai",
+          "source": "https://www.klaipeda.lt/",
+          "document": null,
+          "applicability": "needs-verification",
+          "clause": null,
+          "result": "unchecked",
+          "evidence_needed": "Konkrečios teritorijos ribos, atliekų aptarnavimas, gaisrinė prieiga, želdiniai ir inžineriniai tinklai, kai tai taikoma."
+        }
+      ],
+      "limitations": "Šaltinio registracija nepatvirtina esamo sprendimo atitikties. Skaitinės privalomos normos įvedamos tik nustačius konkretų taikomą punktą ir turint reikalingus duomenis."
     }
   ]
 }

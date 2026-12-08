@@ -40,8 +40,24 @@ def view_box_from_url(url):
     return box
 
 
+def selected_zone(catalog, query):
+    """Resolve one stable code, ID or unambiguous human name/alias."""
+    from .catalog import normalize_query
+    needle = normalize_query(query)
+    matches = [zone for zone in catalog.get("zones", []) if needle in {
+        normalize_query(value) for value in (
+            zone["id"], zone.get("code", ""), zone.get("name", ""),
+            *zone.get("aliases", [])) if value}]
+    if len(matches) != 1:
+        raise ValueError(f"Unknown or ambiguous zone: {query}")
+    return matches[0]
+
+
 def box_arguments(args, catalog):
     if getattr(args, "url", None):
+        params = parse_qs(urlparse(args.url).fragment)
+        if "view" not in params and params.get("zone"):
+            return selected_zone(catalog, params["zone"][0])["bbox"]
         view = view_box_from_url(args.url)
         return [view[0], view[1], view[0] + view[2], view[1] + view[3]]
     if getattr(args, "view_box", None):
@@ -52,17 +68,13 @@ def box_arguments(args, catalog):
     if getattr(args, "bbox", None):
         return args.bbox
     if getattr(args, "zone", None):
-        zones = catalog.get("zones", [])
-        zone = next((z for z in zones if z["id"] == args.zone), None)
-        if zone is None:
-            raise ValueError(f"Unknown zone: {args.zone}")
-        return zone["bbox"]
+        return selected_zone(catalog, args.zone)["bbox"]
     raise ValueError("Provide --bbox, --view-box, --url, or --zone")
 
 
 def _without_geometry(value):
     if isinstance(value, dict):
-        return {k: _without_geometry(v) for k, v in value.items() if k not in {"xml", "fragment", "svg_fragment", "geometry_xml", "before_xml", "after_xml", "before", "after", "svg"}}
+        return {k: _without_geometry(v) for k, v in value.items() if k not in {"xml", "fragment", "svg_fragment", "geometry_xml", "before_xml", "after_xml", "before", "after", "svg", "d", "boundary_points"}}
     if isinstance(value, list):
         return [_without_geometry(v) for v in value]
     return value
@@ -81,6 +93,8 @@ def run(args):
         state = read_json(state_path) if state_path.exists() else {}
         gates = state.get("acceptance", {})
         passed = sum(value == "passed" for value in gates.values())
+        zone_gates = state.get("zone_system", {}).get("acceptance", {})
+        zone_passed = sum(value == "passed" for value in zone_gates.values())
         checkpoint = state.get("checkpoint_map_hash")
         return {
             "engine": "RAVYLUME Map Engine",
@@ -89,6 +103,13 @@ def run(args):
             "objects": len([o for o in catalog["objects"] if not o.get("is_container")]),
             "source_groups": sum(not o["id"].startswith("svg:") for o in catalog["objects"]),
             "zones": len(catalog.get("zones", [])),
+            "zone_system": {
+                "work_areas": sum(bool(z.get("boundary_ref")) for z in catalog.get("zones", [])),
+                "search_windows": sum(not bool(z.get("boundary_ref")) for z in catalog.get("zones", [])),
+                "acceptance": {"passed": zone_passed, "total": len(zone_gates),
+                               "percent": round(100 * zone_passed / len(zone_gates)) if zone_gates else None},
+                "scope": "Exact work boundaries and project constraints; not cadastral or legal certification",
+            },
             "checkpoint_matches_map": checkpoint == catalog["map_hash"] if checkpoint else None,
             "engine_acceptance": {"passed": passed, "total": len(gates), "percent": round(100 * passed / len(gates)) if gates else None, "scope": "Engine workflow; not real-world map accuracy"},
             "work": state,
@@ -104,9 +125,33 @@ def run(args):
         bbox = box_arguments(args, catalog)
         if not all(math.isfinite(x) for x in bbox) or bbox[2] <= bbox[0] or bbox[3] <= bbox[1]:
             raise ValueError("Invalid context bounds")
-        return context_for_bbox(catalog, bbox, limit=args.limit)
+        result = context_for_bbox(catalog, bbox, limit=args.limit)
+        query = args.zone
+        if not query and args.url:
+            query = parse_qs(urlparse(args.url).fragment).get("zone", [None])[0]
+        if query:
+            zone = selected_zone(catalog, query)
+            result["zone"] = _without_geometry(zone)
+        result["zone_membership_note"] = "Object lists are spatial search candidates. Actual editing requires the declared zone, its exact boundary, protected anchors and connection checks."
+        return result
     if command == "zones":
-        return {"zones": catalog.get("zones", []), "units": "meters"}
+        zones = [selected_zone(catalog, args.zone_id)] if args.zone_id else catalog.get("zones", [])
+        if args.zone_id:
+            value = {"zone": zones[0], "units": "meters", "map_hash": catalog["map_hash"]}
+            registry = read_json(repo / "map_engine/registry.json")
+            for collection, reference in (("dna_profiles", "dna_profile_id"), ("layout_templates", "template_family"), ("rule_profiles", "rule_profile_id")):
+                profile_id = zones[0].get(reference)
+                if profile_id:
+                    value[collection] = [item for item in registry.get(collection, []) if item.get("id") == profile_id]
+        else:
+            keys = ("id", "code", "name", "purpose", "bbox", "boundary_ref", "boundary_kind", "boundary_status", "enforcement", "status_label")
+            value = {"zones": zones if args.geometry else [{key: z[key] for key in keys if key in z} for z in zones], "units": "meters", "map_hash": catalog["map_hash"]}
+        if args.check:
+            from .zones import validate_zone_metadata
+            report = validate_zone_metadata((repo / "planas/map.svg").read_bytes(), read_json(repo / "map_engine/registry.json"))
+            value["validation"] = report
+            value["ok"] = report["ok"]
+        return value if args.geometry else _without_geometry(value)
     if command == "materials":
         materials = read_json(repo / "map_engine/registry.json").get("materials", [])
         if args.material_id:
@@ -157,9 +202,7 @@ def run(args):
             return state
         if args.zone:
             catalog = load_catalog(repo)
-            if args.zone not in {z["id"] for z in catalog.get("zones", [])}:
-                raise ValueError("Unknown work zone: " + args.zone)
-            state["current_zone"] = args.zone
+            state["current_zone"] = selected_zone(catalog, args.zone)["id"]
         if args.task is not None:
             state["current_task"] = args.task
         if args.next is not None:
@@ -199,7 +242,10 @@ def parser():
         else:
             cmd.add_argument("--output", required=True)
             cmd.add_argument("--size", type=int, default=1000)
-    sub.add_parser("zones")
+    zones = sub.add_parser("zones")
+    zones.add_argument("zone_id", nargs="?", help="Stable zone ID, code, name or alias")
+    zones.add_argument("--geometry", action="store_true", help="Include the resolved SVG boundary")
+    zones.add_argument("--check", action="store_true", help="Validate zone metadata and geometry references")
     material = sub.add_parser("materials")
     material.add_argument("material_id", nargs="?")
     validate = sub.add_parser("validate")

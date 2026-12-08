@@ -1,47 +1,304 @@
-const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-const path=require('node:path');
-const template=fs.readFileSync(path.join(__dirname,'../planas/index.html'),'utf8');
-const source=template.match(/<script>([\s\S]*?)<\/script>/)[1];
-const oldHash='a'.repeat(64),viewer='b'.repeat(64),nextViewer='c'.repeat(64);
-const svg='<svg xmlns="http://www.w3.org/2000/svg"><g data-object-id="new"/></svg>';
-const svgHash=crypto.createHash('sha256').update(svg).digest('hex');
-const settle=()=>new Promise(r=>setImmediate(r));
-function fixture(responses,initial={}){
- const storage=new Map(Object.entries(initial.storage||{})), navRelease=[], timers=new Map();let timerId=0;
- const liveUrl=new URL(initial.url||'https://example.test/planas/'); const location={href:liveUrl.href,pathname:liveUrl.pathname,hash:liveUrl.hash};
- const actions={},listeners={},calls=[],navigations=[];let replaces=0,handler;
- const node=()=>({dataset:{},attrs:{},classList:{toggle(){}},setPointerCapture(){},addEventListener(e,cb){this.listeners??={};this.listeners[e]=cb;},setAttribute(k,v){this.attrs[k]=v;},getAttribute(k){return this.attrs[k];}});
- const canvas=node();canvas.children=['old'];canvas.getBoundingClientRect=()=>({left:0,top:0,width:900,height:600});canvas.replaceChildren=(...children)=>{canvas.children=children;replaces++;};
- const controls={'#rv-plan-canvas':canvas,'[data-map-action="in"]':node(),'[data-map-action="out"]':node(),'[data-map-action="full"]':node(),'[data-map-status]':node()};
- const root=node();root.dataset={mapHash:oldHash,viewerHash:viewer,revision:'old',buildTime:String(initial.buildTime??1000)};root.querySelector=s=>controls[s];
- const document={hidden:false,getElementById:id=>id==='rv-simple-plan'?root:null,addEventListener(e,cb){listeners[e]=cb;},importNode:n=>({...n})};
- class DOMParser{parseFromString(text,type){if(type==='text/html'){const hash=text.match(/data-viewer-hash="([a-f0-9]+)"/)?.[1];return{getElementById:id=>id==='rv-simple-plan'&&hash?{dataset:{viewerHash:hash}}:id==='rv-plan-canvas'&&text.includes('id="rv-plan-canvas"')?{}:null};}return{querySelector:s=>null,documentElement:{localName:'svg',namespaceURI:'http://www.w3.org/2000/svg',childNodes:[{key:'new'}],querySelector:s=>s==='[data-object-id]'?{}:null,querySelectorAll:s=>[]}};}}
- const context={document,window:{addEventListener(e,cb){actions[e]=cb;}},sessionStorage:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,String(value))},history:{replaceState(_state,_title,value){const next=new URL(value,location.href);Object.assign(location,{href:next.href,pathname:next.pathname,hash:next.hash});}},location:Object.assign(location,{replace:url=>{navigations.push(url);navRelease.push(storage.get('ravylume-simple-plan-release'));}}),navigator:{onLine:true},URL,URLSearchParams,Map,Number,Math,Date,JSON,Uint8Array,TextDecoder,AbortController,DOMParser,crypto:{subtle:{digest:async(_,bytes)=>crypto.createHash('sha256').update(Buffer.from(bytes)).digest()}},setInterval:cb=>{handler=cb;},setTimeout:(fn,delay)=>{timers.set(++timerId,{fn,delay});return timerId;},clearTimeout:id=>timers.delete(id),fetch:async(url)=>{calls.push(String(url));const r=responses.shift();if(r instanceof Error)throw r;if(!r)throw Error('unexpected fetch');return r;}};
- vm.runInNewContext(source,context);return{root,canvas,controls,calls,navigations,storage,navRelease,responses,location,actions,listeners,flushViewLink:()=>{for(const [id,t] of [...timers])if(t.delay===180){timers.delete(id);t.fn();}},get replaces(){return replaces;},run:()=>handler()};
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const path = require('node:path');
+const os = require('node:os');
+const { spawnSync } = require('node:child_process');
+
+const repo = path.join(__dirname, '..');
+const template = fs.readFileSync(path.join(repo, 'planas/index.html'), 'utf8');
+const source = template.match(/<script>([\s\S]*?)<\/script>/)[1];
+const sha256 = value => crypto.createHash('sha256').update(value).digest('hex');
+const oldHash = 'a'.repeat(64), viewer = 'b'.repeat(64), nextViewer = 'c'.repeat(64);
+const svg = '<svg xmlns="http://www.w3.org/2000/svg"><g data-object-id="new"/></svg>';
+const svgHash = sha256(svg);
+const settle = () => new Promise(resolve => setImmediate(resolve));
+const pilot = {
+  id: 'small-courtyard', code: 'KL-Z001', name: 'Mažasis kiemas',
+  purpose: 'Aikštelė, takai ir želdynai', bbox: [58, 263, 96, 301],
+  boundary_kind: 'work-area', boundary: { d: 'M58 263L96 263L96 301L58 301Z', fill_rule: 'nonzero' },
+  status_label: 'Projektinis pasiūlymas', address_status_label: 'Adresas tikslinamas'
+};
+const legacy = {
+  id: 'north', code: 'KL-Z002', name: 'Šiaurinė dalis', purpose: '',
+  bbox: [20, 120, 80, 175], boundary_kind: 'view-window', boundary: null,
+  status_label: '', address_status_label: ''
+};
+const manifest = (map_hash = svgHash, viewer_hash = viewer, build_time = 2000) => ({
+  ok: true, json: async () => ({ map_hash, viewer_hash, revision: 'new', build_time })
+});
+const asset = (body = svg) => ({ ok: true, arrayBuffer: async () => Buffer.from(body) });
+const htmlAsset = hash => ({ ok: true, text: async () =>
+  '<main id="rv-simple-plan" data-viewer-hash="' + hash + '"><svg id="rv-plan-canvas"></svg></main>' });
+
+function fixture(responses, initial = {}) {
+  const storage = new Map(Object.entries(initial.storage || {}));
+  const navRelease = [], timers = new Map(), actions = {}, listeners = {}, calls = [], navigations = [];
+  let timerId = 0, replaces = 0, handler, onResize, document;
+  let width = initial.width || 900, height = initial.height || 600;
+  const liveUrl = new URL(initial.url || 'https://example.test/planas/');
+  const location = { href: liveUrl.href, pathname: liveUrl.pathname, hash: liveUrl.hash };
+  const addListener = (target, event, callback) => {
+    const previous = target[event];
+    target[event] = previous ? value => { previous(value); callback(value); } : callback;
+  };
+  const node = (tagName = 'div') => {
+    const element = {
+      tagName: tagName.toUpperCase(), dataset: {}, attrs: {}, children: [], listeners: {},
+      hidden: false, value: '', checked: true, textContent: '',
+      classList: { toggle() {} }, setPointerCapture() {},
+      addEventListener(event, callback) { addListener(this.listeners, event, callback); },
+      setAttribute(key, value) { this.attrs[key] = String(value); },
+      getAttribute(key) { return this.attrs[key]; },
+      appendChild(child) { this.children.push(child); return child; },
+      focus() { document.activeElement = this; },
+      closest(selector) { return selector.split(',').some(tag => tag.trim().toUpperCase() === this.tagName) ? this : null; }
+    };
+    Object.defineProperty(element, 'innerHTML', { set() { throw Error('Registry metadata must never enter innerHTML'); } });
+    return element;
+  };
+  const canvas = node('svg');
+  canvas.children = ['old'];
+  canvas.getBoundingClientRect = () => ({ left: 0, top: 0, width, height });
+  canvas.replaceChildren = (...children) => { canvas.children = children; replaces++; };
+  const controls = {
+    '#rv-plan-canvas': canvas,
+    '[data-map-action="in"]': node('button'), '[data-map-action="out"]': node('button'),
+    '[data-map-action="full"]': node('button'), '[data-map-status]': node(),
+    '[data-zone-action="toggle"]': node('button')
+  };
+  for (const name of ['panel', 'select', 'card', 'name', 'purpose', 'kind', 'status', 'address',
+    'boundary-control', 'boundary-toggle', 'approximate', 'overlay', 'outline-halo', 'outline']) {
+    controls['[data-zone-' + name + ']'] = node(name === 'select' ? 'select' : name === 'boundary-toggle' ? 'input' : 'div');
+  }
+  controls['[data-zone-panel]'].hidden = true;
+  controls['[data-zone-card]'].hidden = true;
+  controls['[data-zone-select]'].appendChild(node('option'));
+  const data = node('script');
+  data.textContent = initial.payloadText ?? JSON.stringify({ zones: initial.zones || [pilot, legacy] });
+  const root = node('main');
+  root.dataset = { mapHash: oldHash, viewerHash: initial.viewerHash || viewer, revision: 'old', buildTime: String(initial.buildTime ?? 1000) };
+  root.querySelector = selector => controls[selector];
+  document = {
+    hidden: false, activeElement: null,
+    getElementById: id => id === 'rv-simple-plan' ? root : id === 'rv-zone-data' ? data : null,
+    createElement: node,
+    addEventListener(event, callback) { addListener(listeners, event, callback); },
+    importNode: element => ({ ...element })
+  };
+  class DOMParser {
+    parseFromString(text, type) {
+      if (type === 'text/html') {
+        const hash = text.match(/data-viewer-hash="([a-f0-9]+)"/)?.[1];
+        return { getElementById: id => id === 'rv-simple-plan' && hash ? { dataset: { viewerHash: hash } }
+          : id === 'rv-plan-canvas' && text.includes('id="rv-plan-canvas"') ? {} : null };
+      }
+      return { querySelector: () => null, documentElement: {
+        localName: 'svg', namespaceURI: 'http://www.w3.org/2000/svg', childNodes: [{ key: 'new' }],
+        querySelector: selector => selector === '[data-object-id]' ? {} : null, querySelectorAll: () => []
+      } };
+    }
+  }
+  const context = {
+    document, window: { addEventListener(event, callback) { addListener(actions, event, callback); } },
+    sessionStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, String(value)) },
+    history: { replaceState(_state, _title, value) { const next = new URL(value, location.href); Object.assign(location, { href: next.href, pathname: next.pathname, hash: next.hash }); } },
+    location: Object.assign(location, { replace: url => { navigations.push(url); navRelease.push(storage.get('ravylume-simple-plan-release')); } }),
+    navigator: { onLine: true }, URL, URLSearchParams, Map, Number, Math, Date, JSON, Uint8Array, TextDecoder, AbortController, DOMParser,
+    ResizeObserver: class { constructor(callback) { onResize = callback; } observe() {} },
+    crypto: { subtle: { digest: async (_, bytes) => crypto.createHash('sha256').update(Buffer.from(bytes)).digest() } },
+    setInterval: callback => { handler = callback; },
+    setTimeout: (callback, delay) => { timers.set(++timerId, { callback, delay }); return timerId; },
+    clearTimeout: id => timers.delete(id),
+    fetch: async url => { calls.push(String(url)); const response = responses.shift(); if (response instanceof Error) throw response; if (!response) throw Error('Unexpected fetch'); return response; }
+  };
+  vm.runInNewContext(source, context);
+  return {
+    root, canvas, controls, calls, navigations, storage, navRelease, responses, location, actions, listeners, document,
+    control: key => controls['[data-zone-' + key + ']'],
+    select(code) { const select = controls['[data-zone-select]']; select.value = code; select.listeners.change(); },
+    resize(nextWidth, nextHeight) { width = nextWidth; height = nextHeight; onResize(); },
+    flushViewLink() { for (const [id, timer] of [...timers]) if (timer.delay === 180) { timers.delete(id); timer.callback(); } },
+    get replaces() { return replaces; }, run: () => handler()
+  };
 }
-const manifest=(map_hash=svgHash,viewer_hash=viewer,build_time=2000)=>({ok:true,json:async()=>({map_hash,viewer_hash,revision:'new',build_time})});
-const asset=(body=svg)=>({ok:true,arrayBuffer:async()=>Buffer.from(body)});
-(async()=>{
- for(const response of [{ok:false},{ok:true,json:async()=>{throw Error('bad json');}},new Error('offline')]){const f=fixture([response]);await settle();assert.deepEqual(f.canvas.children,['old']);assert.equal(f.replaces,0);}
- let f=fixture([manifest(),asset('wrong bytes')]);await settle();assert.equal(f.replaces,0);assert.equal(f.root.dataset.mapHash,oldHash);
- f=fixture([manifest(),asset()]);const before=f.canvas.getAttribute('viewBox');f.controls['[data-map-action="in"]'].listeners.click();const zoomed=f.canvas.getAttribute('viewBox');assert.notEqual(before,zoomed);await settle();assert.equal(f.replaces,1);assert.equal(f.canvas.getAttribute('viewBox'),zoomed);assert.equal(f.root.dataset.mapHash,svgHash);
- f=fixture([manifest(oldHash)]);await settle();assert.equal(f.calls.length,1);assert.equal(f.replaces,0);assert.equal(f.navigations.length,0);
- for(const html of [null,'<main id="rv-simple-plan" data-viewer-hash="'+viewer+'"><svg id="rv-plan-canvas"></svg></main>','<main id="rv-simple-plan" data-viewer-hash="'+nextViewer+'"></main>']){f=fixture([manifest(svgHash,nextViewer),html===null?{ok:false}:{ok:true,text:async()=>html}]);await settle();assert.equal(f.navigations.length,0);assert.equal(f.replaces,0);}
- f=fixture([manifest(svgHash,nextViewer),{ok:true,text:async()=>'<main id="rv-simple-plan" data-viewer-hash="'+nextViewer+'"><svg id="rv-plan-canvas"></svg></main>'}]);await settle();assert.equal(f.navigations.length,1);assert.equal(new URL(f.navigations[0]).pathname,'/planas/index.'+nextViewer+'.html');assert.ok(new URL(f.navigations[0]).hash.includes('view='));assert.equal(f.replaces,0);
- assert.equal(f.storage.get('ravylume-simple-plan-release'),'2000');assert.deepEqual(f.navRelease,['2000'],'persist new release before navigation');
- f=fixture([manifest(svgHash,nextViewer),{ok:true,text:async()=>'<main id="rv-simple-plan" data-viewer-hash="'+nextViewer+'"><svg id="rv-plan-canvas"></svg></main>'}],{url:'https://example.test/planas/#view=50,260,30,20'});
- f.controls['[data-map-action="in"]'].listeners.click();const beforeReload=f.canvas.getAttribute('viewBox').split(' ').map(Number);await settle();
- const nextCamera=new URLSearchParams(new URL(f.navigations[0]).hash.slice(1)).get('view').split(',').map(Number);
- beforeReload.forEach((v,i)=>assert.ok(Math.abs(v-nextCamera[i])<.00001,'UI reload must use the current camera even before its URL debounce'));
- for(const initial of [{buildTime:2000},{storage:{'ravylume-simple-plan-release':'2000'}}]){f=fixture([manifest(oldHash,nextViewer,1500)],initial);await settle();assert.equal(f.calls.length,1,'stale manifest must not fetch HTML or SVG');assert.equal(f.replaces,0);assert.equal(f.navigations.length,0);}
- f=fixture([manifest(),asset()]);await settle();assert.equal(f.storage.get('ravylume-simple-plan-release'),'2000');f.responses.push(manifest(oldHash,viewer,1500));await f.run();assert.equal(f.calls.length,3,'after successful swap, older build only fetches manifest');assert.equal(f.replaces,1);assert.equal(f.root.dataset.mapHash,svgHash);
- f=fixture([manifest(oldHash,viewer,2500)]);await settle();assert.equal(f.storage.get('ravylume-simple-plan-release'),'2500','same hashes still advance release watermark');
- f=fixture([manifest(oldHash)],{url:'https://example.test/planas/#view=50,260,30,20'});await settle();assert.equal(f.canvas.getAttribute('viewBox'),'50 260 30 20');assert.equal(f.root.dataset.viewBox,'50,260,30,20');
- const beforeLink=f.location.href;f.controls['[data-map-action="in"]'].listeners.click();f.flushViewLink();assert.notEqual(f.location.href,beforeLink);const sharedView=new URLSearchParams(new URL(f.location.href).hash.slice(1)).get('view').split(',').map(Number);assert.ok(Math.abs(sharedView[3]-20/1.5)<.00001);
- f.actions.pagehide();const restored=fixture([manifest(oldHash)],{storage:Object.fromEntries(f.storage),url:f.location.href});await settle();assert.ok(Math.abs(Number(restored.root.dataset.viewSpan)-20/1.5)<.00001);
- restored.controls['[data-map-action="in"]'].listeners.click();const latestSpan=Number(restored.root.dataset.viewSpan);restored.actions.pagehide();
- const immediateReload=fixture([manifest(oldHash)],{storage:Object.fromEntries(restored.storage),url:restored.location.href});await settle();assert.ok(Math.abs(Number(immediateReload.root.dataset.viewSpan)-latestSpan)<.00001,'pagehide flushes the latest camera before a manual reload');
- f=fixture([manifest(oldHash)],{url:'https://example.test/planas/#view=NaN,0,20,20'});await settle();assert.ok(f.canvas.getAttribute('viewBox').split(' ').every(v=>Number.isFinite(Number(v))));
- assert.equal((template.match(/<button /g)||[]).length,3,'viewer must keep only the three view controls');
- console.log('PASS: monotonic build gate, persisted watermark before UI navigation, stale manifest after successful SVG swap, same-hash watermark advance;  manifest/network failures, SVG hash rejection, atomic replacement preserving current zoom, unchanged-version no-op, viewer fetch/matching-root gates.');
-})().catch(e=>{console.error(e);process.exitCode=1;});
+
+const tests = [];
+const test = (name, callback) => tests.push({ name, callback });
+const close = (actual, expected, message) => assert.ok(Math.abs(actual - expected) < .00001, message || `${actual} != ${expected}`);
+
+test('manifest/network failures and SVG hash mismatch retain the current map', async () => {
+  for (const response of [{ ok: false }, { ok: true, json: async () => { throw Error('bad json'); } }, new Error('offline')]) {
+    const f = fixture([response]); await settle(); assert.deepEqual(f.canvas.children, ['old']); assert.equal(f.replaces, 0);
+  }
+  const f = fixture([manifest(), asset('wrong bytes')]); await settle(); assert.equal(f.replaces, 0); assert.equal(f.root.dataset.mapHash, oldHash);
+});
+
+test('verified map replacement preserves zoom and the selected boundary overlay', async () => {
+  const f = fixture([manifest(), asset()], { url: 'https://example.test/planas/#zone=KL-Z001' });
+  const before = f.canvas.getAttribute('viewBox');
+  f.controls['[data-map-action="in"]'].listeners.click();
+  const zoomed = f.canvas.getAttribute('viewBox'); assert.notEqual(before, zoomed);
+  await settle(); assert.equal(f.replaces, 1); assert.equal(f.canvas.getAttribute('viewBox'), zoomed);
+  assert.equal(f.root.dataset.mapHash, svgHash); assert.equal(f.control('overlay').getAttribute('viewBox'), zoomed);
+  assert.equal(f.control('outline').getAttribute('d'), pilot.boundary.d); assert.equal(f.control('overlay').getAttribute('visibility'), 'visible');
+});
+
+test('same release performs no asset fetch or navigation', async () => {
+  const f = fixture([manifest(oldHash)]); await settle(); assert.equal(f.calls.length, 1); assert.equal(f.replaces, 0); assert.equal(f.navigations.length, 0);
+});
+
+test('viewer navigation requires fetched HTML with matching release root and canvas', async () => {
+  for (const html of [null, '<main id="rv-simple-plan" data-viewer-hash="' + viewer + '"><svg id="rv-plan-canvas"></svg></main>', '<main id="rv-simple-plan" data-viewer-hash="' + nextViewer + '"></main>']) {
+    const f = fixture([manifest(svgHash, nextViewer), html === null ? { ok: false } : { ok: true, text: async () => html }]);
+    await settle(); assert.equal(f.navigations.length, 0); assert.equal(f.replaces, 0);
+  }
+});
+
+test('viewer update persists live camera, selected zone and release watermark before navigation', async () => {
+  const f = fixture([manifest(svgHash, nextViewer), htmlAsset(nextViewer)], { url: 'https://example.test/planas/#zone=KL-Z001&view=50,260,30,20' });
+  f.controls['[data-map-action="in"]'].listeners.click();
+  const current = f.canvas.getAttribute('viewBox').split(' ').map(Number); await settle();
+  assert.equal(f.navigations.length, 1); const nextUrl = new URL(f.navigations[0]);
+  assert.equal(nextUrl.pathname, '/planas/index.' + nextViewer + '.html');
+  const params = new URLSearchParams(nextUrl.hash.slice(1)); assert.equal(params.get('zone'), 'KL-Z001');
+  params.get('view').split(',').map(Number).forEach((value, i) => close(value, current[i]));
+  assert.equal(f.storage.get('ravylume-simple-plan-release'), '2000'); assert.deepEqual(f.navRelease, ['2000']);
+  assert.equal(JSON.parse(f.storage.get('ravylume-simple-plan-camera')).zone, 'KL-Z001'); assert.equal(f.replaces, 0);
+});
+
+test('old releases cannot roll back the viewer and matching hashes advance the watermark', async () => {
+  for (const initial of [{ buildTime: 2000 }, { storage: { 'ravylume-simple-plan-release': '2000' } }]) {
+    const f = fixture([manifest(oldHash, nextViewer, 1500)], initial); await settle(); assert.equal(f.calls.length, 1); assert.equal(f.replaces, 0); assert.equal(f.navigations.length, 0);
+  }
+  const f = fixture([manifest(), asset()]); await settle(); f.responses.push(manifest(oldHash, viewer, 1500)); await f.run();
+  assert.equal(f.calls.length, 3); assert.equal(f.replaces, 1); assert.equal(f.root.dataset.mapHash, svgHash);
+  const same = fixture([manifest(oldHash, viewer, 2500)]); await settle(); assert.equal(same.storage.get('ravylume-simple-plan-release'), '2500');
+});
+
+test('shared view and immediate pagehide preserve the latest camera', async () => {
+  const f = fixture([manifest(oldHash)], { url: 'https://example.test/planas/#view=50,260,30,20' }); await settle();
+  assert.equal(f.canvas.getAttribute('viewBox'), '50 260 30 20');
+  f.controls['[data-map-action="in"]'].listeners.click(); f.flushViewLink();
+  close(Number(new URLSearchParams(new URL(f.location.href).hash.slice(1)).get('view').split(',')[3]), 20 / 1.5);
+  f.actions.pagehide();
+  const restored = fixture([manifest(oldHash)], { storage: Object.fromEntries(f.storage), url: f.location.href }); await settle();
+  close(Number(restored.root.dataset.viewSpan), 20 / 1.5);
+  restored.controls['[data-map-action="in"]'].listeners.click(); const latest = Number(restored.root.dataset.viewSpan); restored.actions.pagehide();
+  const immediate = fixture([manifest(oldHash)], { storage: Object.fromEntries(restored.storage), url: restored.location.href }); await settle(); close(Number(immediate.root.dataset.viewSpan), latest);
+  const invalid = fixture([manifest(oldHash)], { url: 'https://example.test/planas/#view=NaN,0,20,20' }); await settle();
+  assert.ok(invalid.canvas.getAttribute('viewBox').split(' ').every(value => Number.isFinite(Number(value))));
+});
+
+test('zone-only links fit the pilot and expose clear Lithuanian labels', async () => {
+  const f = fixture([manifest(oldHash)], { url: 'https://example.test/planas/#zone=KL-Z001' }); await settle();
+  assert.equal(f.root.dataset.zoneCode, pilot.code); assert.equal(f.control('select').value, pilot.code); assert.equal(f.control('panel').hidden, false);
+  assert.equal(f.control('name').textContent, pilot.name); assert.equal(f.control('purpose').textContent, pilot.purpose);
+  assert.equal(f.control('kind').textContent, 'Darbo riba'); assert.equal(f.control('status').textContent, 'Projektinis pasiūlymas');
+  assert.equal(f.control('address').textContent, 'Adresas tikslinamas'); assert.equal(f.control('approximate').hidden, true);
+  close(Number(f.root.dataset.viewSpan), 41.8); assert.equal(f.root.dataset.viewCenter, '77,282');
+  assert.deepEqual(f.control('select').children.slice(1).map(option => option.textContent), [pilot.name, legacy.name]);
+});
+
+test('an explicit view wins over zone fit and saved camera, including on resize', async () => {
+  const saved = JSON.stringify({ x: 1, y: 1, span: 300, zone: legacy.code, isFull: false });
+  const f = fixture([manifest(oldHash)], { url: 'https://example.test/planas/#zone=KL-Z001&view=50,260,30,20', storage: { 'ravylume-simple-plan-camera': saved } }); await settle();
+  assert.equal(f.canvas.getAttribute('viewBox'), '50 260 30 20'); assert.equal(f.root.dataset.zoneCode, pilot.code);
+  f.resize(600, 900); close(Number(f.root.dataset.viewSpan), 20); assert.equal(f.root.dataset.viewCenter, '65,270');
+});
+
+test('boundary preference persists and legacy windows never draw a guessed boundary', async () => {
+  const f = fixture([manifest(oldHash)]); f.controls['[data-zone-action="toggle"]'].listeners.click(); f.select(pilot.code);
+  const current = f.canvas.getAttribute('viewBox'); f.control('boundary-toggle').checked = false; f.control('boundary-toggle').listeners.change();
+  assert.equal(f.control('overlay').getAttribute('visibility'), 'hidden'); assert.equal(f.canvas.getAttribute('viewBox'), current);
+  f.controls['[data-zone-action="toggle"]'].listeners.click(); f.actions.pagehide();
+  const restored = fixture([manifest(oldHash)], { url: f.location.href, storage: Object.fromEntries(f.storage) }); await settle();
+  assert.equal(restored.control('boundary-toggle').checked, false); assert.equal(restored.control('overlay').getAttribute('visibility'), 'hidden'); assert.equal(restored.control('panel').hidden, true);
+  restored.select(legacy.code); assert.equal(restored.control('kind').textContent, 'Peržiūros sritis'); assert.equal(restored.control('boundary-control').hidden, true);
+  assert.equal(restored.control('approximate').hidden, false); assert.equal(restored.control('outline').getAttribute('d'), ''); assert.equal(restored.control('overlay').getAttribute('visibility'), 'hidden');
+  restored.select(''); assert.equal(restored.control('card').hidden, true); assert.equal(new URLSearchParams(new URL(restored.location.href).hash.slice(1)).has('zone'), false);
+});
+
+test('selected zones refit on resize while a manually moved camera stays put', async () => {
+  const f = fixture([manifest(oldHash)]); f.select(pilot.code); f.resize(400, 800); close(Number(f.root.dataset.viewSpan), 83.6);
+  assert.equal(f.control('overlay').getAttribute('viewBox'), f.canvas.getAttribute('viewBox'));
+  f.controls['[data-map-action="in"]'].listeners.click(); const span = Number(f.root.dataset.viewSpan); f.resize(900, 600); close(Number(f.root.dataset.viewSpan), span);
+  f.canvas.listeners.pointerdown({ pointerType: 'mouse', button: 0, pointerId: 1, clientX: 450, clientY: 300 });
+  f.canvas.listeners.pointermove({ pointerId: 1, clientX: 480, clientY: 315 }); f.canvas.listeners.pointerup({ pointerId: 1 });
+  const center = f.root.dataset.viewCenter; f.resize(400, 800); assert.equal(f.root.dataset.viewCenter, center); close(Number(f.root.dataset.viewSpan), span);
+  await settle();
+});
+
+test('native zone select keyboard navigation does not pan and Escape returns focus', async () => {
+  const f = fixture([manifest(oldHash)]); f.controls['[data-zone-action="toggle"]'].listeners.click(); assert.equal(f.document.activeElement, f.control('select'));
+  const before = f.canvas.getAttribute('viewBox'); let prevented = false;
+  f.root.listeners.keydown({ key: 'ArrowDown', target: f.control('select'), preventDefault() { prevented = true; } });
+  assert.equal(prevented, false); assert.equal(f.canvas.getAttribute('viewBox'), before);
+  f.root.listeners.keydown({ key: 'Escape', target: f.control('select'), preventDefault() {} });
+  assert.equal(f.control('panel').hidden, true); assert.equal(f.document.activeElement, f.controls['[data-zone-action="toggle"]']); await settle();
+});
+
+test('metadata stays text, invalid zones are excluded and legacy paths cannot become real boundaries', async () => {
+  const name = '</script><img src=x onerror=alert(1)>', malicious = { ...pilot, name, purpose: name, status_label: name };
+  const f = fixture([manifest(oldHash)], { zones: [malicious, { ...legacy, boundary: pilot.boundary }, { ...pilot, code: 'invalid', bbox: [1, 2, null, 3] }] });
+  f.select(pilot.code); assert.equal(f.control('name').textContent, name); assert.equal(f.control('select').children[1].textContent, name);
+  assert.equal(f.control('select').children.length, 3); f.select(legacy.code); assert.equal(f.control('outline').getAttribute('d'), '');
+  for (const payloadText of ['{bad json', 'null', '[]']) {
+    const invalid = fixture([manifest(oldHash)], { payloadText }); assert.equal(invalid.controls['[data-zone-action="toggle"]'].hidden, true);
+  }
+  await settle();
+});
+
+test('a fresh viewer restores only camera preferences and resolves zone data from the new release', async () => {
+  const f = fixture([manifest(oldHash)], { url: 'https://example.test/planas/#zone=KL-Z001' }); f.select(pilot.code); f.controls['[data-map-action="in"]'].listeners.click(); f.actions.pagehide();
+  const changed = { ...pilot, name: 'Atnaujinta zona', boundary: { d: 'M58 263L90 263L90 290Z', fill_rule: 'nonzero' } };
+  const fresh = fixture([manifest(oldHash, nextViewer, 3000)], { viewerHash: nextViewer, zones: [changed], storage: Object.fromEntries(f.storage), url: f.location.href }); await settle();
+  assert.equal(fresh.control('name').textContent, changed.name); assert.equal(fresh.control('outline').getAttribute('d'), changed.boundary.d);
+  const previousCamera = f.canvas.getAttribute('viewBox').split(' ').map(Number);
+  fresh.canvas.getAttribute('viewBox').split(' ').map(Number).forEach((value, i) => close(value, previousCamera[i]));
+  const removed = fixture([manifest(oldHash)], { zones: [legacy], storage: Object.fromEntries(f.storage), url: f.location.href }); await settle();
+  assert.equal(removed.root.dataset.zoneCode, ''); assert.equal(removed.control('overlay').getAttribute('visibility'), 'hidden');
+});
+
+test('real build embeds safely escaped metadata in its checksum and preserves authoritative SVG bytes', () => {
+  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'ravylume-viewer-test-'));
+  try {
+    fs.mkdirSync(path.join(temporary, 'map_engine')); fs.mkdirSync(path.join(temporary, 'scripts')); fs.mkdirSync(path.join(temporary, 'planas'));
+    for (const file of fs.readdirSync(path.join(repo, 'map_engine'))) {
+      if (/\.(py|json|jsonl)$/.test(file) || file === 'DESIGN-DNA.md') fs.copyFileSync(path.join(repo, 'map_engine', file), path.join(temporary, 'map_engine', file));
+    }
+    fs.copyFileSync(path.join(repo, 'scripts/build_pages.py'), path.join(temporary, 'scripts/build_pages.py'));
+    for (const file of ['index.html', 'map.svg']) fs.copyFileSync(path.join(repo, 'planas', file), path.join(temporary, 'planas', file));
+    const registryPath = path.join(temporary, 'map_engine/registry.json');
+    const registry = JSON.parse(fs.readFileSync(registryPath));
+    registry.zones = [{ id: 'viewer-fixture', name: 'Peržiūros zona', bbox: [58, 263, 96, 301], aliases: [] }];
+    fs.writeFileSync(registryPath, JSON.stringify(registry));
+    const original = fs.readFileSync(path.join(temporary, 'planas/map.svg'));
+    const build = () => {
+      const result = spawnSync(process.env.PYTHON || 'python', ['scripts/build_pages.py'], { cwd: temporary, encoding: 'utf8' });
+      assert.equal(result.status, 0, result.stdout + result.stderr);
+      const release = JSON.parse(fs.readFileSync(path.join(temporary, 'public/planas/version.json')));
+      const html = fs.readFileSync(path.join(temporary, 'public/planas/index.html'), 'utf8');
+      const encoded = html.match(/<script type="application\/json" id="rv-zone-data">([\s\S]*?)<\/script>/)[1];
+      assert.equal(release.viewer_hash, sha256(template.replace('__ZONE_DATA__', encoded)));
+      assert.equal(release.map_hash, sha256(original));
+      assert.ok(fs.readFileSync(path.join(temporary, 'public/planas/map.' + release.map_hash + '.svg')).equals(original));
+      assert.ok(fs.readFileSync(path.join(temporary, 'planas/map.svg')).equals(original));
+      assert.equal(fs.readFileSync(path.join(temporary, 'public/planas/index.' + release.viewer_hash + '.html'), 'utf8'), html);
+      return { release, html, encoded, data: JSON.parse(encoded) };
+    };
+    const first = build(), unchanged = build(); assert.equal(first.release.viewer_hash, unchanged.release.viewer_hash);
+    const name = '__MAP_HASH__ </script><img src=x onerror=alert(1)> & \u2028 zonos';
+    registry.zones[0].name = name; fs.writeFileSync(registryPath, JSON.stringify(registry));
+    const changed = build(); assert.notEqual(changed.release.viewer_hash, first.release.viewer_hash); assert.equal(changed.release.map_hash, first.release.map_hash);
+    assert.equal(changed.data.zones[0].name, name); assert.ok(!/[<&\u2028\u2029]/.test(changed.encoded)); assert.ok(!changed.html.includes('<img src=x'));
+    assert.equal(changed.data.zones[0].boundary, null); assert.equal(changed.data.zones[0].boundary_kind, 'view-window');
+  } finally { fs.rmSync(temporary, { recursive: true, force: true }); }
+});
+
+(async () => {
+  assert.equal((template.match(/<button /g) || []).length, 4, 'Three view controls plus one compact zone toggle');
+  for (const { name, callback } of tests) { await callback(); console.log('PASS: ' + name); }
+  console.log('PASS: ' + tests.length + ' map viewer acceptance groups.');
+})().catch(error => { console.error(error); process.exitCode = 1; });

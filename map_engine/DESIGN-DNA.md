@@ -104,21 +104,40 @@ Ten aprašyta 24 × 24 m, 6 + 6 vietų V70 schema **nėra galiojantis generavimo
 vejos, tako ar įvažos.
 
 Tikro darbo metu pasirenkamas dabartinio SVG objektas ir peržiūrima jo siūloma
-pataisa. Ribos keičiamos tik vartotojo suteikta apimtimi. Šio kiemo naujame
-pavedime aikštelės, įvažos, vietinių vejų ir takų pertvarkymas leidžiamas;
-pastatas išsaugomas. Tai nesuteikia leidimo savavališkai perplanuoti kitų
-kvartalo vietų. Automobilių žymos, siūlomos vietos ir faktiniai dangų
+pataisa. Ribos keičiamos tik vartotojo suteikta apimtimi. 2026-12-07
+pavedimas apėmė jau atliktą aikštelės, įvažos, vietinių vejų ir takų pertvarką,
+išsaugant pastatą. 2026-12-08 „Go“ pradeda zonų sistemos ir piloto sutarties
+įvedimą; šiame etape matoma vieta neperprojektuojama. Ankstesnė užduotis nėra
+leidimas savavališkai perplanuoti kitas kvartalo vietas ar perkelti naujai
+užfiksuotas jungtis. Automobilių žymos, siūlomos vietos ir faktiniai dangų
 kontūrai turi skirtingą prasmę.
 
 ## Darbo zonos ir priklausomybės
 
-`zones[].bbox` yra **paieškos ir kameros aprėptis**, ne naujas realios vietos
-kontūras. Viso kvartalo zona atitinka pradinį SVG `viewBox`. Mažojo kiemo
-darbo langas yra `[58, 263, 96, 301]`. Maximos darbo zona apskaičiuota iš
-dabartinio pastato SVG grupės. Kitų vardinių detalių langai paremti dabartinių
-SVG elementų ribomis, su nedidele darbo atsarga; prie plano ribos langas
-apribotas vaizdo aprėptimi. Šie stačiakampiai nesukuria dangos ar teisės ją
-keisti.
+`zones[].bbox` yra **paieškos ir kameros aprėptis**. Tikslią projektavimo
+ribą turinti zona naudoja `boundary_ref` į `planas/map.svg` aprašų kontūrą;
+jos bbox apskaičiuojamas iš šio kontūro. Registre koordinatės nekopijuojamos.
+Senos sritys be `boundary_ref` lieka paieškos langais. Jų stačiakampiai
+nesukuria dangos ar teisės ją keisti.
+
+2026-12-08 įvedamas pirmasis pilotas **KL-Z001 — Mažojo kiemo aikštelė**.
+Darbo kontūras paimtas iš jau paskelbto aikštelės pasiūlymo išorinės ribos;
+jis apima ankstesnę pietinio krašto pertvarką ir jos neįteisina realioje vietoje.
+Ribos santykis su realia teritorija ir kadastru lieka `needs-verification`.
+Šiame etape matoma aikštelės geometrija neperprojektuojama.
+
+Zona paveldi profilį `ravylume-klaipeda-courtyard`: bendros pėsčiųjų
+trinkelės `walkway-pavers`, parkavimo trinkelės `parking-pavers`, pravažiavimo
+danga `drive-pavers`, veja `lawn-main`. Vietų skaičius, takų ir pravažiavimo
+matmenys parenkami konkrečiam kontūrui; dabartiniai 5 + 5 nėra universalus
+generavimo šablonas. Šablonų šeima saugo projektavimo principą ir jo taikymo
+sąlygas. Jos būsimas pritaikymas turi savą peržiūrą ir patikras.
+
+Privalomi kontūro/atramos apribojimai ir nepatikrinti teisiniai klausimai
+laikomi atskirai. Kiekvienas taikytinas teisinis patikrinimas turi konkretų
+šaltinį, redakciją, taikomumą ir įrodymą. Kol to nėra, rezultatas žymimas
+`unchecked`; numatytasis braižymo matmuo nepervadinamas teisės norma.
+Zonų sutartis, jungtys ir tolesnė eiga aprašyta [ZONES.md](ZONES.md).
 
 Pradiniai `constraints` įrašai fiksuoja tik SVG nuorodų faktus: kuris objektas
 naudojo konkretų aprašą ir kuris aprašas priklausė nuo kito. Šie įrašai turi
@@ -127,7 +146,7 @@ kontrolinę sumą. Jie padeda parodyti pakeitimo poveikį. Jie nereikalauja
 judinti visų susietų objektų kartu, neįrodo bendros fizinės kraštinės ir
 nepakeičia dabartinio SVG nuorodų analizės.
 
-Pradiniame registre nėra išgalvotų bendrų kraštinių, susikirtimų, minimalaus
+Pradiniame importuotame registre nėra išgalvotų bendrų kraštinių, susikirtimų, minimalaus
 takų pločio, atstumų iki pastato ar automatiškai užrakintų objektų taisyklių.
 Privaloma geometrijos priklausomybė pridedama tik turint konkrečią atramą ir
 aiškų pakeitimo tikslą.

@@ -89,11 +89,17 @@ class EngineIntegration(unittest.TestCase):
     def test_draft_review_approval_apply_and_cross_clone_rollback(self):
         source = self.repo / "planas/map.svg"
         original = source.read_bytes()
-        # Select a current path so a legitimate later object deletion does not
-        # turn this workflow test into a frozen inventory constraint.
-        sample = next(node for node in ET.fromstring(original).iter() if node.get("data-object-id") and len(node) and node[0].tag == "{" + NS + "}path")
+        # Exercise a permitted local edit with the real policies still enabled.
+        # The former first-object fixture now selects a protected building.
+        registry = json.loads((self.repo / "map_engine/registry.json").read_text())
+        zone = next(zone for zone in registry["zones"] if zone.get("enforcement") == "required")
+        local_ids = set(zone["object_ids"]) - set(zone.get("protected_object_ids", []))
+        sample = next(node for node in ET.fromstring(original).iter()
+                      if node.get("data-object-id") in local_ids and node.get("data-kind") == "parking"
+                      and len(node) and node[0].tag == "{" + NS + "}path"
+                      and node[0].get("data-part") == "parking-surface")
         object_id = sample.get("data-object-id")
-        draft = patches.create_draft(self.repo, {"title": "Isolated acceptance example", "reason": "Exercise the complete workflow in a temporary copy only", "operations": [{"op": "set_attributes", "object_id": object_id, "target": [0], "attributes": {"fill-opacity": "0.99"}}]})
+        draft = patches.create_draft(self.repo, {"title": "Isolated acceptance example", "reason": "Exercise the complete workflow in a temporary copy only", "zone_id": zone["id"], "operations": [{"op": "set_attributes", "object_id": object_id, "target": [0], "attributes": {"fill-opacity": "0.99"}}]})
         self.assertTrue(draft["validation"]["ok"], draft["validation"])
         self.assertEqual(source.read_bytes(), original)
         with self.assertRaises(ValueError):
