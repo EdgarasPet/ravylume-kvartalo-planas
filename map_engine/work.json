@@ -2,9 +2,9 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "KL-Z001 kraštų pataisa pritaikyta ir patikrinta; 13 vietų vietoje atmesto 14 vietų varianto",
+  "current_task": "KL-Z001 vientisų kraštų pataisa užbaigta, paskelbta ir patikrinta gyvoje peržiūroje; 13 vietų",
   "current_zone": "small-courtyard",
-  "next_action": "Paskelbti patikrintą pakeitimą, sutikrinti gyvos peržiūros hash ir pateikti tikrą ekrano nuotrauką.",
+  "next_action": "Edgaras įvertina pateiktą sutvarkytos KL-Z001 zonos vaizdą arba parodo kitą vietą. Išsaugoti 13 vietų brėžinį kaip sąlyginį projektą; realios vietos ir bendro prieinamumo klausimai lieka atviri.",
   "checkpoint_map_hash": "b16f5dfe195af88656f65359e05d4e8f30d0a475afdc66c2baf334e4d6d4be17",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -51,7 +51,7 @@
   "last_map_change": {
     "task": "KL-Z001 parkavimas prie konteinerių, lygi įvaža ir tiesus dešinysis kraštas",
     "date": "2026-12-08",
-    "status": "implemented-tested-pending-publication",
+    "status": "completed-conditional-project-proposal",
     "source_status": "proposal",
     "before_hash": "acf3ae0b131e8ae43fdf0d5c4dc8c00d9f52fd23894ef62e6e82943c09550518",
     "candidate_map_hash": "b16f5dfe195af88656f65359e05d4e8f30d0a475afdc66c2baf334e4d6d4be17",
@@ -92,8 +92,8 @@
       "modelled_maneuvers": "passed",
       "visual_review": "passed",
       "regression_and_build": "passed",
-      "github_publication": "pending",
-      "live_browser_and_screenshot": "pending"
+      "github_publication": "passed",
+      "live_browser_and_screenshot": "passed"
     },
     "evidence": {
       "review": "map_engine/reviews/KL-Z001-clean-edges-2026-12-08.md",
@@ -114,9 +114,9 @@
       "Darbo riba, 28 saugomos nuorodos, 5 išorinės jungtys ir 6 konteineriai nepajudinti",
       "Patikrintos 26 modeliuotos trasos, geometrijos apsaugos ir privalomos regresijos"
     ],
-    "acceptance_passed": 4,
+    "acceptance_passed": 6,
     "acceptance_total": 6,
-    "completed_percent": 67,
+    "completed_percent": 100,
     "completion_scope": "Šio sąlyginio 2D projekto pataisos ir pateikimo ciklas; ne realios vietos ar normų atitikties procentas.",
     "event_id": "event-20261208T082703Z-ab897e2c8da1464f",
     "draft_id": "draft-20261208T082558Z-6b81cc24b69549cd",
@@ -162,8 +162,34 @@
       "modelled_body_clearance_m": 0.1,
       "max_arrival_direction_changes": 3,
       "max_departure_direction_changes": 2,
-      "publication": "pending",
-      "live_browser": "pending"
+      "publication": "passed",
+      "live_browser": "passed",
+      "verified_implementation_commit": "e995f0a8ffcacfe39a0fc6359cb6c7f4663007a6",
+      "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48020033205",
+      "github_actions_conclusion": "success",
+      "live_browser_evidence": {
+        "environment": "Cloud Chrome; vietinis naudotojo Chrome ryšys šiame pokalbyje neprieinamas",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#zone=KL-Z001&view=51.99466%2C265%2C49.51068%2C34",
+        "rendered_revision": "e995f0a8ffcacfe39a0fc6359cb6c7f4663007a6",
+        "map_hash_matches_tested_source": true,
+        "viewer_hash_matches_tested_build": true,
+        "automatic_map_update_without_manual_reload": "observed-status-and-new-source",
+        "camera_retained_during_update": "passed",
+        "final_courtyard_visual_review": "passed",
+        "boundary_hidden_for_screenshot": true,
+        "zone_panel_collapsed_for_screenshot": true,
+        "screenshot": {
+          "file_name": "ravylume-kl-z001-tiesus-krastai-2026-12-08.jpg",
+          "sha256": "4fbeb356e6cd34b85a633bf58fa71211ef9dd83afcb29a0b189e9b73ad2e8fae",
+          "dimensions_px": [
+            1363,
+            936
+          ],
+          "format": "JPEG",
+          "bytes": 107358,
+          "capture": "Actual published page via browser screenshot API"
+        }
+      }
     }
   },
   "zone_system": {
