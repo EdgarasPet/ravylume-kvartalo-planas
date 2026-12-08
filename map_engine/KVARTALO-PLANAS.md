@@ -1,7 +1,9 @@
 # RAVYLUME — kvartalo užbaigimo planas iki vientiso 9/10 vaizdo
 
-Data: 2026-12-08. Būsena: A etapas užbaigtas, paskelbtas ir patikrintas Chrome.
-Kitas darbas — B etapas; likę etapai suplanuoti.
+Data: 2026-12-08. Būsena: A etapas paskelbtas ir patikrintas Chrome.
+B etapo geometrija, vaizdas ir ribotas manevrų modelis patikrinti;
+pasiūlymas pritaikytas pagrindiniame SVG. Paskelbimo priėmimas dar laukiamas.
+Po B etapo priėmimo tęsiamas 3 etapas; likę darbai suplanuoti.
 
 ## Audito pagrindas ir dabartinė būsena
 
@@ -27,14 +29,16 @@ inventorizacija.
   aiškią dangų sistemą. Jas tobuliname pagal konkrečius radinius.
 - Visam kvartalui dar nėra patvirtinto baigtumo procento. Engine priėmimo,
   zonų sistemos ir vienos aikštelės 100 % nėra kvartalo baigtumas.
-- Registre yra viena tiksli darbo zona ir devyni paieškos langai. Paieškos
+- Pradinio audito registre buvo viena tiksli darbo zona ir devyni paieškos
+  langai. B etapui įvestas antras tikslus kontūras — KL-Z002. Galutinę
+  registro būseną nurodo aprėpties auditas ir `work.json`; zonų ar paieškos
   langų skaičius nėra darbų procento vardiklis.
 
 ## Patvirtinti vizualinio audito radiniai
 
 | Radinys | Vieta / atrama | Reikalingas veiksmas |
 | --- | --- | --- |
-| Ilgos rytinės aikštelės šiaurinis galas baigiasi prie vejos; nėra nupieštos jungties į gretimą fasado taką | `east-paver-west`, `east-paver-drive`, `east-paver-east`; peržiūros bbox `[91,194,116,210]` | Parengti aiškų galinį užbaigimą ir pėsčiųjų jungtį, patikrinti galinių vietų manevrus. Šoniniai ir galinis bortai jau yra. |
+| Pradiniame audite rytinės aikštelės šiaurinis galas baigėsi prie vejos, be jungties į esamą taką | `east-paver-west`, `east-paver-drive`, `east-paver-east`; peržiūros bbox `[91,194,116,210]` | B etapo kandidatas turi 6 m galvą ir 1,80 m jungtį; galiniai manevrai ribotai patikrinti. Pritaikymo ir viešo vaizdo sutapimas patvirtinamas atskirai. |
 | Šiaurinės ilgos eilės galuose lieka tamsūs intarpai tarp trinkelių ir šoninių ribų | `row33-0`; `[37.2,185.8,84.2,194.4]` | Užbaigti eilių dangų kraštus pagal tikrus bortus ir pravažiavimo angą. |
 | Pietinėje gatvelėje didelis vientisos tamsios spalvos lopas nesutampa su aplinkine faktūra | `1e35016f-1918-45bb-9f9d-36ba749f9208`; `[1.1,258.2,46.2,265.9]` | Suderinti medžiagą bei sandūrą, nekeisti gatvės kontūro vien dėl spalvos. |
 | Šiauriau centro parkavimo linijų ritmas neužbaigtas; atskirai palikti trumpi brūkšniai | `[35,136,88,178]` | Suformuoti vieną prasmingą parkavimo schemą su aiškiomis pradžiomis ir pabaigomis. |
@@ -50,9 +54,9 @@ perėjos ir rausvas dviračių takas bendrame vaizde turi tęstinę struktūrą.
 
 Etapai apima dabartinio kvartalo 2D planą. Kiekvienas etapas turi konkrečią
 peržiūrą, o jo pakeitimai pritaikomi per galiojančią Map Engine darbo eigą.
-Pirmas etapas užbaigtas ir paskelbtas; 2–12 etapai
-**suplanuoti**. Viso kvartalo pradinis auditas atliktas; jis nėra visų
-šių pataisų užbaigimas.
+Pirmas etapas užbaigtas ir paskelbtas. Antro etapo vietinis kandidatas
+**peržiūrėtas**, bet paskelbimo priėmimas dar nepatvirtintas; 3–12 etapai
+**suplanuoti**. Viso kvartalo pradinis auditas nėra visų pataisų užbaigimas.
 
 ### 1. Etaloninis kiemas ir visa artimiausia jo aplinka — užbaigta
 
@@ -74,14 +78,29 @@ išsaugoti atskirai.
 aplinka sudaro vieną sutvarkytą fragmentą pagrindiniame mape; peržiūra ir
 paskelbta versija sutampa.
 
-### 2. Ilga rytinė aikštelė prie „Maximos“ — kitas darbas
+### 2. Ilga rytinė aikštelė prie „Maximos“ — pritaikyta, laukiama paskelbimo
 
-Sutvarkyti akliną šiaurinį galą, suprojektuoti pėsčiųjų jungtį į esamą taką,
-patikrinti galinių vietų naudojimą ir išvažiavimą. Sulyginti eilių pradžias,
-pabaigas bei šonines sandūras. Esamus bortus panaudoti, nedubliuoti.
+B etape išsaugotos 38 nupieštos vietos (19 + 19), jų dangos ir visi
+36 ankstesni skyrikliai. Šiaurėje suformuota 6,00 m laisvo gylio,
+14,64 m laisvo pločio manevravimo galva su viengubu bortu ir atskiru
+1,80 m taku į esamą įstrižą taką. Esamas išilginis pravažiavimas lieka
+4,99 m pločio. Importuotas jungties bortas išsaugotas, projektinė danga
+vietiškai uždengia tik tikrą jungties pėdsaką.
 
-**Baigta, kai:** kiekvienos eilės galas turi aiškią paskirtį, pėsčiųjų kelias
-nenutrūksta prie vejos, o parkavimo ir manevravimo erdvė patikrinta.
+Vieno 4,50 × 1,80 m automobilio modelyje, kitoms vietoms esant užimtoms,
+patikrintas apsisukimas ir pirmų vakarinės bei rytinės vietų atvykimas bei
+išvykimas: penki maršrutai, 8 460 padėčių, be susidūrimų ar išėjimo už ribų.
+Taikytas 0,10 m kėbulo rezervas ir papildomas tarpinių padėčių apgaubimas.
+Vakarinis atvykimas reikalauja trijų krypties pakeitimų. Tai nėra visų
+38 vietų ar posūkio iš gatvės patikra.
+
+Pagrindas — [B etapo peržiūra](reviews/KL-Z002-stage-b-north-end-2026-12-08.md)
+ir [modelio santrauka](reviews/KL-Z002-stage-b-maneuver-2026-12-08.json).
+Geometrijos, vaizdo QA ir audituotas pritaikymas užbaigti; publikavimas ir
+gyva Chrome peržiūra dar turi būti užfiksuoti konkrečiais įrodymais.
+
+**Baigta, kai:** peržiūrėtas sprendinys pritaikytas audituota eiga,
+patikrintas naujas SVG, o paskelbta versija ir Chrome rodo tą patį hash.
 
 ### 3. Likusios „Maximos“ aikštelės ir prieigos
 
@@ -202,8 +221,8 @@ atskirai. Viso kvartalo procentą skaičiuoti tik suskaidžius šiuos nevienodos
 apimties etapus į patikrinamus darbus; vien 1 iš 12 etapų nereiškia 8,3 %
 visos teritorijos darbo. Kokybės balas ir darbų baigtumas yra atskiri rodikliai.
 
-Kitas konkretus darbas: **1 etapas — etaloninio kiemo platesnės aplinkos
-perkėlimas į pagrindinį mapą, išlaikant dabartinę 13 vietų schemą.**
+Kitas konkretus darbas: **užbaigti B etapo pritaikymo ir paskelbimo
+priėmimą; po jo — 3 etapas, likusios „Maximos“ aikštelės ir prieigos.**
 
 ## Šaltiniai projekte
 
@@ -211,6 +230,8 @@ perkėlimas į pagrindinį mapą, išlaikant dabartinę 13 vietų schemą.**
 - [Dabartinis checkpoint](work.json)
 - [Galiojantis dizaino registras](DESIGN-DNA.md)
 - [13 vietų projekto peržiūra](reviews/KL-Z001-concept13-2026-12-08.md)
+- [B etapo peržiūra](reviews/KL-Z002-stage-b-north-end-2026-12-08.md)
+- [B etapo manevrų santrauka](reviews/KL-Z002-stage-b-maneuver-2026-12-08.json)
 - [Zonų sistema](ZONES.md)
 - [Darbo eiga](WORKFLOW.md)
 - [Istorinis vietos duomenų ir pataisų žurnalas](../MAP-WORK-QUEUE.md)

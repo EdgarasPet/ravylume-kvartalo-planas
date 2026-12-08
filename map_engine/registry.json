@@ -15648,6 +15648,104 @@
         "Liepojos 6 siūlė",
         "paving seam"
       ]
+    },
+    {
+      "id": "maxima-east-parking",
+      "code": "KL-Z002",
+      "name": "Maximos rytinė aikštelė",
+      "aliases": [
+        "Maximos rytinė aikštelė",
+        "rytinė ilgoji aikštelė",
+        "east parking",
+        "KL-Z002",
+        "B etapas"
+      ],
+      "purpose": "Ilgos rytinės aikštelės dangų, šiaurinio manevravimo galo ir pėsčiųjų jungties projektinė tvarka.",
+      "parent_zone_id": "whole-district",
+      "bbox": [
+        91.714826214,
+        193.766927738,
+        112.793758891,
+        252.676453999
+      ],
+      "boundary_ref": "zone-kl-z002-stage-b-edit-envelope-20261208",
+      "boundary_kind": "work-area",
+      "boundary_status": "needs-verification",
+      "enforcement": "required",
+      "boundary_source": {
+        "type": "user-authorized-stage-b-paint-edit-envelope",
+        "path": "planas/map.svg",
+        "recorded_on": "2026-12-08",
+        "preparation_event": "event-20261208T212235Z-15c3d0a4ccb14783",
+        "note": "Tiksli pasirinkto B pakeitimo prieš ir po įrodomo dažo aprėptis, ne sklypas ir ne savarankiškai patvirtinta fizinė riba. Techniniai jungiamieji koridoriai, jei jų reikia, yra tik redagavimo topologija."
+      },
+      "object_ids": [
+        "court-concrete-north",
+        "east-paver-drive",
+        "stage-b-north-pedestrian-link",
+        "stage-b-north-walk-curbs",
+        "stage-b-terminal-bay-marks"
+      ],
+      "protected_object_ids": [
+        "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+        "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+        "be351347-ce0f-419a-9a55-614a2d6ddb37",
+        "4723d082-18f4-4f47-a819-9407dac90d39",
+        "11c19a2b-9aed-4d8b-8204-a37c31aa7e5b",
+        "15b4fdd6-9d78-43ba-855b-3f20d017f720",
+        "9a13894d-2531-44be-ade9-a186a388a989",
+        "facade-paving-ebd56251-7e6f-5cb8-b856-2edc111e3851",
+        "6277648c-12e6-4eb2-ad1c-34c0c6bd593e",
+        "161d38cf-bd60-4e94-ace0-9d7a17491f85",
+        "door-21",
+        "door-26"
+      ],
+      "protected_footprint_ids": [
+        "svg:stage-b-fixed-maxima-building-outline"
+      ],
+      "policy_ids": [
+        "work-boundary-fixed",
+        "work-inside-zone",
+        "city-frame-fixed",
+        "building-footprint-protected",
+        "connection-references",
+        "connection-shape-fixed"
+      ],
+      "dna_profile_id": "ravylume-klaipeda-courtyard",
+      "rule_profile_id": "lt-courtyard-review",
+      "address_anchor": {
+        "label": "",
+        "status": "needs-verification",
+        "note": "Vietos vardas yra darbo orientyras; oficialus adresas ir valdų ribos nepatvirtinami."
+      },
+      "connections": [
+        {
+          "id": "KL-Z002-NW-WALK",
+          "name": "Esamo išorinio pėsčiųjų tinklo atrama",
+          "geometry_ref": "be351347-ce0f-419a-9a55-614a2d6ddb37",
+          "mode": "pedestrian",
+          "status": "needs-verification",
+          "note": "Išsaugomas tikras bendro išorinio tako objektas. Naujos projektinės jungties danga tik tikroje sandūroje uždengia išsaugotą importuotą 161d38cf borto piešinį; tai nėra to istorinio owner ištrynimas. Jo egzistavimas ir geometrija savaime neįrodo naujos B jungties nuolydžio, borto pažeminimo, teisinio prieinamumo ar viso maršruto."
+        },
+        {
+          "id": "KL-Z002-S-ROAD",
+          "name": "Esamos gatvės atrama pietinės įvažos ryšiui",
+          "geometry_ref": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+          "mode": "vehicle-access",
+          "status": "needs-verification",
+          "note": "Išsaugomas esamas gatvės objektas; tai nėra gatvės posūkio, eismo prioriteto ar gaisrinės ir aptarnavimo transporto trajektorijų patvirtinimas."
+        }
+      ],
+      "design_state": "reviewed-stage-b-proposal",
+      "source_status": "proposal",
+      "drawing_evidence": {
+        "current_layout_source_sha256": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+        "status": "applied-project-proposal",
+        "real_world_accuracy": "unchecked",
+        "street_entry_maneuvers": "unchecked",
+        "levels_slopes_and_accessibility": "unchecked",
+        "layout_event": "event-20261208T212401Z-833b99a4ae2e4466"
+      }
     }
   ],
   "materials": [

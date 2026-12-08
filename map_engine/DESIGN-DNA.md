@@ -312,6 +312,47 @@ ir neplečia parkavimo ar kadastrinės teritorijos. Ankstesnės trys ribų
 definitions paliktos. Geometrijos, vaizdo ir paskelbimo būsena pateikiama
 [A etapo peržiūroje](reviews/KL-Z001-stage-a-surroundings-2026-12-08.md).
 
+## KL-Z002 B etapas — rytinės aikštelės šiaurinis galas
+
+2026-12-08 pritaikytas ilgos „Maximos“ rytinės aikštelės B pasiūlymas:
+**19 + 19 vietų**, esama 4,989952 m pravažiavimo juosta, šiaurėje nauja
+6,00 m laisvo gylio ir 14,641913 m laisvo pločio manevravimo galva.
+Pritaikymo ir paskelbimo būsena registruojama
+[B etapo peržiūroje](reviews/KL-Z002-stage-b-north-end-2026-12-08.md);
+paskelbimo priėmimas užbaigiamas atskirai nuo pritaikymo.
+
+Esamos vietų dangos, 36 skyrikliai ir 49,390833 m eilių ilgis išsaugomi.
+Vietos gylis 4,975980 m, žingsnis apie 2,60 m. Šie konkretaus brėžinio
+matmenys nėra bendroji naujų aikštelių norma. Galvos 0,15 m bortas telpa
+jos išorinės dangos viduje; išorinis šiaurinis kampas R1,00, vidinis R0,85.
+Esamas `court-concrete-north` naudojamas naujam viengubam galvos perimetrui,
+jo kojos susiejamos su esamais šoniniais bortais.
+
+1,80 m pėsčiųjų jungtis eina už manevravimo galvos ir per tokio pat pločio
+angą pasiekia jos kraštą. Ji jungiasi su esamu įstrižu taku. Galvos danga
+naudoja esamą `court-weave`, tako danga — esamą pėsčiųjų medžiagą;
+bendri definitions nekeičiami. Importuotas istorinis jungties bortas
+paliekamas tikslus, o projektinė danga vietiškai uždengia jungties pėdsaką.
+Šio vaizdavimo negalima aprašyti kaip istorinio SVG borto iškirpimo.
+Durų žymekliai ir jų tikrintinas statusas išsaugomi.
+
+[Ribotas manevrų modelis](reviews/KL-Z002-stage-b-maneuver-2026-12-08.json)
+patvirtino vieną apsisukimo ir keturias pirmų vakarų bei rytų vietų
+atvykimo/išvykimo trasas tikroje kandidato laisvoje geometrijoje. Vienas
+4,50 × 1,80 m kėbulas, 2,70 m ratų bazė ir 4,20 m galinės ašies spindulys;
+likusios vietos užimtos. Nepriklausomoje 8 460 padėčių patikroje išlaikytas
+0,10 m rezervas ir papildomas 0,011 m tarpinių padėčių apgaubimas.
+38 nupieštos vietos nereiškia 38 atskirai patikrintų manevrų. Modelis
+nevertina gatvės posūkio, didesnio transporto, durų atidarymo ir nuolydžių.
+
+[Modelio failai](reviews/KL-Z002-stage-b-model-2026-12-08/),
+[aprėpties auditas](reviews/KL-Z002-stage-b-scope-2026-12-08.json) ir
+[išsaugojimo auditas](reviews/KL-Z002-stage-b-preservation-2026-12-08.json)
+saugo prielaidas bei atkuriamus įrodymus. B darbo apvalkalas apima
+423,815923 m², turi 720 taškų ir neturi techninių jungiamųjų koridorių.
+Saugoma 12 atramų, vienas konkretus SVG „Maximos“ pastato kontūras, dvi jungtys
+ir šešios politikos. KL-Z001 A geometrija išlieka.
+
 ## Registro patikra
 
 ```bash

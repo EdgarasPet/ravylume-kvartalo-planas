@@ -1,0 +1,37 @@
+{
+  "record_type": "stage-b-independent-preservation",
+  "status": "passed",
+  "baseline_sha256": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+  "candidate_sha256": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+  "modified_object_ids": [
+    "court-concrete-north",
+    "east-paver-drive"
+  ],
+  "removed_object_ids": [],
+  "added_object_ids": [
+    "stage-b-north-pedestrian-link",
+    "stage-b-north-walk-curbs",
+    "stage-b-terminal-bay-marks"
+  ],
+  "unchanged_visible_owners": 886,
+  "unchanged_shape_count": 1886,
+  "relative_paint_order_preserved": true,
+  "original_definition_count": 29,
+  "new_definitions": [
+    "zone-kl-z002-stage-b-edit-envelope-20261208"
+  ],
+  "modified_definitions": [],
+  "removed_definitions": [],
+  "all_shared_materials_preserved": true,
+  "stage_a_zone_contract_identical": true,
+  "stage_a_protected_anchors_preserved": 26,
+  "stage_a_connections_preserved": [
+    "KL-Z001-W-ENTRY",
+    "KL-Z001-N-WALK",
+    "KL-Z001-EN-WALK",
+    "KL-Z001-EM-WALK",
+    "KL-Z001-S-WALK"
+  ],
+  "stage_a_native_owners_preserved": 13,
+  "source_editing_performed_by_this_audit": false
+}
