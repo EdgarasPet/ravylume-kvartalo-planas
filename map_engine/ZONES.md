@@ -89,6 +89,39 @@ Pagrindas ir priėmimo būsena —
 Pritaikyto originalo ir paskelbto vaizdo sutapimas tikrinamas atskirai;
 aktuali patikrų bei paskelbimo būsena lieka `work.json`.
 
+## KL-Z002 — rytinės aikštelės B etapo aprėptis
+
+B darbo zonos ID `maxima-east-parking`, kodas **KL-Z002**, vardas
+„Maximos rytinė aikštelė“. Įvesta atskira nuo KL-Z001 riba:
+`zone-kl-z002-stage-b-edit-envelope-20261208`. Tikslus 423,815923 m² darbo
+apvalkalas turi 720 kontūro taškų ir sudarytas iš faktiškai keičiamų dangų
+bei jungčių, be techninių jungiamųjų koridorių; senas bbox lieka tik
+paieškos atrama. Saugoma 12 atramų, vienas konkretus SVG „Maximos“ pastato
+kontūras, dvi jungtys ir visos šešios privalomos politikos. Tikslią sudėtį pateikia
+[aprėpties auditas](reviews/KL-Z002-stage-b-scope-2026-12-08.json).
+Reali teritorijos riba lieka `needs-verification`; privalomas darbo
+kontūras savaime nėra kadastrinės priklausomybės patvirtinimas.
+
+Pritaikytame pasiūlyme išlieka 38 vietos (19 + 19), visi 36 esami
+skyrikliai ir esama 4,99 m pravažiavimo juosta. Šiaurėje numatyta
+6,00 × 14,64 m laisva manevravimo galva ir atskiras 1,80 m takas į esamą
+įstrižą jungtį. „Maximos“ pastato, gatvės, esamų takų bei durų atramos
+saugomos. Importuota jungties borto geometrija ir stilius išsaugomi;
+projektinė danga uždengia tik jungties pėdsaką. KL-Z001 ribos, 26 atramos,
+penkios jungtys ir matoma A etapo geometrija išlieka.
+
+[Modelio santrauka](reviews/KL-Z002-stage-b-maneuver-2026-12-08.json)
+apima apsisukimą ir pirmų vakarų bei rytų vietų atvykimą/išvykimą vienam
+4,50 × 1,80 m automobiliui. Tai penki konkretūs maršrutai, ne visų 38 vietų,
+gatvės posūkio ar normų atitikties patvirtinimas. Pėsčiųjų plotas šiose
+trasose nelaikomas manevravimo danga.
+
+Vietinė geometrijos ir vaizdo peržiūra bei audituotas pritaikymas užbaigti;
+publikavimo būsena šioje redakcijoje dar laukia atskirų įrodymų.
+[B etapo peržiūra](reviews/KL-Z002-stage-b-north-end-2026-12-08.md),
+[išsaugojimo auditas](reviews/KL-Z002-stage-b-preservation-2026-12-08.json)
+ir `work.json` seka šį priėmimą atskirai.
+
 ## Išsaugomos atramos ir jungtys
 
 `protected_object_ids` saugo objektų geometriją ir jos transformacijas.

@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "record_type": "stage-b-bounded-terminal-car-comparison",
+  "baseline_sha256": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+  "scope": "One north-terminal U-turn plus first-west and first-east bay arrival/departure; no exhaustive all-38-bay or street-entry assessment.",
+  "vehicle": {
+    "length_m": 4.5,
+    "width_m": 1.8,
+    "wheelbase_m": 2.7,
+    "rear_overhang_m": 0.9,
+    "front_overhang_m": 0.9,
+    "minimum_rear_axle_radius_m": 4.2,
+    "maximum_steer_deg": 32.7352262721076,
+    "mirrors_included": false
+  },
+  "frame": {
+    "origin_world": [
+      97.554,
+      202.194
+    ],
+    "angle_deg": 3.625250998,
+    "west_bays_u_m": [
+      0.0,
+      4.9759803923
+    ],
+    "drive_u_m": [
+      4.9759803923,
+      9.96593277
+    ],
+    "east_bays_u_m": [
+      9.96593277,
+      14.9419131623
+    ],
+    "current_length_m": 49.3908330867
+  },
+  "conditions": {
+    "occupied_bays": "All remaining full bay rectangles occupied, aggregated into two solid strips.",
+    "pedestrian_paths": "Excluded from the driving head; no pedestrian interaction model.",
+    "curbs": "Final outer head V -6.15..0, north curb 0.15 m inward gives clear V -6.00; lateral clear U 0.15..14.7919131623. Inner north corners R0.85 centred at (1,-5.15) and (13.9419131623,-5.15).",
+    "comparison_geometry": "Initial 0/3/5/6 m comparison used rectangular heads with a 0.15 m internal north curb, so its nominal 6 m case had 5.85 m clear depth. The selected witness was separately verified against the actual 6.00 m clear rounded head. Bay searches used the actual rounded geometry.",
+    "terminal_bay_pitch_m": 2.5995,
+    "start_uv_heading": [
+      7.47095658115,
+      8.0,
+      4.71238898038469
+    ],
+    "goal": "Forward outbound within U midpoint +/-0.25 m, V 8..9 m, heading south +/-0.02 rad."
+  },
+  "method": {
+    "search": "Bounded hybrid A*, ideal reversible bicycle, weighted heuristic; no optimality claim.",
+    "position_grid_m": 0.16,
+    "heading_grid_deg": 3.0,
+    "primitive_length_m": 0.43982297150257105,
+    "curvatures_per_m": [
+      -0.23809523809523808,
+      -0.11904761904761904,
+      0.0,
+      0.11904761904761904,
+      0.23809523809523808
+    ],
+    "gear_change_limit": 3,
+    "node_limit": 250000,
+    "terminal_bay_node_limit": 500000,
+    "search_reserve_m": 0.14,
+    "dense_rear_axle_step_max_m": 0.01,
+    "body_reserve_m": 0.1,
+    "between_sample_enclosure_m": 0.011,
+    "independent_dense_pad_m": 0.111,
+    "continuity_bound_m": 0.009562801880175428
+  },
+  "comparison": [
+    {
+      "id": "baseline",
+      "result": "search-exhausted",
+      "expanded": 30599,
+      "states": 48394
+    },
+    {
+      "id": "36",
+      "result": "search-exhausted",
+      "expanded": 32718,
+      "states": 52014
+    },
+    {
+      "id": "head3",
+      "result": "search-exhausted",
+      "expanded": 52432,
+      "states": 86573
+    },
+    {
+      "id": "head5",
+      "result": "witness-found",
+      "expanded": 90476,
+      "states": 187175,
+      "gear_changes": 2,
+      "length_m": 25.5097323471
+    },
+    {
+      "id": "head6",
+      "result": "witness-found",
+      "expanded": 112802,
+      "states": 237927,
+      "gear_changes": 2,
+      "length_m": 26.3893782902
+    }
+  ],
+  "chosen_head_depth_m": 6.0,
+  "limitations": [
+    "A failed bounded/discretized search is not proof of impossibility.",
+    "Found paths are feasible witnesses in the stated drawing model, not optimal or universally comfortable manoeuvres.",
+    "Only the first west and first east bay were tested for arrival/departure; no all-38-bay, real street-entry, larger vehicle, door opening, slopes or real-world compliance claim.",
+    "Steering can change at primitive boundaries without rate constraints; drawings and candidate boundaries still require separate validation."
+  ],
+  "independent_verification": {
+    "case": "head6",
+    "bay": null,
+    "direction": null,
+    "passed": true,
+    "samples": 2700,
+    "collision_samples": 0,
+    "outside_samples": 0,
+    "goal_passed": true,
+    "same_reached_parked_pose": null,
+    "reconstruction_error_max": 5.805117520892164e-11,
+    "reserved_body_envelope_bbox_uv_m": [
+      3.3813676064612084,
+      -4.938832319391123,
+      12.018384317936308,
+      12.69268526734016
+    ],
+    "direction_runs": [
+      {
+        "direction": 1,
+        "distance_m": 10.555751316072003
+      },
+      {
+        "direction": -1,
+        "distance_m": 3.958406743527001
+      },
+      {
+        "direction": 1,
+        "distance_m": 11.875220230581004
+      }
+    ],
+    "direction_changes": 2,
+    "travel_length_m": 26.3893782902,
+    "result_file": "terminal-head6.json"
+  },
+  "terminal_bay_verification": [
+    {
+      "case": "head6",
+      "bay": "W",
+      "direction": "arrival",
+      "passed": true,
+      "samples": 1665,
+      "collision_samples": 0,
+      "outside_samples": 0,
+      "goal_passed": true,
+      "same_reached_parked_pose": null,
+      "reconstruction_error_max": 4.896853197286041e-11,
+      "reserved_body_envelope_bbox_uv_m": [
+        0.24836835831712734,
+        -4.776812676365978,
+        9.196597528682396,
+        9.01100000000474
+      ],
+      "direction_runs": [
+        {
+          "direction": 1,
+          "distance_m": 9.236282401563003
+        },
+        {
+          "direction": -1,
+          "distance_m": 4.398229715030001
+        },
+        {
+          "direction": 1,
+          "distance_m": 0.439822971503
+        },
+        {
+          "direction": -1,
+          "distance_m": 2.199114857515
+        }
+      ],
+      "direction_changes": 3,
+      "travel_length_m": 16.2734499456,
+      "result_file": "terminal-bay-W-arrival.json"
+    },
+    {
+      "case": "head6",
+      "bay": "W",
+      "direction": "departure",
+      "passed": true,
+      "samples": 1260,
+      "collision_samples": 0,
+      "outside_samples": 0,
+      "goal_passed": true,
+      "same_reached_parked_pose": true,
+      "reconstruction_error_max": 4.1473028024065964e-11,
+      "reserved_body_envelope_bbox_uv_m": [
+        0.24836835835958163,
+        -0.5875733564027081,
+        9.924588323025631,
+        12.40569604981549
+      ],
+      "direction_runs": [
+        {
+          "direction": 1,
+          "distance_m": 12.315043202084004
+        }
+      ],
+      "direction_changes": 0,
+      "travel_length_m": 12.3150432021,
+      "result_file": "terminal-bay-W-departure.json"
+    },
+    {
+      "case": "head6",
+      "bay": "E",
+      "direction": "arrival",
+      "passed": true,
+      "samples": 1575,
+      "collision_samples": 0,
+      "outside_samples": 0,
+      "goal_passed": true,
+      "same_reached_parked_pose": null,
+      "reconstruction_error_max": 7.754679686917677e-11,
+      "reserved_body_envelope_bbox_uv_m": [
+        5.390255630043471,
+        -4.570730853359872,
+        14.741329794842795,
+        9.01100000000474
+      ],
+      "direction_runs": [
+        {
+          "direction": 1,
+          "distance_m": 9.236282401563003
+        },
+        {
+          "direction": -1,
+          "distance_m": 6.157521601042002
+        }
+      ],
+      "direction_changes": 1,
+      "travel_length_m": 15.3938040026,
+      "result_file": "terminal-bay-E-arrival.json"
+    },
+    {
+      "case": "head6",
+      "bay": "E",
+      "direction": "departure",
+      "passed": true,
+      "samples": 1260,
+      "collision_samples": 0,
+      "outside_samples": 0,
+      "goal_passed": true,
+      "same_reached_parked_pose": true,
+      "reconstruction_error_max": 5.1375736103539414e-11,
+      "reserved_body_envelope_bbox_uv_m": [
+        5.028035823021769,
+        -0.5915490847156466,
+        14.74132979490021,
+        12.37398393518679
+      ],
+      "direction_runs": [
+        {
+          "direction": 1,
+          "distance_m": 12.315043202084004
+        }
+      ],
+      "direction_changes": 0,
+      "travel_length_m": 12.3150432021,
+      "result_file": "terminal-bay-E-departure.json"
+    }
+  ],
+  "source_hashes": {
+    "terminal_search.cpp": "82d3eb812acf93ec38b58acfceb58bdbc06b3bf6caec37a2b7e077f0dfd61169",
+    "bay_search.cpp": "6b71d57d90bcfc7d4c59487667da49bb8bc86e4ee1b3b8c10c965e16edbe954e",
+    "terminal_verify.py": "afe487a9a23ae4c88bfde4b1d5d9c6d79b0e38da3c7a5424bc7edb0e53cc0254",
+    "terminal-head6.json": "52fdf611c96f064533f82d3228f894c922dc792177e701678b5e812c514db082",
+    "terminal-bay-W-arrival.json": "a0a8de63c61ce98ffa5118c12a7b6b9604dba6e5365fa6caca7bf5e306a109d5",
+    "terminal-bay-W-departure.json": "919d682bff5f8f99d1987d7c8b45baff02a9641ebd059ef349b59c2d4066f9de",
+    "terminal-bay-E-arrival.json": "3f1da903efe1c086d8a11a16b5be6672442cb995ef0f18c897fc94e9103e58a5",
+    "terminal-bay-E-departure.json": "3d392015689278299a503bc1de7795d2b11edfc013063059318db436e4e62eeb"
+  },
+  "final_candidate_geometry": {
+    "candidate_sha256": "9260eeb1f8273db4ad3361537b8b994557f06ce7e3b6c4380136f186032c0866",
+    "model_geometry_sha256": "82b29b5d6120f67e68bc0c9dd45787760de85a3b3e546fe1589d4b8d4adf79f5",
+    "usable_head": {
+      "usable_north_v_m": -6.0,
+      "outer_north_v_m": -6.15,
+      "usable_u_limits_m": [
+        0.15,
+        14.791913162393373
+      ],
+      "usable_width_m": 14.641913162393372,
+      "outer_corner_radius_m": 1.0,
+      "inner_corner_radius_m": 0.85,
+      "corner_centres_uv": [
+        [
+          1.0,
+          -5.15
+        ],
+        [
+          13.941913162393373,
+          -5.15
+        ]
+      ],
+      "new_paving_area_m2": 91.46491010841495
+    },
+    "pedestrian_area_excluded": true,
+    "corner_patch_did_not_change_vehicle_boundary": true,
+    "independent_candidate_qa": "KL-Z002-stage-b-qa-2026-12-08.json",
+    "applied_svg_sha256": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+    "visible_candidate_equal_to_applied_source": true
+  }
+}

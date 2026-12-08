@@ -1,0 +1,123 @@
+{
+  "record_type": "stage-b-independent-candidate-qa",
+  "reviewer": "review_site_sketch",
+  "status": "passed-with-bounded-model-scope",
+  "baseline_sha256": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+  "reviewed_candidate_sha256": "9260eeb1f8273db4ad3361537b8b994557f06ce7e3b6c4380136f186032c0866",
+  "request_sha256": "a4c11c6acf4fd1b873f4e8e61719a58dc9ba9bfb86cc446472379c1ba5a63191",
+  "source_comparison": {
+    "modified_object_ids": [
+      "court-concrete-north",
+      "east-paver-drive"
+    ],
+    "added_object_ids": [
+      "stage-b-north-pedestrian-link",
+      "stage-b-north-walk-curbs",
+      "stage-b-terminal-bay-marks"
+    ],
+    "removed_object_ids": [],
+    "unchanged_original_dividers": 36,
+    "drawn_bays": 38,
+    "row_counts": [
+      19,
+      19
+    ],
+    "protected_local_anchors_exact": [
+      "east-paver-west",
+      "east-paver-east",
+      "court-concrete-west",
+      "court-concrete-east",
+      "161d38cf-bd60-4e94-ace0-9d7a17491f85",
+      "6277648c-12e6-4eb2-ad1c-34c0c6bd593e",
+      "9a13894d-2531-44be-ade9-a186a388a989",
+      "be351347-ce0f-419a-9a55-614a2d6ddb37",
+      "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+      "door-21",
+      "door-26"
+    ],
+    "original_definitions_exact": 29,
+    "source_editing_performed": false
+  },
+  "geometry": {
+    "existing_drive_width_m": 4.989952377747572,
+    "clear_head_depth_m": 6.0,
+    "clear_head_width_m": 14.641913162393372,
+    "inner_north_corner_radius_m": 0.85,
+    "pedestrian_clear_width_m": 1.8,
+    "pedestrian_head_opening_u_limits_m": [
+      6.570956581196686,
+      8.370956581196687
+    ],
+    "head_geometry_unchanged_after_model": true,
+    "latest_change": "Only 0.0399084325 m2 project paving triangle at existing path junction, outside vehicle geometry."
+  },
+  "visual_review": {
+    "render": "candidate-review.png",
+    "overview": "qa-final-preview.png",
+    "junction_detail": "qa-final-junction.png",
+    "result": "Continuous project paving reaches existing diagonal path. Previously protruding black curb tip is covered; remaining vertical historical line follows lawn boundary. Single head perimeter, rounded corners and 1.80 m north opening are visible. No white surface gap at junction.",
+    "historical_curb_treatment": "Underlying imported curb owners and styles remain exact. Project walkway locally covers the crossing footprint; no physical/source curb removal is claimed.",
+    "doors": "door-21 and door-26 are unchanged. Link joins existing path; historical door status is not newly verified."
+  },
+  "maneuver_verification": {
+    "report": "terminal-maneuver-review.json",
+    "verified_paths": 5,
+    "dense_pose_samples": 8460,
+    "collision_samples": 0,
+    "outside_samples": 0,
+    "results": [
+      {
+        "case": "head6",
+        "bay": null,
+        "direction": null,
+        "passed": true,
+        "direction_changes": 2
+      },
+      {
+        "case": "head6",
+        "bay": "W",
+        "direction": "arrival",
+        "passed": true,
+        "direction_changes": 3
+      },
+      {
+        "case": "head6",
+        "bay": "W",
+        "direction": "departure",
+        "passed": true,
+        "direction_changes": 0
+      },
+      {
+        "case": "head6",
+        "bay": "E",
+        "direction": "arrival",
+        "passed": true,
+        "direction_changes": 1
+      },
+      {
+        "case": "head6",
+        "bay": "E",
+        "direction": "departure",
+        "passed": true,
+        "direction_changes": 0
+      }
+    ],
+    "clear_boundary_matches_final_candidate": true,
+    "body_reserve_m": 0.1,
+    "additional_sampling_enclosure_m": 0.011
+  },
+  "limits": [
+    "Only one 4.50 x 1.80 m vehicle model, turnaround and first west/east bay arrival/departure were assessed.",
+    "All remaining bay rectangles were occupied; 38 drawn spaces are not 38 individually certified manoeuvres.",
+    "Independent dense verification uses actual lateral insets and R0.85 inner corners; pedestrians stay outside vehicle surface.",
+    "Bounded search failures are not proof of impossibility. No real street-entry, larger-vehicle, slope, door-opening or legal-compliance claim.",
+    "This review covers the candidate geometry. Engine draft/check/apply and publication status are recorded separately by root."
+  ],
+  "publication_verified": false,
+  "canonical_apply_certified_by_this_review": false,
+  "root_application_verification": {
+    "applied_svg_sha256": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+    "visible_candidate_signatures_equal": true,
+    "layout_event": "event-20261208T212401Z-833b99a4ae2e4466"
+  }
+}

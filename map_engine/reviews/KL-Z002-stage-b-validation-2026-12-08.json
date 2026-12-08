@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "map_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+  "python_tests": 153,
+  "viewer_acceptance_groups": 15,
+  "source_validation": true,
+  "required_zones_validation": true,
+  "required_zone_count": 2,
+  "build_source_bytes_identical": true,
+  "build": {
+    "status": "ready",
+    "source": "planas/map.svg",
+    "objects": 885,
+    "map_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+    "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+    "output": "public/planas/"
+  },
+  "required_zone_omission_rejected": true,
+  "independent_model_reproducer_passed": true
+}

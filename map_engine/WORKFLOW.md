@@ -35,8 +35,9 @@ Paieška supranta lietuviškus vardus su diakritikais ir be jų, ID, sinonimus i
 
 Zonos kortelę ir jos projektavimo apribojimus aprašo [ZONES.md](ZONES.md).
 `KL-Z001` yra pirmoji tikslų darbo kontūrą turinti zona. Senasis ID
-`small-courtyard` ir vardų sinonimai išlieka. Likusios bbox sritys kol kas
-naudojamos paieškai ir kamerai. `context --zone KL-Z001` ir
+`small-courtyard` ir vardų sinonimai išlieka. B etape įvesta antroji
+tiksli zona `KL-Z002` / `maxima-east-parking`. Kitos bbox sritys lieka
+paieškos ir kameros langais. `context --zone KL-Z001` ir
 `export --zone KL-Z001` naudoja iš gyvo SVG kontūro išvestą aprėptį.
 
 Peržiūros mygtukas „Zonos“ leidžia pasirinkti vietą, priartinti ir parodyti

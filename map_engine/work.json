@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "A etapas užbaigtas: etaloninio kiemo aplinka pritaikyta, patikrinta, paskelbta ir peržiūrėta gyvame Chrome.",
-  "current_zone": "small-courtyard",
-  "next_action": "B etapas: ilgos rytinės aikštelės prie Maximos šiaurinio galo ir pėsčiųjų jungties konkretus pasiūlymas pagal KVARTALO-PLANAS.md.",
-  "checkpoint_map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+  "current_task": "B etapas pritaikytas ir vietinės privalomos patikros praėjo; vyksta paskelbimas.",
+  "current_zone": "maxima-east-parking",
+  "next_action": "Užbaigti B testus, paskelbti ir patikrinti viešą SVG bei Chrome.",
+  "checkpoint_map_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,
@@ -49,157 +49,195 @@
     "scope": "Istorinis Engine 1.0 priėmimas prieš pirmą žemėlapio pakeitimą"
   },
   "last_map_change": {
-    "task": "A etapas: mažojo kiemo etalono aplinka pagrindiniame mape",
+    "task": "B — ilgos rytinės aikštelės prie Maximos šiaurinis galas ir pėsčiųjų jungtis",
     "date": "2026-12-08",
-    "status": "completed-project-proposal",
+    "status": "applied-validated-awaiting-publication",
     "source_status": "proposal",
-    "baseline_hash": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
-    "before_hash": "3bac6439f7bf884db7971dc5cfe4b6780ada56366e53c69dda87fc38ae55360b",
-    "candidate_map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
-    "after_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
-    "event_id": "event-20261208T202137Z-faa551da48264120",
-    "draft_id": "draft-20261208T201919Z-0658782554af4124",
-    "authorization": "2026-12-08 Edgaro „Go“ tęsti peržiūrėto vektorinio etalono A etapą pagrindiniame RAVYLUME mape; galiojantis leidimas „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“. Kandidatas 1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9 įgyvendina keturis šiaurinius želdynus, tris siūlomus medžius ir konkrečių bortų bei dangų sandūrų sutvarkymą. Prieš apply perskaitytas visas diff, check PASS, nepriklausoma vaizdo peržiūra PASS; išsaugoti 13 vietų, pastatai, gatvė, 5 jungtys, visi bendri definitions ir d140 pirmos šakos geometrija. Vienintelė d140 geometrinė išimtis yra antros atkarpos galo trumpinimas iki U14,45; iškart po apply bus atkurta viso owner apsauga. Tai realios esamos užduoties autorizacijos užfiksavimas, ne naujas vartotojo atsakymas.",
+    "baseline_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+    "before_hash": "4b47bc2e3015514bda130eb5c49a3eedb3dd7bbc0c79e9af58b0dbe2689c9804",
+    "after_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+    "candidate_map_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+    "event_id": "event-20261208T212401Z-833b99a4ae2e4466",
+    "draft_id": "draft-20261208T212242Z-357ba48dfcda415b",
+    "authorization": "Tikra šio pokalbio autorizacija: Edgaro „tai viskas 9 balai cia? tesiam toliau“ ir ankstesnis „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“, tęsiant B etapą pagrindiniame mape pagal kvartalo planą. Operatorius peržiūrėjo tikslų bbc920f8 kandidatą, diff, PASS check, prieš/po vaizdus, pilno source išsaugojimo auditą ir nepriklausomą QA: 38 vietos, 6,00 m naudinga šiaurinė manevravimo erdvė, 1,80 m jungtis; 5 riboto automobilio modelio maršrutai patikrinti. Tai esamos konkrečiam projektui suteiktos autorizacijos užfiksavimas, ne naujas vartotojo atsakymas.",
     "scope_preparation": {
       "status": "applied",
-      "event_id": "event-20261208T201855Z-71a8091fbea9425f",
+      "event_id": "event-20261208T212235Z-15c3d0a4ccb14783",
       "source": "planas/map.svg",
-      "before_hash": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
-      "after_hash": "3bac6439f7bf884db7971dc5cfe4b6780ada56366e53c69dda87fc38ae55360b",
+      "before_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+      "after_hash": "4b47bc2e3015514bda130eb5c49a3eedb3dd7bbc0c79e9af58b0dbe2689c9804",
       "touched_object_ids": [
-        "d1404555-9f35-4da3-9b2f-e4de92ead552",
-        "svg:zone-kl-z001-stage-a-edit-envelope-20261208"
+        "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+        "svg:zone-kl-z002-stage-b-edit-envelope-20261208"
       ],
-      "approval_reference": "Edgaro 2026-12-08 „Go“ tęsti peržiūrėto etalono A etapą pagrindiniame RAVYLUME mape, kartu su anksčiau aiškiai suteiktu leidimu „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“. Šis peržiūrėtas draft parengia tik konkretaus A etapo nematomą darbo apvalkalą ir du saugomos pirmo želdyno borto atkarpos ID. Visos 13 vietų, pastatai, gatvė, jungtys ir visa matoma geometrija nekinta: diff peržiūrėtas, check PASS, 0 changed shapes. Tai galiojančios šio darbo autorizacijos užfiksavimas, ne naujas vartotojo atsakymas."
+      "approval_reference": "Tikra šio pokalbio autorizacija: Edgaro „tai viskas 9 balai cia? tesiam toliau“ kartu su anksčiau duotu „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“, tęsiant sutartą kvartalo B etapą pagrindiniame mape. Operatorius peržiūrėjo tikslų 4b47bc2e kandidatą, diff ir PASS check: tik nematomas darbo apvalkalas bei ID esamam nepakeistam pastato kontūrui; visi piešimo įrašai ir A apsaugos išsaugoti. Tai esamos autorizacijos užfiksavimas, ne naujas vartotojo atsakymas."
     },
     "design": {
-      "north_gardens": 4,
-      "additional_proposed_trees": 3,
-      "parking_total_unchanged": 13,
-      "ordinary_bays_unchanged": 12,
-      "accessible_reserves_unchanged": 1,
-      "row_layout_unchanged": [
-        4,
-        8
+      "source_map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+      "request_sha256": "a4c11c6acf4fd1b873f4e8e61719a58dc9ba9bfb86cc446472379c1ba5a63191",
+      "candidate_unvalidated_sha256": "9260eeb1f8273db4ad3361537b8b994557f06ce7e3b6c4380136f186032c0866",
+      "modified_object_ids": [
+        "east-paver-drive",
+        "court-concrete-north"
       ],
-      "central_aisle_m_unchanged": 6,
-      "north_walk_clear_width_m": 1.8,
-      "new_kerbs_m": 0.15,
-      "fourth_garden_road_clearance_m": 2.4,
-      "unchanged_visible_owners": 880,
-      "unchanged_shapes": 1868,
-      "connections_preserved": 5,
-      "protected_anchors_after_restore": 26,
-      "protected_building_footprints": 2
-    },
-    "review_document": "map_engine/reviews/KL-Z001-stage-a-surroundings-2026-12-08.md",
-    "preservation_audit": "map_engine/reviews/KL-Z001-stage-a-preservation-2026-12-08.json",
-    "scope_audit": "map_engine/reviews/KL-Z001-stage-a-scope-2026-12-08.json",
-    "acceptance": {
-      "geometry_and_preservation": "passed",
-      "before_after_visual_review": "passed",
-      "regression_and_build": "passed",
-      "github_publication": "passed",
-      "live_browser_and_screenshot": "passed"
-    },
-    "acceptance_passed": 5,
-    "acceptance_total": 5,
-    "completed_percent": 100,
-    "completion_scope": "Only this A-stage integration, validation and publication cycle; not whole-quarter completion or real-world compliance.",
-    "validation": {
-      "python_tests": 153,
-      "python_tests_result": "passed",
-      "viewer_acceptance_groups": 15,
-      "viewer_tests_result": "passed",
-      "source_validate": "passed",
-      "zone_check": "passed",
-      "pages_build": "passed",
-      "built_svg_bytes_identical_to_tested_source": true,
-      "map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
-      "viewer_hash": "439bf20a394618adf889a6eb76c55276cbe4d0d0c34e358e82d9dfaa1e184b4c",
-      "source_object_count": 882,
-      "publication": {
-        "status": "passed",
-        "checked_at_utc": "2026-12-08T20:30:48Z",
-        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/",
-        "manifest": {
-          "revision": "ebb04ee21b5766b39bc3903c1ffd744375ffa4f7",
-          "map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
-          "viewer_hash": "439bf20a394618adf889a6eb76c55276cbe4d0d0c34e358e82d9dfaa1e184b4c",
-          "build_time": 1796761759777
-        },
-        "published_svg_bytes": 1115990,
-        "published_svg_sha256": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
-        "published_bytes_identical_to_tested_source": true
-      },
-      "live_browser": {
-        "status": "passed",
-        "checked_at_utc": "2026-12-08T20:32:30Z",
-        "browser": "cloud Chrome",
-        "local_chrome_connection": "unavailable in this session; plugin required originating browser context",
-        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#zone=KL-Z001&view=56.36699%2C256%2C74.26603%2C51",
-        "map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
-        "revision": "ebb04ee21b5766b39bc3903c1ffd744375ffa4f7",
-        "viewer_hash": "439bf20a394618adf889a6eb76c55276cbe4d0d0c34e358e82d9dfaa1e184b4c",
-        "view_box": [
-          56.366992179487184,
-          256,
-          74.26602564102564,
-          51
+      "removed_object_ids": [],
+      "added_object_ids": [
+        "stage-b-north-pedestrian-link",
+        "stage-b-north-walk-curbs",
+        "stage-b-terminal-bay-marks"
+      ],
+      "reordered_same_owner_ids": [
+        "east-paver-drive"
+      ],
+      "shared_definitions_changed": false,
+      "preserved_imported_curb_owner": "161d38cf-bd60-4e94-ace0-9d7a17491f85",
+      "imported_curb_treatment": "Exact source geometry/style retained. The new project walkway surface crosses and covers only its actual junction; historical curb removal is not claimed.",
+      "coordinate_frame": {
+        "origin_world": [
+          97.554,
+          202.194
         ],
-        "camera_preserved_after_page_reload": true,
-        "new_object_dom_counts": {
-          "stage-a-north-building-garden": 1,
-          "stage-a-tree-north": 1,
-          "stage-a-tree-front-west": 1,
-          "stage-a-tree-front-east": 1
-        },
-        "visual_review": {
-          "four_northern_gardens_visible": true,
-          "three_new_trees_visible": true,
-          "white_facade_gap_closed": true,
-          "parking_and_pedestrian_layout_preserved": true,
-          "work_boundary_hidden_for_clean_review": true
-        },
-        "screenshot": "map_engine/reviews/KL-Z001-stage-a-live-2026-12-08.jpg",
-        "png_preview": "map_engine/reviews/KL-Z001-stage-a-live-2026-12-08.png",
-        "png_preview_note": "Lossless format conversion of the exact captured JPEG pixels; no drawing or visual edits."
+        "angle_degrees": 3.625250998037756
       },
-      "github_workflow": {
-        "id": 48153993749,
-        "name": "Publish map",
-        "status": "completed",
-        "conclusion": "success",
-        "run_number": 57,
-        "jobs_url": "https://api.github.com/repos/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48153993749/jobs",
-        "logs_url": "https://api.github.com/repos/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48153993749/logs",
-        "workflow_id": 443401092
+      "parking": {
+        "bay_count": 38,
+        "row_counts": [
+          19,
+          19
+        ],
+        "divider_counts": [
+          18,
+          18
+        ],
+        "row_length_m": 49.39083308671762,
+        "row_depth_m": 4.9759803923229,
+        "existing_drive_width_m": 4.989952377747572,
+        "unchanged_row_owner_ids": [
+          "east-paver-west",
+          "east-paver-east"
+        ],
+        "all_36_existing_divider_objects_unchanged": true
+      },
+      "head": {
+        "usable_north_v_m": -6.0,
+        "outer_north_v_m": -6.15,
+        "usable_u_limits_m": [
+          0.15,
+          14.791913162393373
+        ],
+        "usable_width_m": 14.641913162393372,
+        "outer_corner_radius_m": 1.0,
+        "inner_corner_radius_m": 0.85,
+        "corner_centres_uv": [
+          [
+            1.0,
+            -5.15
+          ],
+          [
+            13.941913162393373,
+            -5.15
+          ]
+        ],
+        "new_paving_area_m2": 91.46491010841495
+      },
+      "pedestrian": {
+        "clear_width_m": 1.8,
+        "main_v_limits_m": [
+          -7.95,
+          -6.15
+        ],
+        "head_opening_u_limits_m": [
+          6.570956581196686,
+          8.370956581196687
+        ],
+        "junction_anchor_world": [
+          [
+            92.712935001,
+            193.921343808
+          ],
+          [
+            94.34401954,
+            195.82829375
+          ]
+        ],
+        "overlap_into_existing_walk_local_u_m": 1.0,
+        "existing_corner_world": [
+          94.437,
+          195.937
+        ],
+        "corner_patch_area_m2": 0.03990843254138218,
+        "corner_tip_overlap_m": 0.075,
+        "retained_imported_corner_owners": [
+          "161d38cf-bd60-4e94-ace0-9d7a17491f85",
+          "6277648c-12e6-4eb2-ad1c-34c0c6bd593e"
+        ]
+      },
+      "maneuver_status": "Five bounded terminal-model paths independently verified; no all-38-bay or all-vehicle guarantee."
+    },
+    "review_document": "map_engine/reviews/KL-Z002-stage-b-north-end-2026-12-08.md",
+    "scope_audit": "map_engine/reviews/KL-Z002-stage-b-scope-2026-12-08.json",
+    "preservation_audit": "map_engine/reviews/KL-Z002-stage-b-preservation-2026-12-08.json",
+    "qa_audit": "map_engine/reviews/KL-Z002-stage-b-qa-2026-12-08.json",
+    "maneuver_audit": "map_engine/reviews/KL-Z002-stage-b-maneuver-2026-12-08.json",
+    "acceptance": [
+      {
+        "id": "geometry",
+        "description": "38 vietos, 6 m laisva manevravimo erdvė ir 1,8 m pėsčiųjų jungtis pritaikytos.",
+        "passed": true
+      },
+      {
+        "id": "preservation",
+        "description": "Tikslūs B guard ir visas ankstesnis piešinys bei A zona išsaugoti.",
+        "passed": true
+      },
+      {
+        "id": "bounded-maneuvers",
+        "description": "Penki pasirinkto automobilio modelio maršrutai ir 8460 padėčių patikrinti.",
+        "passed": true
+      },
+      {
+        "id": "local-gates",
+        "description": "Privalomi Python, viewer, validate, zones ir build patikrinimai praėjo.",
+        "passed": true
+      },
+      {
+        "id": "publication",
+        "description": "Sėkmingas GitHub leidinys, identiški viešo SVG baitai ir gyvas Chrome patikrinti.",
+        "passed": false
       }
+    ],
+    "acceptance_passed": 4,
+    "acceptance_total": 5,
+    "completed_percent": 80,
+    "completion_scope": "Only the B-stage project proposal and its recorded verification, not the whole quarter.",
+    "validation": {
+      "draft_check_passed": true,
+      "independent_preservation_passed": true,
+      "publication_verified": false,
+      "status": "passed",
+      "map_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+      "python_tests": 153,
+      "viewer_acceptance_groups": 15,
+      "source_validation": true,
+      "required_zones_validation": true,
+      "required_zone_count": 2,
+      "build_source_bytes_identical": true,
+      "build": {
+        "status": "ready",
+        "source": "planas/map.svg",
+        "objects": 885,
+        "map_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+        "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+        "output": "public/planas/"
+      },
+      "required_zone_omission_rejected": true,
+      "independent_model_reproducer_passed": true
     },
     "object_changes": {
-      "operation_count": 17,
-      "modified_object_ids": [
-        "75675c48-73ad-4538-ba2b-fde01e3b15de",
-        "016bd838-1271-4f06-a402-38e2e5278d1b",
-        "d1404555-9f35-4da3-9b2f-e4de92ead552",
-        "court-engine-north-apron-01"
-      ],
-      "removed_object_ids": [
-        "8a59b4ab-1232-4f6f-b187-06e38b003dc8",
-        "1674ed62-7fd5-422e-93cc-0fdf8f2b50e8",
-        "716f2e6b-6c00-4313-9ac4-00cbf02bf877",
-        "b134c8a2-d0c2-54ba-90e0-2d3c6dd7ac77",
-        "cd2f2019-ff5d-43aa-a5ed-9bf4c9860a80",
-        "facade-edge-762501c0-35d3-514f-ac8d-8426782150cd"
-      ],
-      "added_object_ids": [
-        "stage-a-north-building-garden",
-        "stage-a-tree-north",
-        "stage-a-tree-front-west",
-        "stage-a-tree-front-east"
-      ]
-    },
-    "publication_audit": "map_engine/reviews/KL-Z001-stage-a-publication-2026-12-08.json"
+      "modified": 2,
+      "added": 3,
+      "removed": 0
+    }
   },
   "zone_system": {
     "stage": "first-exact-zone-and-viewer",
@@ -1456,15 +1494,168 @@
         "unchanged_existing_count": 876,
         "comparison_method": "Exact ElementTree serialization of each entire object subtree, including all attributes and children."
       }
+    },
+    {
+      "task": "A etapas: mažojo kiemo etalono aplinka pagrindiniame mape",
+      "date": "2026-12-08",
+      "status": "completed-project-proposal",
+      "source_status": "proposal",
+      "baseline_hash": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
+      "before_hash": "3bac6439f7bf884db7971dc5cfe4b6780ada56366e53c69dda87fc38ae55360b",
+      "candidate_map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+      "after_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+      "event_id": "event-20261208T202137Z-faa551da48264120",
+      "draft_id": "draft-20261208T201919Z-0658782554af4124",
+      "authorization": "2026-12-08 Edgaro „Go“ tęsti peržiūrėto vektorinio etalono A etapą pagrindiniame RAVYLUME mape; galiojantis leidimas „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“. Kandidatas 1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9 įgyvendina keturis šiaurinius želdynus, tris siūlomus medžius ir konkrečių bortų bei dangų sandūrų sutvarkymą. Prieš apply perskaitytas visas diff, check PASS, nepriklausoma vaizdo peržiūra PASS; išsaugoti 13 vietų, pastatai, gatvė, 5 jungtys, visi bendri definitions ir d140 pirmos šakos geometrija. Vienintelė d140 geometrinė išimtis yra antros atkarpos galo trumpinimas iki U14,45; iškart po apply bus atkurta viso owner apsauga. Tai realios esamos užduoties autorizacijos užfiksavimas, ne naujas vartotojo atsakymas.",
+      "scope_preparation": {
+        "status": "applied",
+        "event_id": "event-20261208T201855Z-71a8091fbea9425f",
+        "source": "planas/map.svg",
+        "before_hash": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
+        "after_hash": "3bac6439f7bf884db7971dc5cfe4b6780ada56366e53c69dda87fc38ae55360b",
+        "touched_object_ids": [
+          "d1404555-9f35-4da3-9b2f-e4de92ead552",
+          "svg:zone-kl-z001-stage-a-edit-envelope-20261208"
+        ],
+        "approval_reference": "Edgaro 2026-12-08 „Go“ tęsti peržiūrėto etalono A etapą pagrindiniame RAVYLUME mape, kartu su anksčiau aiškiai suteiktu leidimu „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“. Šis peržiūrėtas draft parengia tik konkretaus A etapo nematomą darbo apvalkalą ir du saugomos pirmo želdyno borto atkarpos ID. Visos 13 vietų, pastatai, gatvė, jungtys ir visa matoma geometrija nekinta: diff peržiūrėtas, check PASS, 0 changed shapes. Tai galiojančios šio darbo autorizacijos užfiksavimas, ne naujas vartotojo atsakymas."
+      },
+      "design": {
+        "north_gardens": 4,
+        "additional_proposed_trees": 3,
+        "parking_total_unchanged": 13,
+        "ordinary_bays_unchanged": 12,
+        "accessible_reserves_unchanged": 1,
+        "row_layout_unchanged": [
+          4,
+          8
+        ],
+        "central_aisle_m_unchanged": 6,
+        "north_walk_clear_width_m": 1.8,
+        "new_kerbs_m": 0.15,
+        "fourth_garden_road_clearance_m": 2.4,
+        "unchanged_visible_owners": 880,
+        "unchanged_shapes": 1868,
+        "connections_preserved": 5,
+        "protected_anchors_after_restore": 26,
+        "protected_building_footprints": 2
+      },
+      "review_document": "map_engine/reviews/KL-Z001-stage-a-surroundings-2026-12-08.md",
+      "preservation_audit": "map_engine/reviews/KL-Z001-stage-a-preservation-2026-12-08.json",
+      "scope_audit": "map_engine/reviews/KL-Z001-stage-a-scope-2026-12-08.json",
+      "acceptance": {
+        "geometry_and_preservation": "passed",
+        "before_after_visual_review": "passed",
+        "regression_and_build": "passed",
+        "github_publication": "passed",
+        "live_browser_and_screenshot": "passed"
+      },
+      "acceptance_passed": 5,
+      "acceptance_total": 5,
+      "completed_percent": 100,
+      "completion_scope": "Only this A-stage integration, validation and publication cycle; not whole-quarter completion or real-world compliance.",
+      "validation": {
+        "python_tests": 153,
+        "python_tests_result": "passed",
+        "viewer_acceptance_groups": 15,
+        "viewer_tests_result": "passed",
+        "source_validate": "passed",
+        "zone_check": "passed",
+        "pages_build": "passed",
+        "built_svg_bytes_identical_to_tested_source": true,
+        "map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+        "viewer_hash": "439bf20a394618adf889a6eb76c55276cbe4d0d0c34e358e82d9dfaa1e184b4c",
+        "source_object_count": 882,
+        "publication": {
+          "status": "passed",
+          "checked_at_utc": "2026-12-08T20:30:48Z",
+          "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/",
+          "manifest": {
+            "revision": "ebb04ee21b5766b39bc3903c1ffd744375ffa4f7",
+            "map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+            "viewer_hash": "439bf20a394618adf889a6eb76c55276cbe4d0d0c34e358e82d9dfaa1e184b4c",
+            "build_time": 1796761759777
+          },
+          "published_svg_bytes": 1115990,
+          "published_svg_sha256": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+          "published_bytes_identical_to_tested_source": true
+        },
+        "live_browser": {
+          "status": "passed",
+          "checked_at_utc": "2026-12-08T20:32:30Z",
+          "browser": "cloud Chrome",
+          "local_chrome_connection": "unavailable in this session; plugin required originating browser context",
+          "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#zone=KL-Z001&view=56.36699%2C256%2C74.26603%2C51",
+          "map_hash": "1d017c9a5f8647bb0d4a169a53829632accf9f2dcca8f09c4547d20d2b2055a9",
+          "revision": "ebb04ee21b5766b39bc3903c1ffd744375ffa4f7",
+          "viewer_hash": "439bf20a394618adf889a6eb76c55276cbe4d0d0c34e358e82d9dfaa1e184b4c",
+          "view_box": [
+            56.366992179487184,
+            256,
+            74.26602564102564,
+            51
+          ],
+          "camera_preserved_after_page_reload": true,
+          "new_object_dom_counts": {
+            "stage-a-north-building-garden": 1,
+            "stage-a-tree-north": 1,
+            "stage-a-tree-front-west": 1,
+            "stage-a-tree-front-east": 1
+          },
+          "visual_review": {
+            "four_northern_gardens_visible": true,
+            "three_new_trees_visible": true,
+            "white_facade_gap_closed": true,
+            "parking_and_pedestrian_layout_preserved": true,
+            "work_boundary_hidden_for_clean_review": true
+          },
+          "screenshot": "map_engine/reviews/KL-Z001-stage-a-live-2026-12-08.jpg",
+          "png_preview": "map_engine/reviews/KL-Z001-stage-a-live-2026-12-08.png",
+          "png_preview_note": "Lossless format conversion of the exact captured JPEG pixels; no drawing or visual edits."
+        },
+        "github_workflow": {
+          "id": 48153993749,
+          "name": "Publish map",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 57,
+          "jobs_url": "https://api.github.com/repos/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48153993749/jobs",
+          "logs_url": "https://api.github.com/repos/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48153993749/logs",
+          "workflow_id": 443401092
+        }
+      },
+      "object_changes": {
+        "operation_count": 17,
+        "modified_object_ids": [
+          "75675c48-73ad-4538-ba2b-fde01e3b15de",
+          "016bd838-1271-4f06-a402-38e2e5278d1b",
+          "d1404555-9f35-4da3-9b2f-e4de92ead552",
+          "court-engine-north-apron-01"
+        ],
+        "removed_object_ids": [
+          "8a59b4ab-1232-4f6f-b187-06e38b003dc8",
+          "1674ed62-7fd5-422e-93cc-0fdf8f2b50e8",
+          "716f2e6b-6c00-4313-9ac4-00cbf02bf877",
+          "b134c8a2-d0c2-54ba-90e0-2d3c6dd7ac77",
+          "cd2f2019-ff5d-43aa-a5ed-9bf4c9860a80",
+          "facade-edge-762501c0-35d3-514f-ac8d-8426782150cd"
+        ],
+        "added_object_ids": [
+          "stage-a-north-building-garden",
+          "stage-a-tree-north",
+          "stage-a-tree-front-west",
+          "stage-a-tree-front-east"
+        ]
+      },
+      "publication_audit": "map_engine/reviews/KL-Z001-stage-a-publication-2026-12-08.json"
     }
   ],
   "quarter_roadmap": {
     "document": "map_engine/KVARTALO-PLANAS.md",
-    "active_stage": 1,
-    "active_label": "A — etaloninio kiemo aplinka",
-    "status": "stage-a-completed-and-published",
-    "next_stage": 2,
-    "next_label": "B — ilga rytinė aikštelė prie Maximos",
+    "active_stage": 2,
+    "active_label": "B — ilga rytinė aikštelė prie Maximos",
+    "status": "stage-b-applied-publication-pending",
+    "next_stage": 3,
+    "next_label": "C — likusios Maximos aikštelės ir prieigos",
     "whole_quarter_percent": null,
     "note": "Stages are not equally weighted; one completed stage does not define the whole-quarter percentage.",
     "completed_stages": [
