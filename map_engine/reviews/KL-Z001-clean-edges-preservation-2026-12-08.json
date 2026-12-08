@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "review": "Independent actual-candidate geometry preservation and visual review",
+  "reviewed_variant": "KL-Z001 clean edges, 13 places",
+  "before_sha256": "acf3ae0b131e8ae43fdf0d5c4dc8c00d9f52fd23894ef62e6e82943c09550518",
+  "candidate_sha256": "b16f5dfe195af88656f65359e05d4e8f30d0a475afdc66c2baf334e4d6d4be17",
+  "candidate_draft_id": "draft-20261208T081933Z-54c4b47396a446ae",
+  "preview_sha256": "e356ea7ee4cbfbbafd817789cf5200808fdcb94c45267e6a4cddf98d25069317",
+  "preservation": {
+    "protected_anchors_expected": 28,
+    "protected_anchor_fragments_byte_identical": 28,
+    "protected_anchor_geometry_equal": 28,
+    "protected_anchor_inherited_paint_equal": 28,
+    "external_connections_expected": 5,
+    "external_connections_geometry_equal": 5,
+    "bin_primitives_expected": 24,
+    "bin_primitives_byte_identical": 24
+  },
+  "geometry": {
+    "actual_bay_counts": {
+      "court-redesign-row-west": 5,
+      "court-redesign-row-east": 6,
+      "court-capacity-row-north": 2
+    },
+    "actual_bays_total": 13,
+    "west_bay_surface_to_bin_apron_gap_m": -3.1743230266556566e-10,
+    "entry_island_object_absent": true,
+    "entry_verge_curbs_absent": true,
+    "northeast_patch_to_building_south_edge_clearance_m": 0.15599999996223626,
+    "protected_roof_rim_conservative_radius_m": 0.155,
+    "west_bay_surface_to_existing_southwest_curb_paint_clearance_m": 1.4692574101826388,
+    "requested_southwest_clearance_minimum_m": 0.6,
+    "zone_guard_ok": true,
+    "zone_guard_errors": []
+  },
+  "visual_review": {
+    "reviewed_image": "clean-13-preview.png",
+    "dark_lane_between_bin_apron_and_parking_removed": true,
+    "entry_paved_bulge_and_its_curbs_removed": true,
+    "northeast_gray_spur_removed": true,
+    "right_parking_edge_aligned_with_existing_walk": true,
+    "west_south_pavement_continues_to_existing_walk": true,
+    "roof_offset_visible_as_small_retained_strip": true,
+    "must_fix_findings": []
+  },
+  "limits": [
+    "This records the named candidate and its actual preview; publication and later source hashes require separate verification.",
+    "The existing roof clip is conservatively ignored by the zone guard; the new fill remains outside its full 0.155 m stroke envelope.",
+    "The southwest clearance is measured from the west bay surface to the existing protected curb paint, not a real-world accessibility certificate.",
+    "Vehicle manoeuvres, regulatory compliance, terrain, drainage, underground services and real-world boundaries are outside this review.",
+    "No source SVG, registry, approval policy or existing evidence file was edited by this review."
+  ]
+}
