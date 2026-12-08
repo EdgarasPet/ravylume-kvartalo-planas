@@ -2,9 +2,9 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "KL-Z001 pataisa pagal Edgaro pažymėjimą pritaikyta ir patikrinta: žalia apačia, parkavimas dešinėje, vientisa viršutinė danga",
+  "current_task": "KL-Z001 pataisa pagal Edgaro pažymėjimą baigta: pritaikyta, patikrinta, paskelbta ir užfiksuota tikra puslapio nuotrauka.",
   "current_zone": "small-courtyard",
-  "next_action": "Paskelbti patikrintą 35eb397c variantą, naršyklėje sutikrinti naują žemėlapį ir pateikti tikrą ekrano nuotrauką.",
+  "next_action": "Laukti Edgaro šios zonos įvertinimo arba kitos nurodytos vietos; esamų ribų savavališkai neplėsti.",
   "checkpoint_map_hash": "35eb397c397a4142cf3807a1919b53ddc45d01dc3540c75fbe231029153b8ba0",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -51,8 +51,8 @@
   "last_map_change": {
     "task": "KL-Z001 dangų ribų pataisa pagal Edgaro pažymėtą vaizdą: žalia apačia, parkavimas dešinėje ir vientisas viršutinis ruožas",
     "date": "2026-12-08",
-    "status": "implemented-tested-pending-publication",
-    "source_status": "proposal",
+    "status": "completed-conditional-project-proposal",
+    "source_status": "applied-and-published",
     "before_hash": "017cfb82556d6d7ac241020479b3abcd18ac0469cb0b28a07657ea8482a28c80",
     "authorization": "Edgaro naujas pavedimas su 5195.jpg: Pabraiziau, apatine zona turi but zole, o ne aikstele praplesta, po desine turi eit aikstwlw o je takelis, virsui irgi turi eit gatve, taip gausis grazi simetriska aikkstele, ir tada automobiliu juostas tvarkingai italpint ir viskas. Ankstesnis pavedimas apima darbo užbaigimą, paskelbimą ir tikro puslapio ekrano nuotrauką.",
     "scope": "Pagal vartotojo pažymėtas S/E/N juostas tikslinamos dangų paskirtys ir senų pietinių bortų vidinės dalys; pagrindinė gatvė, pastatai, konteineriai ir išorinių takų geometrija išsaugomi.",
@@ -93,13 +93,13 @@
       "modelled_maneuvers": "passed",
       "visual_review": "passed",
       "regression_and_build": "passed",
-      "github_publication": "pending",
-      "live_browser_and_screenshot": "pending"
+      "github_publication": "passed",
+      "live_browser_and_screenshot": "passed"
     },
-    "acceptance_passed": 4,
+    "acceptance_passed": 6,
     "acceptance_total": 6,
-    "completed_percent": 67,
-    "completion_scope": "Šio konkretaus 2D dangų ribų pakeitimo ir pateikimo ciklas; ne realios vietos, normų ar visų transporto priemonių atitikties procentas.",
+    "completed_percent": 100,
+    "completion_scope": "100% of this requested 2D contour-correction cycle: implemented, tested, published and visually verified. Real-world site approval remains outside this completion claim.",
     "evidence": {
       "review": "map_engine/reviews/KL-Z001-user-contour-2026-12-08.md",
       "scope": "map_engine/reviews/KL-Z001-user-contour-scope-2026-12-08.json",
@@ -133,8 +133,8 @@
       "max_arrival_direction_changes": 3,
       "max_departure_direction_changes": 3,
       "parking_centres": "all-side-bays-centered",
-      "publication": "pending",
-      "live_browser": "pending",
+      "publication": "passed",
+      "live_browser": "passed",
       "python_tests": 153,
       "python_tests_result": "passed",
       "viewer_acceptance_groups": 15,
@@ -145,7 +145,36 @@
       "viewer_hash": "32995ae27b4c67128b7586cc8bd9dc41f8f8bfba113540bac5f5a41ea4341c61",
       "independent_preservation_review": "passed",
       "independent_visual_must_fix_remaining": 0,
-      "old_area_assertion_updated": "Historical 584.586505 m² remains asserted; editing-only +3.24457765 m² and smaller active parking 528.89681885 m² now checked separately. No validator or tolerance weakened."
+      "old_area_assertion_updated": "Historical 584.586505 m² remains asserted; editing-only +3.24457765 m² and smaller active parking 528.89681885 m² now checked separately. No validator or tolerance weakened.",
+      "verified_implementation_commit": "47b9e6ae446af0eadef6608baef6a05c23c77e53",
+      "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48053573288",
+      "github_actions_conclusion": "success",
+      "live_browser_evidence": {
+        "environment": "Cloud Chrome; vietinis naudotojo Chrome ryšys šiame pokalbyje neprieinamas",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#zone=KL-Z001&view=51.99466%2C265%2C49.51068%2C34",
+        "rendered_revision": "47b9e6ae446af0eadef6608baef6a05c23c77e53",
+        "map_hash_matches_tested_source": true,
+        "viewer_hash_matches_tested_build": true,
+        "observed_status": "Rodomas kvartalo planas.",
+        "view_box": "51.99465811965812,265,49.51068376068376,34",
+        "camera_matches_requested_view": true,
+        "visual_review": "passed",
+        "boundary_hidden": true,
+        "zone_panel_collapsed": true,
+        "automatic_update_observed": true,
+        "camera_preserved": true,
+        "screenshot": {
+          "file_name": "ravylume-kl-z001-pagal-pazymejima-2026-12-08.jpg",
+          "sha256": "1accc5b06897934fc2e54bd1609983a4bf025033d367cd65fe5aee212cdb3c86",
+          "dimensions_px": [
+            1363,
+            936
+          ],
+          "format": "JPEG",
+          "bytes": 108423,
+          "capture": "Actual published page via browser screenshot API"
+        }
+      }
     },
     "object_changes": {
       "before": 882,
@@ -198,7 +227,8 @@
       "continuous_south_lawn": "passed",
       "aligned_side_rows": "passed",
       "remaining_visual_must_fix": 0,
-      "reusable_design": "map_engine/benchmarks/COURTYARD-DNA.md"
+      "reusable_design": "map_engine/benchmarks/COURTYARD-DNA.md",
+      "published_screenshot_match": "passed"
     }
   },
   "zone_system": {
