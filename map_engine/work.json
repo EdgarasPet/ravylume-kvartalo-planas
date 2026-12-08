@@ -2,9 +2,9 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "KL-Z001 eilių sulygiavimo ir dviejų likusių dangos siūlių pataisos paruoštos ir patikrintos peržiūros šakoje.",
+  "current_task": "KL-Z001 eilių sulygiavimo ir dviejų dangos siūlių pataisos patikrintos; Edgaras aiškiai autorizavo jų paskelbimą viešame žemėlapyje.",
   "current_zone": "small-courtyard",
-  "next_action": "Gauti aiškų Edgaro pritarimą paskelbti PR #1 į main; po sujungimo patikrinti publikavimą, gyvo puslapio hash ir parodyti tikrą ekrano nuotrauką.",
+  "next_action": "Paskelbti patikrintą PR #1 pataisą į main, patikrinti GitHub Actions publikavimą, gyvo puslapio map hash ir kameros būseną, tada pateikti tikrą ekrano nuotrauką.",
   "checkpoint_map_hash": "49bb3b722458d9e1ff5d036fde3e8222306cd4dedc8b7708960e0d05ee8f45b5",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -51,14 +51,14 @@
   "last_map_change": {
     "task": "KL-Z001 eilių sulygiavimas ir dviejų likusių dangos sandūrų išvalymas",
     "date": "2026-12-08",
-    "status": "validated-awaiting-publication-approval",
+    "status": "authorized-awaiting-deployment",
     "source_status": "proposal",
     "before_hash": "35eb397c397a4142cf3807a1919b53ddc45d01dc3540c75fbe231029153b8ba0",
     "candidate_map_hash": "49bb3b722458d9e1ff5d036fde3e8222306cd4dedc8b7708960e0d05ee8f45b5",
     "after_hash": "49bb3b722458d9e1ff5d036fde3e8222306cd4dedc8b7708960e0d05ee8f45b5",
     "event_id": "event-20261208T161550Z-5f46b6d4488d4538",
     "draft_id": "draft-20261208T161455Z-b8d082b18d514a64",
-    "authorization": "Edgaro 2026-12-08 pavedimai šiame pokalbyje: paslinkti viršutines ir apatines vietas, kad gražiai susijungtų su aikštele; vėliau „sutvarkyk“ po dviejų konkrečių likusių dangos siūlių parodymo. Autorizuotos šios geometrijos ir apdailos pataisos. Po ankstesnio automatinio patvirtinimo peržiūros atsisakymo viešas paskelbimas į main lieka laukiamas atskirai; naujas publikavimo pritarimas negautas.",
+    "authorization": "Edgaro 2026-12-08 pavedimai šiame pokalbyje: paslinkti viršutines ir apatines vietas, kad gražiai susijungtų su aikštele; vėliau „sutvarkyk“ po dviejų konkrečių likusių dangos siūlių parodymo. Į konkretų klausimą, ar paskelbti šią PR #1 pataisą viešame žemėlapyje, Edgaras aiškiai atsakė: „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“. Autorizuotas šios patikrintos pataisos paskelbimas ir RAVYLUME vartotojo pavestų darbų užbaigimas iki patikrinto publikavimo bei rezultato parodymo. Ši autorizacija nesuteikia pagrindo savavališkai pradėti kitų projektų ar išplėsti nepavestų pakeitimų apimties.",
     "scope": "Trys parkavimo eilės sulygiuotos su esamais kraštais; papildomai tik dviejų vidinių pravažiavimo dangos fragmentų 4–5 cm užlaidos, kad nebesimatytų seno šviesaus pagrindo per kraštinius pikselius.",
     "design": {
       "total_bays": 12,
@@ -141,7 +141,7 @@
       "geometry_and_preservation": "passed",
       "before_after_visual_review": "passed",
       "regression_and_build": "passed",
-      "github_publication": "blocked-pending-explicit-main-publication-approval",
+      "github_publication": "authorized-awaiting-deployment",
       "live_browser_and_screenshot": "pending-publication"
     },
     "acceptance_passed": 3,
@@ -167,7 +167,7 @@
       "build": "passed",
       "viewer_hash": "32995ae27b4c67128b7586cc8bd9dc41f8f8bfba113540bac5f5a41ea4341c61",
       "initial_integration_fixture_issue": "Resolved through audited object-order preservation; no test or validation policy changed.",
-      "publication_review": "Automatic approval review rejected direct push to main because it immediately changes the published default-branch version. A separate review branch and draft PR are the safer continuation; no default-branch write was performed.",
+      "publication_review": "Historical automatic approval review rejected direct main publication before explicit publication consent; the exact earlier decision is preserved in authorization_history. Edgaras has now explicitly authorized publishing this reviewed PR #1 correction to the public map. Deployment and live-page verification remain pending.",
       "seam_cleanup_preservation": "Only two path d attributes in court-redesign-walk-network changed in the follow-up; other 882 objects, every parking row, shared definitions and outside connection shapes preserved.",
       "preview_file": "ravylume-aikstele-svarios-sanduros-2026-12-08.png",
       "preview_sha256": "4561fb159fd96864586914c4f4567f1cb8ab78cd747bddd93d261eac20bd25fd"
@@ -194,7 +194,26 @@
     "seam_draft_id": "draft-20261208T161455Z-b8d082b18d514a64",
     "review_branch": "codex/kl-z001-align-parking-edges",
     "review_pull_request": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/pull/1",
-    "main_before_publication": "9a7220fd9fc4ad90a4f174957cdba338b4228e50"
+    "main_before_publication": "9a7220fd9fc4ad90a4f174957cdba338b4228e50",
+    "authorization_history": [
+      {
+        "date": "2026-12-08",
+        "status": "validated-awaiting-publication-approval",
+        "authorization": "Edgaro 2026-12-08 pavedimai šiame pokalbyje: paslinkti viršutines ir apatines vietas, kad gražiai susijungtų su aikštele; vėliau „sutvarkyk“ po dviejų konkrečių likusių dangos siūlių parodymo. Autorizuotos šios geometrijos ir apdailos pataisos. Po ankstesnio automatinio patvirtinimo peržiūros atsisakymo viešas paskelbimas į main lieka laukiamas atskirai; naujas publikavimo pritarimas negautas.",
+        "publication_review": "Automatic approval review rejected direct push to main because it immediately changes the published default-branch version. A separate review branch and draft PR are the safer continuation; no default-branch write was performed.",
+        "superseded_by": "explicit-user-publication-authorization-2026-12-08"
+      }
+    ],
+    "publication_authorization": {
+      "date": "2026-12-08",
+      "status": "explicit-user-authorization-received",
+      "user_quote": "taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus",
+      "context": "Tiesioginis atsakymas į asistento konkretų klausimą, ar paskelbti šią PR #1 pataisą viešame RAVYLUME žemėlapyje.",
+      "scope": "RAVYLUME vartotojo pavestos pataisos, įskaitant šią patikrintą PR #1 versiją, iki testuoto paskelbimo, gyvo puslapio patikros ir tikros ekrano nuotraukos. Kiti projektai ir savavališki nepavesti pakeitimai neįtraukti.",
+      "pull_request": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/pull/1",
+      "tested_map_hash": "49bb3b722458d9e1ff5d036fde3e8222306cd4dedc8b7708960e0d05ee8f45b5",
+      "deployment_verified": false
+    }
   },
   "zone_system": {
     "stage": "first-exact-zone-and-viewer",
