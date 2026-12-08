@@ -2,9 +2,9 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "KL-Z001 12 vietų projektinis etalonas pritaikytas ir patikrintas; 9/10 vaizdo įvertinimas",
+  "current_task": "KL-Z001 12 vietų projektinis etalonas užbaigtas ir paskelbtas; 9/10 2D kompozicijos įvertinimas",
   "current_zone": "small-courtyard",
-  "next_action": "Paskelbti patikrintą 12 vietų etaloną, sutikrinti gyvos peržiūros hash ir pateikti tikrą ekrano nuotrauką.",
+  "next_action": "Edgarui peržiūrėti paskelbtos KL-Z001 zonos tikrą ekrano nuotrauką; kitą jo nurodytą zoną kurti pagal COURTYARD-DNA principus, atskirai tikrinant jos ribas, matmenis ir manevrus.",
   "checkpoint_map_hash": "017cfb82556d6d7ac241020479b3abcd18ac0469cb0b28a07657ea8482a28c80",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -51,7 +51,7 @@
   "last_map_change": {
     "task": "KL-Z001 platesnės šiaurinės vietos, sulygintos eilės ir kiemų DNR etalonas",
     "date": "2026-12-08",
-    "status": "implemented-tested-pending-publication",
+    "status": "completed-conditional-project-proposal",
     "source_status": "proposal",
     "before_hash": "b16f5dfe195af88656f65359e05d4e8f30d0a475afdc66c2baf334e4d6d4be17",
     "candidate_map_hash": "017cfb82556d6d7ac241020479b3abcd18ac0469cb0b28a07657ea8482a28c80",
@@ -98,8 +98,8 @@
       "modelled_maneuvers": "passed",
       "visual_review": "passed",
       "regression_and_build": "passed",
-      "github_publication": "pending",
-      "live_browser_and_screenshot": "pending"
+      "github_publication": "passed",
+      "live_browser_and_screenshot": "passed"
     },
     "evidence": {
       "review": "map_engine/reviews/KL-Z001-benchmark-2026-12-08.md",
@@ -119,11 +119,12 @@
       "Centrinė erdvė 7,65 m; vakarinis pietų grindinys sumažintas 54,4 procento",
       "Vakarinės eilės iki seno borto dažo pakraštys apie 0,869 m",
       "Patikrintos visos 24 bazinio automobilio trasos; šiaurėje nebereikia apsisukimo prieš atvykimą",
-      "Išsaugotos 28 atramos, 5 jungtys ir 6 konteineriai; įrašyti perkeliami COURTYARD-DNA principai"
+      "Išsaugotos 28 atramos, 5 jungtys ir 6 konteineriai; įrašyti perkeliami COURTYARD-DNA principai",
+      "Paskelbta patikrinta versija; GitHub Actions sėkmingas; gyvame puslapyje sutapo žemėlapio ir peržiūros hash, išsaugota tikra ekrano nuotrauka"
     ],
-    "acceptance_passed": 4,
+    "acceptance_passed": 6,
     "acceptance_total": 6,
-    "completed_percent": 67,
+    "completed_percent": 100,
     "completion_scope": "Šio sąlyginio 2D etalono įgyvendinimo ir pateikimo ciklas; ne realios vietos, prieinamumo ar normų atitikties procentas.",
     "event_id": "event-20261208T095829Z-09ac325cdcb64598",
     "draft_id": "draft-20261208T095738Z-e4f4f7a80dc24125",
@@ -189,8 +190,36 @@
         2,
         0
       ],
-      "publication": "pending",
-      "live_browser": "pending"
+      "publication": "passed",
+      "live_browser": "passed",
+      "verified_implementation_commit": "e5d645c4c8df5e93316e30ae35c52701b73fbcf2",
+      "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48035639786",
+      "github_actions_conclusion": "success",
+      "larger_vehicle_sensitivity": "4.8 × 1.9 m kėbulo bandyme su tuo pačiu nominaliu ratų pagrindu dalis šiaurinių trasų patvirtinta; N1 išvykimas nepatvirtintas. Tai nėra visų didesnių automobilių tinkamumo įrodymas.",
+      "live_browser_evidence": {
+        "environment": "Cloud Chrome; vietinis naudotojo Chrome ryšys šiame pokalbyje neprieinamas",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#zone=KL-Z001&view=51.99466%2C265%2C49.51068%2C34",
+        "rendered_revision": "e5d645c4c8df5e93316e30ae35c52701b73fbcf2",
+        "map_hash_matches_tested_source": true,
+        "viewer_hash_matches_tested_build": true,
+        "update_status_text": "Planas atnaujintas. Priartinimas ir žiūrima vieta išsaugoti.",
+        "view_box": "51.99465811965812,265,49.51068376068376,34",
+        "camera_matches_requested_view": true,
+        "final_courtyard_visual_review": "passed",
+        "boundary_hidden_for_screenshot": true,
+        "zone_panel_collapsed_for_screenshot": true,
+        "screenshot": {
+          "file_name": "ravylume-kl-z001-etalonas-2026-12-08.jpg",
+          "sha256": "bfad95ba7af87dfffadc07c31be1f513e48fc38eb6eb96adc2ea20f3ad14aa30",
+          "dimensions_px": [
+            1363,
+            936
+          ],
+          "format": "JPEG",
+          "bytes": 108408,
+          "capture": "Actual published page via browser screenshot API"
+        }
+      }
     }
   },
   "zone_system": {
