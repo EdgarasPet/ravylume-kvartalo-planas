@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "scope": "One ideal proposed vehicle manoeuvre within KL-Z001; not a legal or real-vehicle certificate",
+  "candidate": {
+    "path": "/workspace/scratch/a3e331ea4ca7/ravylume-kvartalo-planas/planas/map.svg",
+    "sha256": "15df3c1974e821437a8ff65a832d1375eafffa222486dede55e03e92b388941f"
+  },
+  "baseline": {
+    "path": "/workspace/scratch/a3e331ea4ca7/ravylume-kvartalo-planas/.map-work/courtyard-v2/baseline.svg",
+    "sha256": "03838176204a2c46e2afa26714120775bef74fa232fdae782d2c28028eca9b6a"
+  },
+  "script_sha256": "b325c70d37008e772a1f52f30b6022c10ab796e08e28fdd796416815ae88fb98",
+  "geometry_engine_sha256": {
+    "zones.py": "b437a7eb0978289ae51c66d99b640a8898449fec9b71dc3c225e9ac54622e63f",
+    "geometry.py": "7aa1450f9397c799a4d00b2d814e404ec3568291cd0692cc32c6963cca150d6d"
+  },
+  "coordinate_frame": {
+    "origin": [
+      62.759,
+      271.847
+    ],
+    "angle_degrees": 4.3,
+    "units": "meters",
+    "u": "east along court",
+    "v": "south along court"
+  },
+  "model": {
+    "assumed_length_m": 5.2,
+    "assumed_body_width_m": 2.0,
+    "assumed_wheelbase_m": 3.0,
+    "front_overhang_m": 1.1,
+    "rear_overhang_m": 1.1,
+    "minimum_rear_axle_radius_m": 4.2,
+    "equivalent_ideal_steer_angle_degrees": 35.53767779197438,
+    "mirror_width_included": false,
+    "vehicle_make_or_real_test": null
+  },
+  "method": {
+    "straight_segments": "Exact convex hull of endpoint vehicle rectangles",
+    "curved_segments": "At most 0.01m rear-axle steps, with continuous-motion endpoint enclosure",
+    "maximum_curve_enclosure_padding_m": 0.01002404520143076,
+    "sampled_pose_count": 1215,
+    "numeric_tolerance_m": 2e-06,
+    "original_search_margin_m": 0.1,
+    "minimum_checked_approach_gap_m": 0.38177994184004244,
+    "original_search_margin_note": "Search assumption, not a claimed legal minimum; final vehicle rear meets the marked bay edge"
+  },
+  "layout": {
+    "ordinary_spaces": 10,
+    "accessible_proposal_spaces": 1,
+    "west_row_uv": [
+      7.999999585951417,
+      10.499999658040421,
+      13.000000187194047,
+      20.500000300804057
+    ],
+    "east_row_uv": [
+      19.200000350881783,
+      5.499999595134348,
+      24.199999735135137,
+      20.50000018187292
+    ],
+    "accessible_vehicle_bay_uv": [
+      7.999999585951417,
+      6.99999984719218,
+      13.20000031468121,
+      10.500000315308089
+    ],
+    "north_east_garden_bbox_uv": [
+      19.199999535239883,
+      0.6999998859931593,
+      24.19999989411106,
+      4.90000030151096
+    ],
+    "ordinary_aisle_width_m": 6.2,
+    "aisle_at_A_m": 6.0
+  },
+  "obstacles": [
+    {
+      "reference": "court-redesign-row-west:parking-surface",
+      "bbox_uv": [
+        7.999999585951417,
+        10.499999658040421,
+        13.000000187194047,
+        20.500000300804057
+      ]
+    },
+    {
+      "reference": "court-redesign-row-east:parking-surface",
+      "bbox_uv": [
+        19.200000350881783,
+        5.499999595134348,
+        24.199999735135137,
+        20.50000018187292
+      ]
+    },
+    {
+      "reference": "court61-service-strip:service-apron",
+      "bbox_uv": [
+        -0.32337700863631214,
+        5.4999996475246204,
+        6.200000143665334,
+        20.250392059441705
+      ]
+    },
+    {
+      "reference": "court-redesign-walk-network:west-walk",
+      "bbox_uv": [
+        6.199999876160559,
+        5.4999996475246204,
+        7.999999925868908,
+        23.000000140322157
+      ]
+    },
+    {
+      "reference": "court-redesign-walk-network:east-walk",
+      "bbox_uv": [
+        24.199999931589858,
+        2.1999995208281558,
+        26.00000024701906,
+        23.0000000129531
+      ]
+    },
+    {
+      "reference": "court-redesign-walk-network:south-walk",
+      "bbox_uv": [
+        6.199999876160559,
+        21.20000004920634,
+        26.00000024701906,
+        23.0000000129531
+      ]
+    },
+    {
+      "reference": "court-redesign-walk-network:north-connection",
+      "bbox_uv": [
+        6.200000163687737,
+        -5.499999885386784,
+        7.999999965913725,
+        1.899811481465008e-07
+      ]
+    },
+    {
+      "reference": "court-redesign-walk-network:east-north-connection",
+      "bbox_uv": [
+        24.19999969765632,
+        2.1999995208281558,
+        30.049999934150954,
+        4.000000300216816
+      ]
+    },
+    {
+      "reference": "court-redesign-walk-network:east-middle-connection",
+      "bbox_uv": [
+        24.199999684107496,
+        12.400000156054118,
+        29.800000254299214,
+        14.200000048750866
+      ]
+    },
+    {
+      "reference": "court-redesign-garden-east-north:garden-footprint",
+      "bbox_uv": [
+        19.199999535239883,
+        0.6999998859931593,
+        24.19999989411106,
+        4.90000030151096
+      ]
+    }
+  ],
+  "protected_source_checks": {
+    "fixed_zone_unchanged": true,
+    "technical_building_unchanged": true,
+    "shared_walk_group_unchanged": true,
+    "source_files_not_modified": true
+  },
+  "southern_end_margins": [
+    {
+      "object_id": "court-redesign-garden-west-south",
+      "bbox_uv": [
+        8,
+        20.5,
+        13,
+        21.2
+      ],
+      "nominal_clear_depth_m": 0.7,
+      "proposed_flush": true,
+      "height_and_legal_status": "needs-verification"
+    },
+    {
+      "object_id": "court-redesign-garden-east-south",
+      "bbox_uv": [
+        19.2,
+        20.5,
+        24.2,
+        21.2
+      ],
+      "nominal_clear_depth_m": 0.7,
+      "proposed_flush": true,
+      "height_and_legal_status": "needs-verification"
+    }
+  ],
+  "controls": [
+    {
+      "label": "entry lead-in",
+      "gear": "forward",
+      "length_m": 5.4,
+      "curvature_per_m": 0.0,
+      "signed_rear_axle_radius_m": null,
+      "start_rear_uv_heading_rad": [
+        1.6,
+        2.75,
+        0.0
+      ],
+      "end_rear_uv_heading_rad": [
+        7.0,
+        2.75,
+        0.0
+      ]
+    },
+    {
+      "label": "forward",
+      "gear": "forward",
+      "length_m": 3.6,
+      "curvature_per_m": 0.23809523809523808,
+      "signed_rear_axle_radius_m": 4.2,
+      "start_rear_uv_heading_rad": [
+        7.0,
+        2.75,
+        0.0
+      ],
+      "end_rear_uv_heading_rad": [
+        10.175096533616276,
+        4.200679719963876,
+        0.8571428571428571
+      ]
+    },
+    {
+      "label": "forward",
+      "gear": "forward",
+      "length_m": 0.4,
+      "curvature_per_m": 0.0,
+      "signed_rear_axle_radius_m": null,
+      "start_rear_uv_heading_rad": [
+        10.175096533616276,
+        4.200679719963876,
+        0.8571428571428571
+      ],
+      "end_rear_uv_heading_rad": [
+        10.436936560286384,
+        4.503069866022569,
+        0.8571428571428571
+      ]
+    },
+    {
+      "label": "forward",
+      "gear": "forward",
+      "length_m": 0.8,
+      "curvature_per_m": 0.23809523809523808,
+      "signed_rear_axle_radius_m": 4.2,
+      "start_rear_uv_heading_rad": [
+        10.436936560286384,
+        4.503069866022569,
+        0.8571428571428571
+      ],
+      "end_rear_uv_heading_rad": [
+        10.900031541925129,
+        5.153923444315163,
+        1.0476190476190474
+      ]
+    },
+    {
+      "label": "forward",
+      "gear": "forward",
+      "length_m": 0.8,
+      "curvature_per_m": 0.0,
+      "signed_rear_axle_radius_m": null,
+      "start_rear_uv_heading_rad": [
+        10.900031541925129,
+        5.153923444315163,
+        1.0476190476190474
+      ],
+      "end_rear_uv_heading_rad": [
+        11.299739485114372,
+        5.846912304363739,
+        1.0476190476190474
+      ]
+    },
+    {
+      "label": "forward",
+      "gear": "forward",
+      "length_m": 3.6,
+      "curvature_per_m": -0.23809523809523808,
+      "signed_rear_axle_radius_m": -4.2,
+      "start_rear_uv_heading_rad": [
+        11.299739485114372,
+        5.846912304363739,
+        1.0476190476190474
+      ],
+      "end_rear_uv_heading_rad": [
+        14.14275972300489,
+        7.8724852047160105,
+        0.19047619047619035
+      ]
+    },
+    {
+      "label": "reverse",
+      "gear": "reverse",
+      "length_m": 2.4,
+      "curvature_per_m": 0.23809523809523808,
+      "signed_rear_axle_radius_m": 4.2,
+      "start_rear_uv_heading_rad": [
+        14.14275972300489,
+        7.8724852047160105,
+        0.19047619047619035
+      ],
+      "end_rear_uv_heading_rad": [
+        11.786008522640227,
+        8.097618787928717,
+        -0.38095238095238104
+      ]
+    },
+    {
+      "label": "reverse",
+      "gear": "reverse",
+      "length_m": 0.8,
+      "curvature_per_m": 0.0,
+      "signed_rear_axle_radius_m": null,
+      "start_rear_uv_heading_rad": [
+        11.786008522640227,
+        8.097618787928717,
+        -0.38095238095238104
+      ],
+      "end_rear_uv_heading_rad": [
+        11.043359757138685,
+        8.39506258278589,
+        -0.38095238095238104
+      ]
+    },
+    {
+      "label": "reverse",
+      "gear": "reverse",
+      "length_m": 1.6,
+      "curvature_per_m": -0.23809523809523808,
+      "signed_rear_axle_radius_m": -4.2,
+      "start_rear_uv_heading_rad": [
+        11.043359757138685,
+        8.39506258278589,
+        -0.38095238095238104
+      ],
+      "end_rear_uv_heading_rad": [
+        9.481779834138528,
+        8.696156563902795,
+        -1.1102230246251565e-16
+      ]
+    },
+    {
+      "label": "final parking alignment",
+      "gear": "reverse",
+      "length_m": 0.3817798341385288,
+      "curvature_per_m": 0.0,
+      "signed_rear_axle_radius_m": null,
+      "start_rear_uv_heading_rad": [
+        9.481779834138528,
+        8.696156563902795,
+        -1.1102230246251565e-16
+      ],
+      "end_rear_uv_heading_rad": [
+        9.1,
+        8.696156563902795,
+        -1.1102230246251565e-16
+      ]
+    }
+  ],
+  "result": {
+    "gear_direction_changes": 1,
+    "entry_lead_in_m": 5.4,
+    "manoeuvre_forward_m": 9.200000000000001,
+    "manoeuvre_reverse_m": 5.181779834138529,
+    "final_rear_uv_heading_rad": [
+      9.1,
+      8.696156563902795,
+      -1.1102230246251565e-16
+    ],
+    "final_body_bbox_uv": [
+      8.0,
+      7.696156563902795,
+      13.2,
+      9.696156563902795
+    ],
+    "final_body_world": [
+      [
+        70.15943304758342,
+        280.12132272541623
+      ],
+      [
+        75.34479574191401,
+        280.5112121049131
+      ],
+      [
+        75.19483828826135,
+        282.5055823719633
+      ],
+      [
+        70.00947559393076,
+        282.11569299246645
+      ]
+    ],
+    "entire_path_bbox_uv": [
+      0.5,
+      1.634930071708167,
+      18.357934400613768,
+      10.370375551246259
+    ],
+    "final_vehicle_inside_A_bay": true,
+    "failures": []
+  },
+  "limitations": [
+    "Ideal constant-curvature low-speed model; no steering-rate or driver-error model.",
+    "Body width excludes mirrors; no named or measured production vehicle is certified.",
+    "Starts with the vehicle already aligned inside the western entry; street-side approach and traffic are not modelled.",
+    "The explicit entrance pedestrian crossing is traversed; real pedestrian priority and traffic management are not simulated.",
+    "Other parking rows are treated as fully occupied rectangles; this does not prove every ordinary-bay manoeuvre.",
+    "The A rear transfer shares existing walk/service paving; grades, ramp deployment, surface level and operating use remain unverified.",
+    "The six-bin collection vehicle and crane reach are outside this model.",
+    "Southern margin surfaces are declared proposed-flush; an SVG cannot establish actual built heights or statutory compliance."
+  ]
+}

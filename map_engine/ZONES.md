@@ -27,12 +27,13 @@ kontūras. Jos kilmė: `fcf28bed58a3ef9796fa67ae726e205de4aecd68`, objekto
 
 Šis paskelbtas pasiūlymas jau apima 2026-12-07 atliktą maždaug 2,4–2,8 m
 pietinio krašto pertvarką. Nauja darbo riba **nepatvirtina šios pertvarkos
-atitikties kadastrui ar realiai teritorijai**. Iki projektavimo varianto
-pasirinkimo išorines sąlygas reikia sutikrinti. Ribos statusas
+atitikties kadastrui ar realiai teritorijai**. Pasirinktas 2D variantas lieka sąlyginis; prieš realų įgyvendinimą
+išorines sąlygas reikia sutikrinti. Ribos statusas
 `needs-verification`, oficialus aikštelės adresas nepatvirtintas.
 
-Naujas zonų sistemos etapas nepakeičia matomų pastatų, dangų, vietų skaičiaus,
-konteinerių ar takų. Tai aiškios tolesnio darbo ribos ir atmintis.
+Zonų sistemos įvedimas matomos geometrijos nekeitė. Vėlesniu 2026-12-08
+„Go all in“ pavedimu pasirinktas 11 vietų projektinis pasiūlymas tame pačiame
+kontūre. Pastatai, bendri takai, jungtys ir konteinerių figūros išsaugomi.
 
 ## Išsaugomos atramos ir jungtys
 
@@ -72,9 +73,9 @@ sesijai be viso ankstesnio pokalbio skaitymo.
 `rule_profiles` saugo dokumentų šaltinius ir konkretaus taikymo būseną.
 Rezultatai: `passed`, `failed`, `unchecked`, `not-applicable`.
 
-Pirmame pilote teisinių atstumų ir matmenų skaitinės normos dar neįvedamos.
-STR nuoroda yra tyrimo šaltinis, ne įrodymas, kad dabartinė aikštelė atitinka
-visą dokumentą. Reikia nustatyti taikomą punktą, matavimo metodą ir realius
+Pilote sutikrinti STR 2.03.01:2019 14.1 ir 16 punktai bei 1 lentelė,
+taip pat STR 2.06.04:2014 31 lentelės išlipimo apsaugos pastaba. Brėžinio
+rezervai tikrinami skaitmeniškai, tačiau tai neįrodo visos atitikties. Reikia nustatyti taikomą punktą, matavimo metodą ir realius
 duomenis; nuolydžiams, inžineriniams tinklams bei aptarnavimui gali reikėti
 papildomų duomenų už 2D geometrijos ribų.
 
@@ -96,12 +97,20 @@ Zonos ribos ir atramų apsauga galioja ir praleidus `zone_id`.
 talpą, manevrus, pėsčiųjų kelią, konteinerių aptarnavimą, želdynus ir bendrą
 vaizdą. Esminis nepatikrintas klausimas negali būti paslėptas aukštu balu.
 
-## Kas toliau
+## Pasirinktas piloto rezultatas ir tolesnis darbas
 
-1. Sutikrinti piloto darbo ribą su realiais šaltiniais ir pasirinkti
-   vienodą kontūrą visiems projektavimo variantams.
-2. Patikrinti įvažą, pėsčiųjų ryšius, konteinerių aptarnavimą ir taikomus STR.
-3. Paruošti aikštelės variantus; dabartinis 10 vietų išdėstymas yra pradinė
-   palyginimo būsena, 12 ar 14 vietų dar nėra patvirtinta talpa.
-4. Pasirinktą rezultatą užbaigti ir išsaugoti sprendimų pagrindimą.
-5. Tokiu pačiu būdu tikslinti gretimų zonų kontūrus ir bendras jungtis.
+Palygintas ankstesnis 10 vietų variantas, analitinė 12 įprastų vietų schema
+ir du 11 vietų pasiūlymai su A vieta. Pasirinktas **4 + 6 ir A vakaruose**:
+paprastesnis rastas manevras, vientisas šiaurės rytų želdynas, laisvi
+pietiniai išlipimo pakraščiai. Tai nėra maksimalaus teoriškai įmanomo vietų
+skaičiaus įrodymas. Pilnas pagrindimas —
+[KL-Z001 peržiūroje](reviews/KL-Z001-2026-12-08.md).
+
+1. Realiais šaltiniais patvirtinti kontūrą, ankstesnį pietinio krašto
+   pastūmimą ir oficialaus adreso ryšį.
+2. Sutikrinti prieinamą maršrutą iki reikalingo įėjimo, nuolydžius, aukščius
+   ir bendro tako naudojimą su A vietos galine rampa.
+3. Patikrinti atliekų aptarnavimą, gaisrinę prieigą, tinklus ir kitus
+   realiai taikomus reikalavimus.
+4. Kitą vartotojo parodytą vietą pradėti nuo atskiro kontūro ir jungčių,
+   naudojant išsaugotus DNR principus bei šio piloto patirtį.

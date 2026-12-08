@@ -15035,10 +15035,10 @@
         "court61-service-strip",
         "court-redesign-row-west",
         "court-redesign-row-east",
-        "court-redesign-garden-west-north",
         "court-redesign-garden-west-south",
         "court-redesign-garden-east-north",
-        "court-redesign-garden-east-south"
+        "court-redesign-garden-east-south",
+        "court-refined-accessible-a"
       ],
       "protected_object_ids": [
         "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
@@ -15143,7 +15143,7 @@
         "Pėsčiųjų patogumas ir aptarnavimas",
         "Želdynai ir vientisas vaizdas"
       ],
-      "design_state": "baseline-awaiting-variant-review",
+      "design_state": "reviewed-project-proposal-11-bays",
       "decisions": [
         {
           "date": "2026-12-08",
@@ -15156,15 +15156,79 @@
         {
           "date": "2026-12-08",
           "decision": "Šiaurinis sodas, rytinis išorinis želdynas ir visą kiemą kertantys bendri takai nėra laisvai keičiami dėl bbox sankirtos."
+        },
+        {
+          "date": "2026-12-08",
+          "decision": "Edgaro Go all in pavedimu pasirenkamas vienodo kontūro 11 vietų projektinis variantas: 4 vakarinės ir 6 rytinės įprastos vietos bei viena A tipo vietos rezervacija vakarinėje eilėje. Išlieka 10 įprastų vietų; papildoma vieta yra prieinama."
+        },
+        {
+          "date": "2026-12-08",
+          "decision": "Visos įprastos vietos po 2,50 × 5,00 m; centrinė juosta tarp jų 6,20 m, ties A vieta 6,00 m. A bendras rezervas 5,00 × 8,20 m: automobilio dalis 3,50 × 5,20 m, šoninis rezervas 1,50 m, galinis 3,00 m. Tai brėžinio matmenys, ne visos STR atitikties patvirtinimas."
+        },
+        {
+          "date": "2026-12-08",
+          "decision": "A vieta numatyta statyti galu į vakarus. Galinis rezervas bendras su esamu taku ir konteinerių prieiga; ilga rampa gali laikinai užimti taką. Maždaug 0,67 m tarpas iki konteinerių platformos nėra atskiras prieinamas apėjimas. Lygių, nuolydžių ir naudojimo suderinimas lieka nepatvirtintas."
+        },
+        {
+          "date": "2026-12-08",
+          "decision": "Pasirinkto A varianto 5,20 × 2,00 m transporto modelio manevras rastas su vienu perjungimu į atbulinį. Kitos vietos laikytos užimtomis. Tai ribotas modelis, ne visų transporto priemonių ar aptarnavimo patvirtinimas."
+        },
+        {
+          "date": "2026-12-08",
+          "decision": "Šiaurės rytuose formuojamas vientisas 20,68 m² želdynas. Ankstesnės keturios vidinės galų salelės užėmė 25,82 m². Želdynų plotas šiame palyginamame rinkinyje mažėja 5,14 m²; išoriniai sodai ir keturi projektiniai medžiai išsaugomi."
+        },
+        {
+          "date": "2026-12-08",
+          "decision": "Pietiniuose eilių galuose paliekamos 0,70 m lygios laisvos dangos juostos be krūmų ir pakelto borto. Tarp rytinės pirmos vietos ir želdyno paliekama 0,60 m laisva juosta. A vietoje nėra nepatikrinto ratų ribotuvo."
+        },
+        {
+          "date": "2026-12-08",
+          "decision": "Konteinerių platforma gauna bendrą pėsčiųjų trinkelių apdailą; visi 6 įleisti konteineriai ir 24 jų figūros lieka savo vietose. Gatvės pusė neužstatoma sienelėmis, medžiais ar stogine."
+        },
+        {
+          "date": "2026-12-08",
+          "decision": "Darbo riba, 22 saugomos atramos, visas bendras takų objektas ir 5 jungtys nekeičiami. Naujos perėjos nekuriamos. Ankstesnė 2,45–2,71 m pietinio krašto pertvarka lieka atviru realios vietos tikrinimo klausimu."
         }
       ],
       "pending_evidence": [
-        "Darbo ribos santykis su realia teritorija ir sklypais",
+        "Darbo ribos santykis su realia teritorija ir sklypais, įskaitant ankstesnį pietinės ribos pastūmimą",
         "Oficialaus adreso / orientyro ryšys",
-        "Transporto manevrų ir konteinerių aptarnavimo trajektorijos",
-        "Taikytini STR punktai ir tikri laisvi pločiai",
-        "Nuolydžiai ir tinklai, jei aktualu konkrečiam sprendimui"
-      ]
+        "Konteinerių aptarnavimo ir gaisrinės prieigos trajektorijos; daugiau realių automobilių manevrų",
+        "Prieinamos vietos galinės rampos ir bendro tako naudojimo suderinimas; tikras maršrutas iki reikalingo įėjimo",
+        "Nuolydžiai, aukščiai, tinklai, apšvietimas, želdynų ir visų taikomų STR reikalavimų atitiktis"
+      ],
+      "variant_review": {
+        "document": "map_engine/reviews/KL-Z001-2026-12-08.md",
+        "baseline_total_bays": 10,
+        "selected_total_bays": 11,
+        "selected_ordinary_bays": 10,
+        "selected_accessible_reserves": 1,
+        "capacity_change_percent": 10,
+        "boundary_change_m2": 0,
+        "physical_compliance": "needs-verification",
+        "alternatives": [
+          {
+            "id": "baseline-10",
+            "status": "historical-comparison",
+            "basis": "Esamas 5+5, 2,60×5,00 m išdėstymas; neturi atskiros pilnos A rezervacijos."
+          },
+          {
+            "id": "ordinary-12",
+            "status": "rejected-analytical-option",
+            "basis": "6+6 po 2,50 m užimtų po 15 m eilių ilgio; šioje schemoje nenumatyta pilna A vietos rezervacija. Tai ne maksimalaus įmanomo vietų skaičiaus įrodymas."
+          },
+          {
+            "id": "court-11-northeast-accessible",
+            "status": "rejected-reviewed-proposal",
+            "basis": "6+4 ir A šiaurės rytuose; geometrinis rezervas telpa, tačiau lieka tik6,875 m² vidinių galų želdynų ir rastas manevras reikalauja daugiau pasitaisymų."
+          },
+          {
+            "id": "court-11-west-accessible-garden",
+            "status": "selected-project-proposal",
+            "basis": "4+6 ir A vakaruose; paprastesnis rastas manevras, vientisas20,68 m² NE želdynas, laisvi pietiniai išlipimo kraštai. Bendro galinio išlipimo tako naudojimas lieka sąlyginis."
+          }
+        ]
+      }
     },
     {
       "id": "maxima-building",
@@ -16286,11 +16350,18 @@
           "source": "https://e-tar.lt/rs/actualedition/TAR.4DB4BDB4B44C/AauRyLmbZG/format/ISO_PDF",
           "document": "STR 2.06.04:2014",
           "edition": "2026-06-02–2028-12-31",
-          "source_checked_on": "2026-12-07",
+          "source_checked_on": "2026-12-08",
           "applicability": "needs-verification",
-          "clause": null,
+          "clause": "31 lentelės pastaba dėl kraštinių vietų išlipimo apsaugos; kitų punktų taikymas papildomai tikrintinas",
           "result": "unchecked",
-          "evidence_needed": "Nustatyti taikytinus punktus, matavimo metodus, įvažos ir manevravimo sąlygas."
+          "evidence_needed": "Nustatyti taikytinus punktus, matavimo metodus, įvažos ir manevravimo sąlygas.",
+          "drawing_evidence": {
+            "zone_code": "KL-Z001",
+            "status": "partial-geometric-review",
+            "south_clear_surface_width_m": 0.7,
+            "northeast_clear_margin_m": 0.6,
+            "note": "Pietiniai kraštai projektuojami lygia danga be standžių kliūčių; tai 2D geometrijos patikra, ne įrengtos dangos atitikties patvirtinimas."
+          }
         },
         {
           "id": "accessibility-str",
@@ -16298,11 +16369,29 @@
           "source": "https://e-tar.lt/rs/actualedition/103022d0ffbe11e99681cd81dcdca52c/gJcSwgTBZi/",
           "document": "STR 2.03.01:2019",
           "edition": "nuo 2023-06-09",
-          "source_checked_on": "2026-12-07",
+          "source_checked_on": "2026-12-08",
           "applicability": "needs-verification",
-          "clause": null,
+          "clause": "14.1, 16 ir 1 lentelė; 7–13 punktų taikymas papildomai tikrintinas",
           "result": "unchecked",
-          "evidence_needed": "Taikomumas, tikras laisvas plotis, aukščiai, nuolydžiai ir reikalingos prieinamos vietos."
+          "evidence_needed": "Patvirtinti taikomumą, realų įėjimą ir prieinamą trasą iki jo, aukščius bei nuolydžius, apšvietimą ir realios vietos matmenis.",
+          "drawing_evidence": {
+            "zone_code": "KL-Z001",
+            "status": "partial-geometric-review",
+            "envelope_m": [
+              5.0,
+              8.2
+            ],
+            "vehicle_bay_m": [
+              3.5,
+              5.2
+            ],
+            "side_transfer_m": 1.5,
+            "rear_transfer_m": 3.0,
+            "source": "https://e-seimas.lrs.lt/rs/actualedition/dcb43cb3ffaf11e990d5d63c859a8aa7/SPfYERrUXb/",
+            "note": "Patikrintas projektinio rezervo dydis. Galinis rezervas bendras su taku ir konteinerių prieiga; rampa gali laikinai užimti taką. Taikomumas, tikras įėjimas, nuolydžiai, aukščiai, apšvietimas ir visas aptarnavimas nepatvirtinti.",
+            "orientation": "reverse-in-front-east",
+            "rear_transfer_mode": "shared-existing-pedestrian-route"
+          }
         },
         {
           "id": "site-service-planning",

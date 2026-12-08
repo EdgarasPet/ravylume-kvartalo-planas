@@ -1,0 +1,848 @@
+{
+  "schema": "ravylume.courtyard-v2.acceptance.v1",
+  "ok": true,
+  "baseline_hash": "03838176204a2c46e2afa26714120775bef74fa232fdae782d2c28028eca9b6a",
+  "candidate_hash": "15df3c1974e821437a8ff65a832d1375eafffa222486dede55e03e92b388941f",
+  "frame": {
+    "origin": [
+      62.759,
+      271.847
+    ],
+    "angle_deg": 4.3,
+    "units": "metres",
+    "rounding_tolerance_m": 5e-05
+  },
+  "checks": [
+    {
+      "name": "fixed_work_boundary",
+      "ok": true
+    },
+    {
+      "name": "all_22_protected_anchors",
+      "ok": true,
+      "checked_count": 22,
+      "changed": []
+    },
+    {
+      "name": "protected_anchor_fragments_unchanged",
+      "ok": true,
+      "changed": []
+    },
+    {
+      "name": "all_5_connections_fixed",
+      "ok": true,
+      "checked_count": 5,
+      "changed": []
+    },
+    {
+      "name": "court_footprint_unchanged",
+      "ok": true
+    },
+    {
+      "name": "walk_network_byte_identical",
+      "ok": true
+    },
+    {
+      "name": "all_definitions_byte_identical",
+      "ok": true,
+      "baseline_count": 27,
+      "candidate_count": 27,
+      "changed": []
+    },
+    {
+      "name": "six_bins_24_primitives_preserved",
+      "ok": true,
+      "expected_primitives": 24,
+      "missing": 0,
+      "duplicates": 0
+    },
+    {
+      "name": "native_changes_scoped",
+      "ok": true,
+      "unexpected_modified": [],
+      "removed": [
+        "court-redesign-garden-west-north"
+      ],
+      "added": [
+        "court-refined-accessible-a"
+      ]
+    },
+    {
+      "name": "court-redesign-row-west_actual_bays",
+      "ok": true,
+      "actual_count": 4,
+      "expected_count": 4,
+      "dimensions_m": [
+        [
+          2.500000761724504,
+          5.0000002838924535
+        ],
+        [
+          2.5000001794356184,
+          4.999999531644784
+        ],
+        [
+          2.5000005193530814,
+          5.000000358871165
+        ],
+        [
+          2.5000005193530797,
+          5.000000528829912
+        ]
+      ]
+    },
+    {
+      "name": "court-redesign-row-west_row_surface",
+      "ok": true,
+      "actual_uv_bbox": [
+        7.999999585951417,
+        10.499999658040421,
+        13.000000187194047,
+        20.500000300804057
+      ]
+    },
+    {
+      "name": "court-redesign-row-east_actual_bays",
+      "ok": true,
+      "actual_count": 6,
+      "expected_count": 6,
+      "dimensions_m": [
+        [
+          2.500000761724504,
+          4.999999456666057
+        ],
+        [
+          2.500000104456894,
+          5.000000358871183
+        ],
+        [
+          2.500000519353083,
+          5.000000528829915
+        ],
+        [
+          2.500000519353085,
+          5.0000005288299185
+        ],
+        [
+          2.5000005193530814,
+          5.000000528829929
+        ],
+        [
+          2.5000001044568343,
+          5.000000358871183
+        ]
+      ]
+    },
+    {
+      "name": "court-redesign-row-east_row_surface",
+      "ok": true,
+      "actual_uv_bbox": [
+        19.200000350881783,
+        5.499999595134348,
+        24.199999735135137,
+        20.50000018187292
+      ]
+    },
+    {
+      "name": "bay-surface_actual_dimensions",
+      "ok": true,
+      "actual_uv_bbox": [
+        7.999999585951417,
+        6.99999984719218,
+        13.20000031468121,
+        10.500000315308089
+      ],
+      "dimensions_uv_m": [
+        5.200000728729793,
+        3.5000004681159087
+      ]
+    },
+    {
+      "name": "accessible-side-transfer_actual_dimensions",
+      "ok": true,
+      "actual_uv_bbox": [
+        7.999999925868908,
+        5.4999995550895155,
+        13.20000031468121,
+        7.000000248539514
+      ],
+      "dimensions_uv_m": [
+        5.2000003888123025,
+        1.5000006934499988
+      ]
+    },
+    {
+      "name": "accessible-rear-transfer_actual_dimensions",
+      "ok": true,
+      "actual_uv_bbox": [
+        4.99999999893129,
+        5.499999956436906,
+        7.999999925868908,
+        10.500000465244403
+      ],
+      "dimensions_uv_m": [
+        2.999999926937617,
+        5.000000508807497
+      ]
+    },
+    {
+      "name": "accessible-envelope_actual_dimensions",
+      "ok": true,
+      "actual_uv_bbox": [
+        4.99999999893129,
+        5.4999995550895155,
+        13.200000202223686,
+        10.500000465244403
+      ],
+      "dimensions_uv_m": [
+        8.200000203292396,
+        5.0000009101548875
+      ]
+    },
+    {
+      "name": "11_actual_bays",
+      "ok": true,
+      "actual_count": 11
+    },
+    {
+      "name": "bays_and_transfer_spaces_do_not_overlap",
+      "ok": true,
+      "bay_conflicts": [],
+      "transfer_conflicts": []
+    },
+    {
+      "name": "parking_envelopes_do_not_overlap_fixed_walks",
+      "ok": true,
+      "conflicts": []
+    },
+    {
+      "name": "shared_rear_uses_existing_paving_without_new_paint",
+      "ok": true,
+      "existing_surface_support": true,
+      "functional_references_unpainted": true,
+      "new_paint_intrusions": [],
+      "rear_area_m2": 14.999999011715772
+    },
+    {
+      "name": "court-redesign-garden-west-south_flat_reserve",
+      "ok": true,
+      "actual_uv_bbox": [
+        7.999999828322863,
+        20.499999960886537,
+        13.000000251168828,
+        21.200000358118572
+      ],
+      "continuous_surface_width_m": 0.700000397232035
+    },
+    {
+      "name": "court-redesign-garden-east-south_flat_reserve",
+      "ok": true,
+      "actual_uv_bbox": [
+        19.200000350881783,
+        20.49999959958398,
+        24.199999776542615,
+        21.19999999681601
+      ],
+      "continuous_surface_width_m": 0.7000003972320314
+    },
+    {
+      "name": "southern_reserves_clear_of_actual_fixed_kerbs_and_obstacles",
+      "ok": true,
+      "conflicts": [],
+      "minimum_continuous_width_m": 0.7000003972320314
+    },
+    {
+      "name": "shared_rear_clear_of_drawn_obstacles",
+      "ok": true,
+      "conflicts": []
+    },
+    {
+      "name": "new_parking_garden_and_reserve_paint_inside_zone",
+      "ok": true,
+      "outside": []
+    },
+    {
+      "name": "markings_kerbs_and_plants_stay_in_own_envelopes",
+      "ok": true,
+      "outside": [],
+      "note": "Includes stroke/cap/join envelopes; adjacent fixed walks and parking/transfer spaces stay clear."
+    },
+    {
+      "name": "6_2m_row_aisle",
+      "ok": true,
+      "surface_width_m": 6.200000163687736,
+      "conservative_paint_clear_m": 6.199999110296105
+    },
+    {
+      "name": "6_0m_minimum_aisle_at_accessible_bay",
+      "ok": true,
+      "surface_width_m": 6.000000036200573,
+      "conservative_paint_clear_m": 5.999999208974172
+    },
+    {
+      "name": "shared_a_w_marking_is_0_12m",
+      "ok": true,
+      "actual_width_m": 0.12000015240053408
+    },
+    {
+      "name": "northeast_garden_actual_contour",
+      "ok": true,
+      "actual_area_m2": 20.679998949417495
+    },
+    {
+      "name": "green_areas_measured_from_actual_footprints",
+      "ok": true,
+      "baseline_caps_m2": 25.819997758209865,
+      "candidate_ne_m2": 20.679998949417495
+    },
+    {
+      "name": "ordinary_engine_zone_guards",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "name": "zone_member_list_matches_candidate",
+      "ok": true,
+      "missing_ids": [],
+      "accessible_id_registered": true,
+      "note": "Engine treats object_ids as declarative membership; update it before the final policy-bound draft/approval."
+    }
+  ],
+  "metrics": {
+    "native_objects": {
+      "before": 884,
+      "after": 884,
+      "unchanged": 876,
+      "modified": 7,
+      "removed": 1,
+      "added": 1
+    },
+    "court-redesign-row-west": [
+      {
+        "uv_bbox": [
+          7.999999585951417,
+          10.499999658040421,
+          12.99999986984387,
+          13.000000419764925
+        ],
+        "u_size_m": 5.0000002838924535,
+        "v_size_m": 2.500000761724504,
+        "world_points": [
+          [
+            69.949204,
+            282.917274
+          ],
+          [
+            74.93513,
+            283.292167
+          ],
+          [
+            74.747683,
+            285.78513
+          ],
+          [
+            69.761758,
+            285.410237
+          ]
+        ]
+      },
+      {
+        "uv_bbox": [
+          8.000000168240339,
+          12.999999837475983,
+          12.999999699885123,
+          15.500000016911601
+        ],
+        "u_size_m": 4.999999531644784,
+        "v_size_m": 2.5000001794356184,
+        "world_points": [
+          [
+            69.761758,
+            285.410237
+          ],
+          [
+            74.747683,
+            285.78513
+          ],
+          [
+            74.560236,
+            288.278093
+          ],
+          [
+            69.574311,
+            287.903199
+          ]
+        ]
+      },
+      {
+        "uv_bbox": [
+          7.99999999828161,
+          15.499999602015356,
+          13.000000357152775,
+          18.000000121368437
+        ],
+        "u_size_m": 5.000000358871165,
+        "v_size_m": 2.5000005193530814,
+        "world_points": [
+          [
+            69.574311,
+            287.903199
+          ],
+          [
+            74.560236,
+            288.278093
+          ],
+          [
+            74.37279,
+            290.771056
+          ],
+          [
+            69.386864,
+            290.396162
+          ]
+        ]
+      },
+      {
+        "uv_bbox": [
+          7.999999828322863,
+          17.999999781450978,
+          13.000000357152775,
+          20.500000300804057
+        ],
+        "u_size_m": 5.000000528829912,
+        "v_size_m": 2.5000005193530797,
+        "world_points": [
+          [
+            69.386864,
+            290.396162
+          ],
+          [
+            74.37279,
+            290.771056
+          ],
+          [
+            74.185343,
+            293.264019
+          ],
+          [
+            69.199417,
+            292.889125
+          ]
+        ]
+      }
+    ],
+    "court-redesign-row-east": [
+      {
+        "uv_bbox": [
+          19.20000027846908,
+          5.499999595134348,
+          24.199999735135137,
+          8.000000356858852
+        ],
+        "u_size_m": 4.999999456666057,
+        "v_size_m": 2.500000761724504,
+        "world_points": [
+          [
+            81.492572,
+            278.77111
+          ],
+          [
+            86.478497,
+            279.146003
+          ],
+          [
+            86.29105,
+            281.638966
+          ],
+          [
+            81.305125,
+            281.264073
+          ]
+        ]
+      },
+      {
+        "uv_bbox": [
+          19.200000033531605,
+          7.99999977456991,
+          24.20000039240279,
+          10.499999879026804
+        ],
+        "u_size_m": 5.000000358871183,
+        "v_size_m": 2.500000104456894,
+        "world_points": [
+          [
+            81.305125,
+            281.264073
+          ],
+          [
+            86.29105,
+            281.638966
+          ],
+          [
+            86.103604,
+            284.131929
+          ],
+          [
+            81.117678,
+            283.757035
+          ]
+        ]
+      },
+      {
+        "uv_bbox": [
+          19.199999863572874,
+          10.499999539109282,
+          24.20000039240279,
+          13.000000058462366
+        ],
+        "u_size_m": 5.000000528829915,
+        "v_size_m": 2.500000519353083,
+        "world_points": [
+          [
+            81.117678,
+            283.757035
+          ],
+          [
+            86.103604,
+            284.131929
+          ],
+          [
+            85.916157,
+            286.624892
+          ],
+          [
+            80.930231,
+            286.249998
+          ]
+        ]
+      },
+      {
+        "uv_bbox": [
+          19.199999693614124,
+          12.9999997185449,
+          24.200000222444043,
+          15.500000237897986
+        ],
+        "u_size_m": 5.0000005288299185,
+        "v_size_m": 2.500000519353085,
+        "world_points": [
+          [
+            80.930231,
+            286.249998
+          ],
+          [
+            85.916157,
+            286.624892
+          ],
+          [
+            85.72871,
+            289.117855
+          ],
+          [
+            80.742784,
+            288.742961
+          ]
+        ]
+      },
+      {
+        "uv_bbox": [
+          19.199999523655382,
+          15.499999897980464,
+          24.20000005248531,
+          18.000000417333545
+        ],
+        "u_size_m": 5.000000528829929,
+        "v_size_m": 2.5000005193530814,
+        "world_points": [
+          [
+            80.742784,
+            288.742961
+          ],
+          [
+            85.72871,
+            289.117855
+          ],
+          [
+            85.541263,
+            291.610818
+          ],
+          [
+            80.555337,
+            291.235924
+          ]
+        ]
+      },
+      {
+        "uv_bbox": [
+          19.199999523655382,
+          18.000000077416086,
+          24.199999882526566,
+          20.50000018187292
+        ],
+        "u_size_m": 5.000000358871183,
+        "v_size_m": 2.5000001044568343,
+        "world_points": [
+          [
+            80.555337,
+            291.235924
+          ],
+          [
+            85.541263,
+            291.610818
+          ],
+          [
+            85.353816,
+            294.10378
+          ],
+          [
+            80.367891,
+            293.728887
+          ]
+        ]
+      }
+    ],
+    "accessible_a": {
+      "bay-surface": {
+        "uv_bbox": [
+          7.999999585951417,
+          6.99999984719218,
+          13.20000031468121,
+          10.500000315308089
+        ],
+        "u_size_m": 5.200000728729793,
+        "v_size_m": 3.5000004681159087,
+        "world_points": [
+          [
+            70.21163,
+            279.427126
+          ],
+          [
+            75.396993,
+            279.817015
+          ],
+          [
+            75.134567,
+            283.307163
+          ],
+          [
+            69.949204,
+            282.917274
+          ]
+        ]
+      },
+      "accessible-side-transfer": {
+        "uv_bbox": [
+          7.999999925868908,
+          5.4999995550895155,
+          13.20000031468121,
+          7.000000248539514
+        ],
+        "u_size_m": 5.2000003888123025,
+        "v_size_m": 1.5000006934499988,
+        "world_points": [
+          [
+            70.324098,
+            277.931348
+          ],
+          [
+            75.509461,
+            278.321237
+          ],
+          [
+            75.396993,
+            279.817015
+          ],
+          [
+            70.21163,
+            279.427126
+          ]
+        ]
+      },
+      "accessible-rear-transfer": {
+        "uv_bbox": [
+          4.99999999893129,
+          5.499999956436906,
+          7.999999925868908,
+          10.500000465244403
+        ],
+        "u_size_m": 2.999999926937617,
+        "v_size_m": 5.000000508807497,
+        "world_points": [
+          [
+            67.332543,
+            277.706412
+          ],
+          [
+            70.324098,
+            277.931348
+          ],
+          [
+            69.949204,
+            282.917274
+          ],
+          [
+            66.957649,
+            282.692338
+          ]
+        ]
+      },
+      "accessible-envelope": {
+        "uv_bbox": [
+          4.99999999893129,
+          5.4999995550895155,
+          13.200000202223686,
+          10.500000465244403
+        ],
+        "u_size_m": 8.200000203292396,
+        "v_size_m": 5.0000009101548875,
+        "world_points": [
+          [
+            67.332543,
+            277.706412
+          ],
+          [
+            75.509461,
+            278.321237
+          ],
+          [
+            75.134567,
+            283.307163
+          ],
+          [
+            66.957649,
+            282.692338
+          ]
+        ]
+      }
+    },
+    "shared_rear": {
+      "width_m": 2.999999926937617,
+      "length_m": 5.000000508807497,
+      "service_apron_area_m2": 5.999999999998181,
+      "fixed_walk_area_m2": 9.0,
+      "conditional": true,
+      "note": "Shares the unchanged existing pedestrian route and bin approach. Flush levels, gradients, shared use and real-world accessibility still require confirmation."
+    },
+    "southern_reserves": {
+      "court-redesign-garden-west-south": {
+        "uv_bbox": [
+          7.999999828322863,
+          20.499999960886537,
+          13.000000251168828,
+          21.200000358118572
+        ],
+        "u_size_m": 5.000000422845965,
+        "v_size_m": 0.700000397232035,
+        "world_points": [
+          [
+            69.199417,
+            292.889125
+          ],
+          [
+            74.185343,
+            293.264019
+          ],
+          [
+            74.132858,
+            293.962048
+          ],
+          [
+            69.146932,
+            293.587155
+          ]
+        ]
+      },
+      "court-redesign-garden-east-south": {
+        "uv_bbox": [
+          19.200000350881783,
+          20.49999959958398,
+          24.199999776542615,
+          21.19999999681601
+        ],
+        "u_size_m": 4.999999425660832,
+        "v_size_m": 0.7000003972320314,
+        "world_points": [
+          [
+            80.367891,
+            293.728887
+          ],
+          [
+            85.353816,
+            294.10378
+          ],
+          [
+            85.301331,
+            294.80181
+          ],
+          [
+            80.315406,
+            294.426916
+          ]
+        ]
+      }
+    },
+    "aisle_m": {
+      "surface": 6.200000163687736,
+      "conservative_paint_clear": 6.199999110296105
+    },
+    "aisle_at_a_m": {
+      "surface": 6.000000036200573,
+      "conservative_paint_clear": 5.999999208974172
+    },
+    "local_green_areas_m2": {
+      "baseline_footprints": {
+        "court-redesign-garden-west-north:garden-footprint": 5.99999977938387,
+        "court61-service-strip:service-garden-north": 5.100000087899389,
+        "court61-service-strip:service-garden-south": 6.727503153961152,
+        "court-redesign-garden-east-south:garden-footprint": 6.909998905906832,
+        "court-redesign-garden-west-south:garden-footprint": 6.910001163449124,
+        "court-redesign-garden-east-north:garden-footprint": 5.999997909470039
+      },
+      "candidate_footprints": {
+        "court61-service-strip:service-garden-north": 5.100000087899389,
+        "court61-service-strip:service-garden-south": 6.727503153961152,
+        "court-redesign-garden-east-north:garden-footprint": 20.679998949417495
+      },
+      "baseline_four_caps": 25.819997758209865,
+      "candidate_northeast_garden": 20.679998949417495,
+      "changed_field_delta": -5.13999880879237,
+      "baseline_local_total_including_service": 37.647501000070406,
+      "candidate_local_total_including_service": 32.507502191278036,
+      "scope": "Only actual local garden footprints, counted once. Unchanged outer lawns and canopy/paint overlays are excluded."
+    }
+  },
+  "warnings": [
+    {
+      "code": "shared_rear_conditional",
+      "message": "Shares the unchanged existing pedestrian route and bin approach. Flush levels, gradients, shared use and real-world accessibility still require confirmation."
+    },
+    {
+      "code": "zone_conservative_envelope",
+      "message": "Analytic enclosing rectangles or stroke envelopes were used; passing proves containment of that enclosure.",
+      "object_count": 8
+    }
+  ],
+  "limits": [
+    "Actual drawn metric geometry; not surveyed site dimensions.",
+    "No vehicle swept-path, gradient, utility, accessibility or regulatory certification.",
+    "Intentional parking background/bay/marking overlays are excluded from functional overlap conflicts."
+  ],
+  "passed_checks": 34,
+  "total_checks": 34,
+  "baseline": "/workspace/scratch/a3e331ea4ca7/ravylume-kvartalo-planas/.map-work/courtyard-v2/baseline.svg",
+  "candidate": "/workspace/scratch/a3e331ea4ca7/ravylume-kvartalo-planas/planas/map.svg",
+  "registry_hash": "734969418a692af4f49d48fcd4af785795eb6f2f831d87947e5080e28598af8e",
+  "audit_script_sha256": "cce8848ce362cf79a0f86066e0ef30aa254f4d94ce3eb4bcffe6e42923b9f715",
+  "negative_controls": [
+    {
+      "mutation": "extend-west-south-reserve-to-U13.2",
+      "result": "correctly-rejected",
+      "evidence": "Both protected walk-network kerb strokes14 and15 were detected."
+    },
+    {
+      "mutation": "paint-shared-rear-transfer",
+      "result": "correctly-rejected",
+      "evidence": "New A paint on the preserved shared pedestrian surface was detected."
+    }
+  ]
+}

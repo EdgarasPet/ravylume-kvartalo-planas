@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "Zonų sistemos pirmasis etapas baigtas ir paskelbtas; paruošta KL-Z001 mažojo kiemo aikštelė",
+  "current_task": "KL-Z001 11 vietų variantas pritaikytas ir patikrintas; publikuojamas",
   "current_zone": "small-courtyard",
-  "next_action": "Sutikrinti KL-Z001 realios vietos ribas ir adreso ryšį; tame pačiame patikrintame kontūre palyginti aikštelės variantus, įvertinant parkavimą, pėsčiuosius, konteinerių aptarnavimą ir želdynus",
-  "checkpoint_map_hash": "03838176204a2c46e2afa26714120775bef74fa232fdae782d2c28028eca9b6a",
+  "next_action": "Patikrinti ir paskelbti tikslų 15df3c19 SVG, gyvoje peržiūroje padaryti galutinę ekrano nuotrauką",
+  "checkpoint_map_hash": "15df3c1974e821437a8ff65a832d1375eafffa222486dede55e03e92b388941f",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,
@@ -49,77 +49,117 @@
     "scope": "Istorinis Engine 1.0 priėmimas prieš pirmą žemėlapio pakeitimą"
   },
   "last_map_change": {
-    "task": "Esminis parodytos kiemo aikštelės ir želdynų perprojektavimas",
-    "scope": "Viena vartotojo parodyta vieta; projektinis išdėstymas, ne viso kvartalo tikslumo ar statybos normų atitikties patvirtinimas",
-    "date": "2026-12-07",
+    "task": "KL-Z001 aikštelės talpos, prieinamumo ir vientisos kompozicijos pertvarka",
+    "scope": "Viena parodyta zona dabartiniame projektiniame kontūre; 2D pasiūlymas, ne realios teritorijos ar teisės aktų atitikties patvirtinimas",
+    "date": "2026-12-08",
     "source_status": "proposal",
-    "event_id": "event-20261207T222939Z-a1583f1fdbd0412b",
-    "draft_id": "draft-20261207T222702Z-039dffd40e4f4910",
-    "before_hash": "71e72e07a3d070bbcb03b67cd70ab9022d00641cadd9c41e51b518f24d037b93",
-    "after_hash": "6bf1d5dece4753acd9f4f392b674d1a3911c7a7b9d4b94282eb123feebcf449d",
-    "authorization": "Edgaras aiškiai paprašė perkurti aikštelę ir sutvarkyti želdynus savo nuožiūra, išsaugant pastatą; ankstesnę kosmetinę apdailą atmetė kaip nepakankamą",
-    "completed_percent": 100,
-    "acceptance_passed": 7,
-    "acceptance_total": 7,
+    "event_id": "event-20261208T062601Z-0d45d817a68042ee",
+    "draft_id": "draft-20261208T062141Z-c83c37b84a7047f0",
+    "before_hash": "03838176204a2c46e2afa26714120775bef74fa232fdae782d2c28028eca9b6a",
+    "after_hash": "15df3c1974e821437a8ff65a832d1375eafffa222486dede55e03e92b388941f",
+    "authorization": "2026-12-08 Edgaro pavedimas šiame pokalbyje: Go all in ir kai pabaigi atsiusk screnshota tos vietos. Suteikta autonomija užbaigti ir paskelbti parodytos KL-Z001 zonos pertvarką. Pagal šį pavedimą operatorius pasirinko ir peržiūrėjo vakarinį 11 vietų variantą: 34 geometrijos patikros, konkretus manevro modelis, nepriklausoma vizualinė peržiūra. Riba, pastatai, gatvė, bendri takai ir jungtys saugomi; kitų zonų keitimas neautorizuotas. Tai ankstesnio realaus pavedimo taikymas jo apimtyje, ne išgalvotas naujas vartotojo pritarimas konkrečiam draft.",
+    "status": "applied-awaiting-publication",
+    "acceptance": {
+      "variants_and_geometry": "passed",
+      "modelled_accessible_manoeuvre": "passed",
+      "independent_visual_review": "passed",
+      "regression_and_build": "passed",
+      "github_publication": "pending",
+      "live_browser_and_screenshot": "pending"
+    },
     "completed_items": [
-      "Dvi vienodai išrikiuotos 5 vietų eilės, po 2.60 × 5.00 m",
-      "6.20 m centrinė juosta su nuožulniais šiaurinių salelių kampais ir laisvu pietiniu tęsiniu",
-      "Keturios žalios eilių galų salelės, sutvarkyti šiaurinis ir rytinis želdynai, keturi projektiniai medžiai",
-      "Vientisas 1.80 m projektinių dangų pločio takų tinklas, perėjos ženklinimas ir rytinė jungtis",
-      "Pietinio įstrižo tako pradžia perkelta prie naujos ribos; senos persikertančios žiotys ir bortai pašalinti",
-      "Konteinerių prieiga perpiešta išlaikant visus šešis konteinerius; vakarinė įvaža praplėsta vietiškai",
-      "Atliktos skaitinės, programinės ir vizualinės patikros; pakeitimas pritaikytas per Engine su atkūrimo žurnalu"
+      "4 vakarinės ir 6 rytinės įprastos vietos bei A vieta vakarinėje eilėje",
+      "6,20 m juosta tarp įprastų eilių ir6,00 m tiesA",
+      "Vientisas20,68 m² NE želdynas ir laisvos0,70 m pietinės išlipimo dangos",
+      "Suderinta konteinerių platformos apdaila, visi6 konteineriai nepajudinti",
+      "Išsaugotas darbo kontūras,22 atramos ir5 jungtys; nauja perėja nesukurta"
     ],
     "design": {
-      "parking_rows": [
-        5,
-        5
+      "total_bays": 11,
+      "ordinary_bays": 10,
+      "accessible_a_reserves": 1,
+      "ordinary_rows": [
+        4,
+        6
       ],
-      "bay_size_m": [
-        2.6,
-        5
+      "ordinary_bay_size_m": [
+        2.5,
+        5.0
       ],
-      "aisle_clear_m": 6.2,
-      "walk_surface_width_m": 1.8,
-      "walk_edge_clear_qualification_m": 1.725,
-      "north_drive_depth_m": 5.5,
-      "south_boundary_shift_m_approx": [
-        2.4,
-        2.8
+      "ordinary_aisle_clear_m": 6.2,
+      "minimum_aisle_at_accessible_m": 6.0,
+      "accessible_bay_size_m": [
+        3.5,
+        5.2
       ],
-      "garden_end_caps": 4,
-      "new_proposed_trees": 4
+      "accessible_envelope_m": [
+        5.0,
+        8.2
+      ],
+      "side_transfer_m": 1.5,
+      "rear_transfer_m": 3.0,
+      "rear_transfer_mode": "shared-existing-pedestrian-route",
+      "rear_transfer_real_use": "needs-verification",
+      "south_end_clear_surface_m": 0.7,
+      "northeast_end_clear_margin_m": 0.6,
+      "internal_gardens_before_m2": 25.82,
+      "internal_gardens_after_m2": 20.68,
+      "boundary_change_this_cycle_m2": 0
     },
     "preserved": {
-      "building_door_original_facade_apron": true,
+      "protected_anchors": 22,
+      "connections": 5,
       "underground_bins": 6,
       "bin_primitives": 24,
-      "unchanged_other_native_objects": 859,
-      "shared_definitions": 25,
+      "shared_definitions": 27,
       "shared_patterns": 13,
-      "existing_diagonal_path_tail": true
-    },
-    "validation": {
-      "candidate_python_tests": 116,
-      "python_tests_result": "passed",
-      "viewer_state_tests": "passed",
-      "source_validation": "passed",
-      "build_artifacts": "passed",
-      "targeted_geometry_checks": 29,
-      "targeted_result": "passed",
-      "visual_review": "passed",
-      "tested_map_hash": "6bf1d5dece4753acd9f4f392b674d1a3911c7a7b9d4b94282eb123feebcf449d"
+      "entire_walk_network": true,
+      "existing_crossing": true
     },
     "object_changes": {
-      "before": 881,
+      "before": 884,
       "after": 884,
-      "modified_existing": 15,
-      "removed": 7,
-      "added": 10,
-      "unchanged_existing": 859
+      "modified_existing": 7,
+      "removed": 1,
+      "added": 1,
+      "unchanged_existing": 876
     },
-    "measurements_note": "1.80 m reiškia projektinį takų dangos plotį; kai kurių išorinių bortų centre braižomas 0.15 m kontūras palieka maždaug 1.725 m matomą laisvą tarpą. Tai nėra realaus sklypo matavimas.",
-    "recovery": "Tikslūs pakeisti fragmentai, tikros užduoties autorizacijos pagrindas ir atkūrimo duomenys saugomi map_engine/ledger.jsonl"
+    "validation": {
+      "targeted_geometry_checks": 34,
+      "targeted_result": "passed",
+      "negative_controls": 2,
+      "negative_controls_result": "passed",
+      "manoeuvre_model": "passed-with-stated-assumptions",
+      "visual_review": "passed",
+      "visual_rating_subjective": 8.5,
+      "independent_review_must_fix_remaining": 0,
+      "tested_map_hash": "15df3c1974e821437a8ff65a832d1375eafffa222486dede55e03e92b388941f",
+      "publication": "pending",
+      "live_browser": "pending",
+      "python_tests": 153,
+      "python_tests_result": "passed",
+      "viewer_acceptance_groups": 15,
+      "viewer_tests_result": "passed",
+      "source_validation": "passed",
+      "zone_metadata_validation": "passed",
+      "build": "passed",
+      "viewer_hash": "e8d9ce2591d4fa0e32a59543f7980c920fc51801dec7f2e61a58675c63843c61"
+    },
+    "evidence": {
+      "review": "map_engine/reviews/KL-Z001-2026-12-08.md",
+      "layout": "map_engine/reviews/KL-Z001-layout-evidence.json",
+      "maneuver": "map_engine/reviews/KL-Z001-maneuver-evidence.json"
+    },
+    "remaining_real_world_evidence": [
+      "Reali teritorijos riba ir ankstesnis pietinio krašto pastūmimas",
+      "Oficialaus adreso ir reikalingo prieinamo įėjimo ryšys",
+      "Bendro tako naudojimas suA vietos galine rampa",
+      "Aukščiai, nuolydžiai, tinklai, apšvietimas, aptarnavimas ir kiti taikomi reikalavimai"
+    ],
+    "recovery": "Tikslūs pakeisti fragmentai, autorizacijos pagrindas ir atkūrimo įvykis saugomi map_engine/ledger.jsonl",
+    "completed_percent": 67,
+    "acceptance_passed": 4,
+    "acceptance_total": 6
   },
   "zone_system": {
     "stage": "first-exact-zone-and-viewer",
@@ -152,11 +192,10 @@
     "rendered_map_changed": false,
     "boundary_basis": "Esamas 2026-12-07 projektinis pasiūlymas, įskaitant ankstesnį pietinės ribos pastūmimą. Reali riba ir kadastras nepatikrinti.",
     "remaining": [
-      "Patikrinti realios vietos ribas ir adreso ryšį",
-      "Nustatyti taikytinus STR punktus ir matavimo metodus",
-      "Patikrinti manevrus ir konteinerių aptarnavimą",
-      "Palyginti aikštelės variantus vienodame kontūre",
-      "Tikslinti gretimų zonų kontūrus"
+      "Patvirtinti realią piloto ribą ir adreso ryšį",
+      "Patikrinti realius aukščius, nuolydžius ir bendros galinės prieigos naudojimą",
+      "Patikrinti konteinerių aptarnavimą ir kitus realiai taikomus reikalavimus",
+      "Tęsti kitą vartotojo parodytą zoną su atskiru kontūru"
     ],
     "verification": {
       "date": "2026-12-08",

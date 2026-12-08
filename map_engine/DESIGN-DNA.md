@@ -82,35 +82,43 @@ toks pakeitimas gali paveikti daugiau negu vieną darbo zoną.
 
 ## Mažojo kiemo projektiniai parametrai
 
-2026-12-07 Edgaras atmetė vien kosmetinę ankstesnio 5 + 6 išdėstymo
-apdailą ir aiškiai pavedė savo nuožiūra perprojektuoti aikštelę bei želdynus,
-išsaugant pastatą. Šio perprojektavimo kryptis: **5 + 5 vietos po
-2,60 × 5,00 m, 6,20 m centrinis pravažiavimas, 1,80 m pėsčiųjų takai ir
-keturios želdintos eilių galų salelės**. Visi matmenys yra projektiniai;
-jie nėra teisinė norma ar realios būklės inventorizacija.
+2026-12-08 Edgaro „Go all in“ pavedimu pasirinktas **11 vietų pasiūlymas:
+4 įprastos vakaruose, 6 rytuose ir viena A tipo vieta vakaruose**.
+Tai pakeičia 2026-12-07 5 + 5 variantą. Visi matmenys yra projektiniai;
+realių sąlygų ir visos teisės aktų atitikties jie nepatvirtina.
 
 Vienas vietinis projektavimo rėmas: pradžia `[62.759, 271.847]`, ašies
-posūkis 4,3°. U didėja į rytus, V į pietus. Vakarinė eilė užima U = 8–13,
-rytinė U = 19,2–24,2; abi V = 6,8–19,8. Šiaurinė įvažos eiga yra
-V = 0–5,5, salelės V = 5,5–6,8 ir 19,8–21,2. Pietinis takas eina
-V = 21,2–23; tai sąmoninga maždaug 2,4–2,8 m vietinė pietinio krašto
-pertvarka. Tolesnė įstrižo tako kryptis, pastato kontūras, šiaurinės durys
-ir šešių konteinerių detalės išsaugomos. Šis rėmas padeda suprasti projektą;
-autoritetinis tikslios geometrijos šaltinis visada yra dabartinis SVG.
+posūkis 4,3°. U didėja į rytus, V į pietus. Visos įprastos vietos
+po 2,50 × 5,00 m; centrinis pravažiavimas tarp jų 6,20 m, ties A vieta 6,00 m.
+A automobilio dalis 3,50 × 5,20 m, šoninis išlipimas 1,50 m, galinis 3,00 m.
+Bendras rezervas 5,00 × 8,20 m, automobilis statomas galu į vakarus.
+Autoritetinis tikslios geometrijos šaltinis visada yra dabartinis SVG.
 
-[`PARKING-DNA.md`](../PARKING-DNA.md) saugo ankstesnių bandymų istoriją.
-Ten aprašyta 24 × 24 m, 6 + 6 vietų V70 schema **nėra galiojantis generavimo
-šablonas**. Map Engine negali iš istorinio aprašo atkurti jos ant dabartinės
-vejos, tako ar įvažos.
+A galinis išlipimas naudoja esamą bendrą taką ir konteinerių prieigos dangą.
+Ilga galinė rampa gali laikinai užimti tako plotį. Tai sąlyginis pasiūlymas,
+kurio nuolydžiai, aukščiai, realus maršrutas iki reikalingo įėjimo ir
+naudojimo suderinimas dar tikrintini. A vietoje nėra ratų ribotuvo ar
+pakelto borto galiniame išlipime. Privažiavimas patikrintas vienu konkrečiu
+transporto modeliu, ne visomis transporto priemonėmis.
 
-Tikro darbo metu pasirenkamas dabartinio SVG objektas ir peržiūrima jo siūloma
-pataisa. Ribos keičiamos tik vartotojo suteikta apimtimi. 2026-12-07
-pavedimas apėmė jau atliktą aikštelės, įvažos, vietinių vejų ir takų pertvarką,
-išsaugant pastatą. 2026-12-08 „Go“ pradeda zonų sistemos ir piloto sutarties
-įvedimą; šiame etape matoma vieta neperprojektuojama. Ankstesnė užduotis nėra
-leidimas savavališkai perplanuoti kitas kvartalo vietas ar perkelti naujai
-užfiksuotas jungtis. Automobilių žymos, siūlomos vietos ir faktiniai dangų
-kontūrai turi skirtingą prasmę.
+Šiaurės rytuose vienas 20,68 m² žemas želdynas pakeičia išskaidytas galų
+saleles. Palyginamų vidinių želdynų plotas mažėja nuo 25,82 m²; išorinės
+vejos ir keturi projektiniai medžiai nesikeičia. Pietiniuose eilių galuose
+paliekamos 0,70 m lygios išlipimo dangos be krūmų ir borto, rytinės eilės
+šiaurėje — 0,60 m laisvas pakraštys. Konteinerių platforma derinama prie
+bendros trinkelių paletės, išsaugant šešis konteinerius ir jų 24 figūras.
+
+Darbo kontūras, 22 saugomos atramos ir penkios jungtys nekinta. Perėja
+išlieka ankstesnė; papildoma nekuriama. Dabartinis kontūras apima ankstesnį
+pietinės ribos pastūmimą, kuris tebėra nepatvirtintas pagal realius sklypus.
+Šio etapo ribos neplečiamos.
+
+Sprendimo variantai, matavimų ribos ir teisiniai šaltiniai saugomi
+[KL-Z001 peržiūroje](reviews/KL-Z001-2026-12-08.md).
+[`PARKING-DNA.md`](../PARKING-DNA.md) yra ankstesnių bandymų istorija;
+jo 24 × 24 m, 6 + 6 V70 schema nėra galiojantis generavimo šablonas.
+Kitos zonos projektuojamos pagal savo kontūrus ir sąlygas, nekopijuojant
+šio kiemo absoliučių koordinačių ar vietų skaičiaus.
 
 ## Darbo zonos ir priklausomybės
 
@@ -124,12 +132,13 @@ nesukuria dangos ar teisės ją keisti.
 Darbo kontūras paimtas iš jau paskelbto aikštelės pasiūlymo išorinės ribos;
 jis apima ankstesnę pietinio krašto pertvarką ir jos neįteisina realioje vietoje.
 Ribos santykis su realia teritorija ir kadastru lieka `needs-verification`.
-Šiame etape matoma aikštelės geometrija neperprojektuojama.
+Zonų sistemos įvedimas pats geometrijos nekeitė; vėlesnis 11 vietų pasiūlymas
+aprašytas aukščiau ir įgyvendinamas atskiru audituotu pakeitimu.
 
 Zona paveldi profilį `ravylume-klaipeda-courtyard`: bendros pėsčiųjų
 trinkelės `walkway-pavers`, parkavimo trinkelės `parking-pavers`, pravažiavimo
 danga `drive-pavers`, veja `lawn-main`. Vietų skaičius, takų ir pravažiavimo
-matmenys parenkami konkrečiam kontūrui; dabartiniai 5 + 5 nėra universalus
+matmenys parenkami konkrečiam kontūrui; dabartiniai 4 + 6 ir A vieta nėra universalus
 generavimo šablonas. Šablonų šeima saugo projektavimo principą ir jo taikymo
 sąlygas. Jos būsimas pritaikymas turi savą peržiūrą ir patikras.
 
