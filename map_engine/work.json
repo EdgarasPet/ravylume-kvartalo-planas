@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "KL-Z001 11 vietų projektinis variantas užbaigtas, paskelbtas ir patikrintas gyvoje peržiūroje",
+  "current_task": "KL-Z001 14 vietų pasiūlymas patikrintas; publikuojamas ir ruošiamas naršyklės kadras",
   "current_zone": "small-courtyard",
-  "next_action": "Edgaras parodo kitą vietą; nustatyti jos darbo kontūrą ir jungtis, tęsti tą pačią DNR darbo eigą. KL-Z001 realios vietos įrodymų sąrašas išlieka atviras.",
-  "checkpoint_map_hash": "15df3c1974e821437a8ff65a832d1375eafffa222486dede55e03e92b388941f",
+  "next_action": "Patikrinti GitHub Pages publikavimą, gyvą map hash ir pateikti tikrą ekrano nuotrauką.",
+  "checkpoint_map_hash": "acf3ae0b131e8ae43fdf0d5c4dc8c00d9f52fd23894ef62e6e82943c09550518",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,
@@ -49,93 +49,70 @@
     "scope": "Istorinis Engine 1.0 priėmimas prieš pirmą žemėlapio pakeitimą"
   },
   "last_map_change": {
-    "task": "KL-Z001 aikštelės talpos, prieinamumo ir vientisos kompozicijos pertvarka",
-    "scope": "Viena parodyta zona dabartiniame projektiniame kontūre; 2D pasiūlymas, ne realios teritorijos ar teisės aktų atitikties patvirtinimas",
+    "task": "KL-Z001 talpa, siauresnė vidinė įvaža ir konteinerių prieiga iš gatvės",
     "date": "2026-12-08",
+    "status": "reviewed-project-proposal-awaiting-publication",
     "source_status": "proposal",
-    "event_id": "event-20261208T062601Z-0d45d817a68042ee",
-    "draft_id": "draft-20261208T062141Z-c83c37b84a7047f0",
-    "before_hash": "03838176204a2c46e2afa26714120775bef74fa232fdae782d2c28028eca9b6a",
-    "after_hash": "15df3c1974e821437a8ff65a832d1375eafffa222486dede55e03e92b388941f",
-    "authorization": "2026-12-08 Edgaro pavedimas šiame pokalbyje: Go all in ir kai pabaigi atsiusk screnshota tos vietos. Suteikta autonomija užbaigti ir paskelbti parodytos KL-Z001 zonos pertvarką. Pagal šį pavedimą operatorius pasirinko ir peržiūrėjo vakarinį 11 vietų variantą: 34 geometrijos patikros, konkretus manevro modelis, nepriklausoma vizualinė peržiūra. Riba, pastatai, gatvė, bendri takai ir jungtys saugomi; kitų zonų keitimas neautorizuotas. Tai ankstesnio realaus pavedimo taikymas jo apimtyje, ne išgalvotas naujas vartotojo pritarimas konkrečiam draft.",
-    "status": "completed-project-proposal",
-    "acceptance": {
-      "variants_and_geometry": "passed",
-      "modelled_accessible_manoeuvre": "passed",
-      "independent_visual_review": "passed",
-      "regression_and_build": "passed",
-      "github_publication": "passed",
-      "live_browser_and_screenshot": "passed"
-    },
-    "completed_items": [
-      "4 vakarinės ir 6 rytinės įprastos vietos bei A vieta vakarinėje eilėje",
-      "6,20 m juosta tarp įprastų eilių ir6,00 m tiesA",
-      "Vientisas20,68 m² NE želdynas ir laisvos0,70 m pietinės išlipimo dangos",
-      "Suderinta konteinerių platformos apdaila, visi6 konteineriai nepajudinti",
-      "Išsaugotas darbo kontūras,22 atramos ir5 jungtys; nauja perėja nesukurta"
-    ],
+    "partition_event": "event-20261208T073912Z-6f2179b0eeec4009",
+    "before_hash": "15df3c1974e821437a8ff65a832d1375eafffa222486dede55e03e92b388941f",
+    "authorization": "Edgaro 2026-12-08 konkretus pavedimas konteinerių prieigą formuoti iš gatvės ir parkavimą iškart už jų; siaurinti įvažą, pašalinti vidinius želdynus ir pridėti viršutines vietas.",
+    "scope": "Tik KL-Z001; išoriniai takai ir jungtys saugomi, vidinė tako juosta pertvarkoma pagal tiesioginį vartotojo pavedimą.",
+    "candidate_map_hash": "acf3ae0b131e8ae43fdf0d5c4dc8c00d9f52fd23894ef62e6e82943c09550518",
     "design": {
-      "total_bays": 11,
-      "ordinary_bays": 10,
-      "accessible_a_reserves": 1,
-      "ordinary_rows": [
-        4,
+      "total_bays": 14,
+      "ordinary_bays": 14,
+      "accessible_reserves": 0,
+      "perpendicular_rows": [
+        6,
         6
       ],
-      "ordinary_bay_size_m": [
+      "parallel_bays": 2,
+      "perpendicular_bay_size_m": [
         2.5,
-        5.0
+        5
       ],
-      "ordinary_aisle_clear_m": 6.2,
-      "minimum_aisle_at_accessible_m": 6.0,
-      "accessible_bay_size_m": [
-        3.5,
-        5.2
+      "parallel_bay_size_m": [
+        2,
+        7
       ],
-      "accessible_envelope_m": [
-        5.0,
-        8.2
-      ],
-      "side_transfer_m": 1.5,
-      "rear_transfer_m": 3.0,
-      "rear_transfer_mode": "shared-existing-pedestrian-route",
-      "rear_transfer_real_use": "needs-verification",
-      "south_end_clear_surface_m": 0.7,
-      "northeast_end_clear_margin_m": 0.6,
-      "internal_gardens_before_m2": 25.82,
-      "internal_gardens_after_m2": 20.68,
-      "boundary_change_this_cycle_m2": 0
+      "central_aisle_m": 8,
+      "parallel_lane_m": 3.5,
+      "internal_entry_throat_m": 3.5,
+      "north_side_clear_m": 0.75,
+      "south_end_reserve_m": 0.6,
+      "west_row_shift_toward_bins_m": 1.8,
+      "service_apron_max_u_m": 4.55,
+      "boundary_change_m2": 0,
+      "accessibility_status": "needs-site-wide-assessment"
     },
-    "preserved": {
-      "protected_anchors": 22,
-      "connections": 5,
-      "underground_bins": 6,
-      "bin_primitives": 24,
-      "shared_definitions": 27,
-      "shared_patterns": 13,
-      "entire_walk_network": true,
-      "existing_crossing": true
-    },
-    "object_changes": {
-      "before": 884,
-      "after": 884,
-      "modified_existing": 7,
-      "removed": 1,
-      "added": 1,
-      "unchanged_existing": 876
-    },
-    "validation": {
-      "targeted_geometry_checks": 34,
-      "targeted_result": "passed",
-      "negative_controls": 2,
-      "negative_controls_result": "passed",
-      "manoeuvre_model": "passed-with-stated-assumptions",
+    "acceptance": {
+      "actual_geometry_and_preservation": "passed",
+      "modelled_maneuvers": "passed",
       "visual_review": "passed",
-      "visual_rating_subjective": 8.5,
-      "independent_review_must_fix_remaining": 0,
-      "tested_map_hash": "15df3c1974e821437a8ff65a832d1375eafffa222486dede55e03e92b388941f",
-      "publication": "passed",
-      "live_browser": "passed",
+      "regression_and_build": "passed",
+      "github_publication": "pending",
+      "live_browser_and_screenshot": "pending"
+    },
+    "evidence": {
+      "review": "map_engine/reviews/KL-Z001-capacity-2026-12-08.md",
+      "partition": "map_engine/reviews/KL-Z001-access-partition-evidence.json",
+      "layout": "map_engine/reviews/KL-Z001-capacity-layout-2026-12-08.json",
+      "preservation": "map_engine/reviews/KL-Z001-capacity-preservation-2026-12-08.json",
+      "maneuver": "map_engine/reviews/KL-Z001-capacity-maneuver-2026-12-08.json"
+    },
+    "remaining_real_world_evidence": [
+      "Reali riba, ankstesnis pietinio krašto pakeitimas ir adresas",
+      "Prieinamų vietų poreikis visame objekte, teisinga vieta ir maršrutas iki aptarnaujamo įėjimo",
+      "Gatvės pusės pėsčiųjų sauga, konteinerių aptarnavimo ir gaisrinės trajektorijos",
+      "Aukščiai, nuolydžiai, tinklai ir taikomi įrengimo reikalavimai"
+    ],
+    "event_id": "event-20261208T074800Z-9563d96f4e0e482b",
+    "draft_id": "draft-20261208T074612Z-1d20969de0264e2a",
+    "after_hash": "acf3ae0b131e8ae43fdf0d5c4dc8c00d9f52fd23894ef62e6e82943c09550518",
+    "validation": {
+      "tested_map_hash": "acf3ae0b131e8ae43fdf0d5c4dc8c00d9f52fd23894ef62e6e82943c09550518",
+      "targeted_layout_checks": 35,
+      "targeted_layout_result": "passed",
       "python_tests": 153,
       "python_tests_result": "passed",
       "viewer_acceptance_groups": 15,
@@ -144,48 +121,51 @@
       "zone_metadata_validation": "passed",
       "build": "passed",
       "viewer_hash": "e8d9ce2591d4fa0e32a59543f7980c920fc51801dec7f2e61a58675c63843c61",
-      "verified_implementation_commit": "18866a00afffe3d9ffd08e570665fe1803c144fa",
-      "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48002677144",
-      "github_actions_conclusion": "success",
-      "live_browser_evidence": {
-        "environment": "Cloud Chrome; vietinis naudotojo Chrome ryšys šiame pokalbyje neprieinamas",
-        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#zone=KL-Z001&view=51.99466%2C265%2C49.51068%2C34",
-        "rendered_revision": "18866a00afffe3d9ffd08e570665fe1803c144fa",
-        "map_hash_matches_tested_source": true,
-        "viewer_hash_matches_tested_build": true,
-        "automatic_map_update_without_manual_reload": "observed",
-        "camera_retained_during_update": "passed",
-        "final_courtyard_visual_review": "passed",
-        "boundary_hidden_for_screenshot": true,
-        "zone_panel_collapsed_for_screenshot": true,
-        "screenshot": {
-          "file_name": "ravylume-kl-z001-2026-12-08.jpg",
-          "sha256": "03d6ac800c6e0258ef4160e5d58579649458d13ae32c8551693484115cd1021b",
-          "dimensions_px": [
-            1363,
-            936
-          ],
-          "format": "JPEG",
-          "capture": "Actual published page via browser screenshot API",
-          "delivery": "Prepared as conversation image attachment"
-        }
-      }
+      "independent_visual_must_fix_remaining": 0,
+      "manoeuvre_model": "passed-with-stated-assumptions",
+      "modelled_bays": 14,
+      "modelled_routes": 28,
+      "modelled_vehicle_body_m": [
+        4.5,
+        1.8
+      ],
+      "modelled_body_clearance_m": 0.1,
+      "max_arrival_direction_changes": 3,
+      "max_departure_direction_changes": 2,
+      "independent_preservation_review": "passed",
+      "material_external_paint_overlap_blockers": 0,
+      "underlay_geometry_and_paint_preserved": true
     },
-    "evidence": {
-      "review": "map_engine/reviews/KL-Z001-2026-12-08.md",
-      "layout": "map_engine/reviews/KL-Z001-layout-evidence.json",
-      "maneuver": "map_engine/reviews/KL-Z001-maneuver-evidence.json"
+    "preserved": {
+      "protected_anchors": 28,
+      "external_connections": 5,
+      "underground_bins": 6,
+      "bin_primitives": 24,
+      "shared_definitions": 27,
+      "shared_patterns": 13,
+      "work_boundary": true,
+      "outside_walks": true,
+      "old_internal_crossing": false
     },
-    "remaining_real_world_evidence": [
-      "Reali teritorijos riba ir ankstesnis pietinio krašto pastūmimas",
-      "Oficialaus adreso ir reikalingo prieinamo įėjimo ryšys",
-      "Bendro tako naudojimas suA vietos galine rampa",
-      "Aukščiai, nuolydžiai, tinklai, apšvietimas, aptarnavimas ir kiti taikomi reikalavimai"
+    "object_changes": {
+      "before": 884,
+      "after": 882,
+      "modified_existing": 5,
+      "removed": 4,
+      "added": 2,
+      "unchanged_existing": 875
+    },
+    "completed_items": [
+      "14 įprastų vietų: 6 vakaruose, 6 rytuose ir 2 išilginės šiaurėje",
+      "Vidinė įvaža susiaurinta iki 3,50 m, centrinė manevravimo erdvė 8,00 m",
+      "Vidinis NE želdynas ir mažos konteinerių salelės pašalinti; išoriniai želdynai išsaugoti",
+      "Konteinerių prieiga nuo pagrindinės gatvės, galinė dangos juosta susiaurinta; vakarinė eilė 1,80 m arčiau",
+      "Ankstesnis nepagrįstas A žymėjimas ir vidinė zebra pašalinti; bendras prieinamumo sprendimas lieka atviras",
+      "Darbo riba, 28 saugomos nuorodos, 5 išorinės jungtys ir visi 6 konteineriai nepajudinti"
     ],
-    "recovery": "Tikslūs pakeisti fragmentai, autorizacijos pagrindas ir atkūrimo įvykis saugomi map_engine/ledger.jsonl",
-    "completed_percent": 100,
-    "acceptance_passed": 6,
-    "acceptance_total": 6
+    "acceptance_passed": 4,
+    "acceptance_total": 6,
+    "completed_percent": 67
   },
   "zone_system": {
     "stage": "first-exact-zone-and-viewer",
@@ -196,7 +176,7 @@
     "exact_work_zones": 1,
     "legacy_search_windows": 9,
     "protected_primary_building_groups": 10,
-    "protected_anchors": 22,
+    "protected_anchors": 28,
     "connections": 5,
     "acceptance": {
       "zone_identity_and_single_source_boundary": "passed",
@@ -268,5 +248,146 @@
       }
     },
     "status": "completed"
-  }
+  },
+  "prior_map_changes": [
+    {
+      "task": "KL-Z001 aikštelės talpos, prieinamumo ir vientisos kompozicijos pertvarka",
+      "scope": "Viena parodyta zona dabartiniame projektiniame kontūre; 2D pasiūlymas, ne realios teritorijos ar teisės aktų atitikties patvirtinimas",
+      "date": "2026-12-08",
+      "source_status": "proposal",
+      "event_id": "event-20261208T062601Z-0d45d817a68042ee",
+      "draft_id": "draft-20261208T062141Z-c83c37b84a7047f0",
+      "before_hash": "03838176204a2c46e2afa26714120775bef74fa232fdae782d2c28028eca9b6a",
+      "after_hash": "15df3c1974e821437a8ff65a832d1375eafffa222486dede55e03e92b388941f",
+      "authorization": "2026-12-08 Edgaro pavedimas šiame pokalbyje: Go all in ir kai pabaigi atsiusk screnshota tos vietos. Suteikta autonomija užbaigti ir paskelbti parodytos KL-Z001 zonos pertvarką. Pagal šį pavedimą operatorius pasirinko ir peržiūrėjo vakarinį 11 vietų variantą: 34 geometrijos patikros, konkretus manevro modelis, nepriklausoma vizualinė peržiūra. Riba, pastatai, gatvė, bendri takai ir jungtys saugomi; kitų zonų keitimas neautorizuotas. Tai ankstesnio realaus pavedimo taikymas jo apimtyje, ne išgalvotas naujas vartotojo pritarimas konkrečiam draft.",
+      "status": "completed-project-proposal",
+      "acceptance": {
+        "variants_and_geometry": "passed",
+        "modelled_accessible_manoeuvre": "passed",
+        "independent_visual_review": "passed",
+        "regression_and_build": "passed",
+        "github_publication": "passed",
+        "live_browser_and_screenshot": "passed"
+      },
+      "completed_items": [
+        "4 vakarinės ir 6 rytinės įprastos vietos bei A vieta vakarinėje eilėje",
+        "6,20 m juosta tarp įprastų eilių ir6,00 m tiesA",
+        "Vientisas20,68 m² NE želdynas ir laisvos0,70 m pietinės išlipimo dangos",
+        "Suderinta konteinerių platformos apdaila, visi6 konteineriai nepajudinti",
+        "Išsaugotas darbo kontūras,22 atramos ir5 jungtys; nauja perėja nesukurta"
+      ],
+      "design": {
+        "total_bays": 11,
+        "ordinary_bays": 10,
+        "accessible_a_reserves": 1,
+        "ordinary_rows": [
+          4,
+          6
+        ],
+        "ordinary_bay_size_m": [
+          2.5,
+          5.0
+        ],
+        "ordinary_aisle_clear_m": 6.2,
+        "minimum_aisle_at_accessible_m": 6.0,
+        "accessible_bay_size_m": [
+          3.5,
+          5.2
+        ],
+        "accessible_envelope_m": [
+          5.0,
+          8.2
+        ],
+        "side_transfer_m": 1.5,
+        "rear_transfer_m": 3.0,
+        "rear_transfer_mode": "shared-existing-pedestrian-route",
+        "rear_transfer_real_use": "needs-verification",
+        "south_end_clear_surface_m": 0.7,
+        "northeast_end_clear_margin_m": 0.6,
+        "internal_gardens_before_m2": 25.82,
+        "internal_gardens_after_m2": 20.68,
+        "boundary_change_this_cycle_m2": 0
+      },
+      "preserved": {
+        "protected_anchors": 22,
+        "connections": 5,
+        "underground_bins": 6,
+        "bin_primitives": 24,
+        "shared_definitions": 27,
+        "shared_patterns": 13,
+        "entire_walk_network": true,
+        "existing_crossing": true
+      },
+      "object_changes": {
+        "before": 884,
+        "after": 884,
+        "modified_existing": 7,
+        "removed": 1,
+        "added": 1,
+        "unchanged_existing": 876
+      },
+      "validation": {
+        "targeted_geometry_checks": 34,
+        "targeted_result": "passed",
+        "negative_controls": 2,
+        "negative_controls_result": "passed",
+        "manoeuvre_model": "passed-with-stated-assumptions",
+        "visual_review": "passed",
+        "visual_rating_subjective": 8.5,
+        "independent_review_must_fix_remaining": 0,
+        "tested_map_hash": "15df3c1974e821437a8ff65a832d1375eafffa222486dede55e03e92b388941f",
+        "publication": "passed",
+        "live_browser": "passed",
+        "python_tests": 153,
+        "python_tests_result": "passed",
+        "viewer_acceptance_groups": 15,
+        "viewer_tests_result": "passed",
+        "source_validation": "passed",
+        "zone_metadata_validation": "passed",
+        "build": "passed",
+        "viewer_hash": "e8d9ce2591d4fa0e32a59543f7980c920fc51801dec7f2e61a58675c63843c61",
+        "verified_implementation_commit": "18866a00afffe3d9ffd08e570665fe1803c144fa",
+        "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48002677144",
+        "github_actions_conclusion": "success",
+        "live_browser_evidence": {
+          "environment": "Cloud Chrome; vietinis naudotojo Chrome ryšys šiame pokalbyje neprieinamas",
+          "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#zone=KL-Z001&view=51.99466%2C265%2C49.51068%2C34",
+          "rendered_revision": "18866a00afffe3d9ffd08e570665fe1803c144fa",
+          "map_hash_matches_tested_source": true,
+          "viewer_hash_matches_tested_build": true,
+          "automatic_map_update_without_manual_reload": "observed",
+          "camera_retained_during_update": "passed",
+          "final_courtyard_visual_review": "passed",
+          "boundary_hidden_for_screenshot": true,
+          "zone_panel_collapsed_for_screenshot": true,
+          "screenshot": {
+            "file_name": "ravylume-kl-z001-2026-12-08.jpg",
+            "sha256": "03d6ac800c6e0258ef4160e5d58579649458d13ae32c8551693484115cd1021b",
+            "dimensions_px": [
+              1363,
+              936
+            ],
+            "format": "JPEG",
+            "capture": "Actual published page via browser screenshot API",
+            "delivery": "Prepared as conversation image attachment"
+          }
+        }
+      },
+      "evidence": {
+        "review": "map_engine/reviews/KL-Z001-2026-12-08.md",
+        "layout": "map_engine/reviews/KL-Z001-layout-evidence.json",
+        "maneuver": "map_engine/reviews/KL-Z001-maneuver-evidence.json"
+      },
+      "remaining_real_world_evidence": [
+        "Reali teritorijos riba ir ankstesnis pietinio krašto pastūmimas",
+        "Oficialaus adreso ir reikalingo prieinamo įėjimo ryšys",
+        "Bendro tako naudojimas suA vietos galine rampa",
+        "Aukščiai, nuolydžiai, tinklai, apšvietimas, aptarnavimas ir kiti taikomi reikalavimai"
+      ],
+      "recovery": "Tikslūs pakeisti fragmentai, autorizacijos pagrindas ir atkūrimo įvykis saugomi map_engine/ledger.jsonl",
+      "completed_percent": 100,
+      "acceptance_passed": 6,
+      "acceptance_total": 6
+    }
+  ]
 }

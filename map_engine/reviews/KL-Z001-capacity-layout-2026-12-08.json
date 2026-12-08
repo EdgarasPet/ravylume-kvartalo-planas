@@ -1,0 +1,406 @@
+{
+  "schema": "ravylume.capacity-layout.v1",
+  "baseline_hash": "d08082b083f83034dd2dd2184bc2c06f2deda2b3d0a8bec01ea44d2764f39b5e",
+  "candidate_hash": "acf3ae0b131e8ae43fdf0d5c4dc8c00d9f52fd23894ef62e6e82943c09550518",
+  "checks": [
+    {
+      "name": "fixed_work_boundary",
+      "ok": true
+    },
+    {
+      "name": "all_protected_anchor_geometry_fixed",
+      "ok": true,
+      "count": 28,
+      "changed": []
+    },
+    {
+      "name": "all_protected_anchor_fragments_byte_identical",
+      "ok": true,
+      "changed": []
+    },
+    {
+      "name": "all_external_connections_fixed",
+      "ok": true,
+      "count": 5,
+      "changed": []
+    },
+    {
+      "name": "all_svg_definitions_unchanged",
+      "ok": true,
+      "count": 27
+    },
+    {
+      "name": "court_footprint_unchanged",
+      "ok": true
+    },
+    {
+      "name": "native_changes_scoped",
+      "ok": true,
+      "modified": [
+        "court-redesign-row-east",
+        "court-redesign-row-west",
+        "court-redesign-walk-network",
+        "court61-service-strip",
+        "f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0"
+      ],
+      "removed": [
+        "court-redesign-garden-east-north",
+        "court-redesign-garden-east-south",
+        "court-redesign-garden-west-south",
+        "court-refined-accessible-a"
+      ],
+      "added": [
+        "court-capacity-entry-verge",
+        "court-capacity-row-north"
+      ]
+    },
+    {
+      "name": "court-redesign-row-west_actual_bay_count_and_sizes",
+      "ok": true,
+      "actual_count": 6,
+      "actual_sizes_uv_m": [
+        [
+          5.000000000443168,
+          2.500000000341128
+        ],
+        [
+          5.000000000443167,
+          2.500000000341071
+        ],
+        [
+          5.000000000443168,
+          2.5000000001817178
+        ],
+        [
+          5.000000000443163,
+          2.500000000181714
+        ],
+        [
+          5.000000000443167,
+          2.5000000003411245
+        ],
+        [
+          5.000000000443169,
+          2.5000000003410676
+        ]
+      ]
+    },
+    {
+      "name": "court-redesign-row-west_actual_row_surface",
+      "ok": true,
+      "uv_bbox": [
+        6.20000999961979,
+        6.199999999903119,
+        11.200010000386335,
+        21.200000000155768
+      ]
+    },
+    {
+      "name": "court-redesign-row-west_bays_tessellate_row",
+      "ok": true,
+      "all_use_ordinary": true
+    },
+    {
+      "name": "court-redesign-row-east_actual_bay_count_and_sizes",
+      "ok": true,
+      "actual_count": 6,
+      "actual_sizes_uv_m": [
+        [
+          5.000000000443162,
+          2.5000000003410703
+        ],
+        [
+          5.000000000443169,
+          2.5000000003411262
+        ],
+        [
+          5.0000000003681855,
+          2.4999999993438937
+        ],
+        [
+          5.0000000004431655,
+          2.500000000341128
+        ],
+        [
+          5.0000000004431655,
+          2.5000000003410676
+        ],
+        [
+          5.0000000004431655,
+          2.5000000003411245
+        ]
+      ]
+    },
+    {
+      "name": "court-redesign-row-east_actual_row_surface",
+      "ok": true,
+      "uv_bbox": [
+        19.199999999647936,
+        6.199999999946178,
+        24.200000000414477,
+        21.200000000198827
+      ]
+    },
+    {
+      "name": "court-redesign-row-east_bays_tessellate_row",
+      "ok": true,
+      "all_use_ordinary": true
+    },
+    {
+      "name": "court-capacity-row-north_actual_bay_count_and_sizes",
+      "ok": true,
+      "actual_count": 2,
+      "actual_sizes_uv_m": [
+        [
+          7.000000000689591,
+          2.0000000001667013
+        ],
+        [
+          7.000000000339453,
+          2.000000000166758
+        ]
+      ]
+    },
+    {
+      "name": "court-capacity-row-north_actual_row_surface",
+      "ok": true,
+      "uv_bbox": [
+        8.199999999489455,
+        0.6999999995673847,
+        22.20000000016836,
+        2.6999999999249256
+      ]
+    },
+    {
+      "name": "court-capacity-row-north_bays_tessellate_row",
+      "ok": true,
+      "all_use_ordinary": true
+    },
+    {
+      "name": "fourteen_actual_bays",
+      "ok": true,
+      "actual_count": 14
+    },
+    {
+      "name": "parking_bays_do_not_overlap",
+      "ok": true,
+      "conflicts": []
+    },
+    {
+      "name": "north_complete_0_75m_door_strip",
+      "ok": true,
+      "actual_uv_bbox": [
+        8.199999999730965,
+        -0.05000000028024254,
+        22.20000000040987,
+        0.7000000000239293
+      ],
+      "actual_width_m": 0.7500000003041718
+    },
+    {
+      "name": "north_complete_3_5m_approach_lane",
+      "ok": true,
+      "uv_bbox": [
+        8.199999999489455,
+        2.6999999999249256,
+        22.20000000016836,
+        6.199999999903119
+      ],
+      "actual_depth_m": 3.499999999978193
+    },
+    {
+      "name": "complete_reserves_clear_of_known_hard_features",
+      "ok": true,
+      "conflicts": []
+    },
+    {
+      "name": "complete_reserves_inside_fixed_boundary",
+      "ok": true
+    },
+    {
+      "name": "south_0_6m_margins_supported_by_fixed_walk",
+      "ok": true,
+      "margins": {
+        "west-south": [
+          6.20000999961979,
+          21.200000000155768,
+          11.200010000386335,
+          21.80000000015577
+        ],
+        "east-south": [
+          19.199999999647936,
+          21.200000000198827,
+          24.200000000414477,
+          21.80000000019883
+        ]
+      }
+    },
+    {
+      "name": "parking_and_entry_verge_paint_inside_zone",
+      "ok": true,
+      "outside": []
+    },
+    {
+      "name": "parking_details_within_own_envelopes",
+      "ok": true,
+      "outside": []
+    },
+    {
+      "name": "approximately_8m_central_painted_clearance",
+      "ok": true,
+      "actual_m": 7.9999899990483065,
+      "note": "West row is deliberately inset 0.00001 m from the rounded historical boundary."
+    },
+    {
+      "name": "six_bins_24_primitives_byte_identical",
+      "ok": true,
+      "count": 24
+    },
+    {
+      "name": "platform_and_five_dividers_byte_identical",
+      "ok": true
+    },
+    {
+      "name": "rear_bin_apron_clipped_to_4_55",
+      "ok": true,
+      "uv_points": [
+        [
+          0.4456955769997083,
+          5.500000078918465
+        ],
+        [
+          4.5499999998289296,
+          5.49999977092009
+        ],
+        [
+          4.550000000108332,
+          20.244268046364386
+        ],
+        [
+          -0.32337700863631214,
+          20.226180393497113
+        ],
+        [
+          0.1441173775209934,
+          17.8945650738289
+        ],
+        [
+          0.35571337972223427,
+          7.571642225533807
+        ]
+      ]
+    },
+    {
+      "name": "rear_drive_surface_has_two_closed_components",
+      "ok": true
+    },
+    {
+      "name": "3_5m_internal_entry_throat",
+      "ok": true,
+      "actual_m": 3.4999997707967827,
+      "note": "Internal throat; preserved outer W-ENTRY geometry is not claimed to have changed."
+    },
+    {
+      "name": "north_external_connection_has_open_flush_join",
+      "ok": true
+    },
+    {
+      "name": "removed_accessibility_crossing_and_internal_garden_remnants_absent",
+      "ok": true,
+      "remnants": []
+    },
+    {
+      "name": "retained_underlay_explicitly_passive",
+      "ok": true
+    },
+    {
+      "name": "engine_zone_guard",
+      "ok": true,
+      "errors": []
+    }
+  ],
+  "metrics": {
+    "native_groups": {
+      "before": 884,
+      "after": 882,
+      "modified": 5,
+      "removed": 4,
+      "added": 2,
+      "byte_identical": 875
+    },
+    "north_lane": [
+      8.199999999489455,
+      2.6999999999249256,
+      22.20000000016836,
+      6.199999999903119
+    ],
+    "complete_clearance_reserves": {
+      "north-door": [
+        8.199999999730965,
+        -0.05000000028024254,
+        22.20000000040987,
+        0.7000000000239293
+      ],
+      "north-lane": [
+        8.199999999489455,
+        2.6999999999249256,
+        22.20000000016836,
+        6.199999999903119
+      ],
+      "west-north": [
+        6.20000999961979,
+        5.599999999903119,
+        11.200010000386335,
+        6.199999999903119
+      ],
+      "east-north": [
+        19.199999999647936,
+        5.599999999946179,
+        24.200000000414477,
+        6.199999999946178
+      ],
+      "west-south": [
+        6.20000999961979,
+        21.200000000155768,
+        11.200010000386335,
+        21.80000000015577
+      ],
+      "east-south": [
+        19.199999999647936,
+        21.200000000198827,
+        24.200000000414477,
+        21.80000000019883
+      ]
+    },
+    "bin_rear": {
+      "platform_max_u_m": 4.3331188547228745,
+      "apron_max_u_m": 4.550000000108332,
+      "minimum_remaining_apron_m": 0.21688114538545733,
+      "gap_platform_to_west_parking_m": 1.8668911448969157,
+      "former_rear_pavement_reclassified": "drive surface; no dedicated rear pedestrian route claimed"
+    }
+  },
+  "warnings": [
+    {
+      "code": "north_door_margin_tight",
+      "message": "Near U8.2 the 0.75 m strip has only about 5.3 mm beyond its nominal width before the drawn garden kerb. This is a drawing check, not an as-built tolerance."
+    },
+    {
+      "code": "retained_underlay_render_seam",
+      "message": "A faint antialias seam above the west row corresponds to a retained historic underlay and 0.00001 m paint inset, not a reinstated broad pedestrian walkway."
+    }
+  ],
+  "limits": [
+    "Drawing coordinates only; no cadastral, as-built or whole-site accessibility certificate.",
+    "Parking manoeuvres and main-street pedestrian/service safety are separate checks.",
+    "The southern pedestrian pavement supplies the end margins; its real level and use remain unverified."
+  ],
+  "passed_checks": 35,
+  "total_checks": 35,
+  "ok": true,
+  "baseline": "/workspace/scratch/a3e331ea4ca7/ravylume-kvartalo-planas/.map-work/drafts/draft-20261208T073058Z-3ca49330e59e482a/candidate.svg",
+  "candidate": "/workspace/scratch/a3e331ea4ca7/ravylume-kvartalo-planas/planas/map.svg",
+  "registry_hash": "712e98ba6370d168974554c421bf845115e1b209cdf9f728df6aab5fda818147",
+  "script_sha256": "7d835cb9c6cc4c4c8fcb79f13a5996982d686ce984e8ea2a57fd15b0f7dd67af",
+  "helper_sha256": "cce8848ce362cf79a0f86066e0ef30aa254f4d94ce3eb4bcffe6e42923b9f715"
+}

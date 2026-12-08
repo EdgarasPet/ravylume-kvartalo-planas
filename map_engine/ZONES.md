@@ -33,7 +33,9 @@ išorines sąlygas reikia sutikrinti. Ribos statusas
 
 Zonų sistemos įvedimas matomos geometrijos nekeitė. Vėlesniu 2026-12-08
 „Go all in“ pavedimu pasirinktas 11 vietų projektinis pasiūlymas tame pačiame
-kontūre. Pastatai, bendri takai, jungtys ir konteinerių figūros išsaugomi.
+kontūre. To varianto pastatai, takai, jungtys ir konteinerių figūros buvo išsaugoti.
+Vėlesnis pavedimas tikslina vidaus takų paskirtį ir didina talpą; išorinės
+jungtys lieka. Dabartinę eigą nurodo work.json ir DESIGN-DNA.md.
 
 ## Išsaugomos atramos ir jungtys
 
@@ -47,10 +49,13 @@ arba pora `object_id` / `data_part`. Nuorodos patikra įrodo, kad konkretus
 elementas egzistuoja ir turi baigtinę geometriją; judėjimo, manevrų, laisvo
 pločio ar teisinės atitikties ji savaime neįrodo.
 
-Pilotą kertantis bendras takų objektas saugomas visas. Jo išorinių dalių
-negalima pakeisti vien pasirinkus kiemą. Prieš tokį darbą reikia atskiro
-audituoto padalijimo, išlaikančio esamą vaizdą ir jungtis, arba suderinto
-kelių zonų projekto.
+Pradiniame pilote bendras takų objektas saugotas visas. Vėlesniu aiškiu
+Edgaro pavedimu vidaus takai pertvarkomi, o septynios išorinės dalys ir
+jungtys atskiriamos ID-only audito etapu. Jų geometrija, dažymas ir tėvinės
+transformacijos saugomos. Kitos atramos ir privalomos politikos nekeičiamos.
+Atkūrimo tvarka: naujas išdėstymas → ID-only būsena → ankstesnė visos grupės
+registro apsauga → ID-only atšaukimas. Negalima palikti registro nuorodų
+į neegzistuojančius ID.
 
 ## DNR ir pakartotinis naudojimas
 
@@ -97,7 +102,7 @@ Zonos ribos ir atramų apsauga galioja ir praleidus `zone_id`.
 talpą, manevrus, pėsčiųjų kelią, konteinerių aptarnavimą, želdynus ir bendrą
 vaizdą. Esminis nepatikrintas klausimas negali būti paslėptas aukštu balu.
 
-## Pasirinktas piloto rezultatas ir tolesnis darbas
+## Ankstesnis piloto variantas ir atviri realios vietos klausimai
 
 Palygintas ankstesnis 10 vietų variantas, analitinė 12 įprastų vietų schema
 ir du 11 vietų pasiūlymai su A vieta. Pasirinktas **4 + 6 ir A vakaruose**:
@@ -108,8 +113,9 @@ skaičiaus įrodymas. Pilnas pagrindimas —
 
 1. Realiais šaltiniais patvirtinti kontūrą, ankstesnį pietinio krašto
    pastūmimą ir oficialaus adreso ryšį.
-2. Sutikrinti prieinamą maršrutą iki reikalingo įėjimo, nuolydžius, aukščius
-   ir bendro tako naudojimą su A vietos galine rampa.
+2. Nustatyti prieinamų vietų poreikį visame objekte ir teisingą vietą prie
+   aptarnaujamo įėjimo, prieinamą maršrutą, nuolydžius ir aukščius.
+   Ankstesnės A lokacijos pašalinimas nepatvirtina teisinės išimties.
 3. Patikrinti atliekų aptarnavimą, gaisrinę prieigą, tinklus ir kitus
    realiai taikomus reikalavimus.
 4. Kitą vartotojo parodytą vietą pradėti nuo atskiro kontūro ir jungčių,

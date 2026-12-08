@@ -1,0 +1,249 @@
+{
+  "ok": true,
+  "review": "Independent paint coverage and retained-underlay audit",
+  "event_id": "event-20261208T074800Z-9563d96f4e0e482b",
+  "before_sha256": "d08082b083f83034dd2dd2184bc2c06f2deda2b3d0a8bec01ea44d2764f39b5e",
+  "after_sha256": "acf3ae0b131e8ae43fdf0d5c4dc8c00d9f52fd23894ef62e6e82943c09550518",
+  "baseline_recovered_from_durable_ledger_in_memory": true,
+  "external_fragments_byte_identical": true,
+  "external_inherited_geometry_and_paint_identical": true,
+  "underlay_geometry_paint_effects_visibility_identical": true,
+  "existing_zone_guard_passed": true,
+  "negative_controls": {
+    "later_external_cover_detected": true,
+    "underlay_repaint_rejected_by_existing_guard": true
+  },
+  "coverage": {
+    "changed_visible_records": 88,
+    "protected_visible_records": 33,
+    "later_paint_comparisons": 2850,
+    "material_coverage_blockers": [],
+    "rounding_edge_intersections": [
+      {
+        "new_record": [
+          "court-redesign-walk-network",
+          13
+        ],
+        "new_part": "north-verge-flush-join",
+        "protected_record": [
+          "court-redesign-walk-network",
+          0
+        ],
+        "protected_id": "court-fixed-north-connection",
+        "intersections": [
+          {
+            "area_m2": 1.049588087831399e-07,
+            "minimum_width_m": 1.8957779476155787e-07
+          }
+        ]
+      },
+      {
+        "new_record": [
+          "court-redesign-row-east",
+          0
+        ],
+        "new_part": "parking-surface",
+        "protected_record": [
+          "court-redesign-walk-network",
+          5
+        ],
+        "protected_id": "court-fixed-east-middle-connection",
+        "intersections": [
+          {
+            "area_m2": 2.909494011194916e-07,
+            "minimum_width_m": 3.161188897311001e-07
+          }
+        ]
+      },
+      {
+        "new_record": [
+          "court-redesign-row-east",
+          0
+        ],
+        "new_part": "parking-surface",
+        "protected_record": [
+          "court-redesign-walk-network",
+          14
+        ],
+        "protected_id": "court-fixed-south-curb-base",
+        "intersections": [
+          {
+            "area_m2": 1.1668696723336214e-08,
+            "minimum_width_m": 8.841759098334454e-08
+          }
+        ]
+      },
+      {
+        "new_record": [
+          "court-redesign-row-east",
+          0
+        ],
+        "new_part": "parking-surface",
+        "protected_record": [
+          "court-redesign-walk-network",
+          15
+        ],
+        "protected_id": "court-fixed-south-curb-finish",
+        "intersections": [
+          {
+            "area_m2": 1.042406412717502e-08,
+            "minimum_width_m": 8.728413616290039e-08
+          }
+        ]
+      },
+      {
+        "new_record": [
+          "court-redesign-row-east",
+          3
+        ],
+        "new_part": "bay-surface",
+        "protected_record": [
+          "court-redesign-walk-network",
+          5
+        ],
+        "protected_id": "court-fixed-east-middle-connection",
+        "intersections": [
+          {
+            "area_m2": 1.5431795634836582e-07,
+            "minimum_width_m": 2.3025901119162978e-07
+          }
+        ]
+      },
+      {
+        "new_record": [
+          "court-redesign-row-east",
+          4
+        ],
+        "new_part": "bay-surface",
+        "protected_record": [
+          "court-redesign-walk-network",
+          5
+        ],
+        "protected_id": "court-fixed-east-middle-connection",
+        "intersections": [
+          {
+            "area_m2": 1.3658570504427814e-07,
+            "minimum_width_m": 3.1608389006838884e-07
+          }
+        ]
+      },
+      {
+        "new_record": [
+          "court-redesign-row-east",
+          6
+        ],
+        "new_part": "bay-surface",
+        "protected_record": [
+          "court-redesign-walk-network",
+          14
+        ],
+        "protected_id": "court-fixed-south-curb-base",
+        "intersections": [
+          {
+            "area_m2": 1.166875337194388e-08,
+            "minimum_width_m": 8.841834630060375e-08
+          }
+        ]
+      },
+      {
+        "new_record": [
+          "court-redesign-row-east",
+          6
+        ],
+        "new_part": "bay-surface",
+        "protected_record": [
+          "court-redesign-walk-network",
+          15
+        ],
+        "protected_id": "court-fixed-south-curb-finish",
+        "intersections": [
+          {
+            "area_m2": 1.0424114733397735e-08,
+            "minimum_width_m": 8.728484896760087e-08
+          }
+        ]
+      },
+      {
+        "new_record": [
+          "court-redesign-row-east",
+          10
+        ],
+        "new_part": "separator",
+        "protected_record": [
+          "court-redesign-walk-network",
+          5
+        ],
+        "protected_id": "court-fixed-east-middle-connection",
+        "intersections": [
+          {
+            "area_m2": 2.7575748043583495e-08,
+            "minimum_width_m": 2.402408725944332e-07
+          }
+        ]
+      },
+      {
+        "new_record": [
+          "court-redesign-row-east",
+          13
+        ],
+        "new_part": "separator",
+        "protected_record": [
+          "court-redesign-walk-network",
+          14
+        ],
+        "protected_id": "court-fixed-south-curb-base",
+        "intersections": [
+          {
+            "area_m2": 9.092782579887414e-09,
+            "minimum_width_m": 8.438083140359228e-08
+          }
+        ]
+      },
+      {
+        "new_record": [
+          "court-redesign-row-east",
+          13
+        ],
+        "new_part": "separator",
+        "protected_record": [
+          "court-redesign-walk-network",
+          15
+        ],
+        "protected_id": "court-fixed-south-curb-finish",
+        "intersections": [
+          {
+            "area_m2": 8.550900612390492e-09,
+            "minimum_width_m": 8.438083140359228e-08
+          }
+        ]
+      },
+      {
+        "new_record": [
+          "court-redesign-row-east",
+          33
+        ],
+        "new_part": "rear-curb",
+        "protected_record": [
+          "court-redesign-walk-network",
+          5
+        ],
+        "protected_id": "court-fixed-east-middle-connection",
+        "intersections": [
+          {
+            "area_m2": 2.90980441695743e-07,
+            "minimum_width_m": 3.1613163094024426e-07
+          }
+        ]
+      }
+    ],
+    "maximum_edge_intersection_width_m": 3.1613163094024426e-07
+  },
+  "review_resolution_m": 2e-06,
+  "limitations": [
+    "Paint coverage is scoped to the seven fixed external paths/curbs, 24 bin primitives and technical building.",
+    "Submicrometre intersections at legacy six-decimal shared edges are reported, not called exactly disjoint.",
+    "The reporting resolution does not modify SVG coordinates, Engine guard epsilon or registry policy.",
+    "Existing paint order is evaluated; clipping is conservatively ignored for coverage tests.",
+    "This review does not certify real-world boundaries, legal compliance, heights, access or vehicle manoeuvres."
+  ]
+}
