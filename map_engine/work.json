@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "C etapas paskelbtas; viešo SVG baitai ir gyvas Chrome vaizdas patikrinti.",
+  "current_task": "D etapas pritaikytas; privalomos vietinės patikros praėjo, vyksta paskelbimas.",
   "current_zone": "whole-district",
-  "next_action": "4 etapas (D): šiaurinis pastatas ir jo aikštelės — paviršių tarpai, parkavimo ritmas ir aiškios anotacijos.",
-  "checkpoint_map_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+  "next_action": "Patvirtinti D publikavimą ir gyvą Chrome; po jo 5 etapas (E) — Liepojos g. 2, 4 ir 6 aplinka.",
+  "checkpoint_map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,
@@ -49,75 +49,84 @@
     "scope": "Istorinis Engine 1.0 priėmimas prieš pirmą žemėlapio pakeitimą"
   },
   "last_map_change": {
-    "task": "C — Maximos šiaurinės eilės galai, pietinės ir krovos dangų faktūra",
-    "date": "2026-12-08",
-    "status": "completed-project-proposal",
+    "task": "D — šiaurinis pastatas, 17 + 7 parkavimo vietos, dangos ir anotacija",
+    "date": "2026-12-09",
+    "status": "applied-validated-awaiting-publication",
     "source_status": "proposal",
-    "baseline_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
-    "before_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
-    "after_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
-    "candidate_map_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
-    "event_id": "event-20261208T215642Z-59e31d81c0024d4c",
-    "draft_id": "draft-20261208T215257Z-86813afe2d1d42c5",
-    "authorization": "Edgaro šiame pokalbyje pateiktas „tesl“ (tęsti) po konkretaus C etapo pristatymo: šiaurinės Maximos eilės galai, pietinės dangos lopas ir prieigų sandūros; kartu galioja jo ankstesnis „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“. Operatorius peržiūrėjo tikslų 61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7 kandidatą, visą diff, PASS check, tris prieš/po detales ir bendrą vaizdą. Nepriklausomi QA ir išsaugojimo auditai PASS: tik row33-0 dangos galai (+8,9537818044 m²), pietinio praplatėjimo bei krovos įvažos fill ir aiškūs proposal metaduomenys. Parkavimo linijos, bortai, 16 šiaurinių vietų, A/B zonos, 13 ir 38 vietų išdėstymai bei bendri definitions išsaugoti. Tai tikros esamos šio projekto autorizacijos užfiksavimas, ne naujas vartotojo atsakymas.",
+    "baseline_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+    "before_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+    "after_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+    "candidate_map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+    "event_id": "event-20261209T052837Z-9bd898f079f24808",
+    "draft_id": "draft-20261209T052508Z-9add85c282694da8",
+    "authorization": "Edgaras 2026-12-09 šiame pokalbyje parašė „tesk“ po konkrečiai įvardyto D etapo: šiaurinis pastatas ir jo aikštelės, baltų dangos tarpų, neužbaigtų parkavimo linijų bei įėjimo žymėjimo tvarkymas. Ankstesnė tiesioginė autorizacija tame pačiame projekte: „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“, kartu su pavedimu tvarkyti pagrindinį mapą, paskelbti ir patikrinti Chrome. Šis įrašas taiko tą tikrą pavedimą konkrečiam peržiūrėtam D projektiniam variantui: 17 + 7 vietų, trys paviršių užpildai, apytikslės įėjimo anotacijos atskyrimas. Tai nėra naujai išgalvotas vartotojo atsakymas ar jo tapatybės autentifikacija. Operatorius prieš pritaikymą patikrino diff, check, nepriklausomus geometrijos ir išsaugojimo auditus bei tikro prieš ir vektorinio po vaizdus.",
     "design": {
-      "north_row_bays_unchanged": 16,
-      "north_divider_owners_unchanged": 15,
-      "north_added_paving_m2": 8.953781804437183,
-      "north_west_added_paving_m2": 1.6210409487423694,
-      "north_east_added_paving_m2": 7.33274085569421,
-      "north_removed_existing_paving_m2": 0,
-      "fill_only_repairs": [
-        "1e35016f-1918-45bb-9f9d-36ba749f9208",
-        "service-yard-apron"
+      "west_bays": 17,
+      "north_bays": 7,
+      "total_proposed_bays": 24,
+      "nominal_bay_size_m": [
+        2.5,
+        5.1
       ],
-      "material": "site-finish-pavement-_2362717a",
-      "reviewed_approach_locations_without_geometry_changes": 5,
-      "A_13_and_B_38_layouts_preserved": true,
-      "new_required_zones": 0
+      "divider_count": 26,
+      "paint_width_m": 0.12,
+      "static_clear_strip_depths_m": {
+        "west": 5.25,
+        "north": 6.0
+      },
+      "static_free_area_after_entire_row_surfaces_occupied_m2": 1348.3412675594836,
+      "static_free_area_single_component": true,
+      "kinematic_maneuvers_certified": false,
+      "new_infill_surfaces": 3,
+      "new_infill_surface_area_m2": 273.54392850000016,
+      "annotation_hidden": "door-turgus",
+      "annotation_inner_geometry_and_title_preserved": true,
+      "new_required_zones": 0,
+      "A_B_C_preserved": true
     },
-    "review_document": "map_engine/reviews/C-maxima-finishes-2026-12-08.md",
-    "geometry_audit": "map_engine/reviews/C-maxima-finishes-geometry-2026-12-08.json",
-    "scope_audit": "map_engine/reviews/C-maxima-finishes-scope-2026-12-08.json",
-    "qa_audit": "map_engine/reviews/C-maxima-finishes-qa-2026-12-08.json",
-    "validation_audit": "map_engine/reviews/C-maxima-finishes-validation-2026-12-08.json",
-    "publication_audit": "map_engine/reviews/C-maxima-finishes-publication-2026-12-08.json",
+    "review_document": "map_engine/reviews/D-north-building-2026-12-09.md",
+    "geometry_audit": "map_engine/reviews/D-north-building-geometry-2026-12-09.json",
+    "scope_audit": "map_engine/reviews/D-north-building-scope-2026-12-09.json",
+    "qa_audit": "map_engine/reviews/D-north-building-qa-2026-12-09.json",
+    "validation_audit": "map_engine/reviews/D-north-building-validation-2026-12-09.json",
+    "publication_audit": "map_engine/reviews/D-north-building-publication-2026-12-09.json",
     "acceptance": [
       {
-        "id": "north-row",
-        "description": "Abu dangos galai užbaigti; 16 vietų ir 15 skyriklių išsaugoti.",
+        "id": "layout",
+        "description": "17 + 7 vietų geometrija, pilnas ženklinimas ir statinė laisva erdvė patikrinti.",
         "passed": true
       },
       {
-        "id": "surface-and-approaches",
-        "description": "Dvi faktūros sandūros sutvarkytos; penkios prieigų vietos peržiūrėtos.",
+        "id": "surfaces",
+        "description": "Trys paviršių užpildai ir anotacijos atskyrimas turi geometrijos bei vaizdo peržiūrą.",
         "passed": true
       },
       {
         "id": "preservation",
-        "description": "Tik trys peržiūrėti objektai pakeisti; A/B ir visi kiti objektai išsaugoti.",
+        "description": "Nepriklausomai patvirtintas A/B/C, kitų objektų, bendrų aprašų ir zonų apsaugų išsaugojimas.",
         "passed": true
       },
       {
-        "id": "local-gates",
-        "description": "Privalomi vietiniai testai, source, zonos ir build praėjo.",
+        "id": "local_checks",
+        "description": "Pritaikyto šaltinio testai, source, zonų ir build patikros praėjo.",
         "passed": true
       },
       {
         "id": "publication",
         "description": "GitHub leidinys, viešo SVG baitai ir gyvas Chrome sutampa.",
-        "passed": true
+        "passed": false
       }
     ],
-    "acceptance_passed": 5,
+    "acceptance_passed": 4,
     "acceptance_total": 5,
-    "completed_percent": 100,
-    "completion_scope": "Only C-stage drawing finishes and their recorded checks; not whole-quarter or real-world completion.",
+    "completed_percent": 80,
+    "completion_scope": "Only D-stage project changes and their explicit acceptance criteria; not whole-quarter completion.",
     "validation": {
       "status": "passed",
-      "scope": "Required local checks for the exact applied C source.",
-      "map_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+      "scope": "Required local checks for the exact applied D source",
+      "map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
       "python_tests": 153,
+      "python_tests_seconds": 61.212,
       "python_tests_result": "passed",
       "viewer_acceptance_groups": 15,
       "source_validation": true,
@@ -127,32 +136,41 @@
       "build": {
         "status": "ready",
         "source": "planas/map.svg",
-        "objects": 885,
-        "map_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+        "objects": 892,
+        "map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
         "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
         "output": "public/planas/"
       },
+      "command_results": {
+        "python_tests": 0,
+        "viewer_tests": 0,
+        "validate": 0,
+        "zones": 0,
+        "build": 0
+      },
       "commands": [
-        "python3 -m unittest discover -s tests -p 'test_map_*.py' -v",
+        "python -m unittest discover -s tests -p 'test_map_*.py' -v",
         "node tests/map-viewer.test.cjs",
-        "python3 -m map_engine.cli validate",
-        "python3 -m map_engine.cli zones --check",
-        "python3 scripts/build_pages.py"
+        "python -m map_engine.cli validate",
+        "python -m map_engine.cli zones --check",
+        "python scripts/build_pages.py"
       ],
-      "draft_check_passed": true,
-      "independent_scope_and_visual_review_passed": true,
-      "publication_verified": true,
-      "live_browser_verified": true,
-      "published_bytes_identical_to_tested_source": true,
-      "verified_implementation_commit": "161479b8401ada1751c23a3efc72629b04aa5320",
-      "publication_audit": "map_engine/reviews/C-maxima-finishes-publication-2026-12-08.json"
+      "independent_scope_and_geometry_review_passed": true,
+      "independent_visual_review_passed": true,
+      "applied_bytes_identical_to_reviewed_candidate": true,
+      "publication_verified": false,
+      "live_browser_verified": false
     },
     "object_changes": {
-      "modified": 3,
-      "added": 0,
+      "operations": 25,
+      "modified": 18,
+      "added": 7,
       "removed": 0,
-      "operation_count": 6,
-      "changed_paint_leaves": 3
+      "native_objects_before": 885,
+      "native_objects_after": 892,
+      "unchanged_native_objects": 867,
+      "unchanged_other_paint_records": 1881,
+      "unchanged_root_definitions": 30
     }
   },
   "zone_system": {
@@ -1759,15 +1777,122 @@
         "removed": 0
       },
       "publication_audit": "map_engine/reviews/KL-Z002-stage-b-publication-2026-12-08.json"
+    },
+    {
+      "task": "C — Maximos šiaurinės eilės galai, pietinės ir krovos dangų faktūra",
+      "date": "2026-12-08",
+      "status": "completed-project-proposal",
+      "source_status": "proposal",
+      "baseline_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+      "before_hash": "bbc920f81975ced60fb9dace659cef1a88cdcac30b83201ce410b794c9a65444",
+      "after_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+      "candidate_map_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+      "event_id": "event-20261208T215642Z-59e31d81c0024d4c",
+      "draft_id": "draft-20261208T215257Z-86813afe2d1d42c5",
+      "authorization": "Edgaro šiame pokalbyje pateiktas „tesl“ (tęsti) po konkretaus C etapo pristatymo: šiaurinės Maximos eilės galai, pietinės dangos lopas ir prieigų sandūros; kartu galioja jo ankstesnis „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“. Operatorius peržiūrėjo tikslų 61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7 kandidatą, visą diff, PASS check, tris prieš/po detales ir bendrą vaizdą. Nepriklausomi QA ir išsaugojimo auditai PASS: tik row33-0 dangos galai (+8,9537818044 m²), pietinio praplatėjimo bei krovos įvažos fill ir aiškūs proposal metaduomenys. Parkavimo linijos, bortai, 16 šiaurinių vietų, A/B zonos, 13 ir 38 vietų išdėstymai bei bendri definitions išsaugoti. Tai tikros esamos šio projekto autorizacijos užfiksavimas, ne naujas vartotojo atsakymas.",
+      "design": {
+        "north_row_bays_unchanged": 16,
+        "north_divider_owners_unchanged": 15,
+        "north_added_paving_m2": 8.953781804437183,
+        "north_west_added_paving_m2": 1.6210409487423694,
+        "north_east_added_paving_m2": 7.33274085569421,
+        "north_removed_existing_paving_m2": 0,
+        "fill_only_repairs": [
+          "1e35016f-1918-45bb-9f9d-36ba749f9208",
+          "service-yard-apron"
+        ],
+        "material": "site-finish-pavement-_2362717a",
+        "reviewed_approach_locations_without_geometry_changes": 5,
+        "A_13_and_B_38_layouts_preserved": true,
+        "new_required_zones": 0
+      },
+      "review_document": "map_engine/reviews/C-maxima-finishes-2026-12-08.md",
+      "geometry_audit": "map_engine/reviews/C-maxima-finishes-geometry-2026-12-08.json",
+      "scope_audit": "map_engine/reviews/C-maxima-finishes-scope-2026-12-08.json",
+      "qa_audit": "map_engine/reviews/C-maxima-finishes-qa-2026-12-08.json",
+      "validation_audit": "map_engine/reviews/C-maxima-finishes-validation-2026-12-08.json",
+      "publication_audit": "map_engine/reviews/C-maxima-finishes-publication-2026-12-08.json",
+      "acceptance": [
+        {
+          "id": "north-row",
+          "description": "Abu dangos galai užbaigti; 16 vietų ir 15 skyriklių išsaugoti.",
+          "passed": true
+        },
+        {
+          "id": "surface-and-approaches",
+          "description": "Dvi faktūros sandūros sutvarkytos; penkios prieigų vietos peržiūrėtos.",
+          "passed": true
+        },
+        {
+          "id": "preservation",
+          "description": "Tik trys peržiūrėti objektai pakeisti; A/B ir visi kiti objektai išsaugoti.",
+          "passed": true
+        },
+        {
+          "id": "local-gates",
+          "description": "Privalomi vietiniai testai, source, zonos ir build praėjo.",
+          "passed": true
+        },
+        {
+          "id": "publication",
+          "description": "GitHub leidinys, viešo SVG baitai ir gyvas Chrome sutampa.",
+          "passed": true
+        }
+      ],
+      "acceptance_passed": 5,
+      "acceptance_total": 5,
+      "completed_percent": 100,
+      "completion_scope": "Only C-stage drawing finishes and their recorded checks; not whole-quarter or real-world completion.",
+      "validation": {
+        "status": "passed",
+        "scope": "Required local checks for the exact applied C source.",
+        "map_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+        "python_tests": 153,
+        "python_tests_result": "passed",
+        "viewer_acceptance_groups": 15,
+        "source_validation": true,
+        "required_zones_validation": true,
+        "required_zone_count": 2,
+        "build_source_bytes_identical": true,
+        "build": {
+          "status": "ready",
+          "source": "planas/map.svg",
+          "objects": 885,
+          "map_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+          "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+          "output": "public/planas/"
+        },
+        "commands": [
+          "python3 -m unittest discover -s tests -p 'test_map_*.py' -v",
+          "node tests/map-viewer.test.cjs",
+          "python3 -m map_engine.cli validate",
+          "python3 -m map_engine.cli zones --check",
+          "python3 scripts/build_pages.py"
+        ],
+        "draft_check_passed": true,
+        "independent_scope_and_visual_review_passed": true,
+        "publication_verified": true,
+        "live_browser_verified": true,
+        "published_bytes_identical_to_tested_source": true,
+        "verified_implementation_commit": "161479b8401ada1751c23a3efc72629b04aa5320",
+        "publication_audit": "map_engine/reviews/C-maxima-finishes-publication-2026-12-08.json"
+      },
+      "object_changes": {
+        "modified": 3,
+        "added": 0,
+        "removed": 0,
+        "operation_count": 6,
+        "changed_paint_leaves": 3
+      }
     }
   ],
   "quarter_roadmap": {
     "document": "map_engine/KVARTALO-PLANAS.md",
-    "active_stage": 3,
-    "active_label": "C — likusios Maximos aikštelės ir prieigos",
-    "status": "stage-c-completed",
-    "next_stage": 4,
-    "next_label": "D — šiaurinis pastatas ir jo aikštelės",
+    "active_stage": 4,
+    "active_label": "D — šiaurinis pastatas ir jo aikštelės",
+    "status": "stage-d-applied-publication-pending",
+    "next_stage": 5,
+    "next_label": "E — Liepojos g. 2, 4 ir 6 aplinka",
     "whole_quarter_percent": null,
     "note": "Stages are not equally weighted; one completed stage does not define the whole-quarter percentage.",
     "completed_stages": [

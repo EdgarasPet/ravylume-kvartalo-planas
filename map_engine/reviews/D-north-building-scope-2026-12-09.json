@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "status": "PASS_NOT_APPLIED_BY_THIS_AUDIT",
+  "baseline_svg_sha256": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+  "candidate_svg_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+  "request_file_sha256": "8418ed4814a348d242f0df0910ebdc5bd36ee657591a7a9c6a80d04b2a84fc86",
+  "native_owners_before": 885,
+  "native_owners_after": 892,
+  "modified_owner_ids": [
+    "door-turgus",
+    "paint-1407aed5-a3ed-52a3-b0b9-1aeb2badeb98",
+    "paint-1ee774f4-46af-5bba-9239-a1c2c9c4097e",
+    "paint-2bcc8a2c-31c4-5218-8987-0e8da9b800a2",
+    "paint-3a92d42a-e5ad-540c-95fe-b325b7bd5291",
+    "paint-603b6a20-c867-549a-b986-5f330df91357",
+    "paint-65c76f01-8352-561c-aa74-5a8192833265",
+    "paint-7177a69b-8dd2-537c-a55c-c3a423fe243d",
+    "paint-8c6bdd9a-d4f7-594d-a0d1-60b4596f1de5",
+    "paint-90fe7135-7541-5468-9857-957bf7dfdfdb",
+    "paint-92aa1146-a9fc-5e86-837a-d1fb3b16a15c",
+    "paint-afb0f57a-d00a-51db-b6fc-f46be013892d",
+    "paint-c31bdfd8-d0b1-540b-8764-7ef01b768f5d",
+    "paint-c416181f-f576-5d1f-a830-67a71b97bd51",
+    "paint-dae27481-7fa7-5fed-98ab-d8fffadcc160",
+    "paint-eb9be5a2-c866-5f5e-8d52-112576c660af",
+    "paint-f37218a7-51fe-5963-a24e-55c96b2adeef",
+    "paint-fa23d150-b3dd-5e8c-aad0-825c61f9426f"
+  ],
+  "added_owner_ids": [
+    "north-recess-court-d-20261209",
+    "north-recess-walk-d-20261209",
+    "north-side-court-d-20261209",
+    "proposal-d-north-parking-completion-marks",
+    "proposal-d-north-parking-surface",
+    "proposal-d-west-parking-completion-marks",
+    "proposal-d-west-parking-surface"
+  ],
+  "removed_owner_ids": [],
+  "unchanged_native_owners": 867,
+  "unchanged_other_paint_records": 1881,
+  "unchanged_root_definitions": 30,
+  "all_bytes_outside_declared_owner_subtrees_identical": true,
+  "existing_owner_relative_order_identical": true,
+  "registry_and_required_zone_contracts_unchanged": true,
+  "viewer_template_unchanged": true,
+  "prior_c_three_owners_byte_identical": true,
+  "north_building_and_two_balconies_byte_identical": true,
+  "required_zone_anchor_checks": [
+    {
+      "zone": "small-courtyard",
+      "reference": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "74f21f99-48dd-4845-bbd0-9ed76a4af49f"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "a851f9a6-cf2a-449a-8802-b460b4f1b665"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "auto-building-0682bbb0-a884-561b-8101-28094eec32c2"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "auto-building-37b9c739-532c-556a-8230-0181429f0756"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "auto-building-d345e56d-5ba2-5161-99c7-0bfe3e89935a"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "c82651a6-37b9-4ed4-bbd7-f55e08f98948"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "court-redesign-west-road-edge"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "d1404555-9f35-4da3-9b2f-e4de92ead552"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "door-081E37ED"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "e30fb92c-7ec1-4d6d-8cf5-92a420f5d273"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "e8517428-9246-4f66-be03-84ab83ce01e8"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "f7333572-7a38-4ef9-a66c-a70ec214fefd"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "facade-paving-c637a063-3168-516f-9294-14629afb0cd9"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "fb9a0582-ec81-4dbc-925e-c34b358653b5"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "svg:court-fixed-east-middle-connection"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "svg:court-fixed-east-north-connection"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "svg:court-fixed-north-connection"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "svg:stage-a-fixed-northwest-garden-south-curb-base"
+    },
+    {
+      "zone": "small-courtyard",
+      "reference": "svg:stage-a-fixed-northwest-garden-south-curb-finish"
+    },
+    {
+      "zone": "maxima-east-parking",
+      "reference": "11c19a2b-9aed-4d8b-8204-a37c31aa7e5b"
+    },
+    {
+      "zone": "maxima-east-parking",
+      "reference": "15b4fdd6-9d78-43ba-855b-3f20d017f720"
+    },
+    {
+      "zone": "maxima-east-parking",
+      "reference": "161d38cf-bd60-4e94-ace0-9d7a17491f85"
+    },
+    {
+      "zone": "maxima-east-parking",
+      "reference": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf"
+    },
+    {
+      "zone": "maxima-east-parking",
+      "reference": "4723d082-18f4-4f47-a819-9407dac90d39"
+    },
+    {
+      "zone": "maxima-east-parking",
+      "reference": "6277648c-12e6-4eb2-ad1c-34c0c6bd593e"
+    },
+    {
+      "zone": "maxima-east-parking",
+      "reference": "9a13894d-2531-44be-ade9-a186a388a989"
+    },
+    {
+      "zone": "maxima-east-parking",
+      "reference": "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f"
+    },
+    {
+      "zone": "maxima-east-parking",
+      "reference": "be351347-ce0f-419a-9a55-614a2d6ddb37"
+    },
+    {
+      "zone": "maxima-east-parking",
+      "reference": "door-21"
+    },
+    {
+      "zone": "maxima-east-parking",
+      "reference": "door-26"
+    },
+    {
+      "zone": "maxima-east-parking",
+      "reference": "facade-paving-ebd56251-7e6f-5cb8-b856-2edc111e3851"
+    },
+    {
+      "zone": "maxima-east-parking",
+      "reference": "svg:stage-b-fixed-maxima-building-outline"
+    }
+  ],
+  "required_zone_connection_checks": [
+    {
+      "zone": "small-courtyard",
+      "id": "KL-Z001-W-ENTRY"
+    },
+    {
+      "zone": "small-courtyard",
+      "id": "KL-Z001-N-WALK"
+    },
+    {
+      "zone": "small-courtyard",
+      "id": "KL-Z001-EN-WALK"
+    },
+    {
+      "zone": "small-courtyard",
+      "id": "KL-Z001-EM-WALK"
+    },
+    {
+      "zone": "small-courtyard",
+      "id": "KL-Z001-S-WALK"
+    },
+    {
+      "zone": "maxima-east-parking",
+      "id": "KL-Z002-NW-WALK"
+    },
+    {
+      "zone": "maxima-east-parking",
+      "id": "KL-Z002-S-ROAD"
+    }
+  ],
+  "mandatory_zone_guard": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      {
+        "code": "zone_conservative_envelope",
+        "message": "Analytic enclosing rectangles or stroke envelopes were used; passing proves containment of that enclosure.",
+        "object_count": 1
+      }
+    ],
+    "checks": {
+      "zone_guards": true
+    },
+    "limits": [
+      "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+      "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+      "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+      "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+      "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+    ],
+    "selected_zone_id": null,
+    "affected_zone_ids": [],
+    "changed_shape_count": 33,
+    "required_zone_count": 2
+  },
+  "annotation": {
+    "owner": "door-turgus",
+    "inner_geometry_transform_title_byte_identical": true,
+    "display": "none",
+    "source_status": "needs-verification",
+    "new_physical_door_claim": false
+  },
+  "publication_verified": false,
+  "limits": [
+    "Exact scope/preservation audit; local parking capacity, bay fit and surface topology are separate geometry reviews.",
+    "No factual entrance, legal, vehicle or real-world compliance is inferred."
+  ],
+  "root_application_verification": {
+    "status": "applied",
+    "applied_svg_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+    "reviewed_candidate_svg_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+    "applied_bytes_identical_to_reviewed_candidate": true,
+    "apply_event_id": "event-20261209T052837Z-9bd898f079f24808",
+    "draft_id": "draft-20261209T052508Z-9add85c282694da8",
+    "request_file_sha256": "8418ed4814a348d242f0df0910ebdc5bd36ee657591a7a9c6a80d04b2a84fc86",
+    "publication_verified": false
+  }
+}
