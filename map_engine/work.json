@@ -2,9 +2,9 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "D2 šaltinio klaida pataisyta, neutralios iškyšos pritaikytos, 153 testai ir kitos privalomos patikros praėjo. Laukia paskelbto vaizdo priėmimas.",
+  "current_task": "D2 šaltinio klaida pataisyta ir paskelbta; visas D bei kiemo priartinimas patikrinti gyvoje peržiūroje. D priimtas 9/10 sutarta apimtimi.",
   "current_zone": "whole-district",
-  "next_action": "Paskelbti 80bd559c… rezultatą, patikrinti tikslius SVG baitus ir visą D su jungtimis gyvoje peržiūroje. Tik tada užbaigti D arba tęsti konkrečias pataisas.",
+  "next_action": "E — Liepojos g. 2, 4 ir 6 namų aplinka. Pirmiausia tikrinti 3D / ortofoto šaltinius, tikras prieigas ir stogo / žemės paviršiaus lygius, tada rengti draft.",
   "checkpoint_map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -52,7 +52,7 @@
   "last_map_change": {
     "task": "D2 — Liepojos g. 12 žemo stogo, tikro kiemo, L sienelės ir architektūrinių projekcijų pataisa pagal 3D atlasą ir ortofoto",
     "date": "2026-12-09",
-    "status": "applied-and-tested-awaiting-publication",
+    "status": "published-and-quality-accepted",
     "source_status": "historical-source-with-explicit-uncertainties",
     "before_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
     "after_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
@@ -170,15 +170,38 @@
       "original_screen_space_leaves_preserved": 424
     },
     "publication": {
-      "status": "pending",
-      "published_map_hash": null
+      "status": "passed",
+      "implementation_commit": "e444b8c3c211d0d20734deb6c108dda6f75daf2e",
+      "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48343538213",
+      "github_actions_conclusion": "success",
+      "published_map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+      "published_bytes_identical_to_tested_source": true,
+      "live_browser_verified": true,
+      "audit": "map_engine/reviews/D2-source-correction-publication-2026-12-09.json"
     },
     "design_quality_acceptance": {
-      "status": "awaiting-live-review",
-      "candidate_subjective_score": 9,
-      "score_scale": 10,
-      "completed_percent": null
-    }
+      "status": "accepted",
+      "subjective_score": 9,
+      "scale": 10,
+      "scope": "D — north building, its parking areas and affected connections; not whole-quarter or survey accuracy",
+      "basis": [
+        "False walkway corrected to source-visible lower roof.",
+        "Continuous slab courtyard with real L wall and limited source-backed grass.",
+        "Both preserved projections now fit neutral architectural palette.",
+        "Whole D and closeup show no essential graphic gap or interrupted existing connection.",
+        "Source boundaries and unresolved material/function details explicitly retained."
+      ],
+      "remaining_nonblocking_limits": [
+        "Exact projection purpose and roof material remain unverified.",
+        "Some material edges and graphic seam widths are schematic.",
+        "Historical grass geometry is not a new field survey.",
+        "Roof equipment detail belongs to a later separate stage."
+      ],
+      "essential_remaining_defects": [],
+      "before_review_score": 6.5,
+      "intermediate_score": 8
+    },
+    "publication_audit": "map_engine/reviews/D2-source-correction-publication-2026-12-09.json"
   },
   "zone_system": {
     "stage": "first-exact-zone-and-viewer",
@@ -2023,36 +2046,44 @@
   ],
   "quarter_roadmap": {
     "document": "map_engine/KVARTALO-PLANAS.md",
-    "active_stage": 4,
-    "active_label": "D — šiaurinis pastatas ir jo aikštelės",
-    "status": "stage-d2-applied-awaiting-publication",
-    "next_stage": 4,
-    "next_label": "D2 — galutinė gyvo vaizdo kokybės peržiūra",
+    "active_stage": 5,
+    "active_label": "E — Liepojos g. 2, 4 ir 6 gyvenamųjų namų aplinka",
+    "status": "stage-d-accepted-ready-for-e",
+    "next_stage": 5,
+    "next_label": "E — šaltinių peržiūra ir namų aplinkos pataisos",
     "whole_quarter_percent": null,
     "note": "Stages are not equally weighted; one completed stage does not define the whole-quarter percentage.",
     "completed_stages": [
       1,
       2,
-      3
+      3,
+      4
     ],
     "next_after_acceptance": {
-      "stage": 5,
-      "label": "E — Liepojos g. 2, 4 ir 6 gyvenamųjų namų aplinka"
+      "stage": 6,
+      "label": "F — bendras automobilių judėjimas ir aptarnavimas"
     },
     "quality_review": "map_engine/reviews/D2-source-correction-2026-12-09.md"
   },
   "quality_reassessment": {
     "date": "2026-12-09",
-    "status": "awaiting-final-live-review",
+    "status": "accepted-after-published-review",
     "review_document": "map_engine/reviews/D2-source-correction-2026-12-09.md",
-    "subjective_visual_score": null,
+    "subjective_visual_score": 9,
     "candidate_subjective_score": 9,
     "previous_accepted_review_score": 6.5,
     "score_scale": 10,
     "target_score": 9,
     "completed_percent": null,
     "map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
-    "reason": "The false walkway is confirmed as a lower roof; source-backed courtyard slabs, real L wall and limited grass restored. Neutral projections remove the remaining palette defect. Final published view and map hash must still be verified."
+    "reason": "Whole D and courtyard closeup reviewed in live Chrome; exact published SVG bytes and DOM hash match tested source. The mistaken walkway is a lower roof, slab courtyard/L wall/grass are source-backed, neutral projection graphics remove the palette defect, and no essential gap or interrupted connection remains.",
+    "publication_audit": "map_engine/reviews/D2-source-correction-publication-2026-12-09.json",
+    "remaining_nonblocking_limits": [
+      "Exact projection purpose and roof material remain unverified.",
+      "Some material edges and graphic seam widths are schematic.",
+      "Historical grass geometry is not a new field survey.",
+      "Roof equipment detail belongs to a later separate stage."
+    ]
   },
   "quality_completion_rule": {
     "required": true,

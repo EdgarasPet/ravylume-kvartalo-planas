@@ -1,9 +1,9 @@
 # RAVYLUME — kvartalo užbaigimo planas iki vientiso 9/10 vaizdo
 
-Data: 2026-12-09. Būsena: A, B ir C užbaigti; D2 šaltinių pataisos pritaikytos, tačiau D lieka atviras ir laukia galutinės gyvo vaizdo kokybės peržiūros.
-Pirmo D varianto techninio pritaikymo ir publikavimo įrodymai išlieka kaip istorija; bendros zonos kokybės priėmimas nesuteiktas.
-Ankstesnio D varianto peržiūros subjektyvus balas buvo apie 6,5/10; tai nėra darbų procentas ar naujas D2 įvertinimas.
-Kitas darbas — patikrinti dabartinį D2 gyvą vaizdą: žemesnio stogo atskyrimą, plokščių kiemą, L formos atitvarą, ribotą žolinę juostą ir bendrą grafikos aiškumą. E etapas seka po D priėmimo.
+Data: 2026-12-09. Būsena: A, B, C ir D užbaigti sutarta etapų apimtimi; D2 šaltinių pataisos paskelbtos ir patikrintos gyvoje peržiūroje.
+Pirmo D varianto įgyvendinimo ir jo grąžinimo pataisoms įrodymai išlieka kaip istorija. Galutinis visos D dalies subjektyvus grafikos ir šaltinių korekcijos įvertinimas — 9/10.
+Ankstesnis 6,5/10 ir tarpinis 8/10 balai pakelti tik po konkrečių stogo, kiemo, sienelės, želdinio ir architektūrinių projekcijų pataisų. Tai nėra viso kvartalo baigtumo procentas ar matavimo tikslumo garantija.
+Kitas darbas — E: Liepojos g. 2, 4 ir 6 namų aplinka, prieigas ir aukščių lygius pirmiausia tikrinant pagal 3D atlasą ir ortofoto.
 
 ## Audito pagrindas ir dabartinė būsena
 
@@ -54,7 +54,7 @@ perėjos ir rausvas dviračių takas bendrame vaizde turi tęstinę struktūrą.
 
 Etapai apima dabartinio kvartalo 2D planą. Kiekvienas etapas turi konkrečią
 peržiūrą, o jo pakeitimai pritaikomi per galiojančią Map Engine darbo eigą.
-1, 2 ir 3 etapai **užbaigti, paskelbti ir patikrinti**. 4 etapas (D) **atviras: D2 šaltinių pataisos pritaikytos, galutinė gyvo vaizdo kokybės peržiūra dar neatlikta**. 5–12 etapai
+1, 2, 3 ir 4 etapai **užbaigti, paskelbti ir patikrinti sutarta apimtimi**. D2 galutinis visos D dalies gyvo vaizdo įvertinimas — **9/10**. 5–12 etapai
 **suplanuoti**. Viso kvartalo pradinis auditas nėra visų pataisų užbaigimas.
 
 ### 1. Etaloninis kiemas ir visa artimiausia jo aplinka — užbaigta
@@ -117,7 +117,7 @@ C priėmimas — 5/5: vieši SVG baitai ir gyvas Chrome patikrinti;
 **Baigta, kai:** visas komercinis centras turi vientisą parkavimo ir
 pėsčiųjų dangų sistemą; galai, kampai ir įėjimų mazgai nepalieka atsitiktinių lopų.
 
-### 4. Šiaurinis pastatas ir jo aikštelės — D2 pritaikytas, kokybės priėmimas atviras
+### 4. Šiaurinis pastatas ir jo aikštelės — D2 paskelbtas ir priimtas, 9/10
 
 **Pirmo D varianto istorija.** Pritaikytos 17 + 7 projektinės
 2,50 × 5,10 m vietos, pilnas ženklinimo ritmas ir trys užpildai, kurių
@@ -158,13 +158,19 @@ ir atrinkti savivaldybės GIS įrašai patikslino Liepojos g. 12 mazgą:
   laiptų, durų ar angų funkcijos. Likusias projekcijas sieti su konkrečiais
   šaltiniais ir išlaikyti aiškiai įvardytą neapibrėžtumą.
 
-D2 pataisa pritaikyta SVG, kurio SHA-256:
+Pagrindinės D2 šaltinio korekcijos SVG SHA-256 buvo
 `a2cce98e44423bb688c2ab481b6dd9dd8ce6deefdfba2d4b522b8e77a7069cfd`.
+Po atskiro dviejų iškyšų grafinio suvienodinimo galutinis paskelbtas SVG:
+`80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313`.
 Pakeitimų apimtį ir patikras fiksuoja [D2 šaltinių pataisos peržiūra](reviews/D2-source-correction-2026-12-09.md),
 o pirminius vaizdus, koordinates, kilmę ir interpretavimo ribas —
 [D2 šaltinių paketas](reviews/D2-source-2026-12-09/README.md).
-**D lieka atviras: galutinė gyvo dabartinio vaizdo kokybės peržiūra dar
-neatlikta. Naujas balas ar užbaigimo statusas čia nesuteikiamas.**
+**D priimtas: tikras visas D vaizdas su visa 17 + 7 vietų eile ir kiemo
+priartinimas peržiūrėti Chrome; viešo SVG baitai ir DOM hash sutampa su
+patikrintu šaltiniu. Subjektyvus D balas — 9/10.**
+[Galutiniai publikavimo ir vaizdo įrodymai](reviews/D2-source-correction-publication-2026-12-09.json).
+Neaiškios iškyšų paskirtys, medžiagos ir scheminiai briaunų pločiai lieka
+aiškiai įvardytos neblokuojančios šaltinių ribos; naujos paskirtys nespėjamos.
 
 **Baigta, kai:** šaltiniais pagrįsti stogo ir žemės paviršiaus lygiai,
 patvirtintos prieigos, tikros atitvaros ir dangų ribos aiškiai perskaitomi,
@@ -272,7 +278,7 @@ atskirai. Viso kvartalo procentą skaičiuoti tik suskaidžius šiuos nevienodos
 apimties etapus į patikrinamus darbus; vien 1 iš 12 etapų nereiškia 8,3 %
 visos teritorijos darbo. Kokybės balas ir darbų baigtumas yra atskiri rodikliai.
 
-Kitas konkretus darbas: **galutinė dabartinio D2 gyvo vaizdo kokybės peržiūra — žemesnis stogas, plokščių kiemas, L formos atitvara, ribota žolinė juosta ir paveiktos jungtys; po D priėmimo — E.**
+Kitas konkretus darbas: **E — Liepojos g. 2, 4 ir 6 namų aplinka. Pirmiausia patikrinti realias prieigas, laiptus ir stogo / žemės paviršiaus lygius pagal šaltinius, tada rengti vietos pataisas.**
 
 ## Šaltiniai projekte
 

@@ -1,0 +1,64 @@
+{
+  "verified_at_utc": "2026-12-09T16:03:47.477912+00:00",
+  "live_manifest": {
+    "revision": "e444b8c3c211d0d20734deb6c108dda6f75daf2e",
+    "map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+    "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+    "build_time": 1796832138431
+  },
+  "source_url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/map.80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313.svg",
+  "byte_count": 1185223,
+  "published_bytes_identical_to_tested_source": true,
+  "github_actions_run_id": 48343538213,
+  "github_actions_run_url": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48343538213",
+  "github_actions_conclusion": "success",
+  "browser": {
+    "full": {
+      "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=8,114,156,78",
+      "mapHash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+      "viewBox": "8.162165866042912,114,155.67566826791418,78"
+    },
+    "close": {
+      "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=88,139,60,30",
+      "mapHash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+      "viewBox": "88.06237148693958,139,59.87525702612084,30"
+    },
+    "correctedObjectKind": "roof",
+    "correctedObjectName": "Šiaurinio pastato žemasis denginio stogas",
+    "full_scope_reviewed": "Entire north D building, full 17+7 parking rows and affected surrounding connections, followed by the inner courtyard closeup.",
+    "screenshots": [
+      {
+        "file": "D2-after-full-D-2026-12-09.jpg",
+        "sha256": "2cb499c8bbe3c7055acf51524884f7c135ec57d3fd06114a98f77b83d18c44e1"
+      },
+      {
+        "file": "D2-after-courtyard-2026-12-09.jpg",
+        "sha256": "0e56147a5c1dec9133fa88958409ba749a319a5e0a6b13fe44d90845cbe874a3"
+      }
+    ]
+  },
+  "status": "passed",
+  "quality_acceptance": {
+    "status": "accepted",
+    "subjective_score": 9,
+    "scale": 10,
+    "scope": "D — north building, its parking areas and affected connections; not whole-quarter or survey accuracy",
+    "basis": [
+      "False walkway corrected to source-visible lower roof.",
+      "Continuous slab courtyard with real L wall and limited source-backed grass.",
+      "Both preserved projections now fit neutral architectural palette.",
+      "Whole D and closeup show no essential graphic gap or interrupted existing connection.",
+      "Source boundaries and unresolved material/function details explicitly retained."
+    ],
+    "remaining_nonblocking_limits": [
+      "Exact projection purpose and roof material remain unverified.",
+      "Some material edges and graphic seam widths are schematic.",
+      "Historical grass geometry is not a new field survey.",
+      "Roof equipment detail belongs to a later separate stage."
+    ],
+    "essential_remaining_defects": [],
+    "before_review_score": 6.5,
+    "intermediate_score": 8
+  },
+  "reviewed_at_utc": "2026-12-09T16:06:45.549577+00:00"
+}

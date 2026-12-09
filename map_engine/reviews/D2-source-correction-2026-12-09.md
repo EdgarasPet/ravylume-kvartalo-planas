@@ -2,7 +2,7 @@
 
 Data: 2026-12-09. Vieta: Liepojos g. 12, šiaurinis D pastatas ir jo aikštelės.
 
-**Būsena: šaltinio korekcija ir grafinis užbaigimas pritaikyti, visos privalomos vietinės patikros praėjo. Laukia publikavimo ir galutinio gyvo vaizdo priėmimas; D kol kas lieka atviras.**
+**Būsena: pritaikyta, paskelbta ir patikrinta gyvoje peržiūroje. D etapas priimtas sutarta apimtimi — subjektyvus visos D dalies balas 9/10.**
 
 ## Kodėl ankstesnis variantas buvo klaidingas
 
@@ -40,10 +40,20 @@ Peržiūrėtas tikras [ankstesnis bendras Chrome vaizdas](D2-before-overview-202
 
 Po pagrindinės korekcijos viso D tarpinis subjektyvus vertinimas buvo **apie 8/10**: realybės klaida ištaisyta, dangos ir L sienelė pagrįstos, tačiau dvi violetinės iškyšos dar nesiderino su pastato grafika. Po jų riboto grafinio suvienodinimo operatorius ir nepriklausomas peržiūrėtojas apžiūrėjo [visą D native vaizdą](D2-reviewed-native-full-D-2026-12-09.jpg), apimantį visą 17 vietų vakarinę eilę ir pastatą. [Peržiūros manifestas](D2-native-review-manifest-2026-12-09.json) susieja vaizdą su tikrintu SVG.
 
-Galutinio kandidato preliminarus **9/10** pagrįstas konkrečiais pagerėjimais: nebeliko tariamo tako ant stogo, kiemo danga vientisa, L sienelė ir ribota žolės juosta atitinka šaltinius, iškyšos nebelaužo paletės, neatsirado naujų tarpų ar nutrauktų gretimų jungčių. Tai taikoma visai sutartai D apimčiai. Galutinį priėmimą dar turi patvirtinti tikro paskelbto vaizdo ir SVG hash patikra.
+Galutinio kandidato **9/10** pagrįstas konkrečiais pagerėjimais: nebeliko tariamo tako ant stogo, kiemo danga vientisa, L sienelė ir ribota žolės juosta atitinka šaltinius, iškyšos nebelaužo paletės, neatsirado naujų tarpų ar nutrauktų gretimų jungčių. Tai taikoma visai sutartai D apimčiai. Galutinė žemiau aprašyta gyvo vaizdo peržiūra šį priėmimą patvirtino.
 
 ## Privalomos vietinės patikros
 
 [Patikrų ataskaita](D2-source-correction-validation-2026-12-09.json): **153 Python testai, 15 peržiūros scenarijų grupių, originalo validacija, abiejų privalomų zonų patikra ir Pages build praėjo.** Patikrų metu source nesikeitė. Sugeneruotas versijuotas SVG baitas į baitą sutampa su tikrintu `planas/map.svg`. Šie techniniai rezultatai registruojami atskirai nuo vizualinio balo.
+
+## Galutinis paskelbto vaizdo priėmimas
+
+Įgyvendinimo commit: [`e444b8c3c211d0d20734deb6c108dda6f75daf2e`](https://github.com/EdgarasPet/ravylume-kvartalo-planas/commit/e444b8c3c211d0d20734deb6c108dda6f75daf2e). [GitHub Actions publikavimas](https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48343538213) baigėsi sėkmingai. Viešas versijuotas SVG palygintas baitas į baitą su vietoje patikrintu šaltiniu.
+
+Operatorius pats peržiūrėjo tikrą [visą D Chrome vaizdą](D2-after-full-D-2026-12-09.jpg), apimantį visą 17 vietų vakarinę eilę, šiaurinę 7 vietų eilę ir gretimas jungtis. Atskirai patikrintas [kiemo ir žemojo stogo priartinimas](D2-after-courtyard-2026-12-09.jpg). Abiejuose vaizduose DOM `data-map-hash` sutapo su `80bd559c…`; buvusios tako figūros dabartinis tipas DOM yra `roof`.
+
+**Galutinė išvada: D priimtas, 9/10.** Lyginant su 6,5/10 pradiniu variantu ir 8/10 tarpiniu šaltinio pataisymu, pašalinta esminė stogo / tako interpretavimo klaida ir likęs ryškus paletės nenuoseklumas. Visos D dalies grafika vientisa; esminio likusio tarpo, nutrauktos jungties ar nepagrįsto naujo maršruto nenustatyta. Sąžiningos šaltinių ribos išvardytos toliau ir nepaslepiamos bendru balu. [Pilna publikavimo ir priėmimo ataskaita](D2-source-correction-publication-2026-12-09.json).
+
+Kitas kvartalo etapas — E. Šis priėmimas nėra viso kvartalo įvertinimas ar 100 % baigtumo teiginys.
 
 Ortofoto paslaugos žyma „2024“ ir šaltinių atsisiuntimo data nepaverčiamos teiginiu apie tikslią 2026 m. vietos būklę. Neaiškios konstrukcijų paskirtys, medžiagos, aukščiai ir naudojimo teisės lieka nepatvirtinti. Smulkios stogo įrangos modeliavimas priklauso atskiram kvartalo 9 etapui.
