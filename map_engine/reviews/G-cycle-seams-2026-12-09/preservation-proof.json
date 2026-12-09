@@ -1,0 +1,385 @@
+{
+  "status": "Full-union finite graphical candidate: technical validation passes; design acceptance still required",
+  "draft_id": "draft-20261209T201935Z-c5594ff9bd954b8f",
+  "base_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "candidate_sha256": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+  "canonical_source_unchanged": true,
+  "all_existing_objects_byte_serialization_unchanged": true,
+  "unchanged_existing_object_count": 912,
+  "all_existing_object_order_unchanged": true,
+  "all_existing_definitions_unchanged": true,
+  "new_objects": [
+    "g-north-cycle-full-union-restoration-20261209"
+  ],
+  "new_definitions": [
+    "g-north-cycle-full-union-restoration-20261209-clip"
+  ],
+  "original_NSS_paths_unchanged": true,
+  "geometry": {
+    "status": "Final distinct full-union candidate, pending native visual decision; not approved/applied",
+    "base_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "surfaces": [
+      "6fb1e8e5-36e9-4e6b-92b3-16d4ad7bff09",
+      "4e877112-1378-410e-8bc4-0b7aeb477a77",
+      "6d242168-1f4c-4bd2-b76e-ccdefe41ac69"
+    ],
+    "seams": [
+      "fbd2d111-9e29-4d25-b30e-07ef909f87c9",
+      "bb735c80-35a8-4d47-affb-5005edbb1e2b"
+    ],
+    "source_surface_area_m2": 393.39668800000004,
+    "source_surface_union_wkt": "POLYGON ((27.322 182.722, 28.456 178.991, 28.955 178.149, 37.207 168.985, 47.626 157.088, 58.302 145.019, 61.225 141.735, 63.305 139.294, 64.939 137.42, 66.28 136.44, 68.171 135.666, 70.131 135.116, 71.988 133.998, 73.329 132.657, 74.738 131.316, 76.286 129.425, 77.266 127.689, 77.764 126.107, 78.314 124.336, 79.002 122.961, 79.948 121.929, 77.214 121.224, 76.303 122.72, 75.598 124.646, 75.357 125.557, 75.048 126.726, 73.724 128.755, 72.366 130.164, 70.75 131.849, 69.46 132.606, 68.033 133.121, 66.211 133.689, 65.08 134.246, 63.976 134.789, 63.013 135.649, 61.208 137.763, 55.449 144.348, 44.084 157.294, 33.597 169.002, 26.685 177.014, 26.238 177.942, 24.622 182.653, 24.199 183.056, 19.879 187.556, 19.33 188.076, 19.093 188.121, 18.86 188.167, 18.632 188.215, 18.408 188.265, 18.189 188.317, 17.973 188.371, 17.762 188.426, 17.555 188.483, 17.352 188.541, 17.154 188.602, 16.96 188.664, 16.77 188.728, 16.584 188.793, 16.402 188.861, 16.225 188.93, 16.052 189.001, 15.883 189.074, 15.719 189.148, 15.558 189.224, 15.402 189.302, 15.25 189.382, 15.103 189.463, 14.96 189.546, 14.82 189.631, 14.686 189.718, 14.555 189.806, 14.429 189.896, 14.306 189.988, 14.189 190.082, 14.075 190.177, 13.966 190.274, 9.353 194.958, -15.373 221.457, -15.511 221.594, -15.649 221.731, -15.786 221.869, -15.923 222.007, -16.059 222.144, -16.196 222.283, -16.332 222.421, -16.468 222.56, -16.604 222.699, -16.739 222.838, -16.875 222.977, -17.01 223.117, -17.145 223.257, -17.279 223.397, -17.414 223.537, -17.548 223.678, -17.682 223.819, -17.815 223.96, -17.949 224.101, -18.082 224.243, -18.215 224.385, -18.348 224.527, -18.48 224.669, -18.613 224.811, -18.745 224.954, -18.877 225.097, -19.008 225.241, -19.14 225.384, -19.271 225.528, -19.402 225.672, -19.532 225.816, -19.601 225.981, -19.67 226.148, -19.738 226.315, -19.806 226.484, -19.873 226.653, -19.94 226.824, -20.007 226.997, -20.073 227.17, -20.139 227.345, -20.205 227.52, -20.27 227.697, -20.335 227.875, -20.4 228.055, -20.464 228.235, -20.528 228.417, -20.592 228.6, -20.655 228.784, -20.718 228.969, -20.781 229.156, -20.843 229.343, -20.905 229.532, -20.966 229.722, -21.028 229.913, -21.088 230.106, -21.149 230.299, -21.209 230.494, -21.269 230.69, -21.329 230.887, -21.388 231.086, -21.447 231.285, -21.505 231.486, -21.563 231.688, -21.621 231.891, -21.678 232.095, -22.135 233.182, -22.041 233.355, -21.942 233.523, -21.839 233.685, -21.732 233.842, -21.621 233.993, -21.506 234.139, -21.387 234.279, -21.264 234.414, -21.136 234.544, -21.005 234.668, -20.869 234.787, -20.73 234.9, -19.239 232.9, -18.515 230.887, -17.879 228.22, -17.084 226.843, -15.212 224.953, -2.868 211.955, 7.18 201.077, 15.445 192.283, 16.646 191.594, 17.97 191.099, 19.489 190.746, 20.637 190.181, 21.744 189.479, 26.186 184.722, 27.322 182.722))",
+    "same_opaque_global_pattern": "url(#site-finish-pavement-_23df846c)",
+    "pattern_units": "existing userSpaceOnUse, rotate(13); no transform change",
+    "new_object_id": "g-north-cycle-full-union-restoration-20261209",
+    "insert_before": "41b62e52-12ee-4018-a16f-fb15f6624cde",
+    "restoration_half_width_m": 1.5,
+    "finite_end_cap_extension_m": 1.5,
+    "external_edge_reserve_m": 0,
+    "metric_centreline_width_m": 0.015,
+    "all_existing_objects_intended_unchanged": true,
+    "patches": [
+      {
+        "seam_id": "fbd2d111-9e29-4d25-b30e-07ef909f87c9",
+        "area_m2": 7.97388402867429,
+        "outside_original_union_m2": 2.448835350662954e-16,
+        "full_seam_length_m": 2.678834448038923,
+        "seam_length_in_patch_m": 2.678834448038923,
+        "bounds": [
+          18.46475485486491,
+          186.47322849627108,
+          22.768997625573643,
+          190.28152566904873
+        ],
+        "wkt": "POLYGON ((20.918460643579778 186.47322849627108, 19.879 187.556, 19.33 188.076, 19.093 188.121, 18.86 188.167, 18.632 188.215, 18.46475485486491 188.2523315056105, 20.432746074216062 190.28152566904873, 20.637 190.181, 21.744 189.479, 22.768997625573643 188.3813156900374, 20.955774267298093 186.51170254367608, 20.918460643579778 186.47322849627108))"
+      },
+      {
+        "seam_id": "bb735c80-35a8-4d47-affb-5005edbb1e2b",
+        "area_m2": 7.672282421755298,
+        "outside_original_union_m2": 4.305707064674306e-15,
+        "full_seam_length_m": 2.593014654798538,
+        "seam_length_in_patch_m": 2.593014654798538,
+        "bounds": [
+          23.157849333890102,
+          181.72118100261454,
+          26.93916453273199,
+          185.81990369584932
+        ],
+        "wkt": "POLYGON ((24.94163903625024 181.72118100261454, 24.622 182.653, 24.199 183.056, 23.157849333890102 184.1405319438645, 25.160797515879207 185.81990369584932, 26.186 184.722, 26.93916453273199 183.3960061043451, 25.162743107033908 181.90656569407182, 24.94163903625024 181.72118100261454))"
+      }
+    ],
+    "marking_restoration": [
+      {
+        "id": "paint-0ea40afc-adf5-5d47-b8bc-29a6c84970eb",
+        "source_status": "historical-source",
+        "restored_area_m2": 0.012681309535160154,
+        "original_path_d": "M26.459 186.603 L26.117 186.968 L25.005 185.927 L25.346 185.563 L26.459 186.603 Z",
+        "original_fill": "rgb(250, 242, 221)",
+        "geometry_and_fill_copied_exactly": true
+      },
+      {
+        "id": "paint-129c7397-9589-5848-8cf1-62b9aa2fa6ed",
+        "source_status": "historical-source",
+        "restored_area_m2": 0.02219459430326739,
+        "original_path_d": "M23.753 189.495 L23.412 189.86 L22.299 188.819 L22.641 188.454 L23.753 189.495 Z",
+        "original_fill": "rgb(250, 242, 221)",
+        "geometry_and_fill_copied_exactly": true
+      },
+      {
+        "id": "paint-f92d270f-19ac-55c3-8244-1f3355390a3d",
+        "source_status": "historical-source",
+        "restored_area_m2": 0.01966361877165882,
+        "original_path_d": "M25.681 185.204 L26.023 184.84 L27.135 185.88 L26.794 186.245 L25.681 185.204 Z",
+        "original_fill": "rgb(250, 242, 221)",
+        "geometry_and_fill_copied_exactly": true
+      },
+      {
+        "id": "paint-fc810372-80b1-512a-9874-2047a8b793ac",
+        "source_status": "needs-verification",
+        "restored_area_m2": 0.01850600000000038,
+        "original_path_d": "M20.441 188.434 L20.5 188.392 L20.577 188.335 L20.587 188.35 L20.634 188.414 L20.641 188.424 L20.565 188.481 L20.564 188.481 L20.505 188.524 L20.441 188.434 Z",
+        "original_fill": "rgb(250, 242, 221)",
+        "geometry_and_fill_copied_exactly": true
+      },
+      {
+        "id": "paint-e94b69c1-6622-5253-a47b-3af7b1bea99a",
+        "source_status": "historical-source",
+        "restored_area_m2": 0.020511165854465368,
+        "original_path_d": "M21.964 189.177 L23.077 190.218 L22.741 190.577 L21.744 189.479 L21.632 189.55 L21.623 189.542 L21.964 189.177 Z",
+        "original_fill": "rgb(250, 242, 221)",
+        "geometry_and_fill_copied_exactly": true
+      },
+      {
+        "id": "paint-5bc7e865-cc16-559f-8056-8ba937bd7fb9",
+        "source_status": "needs-verification",
+        "restored_area_m2": 0.011266301792040757,
+        "original_path_d": "M25.798 182.582 L25.842 182.509 L25.942 182.335 L26.038 182.159 L26.131 181.981 L26.134 181.973 L26.233 182.022 L26.229 182.03 L26.229 182.031 L26.135 182.21 L26.135 182.211 L26.038 182.388 L26.038 182.389 L25.937 182.564 L25.937 182.565 L25.892 182.639 L25.798 182.582 Z",
+        "original_fill": "rgb(250, 242, 221)",
+        "geometry_and_fill_copied_exactly": true
+      }
+    ],
+    "exact_source_boundary_d_retained": true,
+    "outer_true_boundary_policy": "No new paint outside exact red footprint; old true-border exterior half remains. Inside half may thin under this scope; its position/semantics do not move.",
+    "limits": [
+      "A finite metric band cannot cover a fixed screen-space stroke at arbitrarily small scale.",
+      "No physical footprint, real curb height or new network connection is asserted.",
+      "No new true-side-boundary line added: exterior old paint is expected to retain continuous visible boundary; visual review must confirm.",
+      "Serialized polygon coordinates rounded to 12 decimal places; measure containment with 1e-9 m2 numerical tolerance."
+    ]
+  },
+  "pixel_review": [
+    {
+      "view": "north",
+      "pixel_size": [
+        1280,
+        1024
+      ],
+      "scale_px_per_m": 51.2,
+      "changed_pixels": 3032,
+      "changed_pixel_bbox": [
+        331,
+        320,
+        753,
+        717
+      ],
+      "changes_outside_exact_patches_plus_1_1px_AA": 0,
+      "changes_outside_original_cycle_union_plus_1_1px_AA": 0,
+      "changed_pixels_touching_original_kerb_or_side_edge_mask": 1111
+    },
+    {
+      "view": "north-close",
+      "pixel_size": [
+        1280,
+        1280
+      ],
+      "scale_px_per_m": 128.0,
+      "changed_pixels": 7859,
+      "changed_pixel_bbox": [
+        59,
+        133,
+        1113,
+        1176
+      ],
+      "changes_outside_exact_patches_plus_1_1px_AA": 0,
+      "changes_outside_original_cycle_union_plus_1_1px_AA": 0,
+      "changed_pixels_touching_original_kerb_or_side_edge_mask": 2687
+    },
+    {
+      "view": "full-1600",
+      "pixel_size": [
+        1600,
+        1600
+      ],
+      "scale_px_per_m": 7.6923076923076925,
+      "changed_pixels": 393,
+      "changed_pixel_bbox": [
+        535,
+        526,
+        595,
+        586
+      ],
+      "changes_outside_exact_patches_plus_1_1px_AA": 0,
+      "changes_outside_original_cycle_union_plus_1_1px_AA": 0,
+      "changed_pixels_touching_original_kerb_or_side_edge_mask": 197
+    },
+    {
+      "view": "full-800",
+      "pixel_size": [
+        800,
+        800
+      ],
+      "scale_px_per_m": 3.8461538461538463,
+      "changed_pixels": 167,
+      "changed_pixel_bbox": [
+        267,
+        263,
+        298,
+        293
+      ],
+      "changes_outside_exact_patches_plus_1_1px_AA": 0,
+      "changes_outside_original_cycle_union_plus_1_1px_AA": 0,
+      "changed_pixels_touching_original_kerb_or_side_edge_mask": 112
+    },
+    {
+      "view": "full-480",
+      "pixel_size": [
+        480,
+        480
+      ],
+      "scale_px_per_m": 2.3076923076923075,
+      "changed_pixels": 75,
+      "changed_pixel_bbox": [
+        160,
+        157,
+        179,
+        176
+      ],
+      "changes_outside_exact_patches_plus_1_1px_AA": 0,
+      "changes_outside_original_cycle_union_plus_1_1px_AA": 0,
+      "changed_pixels_touching_original_kerb_or_side_edge_mask": 69
+    },
+    {
+      "view": "south",
+      "pixel_size": [
+        1280,
+        1024
+      ],
+      "scale_px_per_m": 32.0,
+      "changed_pixels": 0,
+      "changed_pixel_bbox": null,
+      "changes_outside_exact_patches_plus_1_1px_AA": 0,
+      "changes_outside_original_cycle_union_plus_1_1px_AA": 0,
+      "changed_pixels_touching_original_kerb_or_side_edge_mask": 0
+    }
+  ],
+  "rendered_files": [
+    {
+      "path": "before-north.png",
+      "sha256": "f3f4810cd7bd5079ba16d68d98de1f6d4c419bce31c8fe8b59f2fdb21d22623b"
+    },
+    {
+      "path": "after-north.png",
+      "sha256": "9b4990fcaaf14189c194a80536a66fa151bf1d90f70df33517a00edc5d4fc5ca"
+    },
+    {
+      "path": "protected-mask-north.png",
+      "sha256": "32cf1d2f688116cc7937a3186db18f6f922fef5b665cf9d4814ebaa218c7388b"
+    },
+    {
+      "path": "before-north-close.png",
+      "sha256": "e78dc1722075743408e39a4c396123a8558431deb02cc53276b47a5f7c3615a9"
+    },
+    {
+      "path": "after-north-close.png",
+      "sha256": "fb398d07f06b8ad3d98615f0ca15380a5ec14299fce78d2aec53a9ce5ef83a88"
+    },
+    {
+      "path": "protected-mask-north-close.png",
+      "sha256": "51d120efd677f846014a7ba0ac566f4863d5d68640b86c449730b2780608c524"
+    },
+    {
+      "path": "before-full-1600.png",
+      "sha256": "c7e6902aedd5b4d719c152b68122d2844f97e340442e3dfc6638b45fabf8675b"
+    },
+    {
+      "path": "after-full-1600.png",
+      "sha256": "756ca38ee49a08736fc1fca35252b4f89ed3c768ef74e1f9817488554a288c0f"
+    },
+    {
+      "path": "protected-mask-full-1600.png",
+      "sha256": "c1f5770d28dda816cfde857b93dda901e6bc442da7284e51eeec285ae1690c62"
+    },
+    {
+      "path": "before-full-800.png",
+      "sha256": "9daa2715bded67e52daa48078bb7a63034533a23244ad18f2119ef18f9ec47bd"
+    },
+    {
+      "path": "after-full-800.png",
+      "sha256": "7fac00b03d281653a742009c4bc779760907758b7dcf4cdab49b2edad8888b03"
+    },
+    {
+      "path": "protected-mask-full-800.png",
+      "sha256": "ede9ee81d8df5f59a2d183401b8cd2407d73d25076fc8c4745e43e5765679457"
+    },
+    {
+      "path": "before-full-480.png",
+      "sha256": "0729a150749ebda6a17241cd79612665362a09279a1213ef43e2787237c7ee6e"
+    },
+    {
+      "path": "after-full-480.png",
+      "sha256": "89d5002c79ab1e8587423013a7556b716d2ed5443fe3b884f3d9b783e23c05f7"
+    },
+    {
+      "path": "protected-mask-full-480.png",
+      "sha256": "92d6bd3b52050367e667d973960cf19fd34f370f0c97dec10a38325aba39fdf9"
+    },
+    {
+      "path": "before-south.png",
+      "sha256": "b0a7753f5dfcda1b35585a7286ccc51d68dac01b42b6015dac0e130bebe4dfc6"
+    },
+    {
+      "path": "after-south.png",
+      "sha256": "b0a7753f5dfcda1b35585a7286ccc51d68dac01b42b6015dac0e130bebe4dfc6"
+    },
+    {
+      "path": "protected-mask-south.png",
+      "sha256": "c4fd380f47e1a52c3ef1ee895031537ee9eedb3bc36962c74b2403ec927b9de2"
+    }
+  ],
+  "renderer": "Inkscape 1.4 native NSS; prior 100 px/m probe preserved 5.4px screen stroke as 6px.",
+  "preview_modifications": "Viewport and output dimensions on scratch copies only; mask is diagnostic, not candidate.",
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      {
+        "code": "zone_conservative_envelope",
+        "message": "Analytic enclosing rectangles or stroke envelopes were used; passing proves containment of that enclosure.",
+        "object_count": 1
+      }
+    ],
+    "checks": {
+      "local_xml_safety_and_references": true,
+      "shared": {
+        "xml": true,
+        "ids_and_references": true,
+        "geometry_parsing": true,
+        "semantic_coverage": true,
+        "materials": true,
+        "source_safety": true,
+        "zones": {
+          "zone_metadata_and_references": true
+        }
+      },
+      "zones": {
+        "zone_guards": true
+      }
+    },
+    "zone_validation": {
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        {
+          "code": "zone_conservative_envelope",
+          "message": "Analytic enclosing rectangles or stroke envelopes were used; passing proves containment of that enclosure.",
+          "object_count": 1
+        }
+      ],
+      "checks": {
+        "zone_guards": true
+      },
+      "limits": [
+        "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+        "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+        "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+        "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+        "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+      ],
+      "selected_zone_id": null,
+      "affected_zone_ids": [],
+      "changed_shape_count": 10,
+      "required_zone_count": 2
+    },
+    "limits": [
+      "This validates drawing integrity, not the current real-world position of every feature.",
+      "Geographic gaps and overlaps need explicit local constraints and a before/after visual review; ordinary roof/paint/surface overlaps are intentional.",
+      "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+      "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+      "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+      "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+      "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+    ],
+    "draft_id": "draft-20261209T201935Z-c5594ff9bd954b8f",
+    "draft_digest": "0284f513f41a2e389f1222d84f7b40db6ef259dd0ee64f8c728fb8deaa9de2a2",
+    "candidate_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+    "validated_at": "2026-12-09T20:19:46.366Z"
+  },
+  "limits": [
+    "No all-scale NSS cover/preservation promise. 480px overview deliberately probes smaller useful viewport.",
+    "No physical footprint or model connectivity changes; explicit surface-restoration kind.",
+    "Source seam centreline d preserved exactly; redraw uses metric width, not a physical curb-height statement.",
+    "Original kerb/side-edge mask overlap inside red footprint is intentional thinning of its inner graphical half under the root scope clarification; exterior half remains outside the new fill.",
+    "Static native preview does not replace root Chrome review."
+  ],
+  "archive_note": "Native draft-review evidence captured before apply. The actual accepted application is separately recorded in apply.json. Only render file locations were made relative; no measured values changed."
+}

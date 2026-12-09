@@ -1,0 +1,601 @@
+{
+  "input_bindings": {
+    "map_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "svg_geometry_sha256": "7fc0960326ad7f56de23477d975af0f4bd1409ffc2473ff9a5edf7b0cde80944",
+    "network_model_sha256": "b55f16873d89aad152f5ab993229ee85307a282dc93d6cbaa9472d357401c47f",
+    "F_payload_archive_sha256": "1947fa8780116025186801cfe7b54847c7fee85488513c4b1046d33b2883af6a",
+    "all_archive_bytes_verified": true,
+    "optional_current_svg_verified": true,
+    "source": "Published immutable F payload; no local absolute dependency"
+  },
+  "schema_version": 1,
+  "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "selected_floor_leaves": [
+    "0ea6d938-7237-47b3-8bc0-5c4300b9941d/leaf/0",
+    "6a4abe4e-b8ba-4716-9d44-2ae171ce4478/leaf/0",
+    "annex-pave0/leaf/0",
+    "b69837a7-800d-4176-8fe7-b3cce586df38/leaf/0",
+    "b6da09d3-911d-42a4-a7bc-9226d20337d6/leaf/0",
+    "be351347-ce0f-419a-9a55-614a2d6ddb37/leaf/0",
+    "dc3c85e0-f973-4783-b145-e10d2d42c757/leaf/0",
+    "facade-paving-south-walk-0/leaf/0",
+    "maxima-covered-entry-apron/leaf/0",
+    "maxima-return-ramp-deck/leaf/0",
+    "stage-b-north-pedestrian-link/leaf/0",
+    "stage-b-north-pedestrian-link/leaf/1",
+    "walk-south-outside-0/leaf/0"
+  ],
+  "later_lawn_overlays": [
+    "annex-lawn0/leaf/0"
+  ],
+  "excluded_from_physical_curbs_as_ground_floors": [
+    "b69837a7-800d-4176-8fe7-b3cce586df38/leaf/0",
+    "6a4abe4e-b8ba-4716-9d44-2ae171ce4478/leaf/0",
+    "stage-b-north-pedestrian-link/leaf/0"
+  ],
+  "canopies_are_overhead_exceptions": [
+    "7c9519b5-bd0d-41f8-80ef-e5966073748b",
+    "maxima-south-attached-canopy"
+  ],
+  "covered_imported_curb_policy": "161d38cf-bd60-4e94-ace0-9d7a17491f85 retained as source, covered part only removed from current physical curb domain per KL-Z002-stage-b-north-end-2026-12-08.md",
+  "normalization_m": 1e-06,
+  "floor_area_m2": 1295.621438666898,
+  "endpoint_regions": {
+    "b_north_head": [
+      104.7,
+      195.0,
+      106.0,
+      196.5
+    ],
+    "b_facade_north": [
+      91.5,
+      194.0,
+      94.0,
+      196.0
+    ],
+    "b_facade_mid": [
+      91.0,
+      210.0,
+      94.5,
+      212.0
+    ],
+    "b_east_stair_approach": [
+      93.7,
+      222.0,
+      96.0,
+      225.0
+    ],
+    "b_south_end": [
+      88.5,
+      253.0,
+      93.0,
+      255.5
+    ],
+    "c_west_door_approach": [
+      21.3,
+      239.0,
+      22.9,
+      241.0
+    ],
+    "c_west_north_walk": [
+      24.2,
+      210.0,
+      25.8,
+      212.0
+    ],
+    "c_north_entry_approach": [
+      25.0,
+      200.5,
+      28.5,
+      203.0
+    ],
+    "c_south_ramp": [
+      16.0,
+      245.0,
+      19.5,
+      246.5
+    ],
+    "c_south_outer_walk": [
+      15.0,
+      248.0,
+      19.0,
+      250.0
+    ],
+    "c_south_east_walk": [
+      58.0,
+      251.0,
+      60.0,
+      254.5
+    ],
+    "annex_east_approach": [
+      88.1,
+      229.0,
+      91.0,
+      232.0
+    ],
+    "annex_west_approach": [
+      68.9,
+      241.0,
+      70.1,
+      245.0
+    ],
+    "c_north_door19_approach": [
+      88.0,
+      195.0,
+      89.5,
+      196.3
+    ],
+    "c_north_door21_approach": [
+      91.2,
+      195.2,
+      92.4,
+      196.5
+    ]
+  },
+  "endpoint_points": {
+    "b_north_head": [
+      105.35,
+      195.65609756072774
+    ],
+    "b_facade_north": [
+      92.75,
+      195.13088687066215
+    ],
+    "b_facade_mid": [
+      92.5824465695863,
+      211.0
+    ],
+    "b_east_stair_approach": [
+      94.75014022762335,
+      223.67613896358455
+    ],
+    "b_south_end": [
+      92.24117459415865,
+      254.2579220773736
+    ],
+    "c_west_door_approach": [
+      22.333520768801044,
+      239.61957201743573
+    ],
+    "c_west_north_walk": [
+      24.567713685411153,
+      211.18589105612313
+    ],
+    "c_north_entry_approach": [
+      26.75,
+      201.34196196347204
+    ],
+    "c_south_ramp": [
+      18.261814269488852,
+      245.80307720805624
+    ],
+    "c_south_outer_walk": [
+      18.13409687850769,
+      248.12807043908634
+    ],
+    "c_south_east_walk": [
+      58.83661701500907,
+      252.7856899906705
+    ],
+    "annex_east_approach": [
+      88.69333128796191,
+      230.35970092575303
+    ],
+    "annex_west_approach": [
+      69.94156788287061,
+      243.0
+    ],
+    "c_north_door19_approach": [
+      88.75,
+      195.36347384494678
+    ],
+    "c_north_door21_approach": [
+      91.80000000000001,
+      195.5692274316943
+    ]
+  },
+  "routes": {
+    "b_north_link": {
+      "pass": true,
+      "radius_m": 0.3,
+      "width_m": 0.6,
+      "length_m": 12.610941529836662,
+      "minimum_boundary_clearance_m": 0.6319897324918918,
+      "out_of_domain_area_m2": 0.0,
+      "points": [
+        [
+          105.35,
+          195.65609756072774
+        ],
+        [
+          92.75,
+          195.13088687066215
+        ]
+      ],
+      "visited": 464,
+      "component_area_m2": 671.4640993401505,
+      "from_region": "b_north_head",
+      "to_region": "b_facade_north",
+      "raw_outside_area_m2": 0.0,
+      "within_raw_1micrometre_envelope": true
+    },
+    "b_head_to_facade_mid": {
+      "pass": true,
+      "radius_m": 0.3,
+      "width_m": 0.6,
+      "length_m": 26.81517686209759,
+      "minimum_boundary_clearance_m": 0.3006380117862377,
+      "out_of_domain_area_m2": 0.0,
+      "points": [
+        [
+          105.35,
+          195.65609756072774
+        ],
+        [
+          94.18267780226265,
+          195.51009572550495
+        ],
+        [
+          92.83267780226265,
+          201.36009572550495
+        ],
+        [
+          92.5824465695863,
+          211.0
+        ]
+      ],
+      "visited": 1299,
+      "component_area_m2": 671.4640993401505,
+      "from_region": "b_north_head",
+      "to_region": "b_facade_mid",
+      "raw_outside_area_m2": 2.968607344606171e-11,
+      "within_raw_1micrometre_envelope": true
+    },
+    "b_facade_mid_to_stairs": {
+      "pass": true,
+      "radius_m": 0.3,
+      "width_m": 0.6,
+      "length_m": 13.132083665995278,
+      "minimum_boundary_clearance_m": 0.32749262380080724,
+      "out_of_domain_area_m2": 0.0,
+      "points": [
+        [
+          92.5824465695863,
+          211.0
+        ],
+        [
+          92.68267780226265,
+          219.21009572550497
+        ],
+        [
+          94.75014022762335,
+          223.67613896358455
+        ]
+      ],
+      "visited": 611,
+      "component_area_m2": 671.4640993401505,
+      "from_region": "b_facade_mid",
+      "to_region": "b_east_stair_approach",
+      "raw_outside_area_m2": 0.0,
+      "within_raw_1micrometre_envelope": true
+    },
+    "b_stairs_to_south_end": {
+      "pass": true,
+      "radius_m": 0.3,
+      "width_m": 0.6,
+      "length_m": 30.810019057619627,
+      "minimum_boundary_clearance_m": 0.314494113243566,
+      "out_of_domain_area_m2": 0.0,
+      "points": [
+        [
+          94.75014022762335,
+          223.67613896358455
+        ],
+        [
+          95.08267780226265,
+          225.81009572550494
+        ],
+        [
+          92.38267780226265,
+          254.16009572550496
+        ],
+        [
+          92.24117459415865,
+          254.2579220773736
+        ]
+      ],
+      "visited": 2200,
+      "component_area_m2": 671.4640993401505,
+      "from_region": "b_east_stair_approach",
+      "to_region": "b_south_end",
+      "raw_outside_area_m2": 0.0,
+      "within_raw_1micrometre_envelope": true
+    },
+    "c_west_covered_entry_to_ramp": {
+      "pass": true,
+      "radius_m": 0.3,
+      "width_m": 0.6,
+      "length_m": 7.40368356015922,
+      "minimum_boundary_clearance_m": 0.43273657516039904,
+      "out_of_domain_area_m2": 0.0,
+      "points": [
+        [
+          22.333520768801044,
+          239.61957201743573
+        ],
+        [
+          18.261814269488852,
+          245.80307720805624
+        ]
+      ],
+      "visited": 445,
+      "component_area_m2": 234.3331087835184,
+      "from_region": "c_west_door_approach",
+      "to_region": "c_south_ramp",
+      "raw_outside_area_m2": 0.0,
+      "within_raw_1micrometre_envelope": true
+    },
+    "c_west_covered_entry_to_north_walk": {
+      "pass": true,
+      "radius_m": 0.3,
+      "width_m": 0.6,
+      "length_m": 28.521322392174273,
+      "minimum_boundary_clearance_m": 0.6669011358722083,
+      "out_of_domain_area_m2": 0.0,
+      "points": [
+        [
+          22.333520768801044,
+          239.61957201743573
+        ],
+        [
+          24.567713685411153,
+          211.18589105612313
+        ]
+      ],
+      "visited": 1302,
+      "component_area_m2": 234.3331087835184,
+      "from_region": "c_west_door_approach",
+      "to_region": "c_west_north_walk",
+      "raw_outside_area_m2": 0.0,
+      "within_raw_1micrometre_envelope": true
+    },
+    "c_west_north_walk_to_north_entry_approach": {
+      "pass": false,
+      "reason": "different eroded components",
+      "start_component": 0,
+      "end_component": 3,
+      "from_region": "c_west_north_walk",
+      "to_region": "c_north_entry_approach"
+    },
+    "c_south_ramp_to_outer_walk": {
+      "pass": true,
+      "radius_m": 0.3,
+      "width_m": 0.6,
+      "length_m": 2.328498498237619,
+      "minimum_boundary_clearance_m": 0.3638607886825702,
+      "out_of_domain_area_m2": 0.0,
+      "points": [
+        [
+          18.261814269488852,
+          245.80307720805624
+        ],
+        [
+          18.13409687850769,
+          248.12807043908634
+        ]
+      ],
+      "visited": 18,
+      "component_area_m2": 234.3331087835184,
+      "from_region": "c_south_ramp",
+      "to_region": "c_south_outer_walk",
+      "raw_outside_area_m2": 0.0,
+      "within_raw_1micrometre_envelope": true
+    },
+    "c_south_outer_to_east": {
+      "pass": true,
+      "radius_m": 0.3,
+      "width_m": 0.6,
+      "length_m": 41.254562176450946,
+      "minimum_boundary_clearance_m": 0.33824253012635536,
+      "out_of_domain_area_m2": 0.0,
+      "points": [
+        [
+          18.13409687850769,
+          248.12807043908634
+        ],
+        [
+          55.48267780226264,
+          251.01009572550495
+        ],
+        [
+          58.83661701500907,
+          252.7856899906705
+        ]
+      ],
+      "visited": 1752,
+      "component_area_m2": 234.3331087835184,
+      "from_region": "c_south_outer_walk",
+      "to_region": "c_south_east_walk",
+      "raw_outside_area_m2": 0.0,
+      "within_raw_1micrometre_envelope": true
+    },
+    "annex_east_to_b_south": {
+      "pass": true,
+      "radius_m": 0.3,
+      "width_m": 0.6,
+      "length_m": 29.000462810037796,
+      "minimum_boundary_clearance_m": 0.3002045806085195,
+      "out_of_domain_area_m2": 0.0,
+      "points": [
+        [
+          88.69333128796191,
+          230.35970092575303
+        ],
+        [
+          90.73267780226264,
+          229.11009572550495
+        ],
+        [
+          91.03267780226264,
+          229.26009572550495
+        ],
+        [
+          93.88267780226265,
+          232.26009572550495
+        ],
+        [
+          94.03267780226264,
+          233.46009572550497
+        ],
+        [
+          92.53267780226264,
+          253.71009572550497
+        ],
+        [
+          92.24117459415865,
+          254.2579220773736
+        ]
+      ],
+      "visited": 1931,
+      "component_area_m2": 671.4640993401505,
+      "from_region": "annex_east_approach",
+      "to_region": "b_south_end",
+      "raw_outside_area_m2": 0.0,
+      "within_raw_1micrometre_envelope": true
+    },
+    "annex_west_to_east_by_existing_south_walk": {
+      "pass": true,
+      "radius_m": 0.3,
+      "width_m": 0.6,
+      "length_m": 63.147603855748876,
+      "minimum_boundary_clearance_m": 0.30014541096762704,
+      "out_of_domain_area_m2": 0.0,
+      "points": [
+        [
+          69.94156788287061,
+          243.0
+        ],
+        [
+          69.73267780226264,
+          253.41009572550496
+        ],
+        [
+          71.68267780226265,
+          255.36009572550495
+        ],
+        [
+          74.98267780226264,
+          256.41009572550496
+        ],
+        [
+          87.13267780226265,
+          256.56009572550494
+        ],
+        [
+          89.53267780226264,
+          255.96009572550497
+        ],
+        [
+          90.73267780226264,
+          255.21009572550497
+        ],
+        [
+          91.78267780226264,
+          254.01009572550495
+        ],
+        [
+          92.68267780226265,
+          251.16009572550496
+        ],
+        [
+          93.43267780226265,
+          242.16009572550496
+        ],
+        [
+          94.03267780226264,
+          232.56009572550494
+        ],
+        [
+          92.23267780226264,
+          230.46009572550497
+        ],
+        [
+          90.88267780226265,
+          229.11009572550495
+        ],
+        [
+          88.78267780226264,
+          230.16009572550496
+        ],
+        [
+          88.69333128796191,
+          230.35970092575303
+        ]
+      ],
+      "visited": 6272,
+      "component_area_m2": 671.4640993401505,
+      "from_region": "annex_west_approach",
+      "to_region": "annex_east_approach",
+      "raw_outside_area_m2": 0.0,
+      "within_raw_1micrometre_envelope": true
+    },
+    "c_door19_to_b_head": {
+      "pass": true,
+      "radius_m": 0.3,
+      "width_m": 0.6,
+      "length_m": 16.60257897553983,
+      "minimum_boundary_clearance_m": 0.36947623962831555,
+      "out_of_domain_area_m2": 0.0,
+      "points": [
+        [
+          88.75,
+          195.36347384494678
+        ],
+        [
+          105.35,
+          195.65609756072774
+        ]
+      ],
+      "visited": 407,
+      "component_area_m2": 671.4640993401505,
+      "from_region": "c_north_door19_approach",
+      "to_region": "b_north_head",
+      "raw_outside_area_m2": 0.0,
+      "within_raw_1micrometre_envelope": true
+    },
+    "c_door21_to_b_head": {
+      "pass": true,
+      "radius_m": 0.3,
+      "width_m": 0.6,
+      "length_m": 13.55155570464467,
+      "minimum_boundary_clearance_m": 0.30063604521503406,
+      "out_of_domain_area_m2": 0.0,
+      "points": [
+        [
+          91.80000000000001,
+          195.5692274316943
+        ],
+        [
+          95.98267780226264,
+          195.51009572550495
+        ],
+        [
+          105.35,
+          195.65609756072774
+        ]
+      ],
+      "visited": 164,
+      "component_area_m2": 671.4640993401505,
+      "from_region": "c_north_door21_approach",
+      "to_region": "b_north_head",
+      "raw_outside_area_m2": 2.6159426346764018e-11,
+      "within_raw_1micrometre_envelope": true
+    }
+  },
+  "limitations": [
+    "Occupied parking rows remain obstacles. Route width0.6m is an illustrative geometric proof, not a normative width.",
+    "Known or depicted stairs can support pedestrian topology but do not establish step-free accessibility.",
+    "Exact door use/opening and annex entries still require source confirmation; endpoints are exterior approach regions.",
+    "Overhead canopies at known exterior entrance aprons are not ground obstacles; every other building fill retained conservatively."
+  ]
+}

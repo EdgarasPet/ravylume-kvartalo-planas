@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "F užbaigtas: šaltinių pataisos, visas modeliuotas automobilių tinklas ir reali paskelbto žemėlapio peržiūra priimti 9/10.",
+  "current_task": "G — pėsčiųjų ir dviračių tinklas: baigtinė jungčių peržiūra ir šiaurinio kirtimo grafikos pataisa pritaikyta; laukia paskelbto vaizdo priėmimo.",
   "current_zone": "whole-district",
-  "next_action": "G — sujungti pėsčiųjų ir dviračių tinklą: įėjimus, A rezervą, perėjas ir dangų sandūras. Pirmas konkretus radinys — šiaurinio dviračių kirtimo dvigubų kontūrų grafika; atskirti dangos sandūrą nuo tikro borto pagal šaltinį.",
-  "checkpoint_map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "next_action": "Patikrinti būtent bb1e90de G SVG paskelbimą ir gyvą Chrome bendrą bei artimą vaizdą; tik tada užbaigti G ir pereiti prie H želdynų.",
+  "checkpoint_map_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,
@@ -52,150 +52,55 @@
     "scope": "Istorinis Engine 1.0 priėmimas prieš pirmą žemėlapio pakeitimą"
   },
   "last_map_change": {
-    "task": "F — du krovos konteineriai ir tikros atviros vakarinės įvažos dangos atkūrimas",
+    "task": "G — pėsčiųjų ir dviračių tinklo peržiūra; dviejų šiaurinio kirtimo sandūrų grafika",
     "date": "2026-12-09",
-    "status": "published-verified-and-accepted",
-    "before_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
-    "after_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
-    "candidate_map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "status": "applied-awaiting-publication-and-live-quality-acceptance",
+    "before_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "after_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+    "candidate_map_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
     "draft_ids": [
-      "draft-20261209T175453Z-e24124a92f074b29",
-      "draft-20261209T181213Z-38d29f6bfdeb4bd5"
+      "draft-20261209T201935Z-c5594ff9bd954b8f"
     ],
     "event_ids": [
-      "event-20261209T175718Z-21e3ba958e5f410b",
-      "event-20261209T181629Z-fa53b7bb368e4baf"
+      "event-20261209T202351Z-3b605139dd1b413f"
     ],
-    "authorization": "Existing explicit map completion/publication permission and current go; exact scoped requests reviewed via original workflow, actual native before/after and independent source/geometry proof. No policy waiver.",
-    "review_document": "map_engine/reviews/F-transport-audit-2026-12-09.md",
-    "source_evidence": "map_engine/reviews/F-source-2026-12-09/README.md",
+    "authorization": "Edgaro 2026-12-09 tesk ir tesiam toliau viska darom 9 balais pavedimas, kartu su anksciau suteikta sio zemelapio autonomisko sutvarkymo ir publikavimo autorizacija. Taikoma tik dviem perziuretoms G siaurinio kirtimo grafinems sanduroms esamu dangu viduje. Root ir dvi nepriklausomos perziuros patikrino kandidata bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98, diff ir check; jokios taisykles ar apsaugos nekeistos. Tai ankstesnio realaus pavedimo apimties taikymas, ne teiginys, kad vartotojas atskirai perziurejo si draft.",
+    "review_document": "map_engine/reviews/G-cycle-seams-2026-12-09/README.md",
+    "network_review": "map_engine/reviews/G-pedestrian-network-2026-12-09/README.md",
+    "preservation_audit": "map_engine/reviews/G-cycle-seams-2026-12-09/independent-quality-review.json",
     "design_quality_acceptance": {
-      "status": "accepted",
-      "subjective_visual_score": 9,
+      "status": "candidate-reviewed-awaiting-final-live-review",
+      "candidate_local_score": 9,
+      "candidate_whole_stage_score": 9,
+      "subjective_visual_score": null,
       "score_scale": 10,
-      "scope": "Entire predeclared F vehicle network and affected connections inside original district extent; conditional named vehicle models, occupied parking, source-defined crossings and local service maneuver areas.",
-      "accepted_at_utc": "2026-12-09T18:53:52.847332+00:00",
-      "essential_remaining_defects": [],
+      "scope": "Entire predeclared G 2D network/readability inventory and affected connections; source unknowns remain explicitly unknown.",
       "whole_quarter_score": null,
-      "quality_evidence": "map_engine/reviews/F-final-quality-2026-12-09.json",
-      "transport_model": "map_engine/reviews/F-network-model-2026-12-09/README.md",
-      "route_verification_summary": {
-        "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
-        "route_count": 64,
-        "link_count": 57,
-        "poses_checked": 695108,
-        "bad_samples": 0,
-        "reverse_region_violations": 0,
-        "max_link_position_gap_m": 7.609710348528737e-12,
-        "max_link_heading_gap_rad": 7.949196856316121e-14,
-        "minimum_clearance_reserve_m": 0.1,
-        "maximum_sample_step_m": 0.01,
-        "minimum_extra_sample_envelope_clearance_m": 0.027458037174998548,
-        "note": "This is geometric reproduction evidence; score additionally depends on actual live map and maneuver figure review."
-      }
+      "limits": [
+        "Finite corridor witnesses are not all-pairs pedestrian dynamics or legal accessible-route widths.",
+        "Exact served A doorway, canopy corner, private courtyard opening, raised entrances and under-building passages are not certified.",
+        "Finite graphical correction is reviewed at useful viewport scales, not arbitrary zero-scale SVG embedding."
+      ]
     },
     "publication": {
-      "status": "published-verified",
-      "implementation_commit": "de1970dd7dd19997b9aff80fa77262390823f975",
-      "workflow_run_id": 48374034326,
-      "workflow_conclusion": "success",
-      "manifest_revision": "de1970dd7dd19997b9aff80fa77262390823f975",
-      "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
-      "public_bytes_equal_canonical": true,
-      "live_browser_hash_matches": true,
-      "actual_live_views_reviewed": [
-        "whole district",
-        "loading",
-        "western mouth",
-        "north surroundings",
-        "actual northern crossing",
-        "southern connection"
-      ],
-      "evidence": "map_engine/reviews/F-publication-2026-12-09.json"
+      "status": "pending"
     },
-    "validation": {
+    "completed_percent": null,
+    "verification": {
+      "status": "local-gates-passed",
       "date": "2026-12-09",
-      "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
-      "source_unchanged_during_gates": true,
       "python_tests": 153,
-      "python_reported_seconds": 117.894,
-      "command_results": {
-        "viewer_tests": {
-          "command": [
-            "node",
-            "tests/map-viewer.test.cjs"
-          ],
-          "exit_code": 0,
-          "seconds": 2.427,
-          "log": ".map-work/f/gates/viewer_tests.log"
-        },
-        "validate": {
-          "command": [
-            "python",
-            "-m",
-            "map_engine.cli",
-            "--output-json",
-            ".map-work/f/gates/validate.json",
-            "validate"
-          ],
-          "exit_code": 0,
-          "seconds": 3.223,
-          "log": ".map-work/f/gates/validate.log"
-        },
-        "zones": {
-          "command": [
-            "python",
-            "-m",
-            "map_engine.cli",
-            "--output-json",
-            ".map-work/f/gates/zones.json",
-            "zones",
-            "--check"
-          ],
-          "exit_code": 0,
-          "seconds": 3.764,
-          "log": ".map-work/f/gates/zones.log"
-        },
-        "python_tests": {
-          "command": [
-            "python",
-            "-m",
-            "unittest",
-            "discover",
-            "-s",
-            "tests",
-            "-p",
-            "test_map_*.py",
-            "-v"
-          ],
-          "exit_code": 0,
-          "seconds": 118.289,
-          "log": ".map-work/f/gates/python_tests.log"
-        },
-        "build": {
-          "command": [
-            "python",
-            "scripts/build_pages.py"
-          ],
-          "exit_code": 0,
-          "seconds": 3.957,
-          "log": ".map-work/f/gates/build.log"
-        }
-      },
-      "all_passed": true,
-      "build_source_bytes_identical": true,
+      "python_tests_result": "passed",
       "viewer_acceptance_groups": 15,
-      "verified_build_file": "public/planas/map.c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0.svg"
-    },
-    "validation_audit": "map_engine/reviews/F-map-validation-2026-12-09.json",
-    "publication_audit": "map_engine/reviews/F-publication-2026-12-09.json",
-    "recovery_verification": {
-      "date": "2026-12-09",
-      "status": "verified-before-final-evidence-commit",
-      "evidence": "map_engine/reviews/F-recovery-verification-2026-12-09.json",
-      "same_map_hash": true,
-      "fresh_live_browser_review": true,
-      "original_dense_replay_repeated": false
+      "viewer_tests_result": "passed",
+      "svg_validation": "passed",
+      "required_zone_checks": "passed",
+      "build": "passed",
+      "network_package_files": 15,
+      "network_package_check": "passed",
+      "network_clean_replay": "passed",
+      "canonical_map_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+      "actual_published_review": "pending"
     }
   },
   "zone_system": {
@@ -2325,13 +2230,160 @@
         "published_review": "map_engine/reviews/E-source-correction-publication-2026-12-09.json",
         "whole_quarter_score": null
       }
+    },
+    {
+      "task": "F — du krovos konteineriai ir tikros atviros vakarinės įvažos dangos atkūrimas",
+      "date": "2026-12-09",
+      "status": "published-verified-and-accepted",
+      "before_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+      "after_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "candidate_map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "draft_ids": [
+        "draft-20261209T175453Z-e24124a92f074b29",
+        "draft-20261209T181213Z-38d29f6bfdeb4bd5"
+      ],
+      "event_ids": [
+        "event-20261209T175718Z-21e3ba958e5f410b",
+        "event-20261209T181629Z-fa53b7bb368e4baf"
+      ],
+      "authorization": "Existing explicit map completion/publication permission and current go; exact scoped requests reviewed via original workflow, actual native before/after and independent source/geometry proof. No policy waiver.",
+      "review_document": "map_engine/reviews/F-transport-audit-2026-12-09.md",
+      "source_evidence": "map_engine/reviews/F-source-2026-12-09/README.md",
+      "design_quality_acceptance": {
+        "status": "accepted",
+        "subjective_visual_score": 9,
+        "score_scale": 10,
+        "scope": "Entire predeclared F vehicle network and affected connections inside original district extent; conditional named vehicle models, occupied parking, source-defined crossings and local service maneuver areas.",
+        "accepted_at_utc": "2026-12-09T18:53:52.847332+00:00",
+        "essential_remaining_defects": [],
+        "whole_quarter_score": null,
+        "quality_evidence": "map_engine/reviews/F-final-quality-2026-12-09.json",
+        "transport_model": "map_engine/reviews/F-network-model-2026-12-09/README.md",
+        "route_verification_summary": {
+          "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+          "route_count": 64,
+          "link_count": 57,
+          "poses_checked": 695108,
+          "bad_samples": 0,
+          "reverse_region_violations": 0,
+          "max_link_position_gap_m": 7.609710348528737e-12,
+          "max_link_heading_gap_rad": 7.949196856316121e-14,
+          "minimum_clearance_reserve_m": 0.1,
+          "maximum_sample_step_m": 0.01,
+          "minimum_extra_sample_envelope_clearance_m": 0.027458037174998548,
+          "note": "This is geometric reproduction evidence; score additionally depends on actual live map and maneuver figure review."
+        }
+      },
+      "publication": {
+        "status": "published-verified",
+        "implementation_commit": "de1970dd7dd19997b9aff80fa77262390823f975",
+        "workflow_run_id": 48374034326,
+        "workflow_conclusion": "success",
+        "manifest_revision": "de1970dd7dd19997b9aff80fa77262390823f975",
+        "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+        "public_bytes_equal_canonical": true,
+        "live_browser_hash_matches": true,
+        "actual_live_views_reviewed": [
+          "whole district",
+          "loading",
+          "western mouth",
+          "north surroundings",
+          "actual northern crossing",
+          "southern connection"
+        ],
+        "evidence": "map_engine/reviews/F-publication-2026-12-09.json"
+      },
+      "validation": {
+        "date": "2026-12-09",
+        "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+        "source_unchanged_during_gates": true,
+        "python_tests": 153,
+        "python_reported_seconds": 117.894,
+        "command_results": {
+          "viewer_tests": {
+            "command": [
+              "node",
+              "tests/map-viewer.test.cjs"
+            ],
+            "exit_code": 0,
+            "seconds": 2.427,
+            "log": ".map-work/f/gates/viewer_tests.log"
+          },
+          "validate": {
+            "command": [
+              "python",
+              "-m",
+              "map_engine.cli",
+              "--output-json",
+              ".map-work/f/gates/validate.json",
+              "validate"
+            ],
+            "exit_code": 0,
+            "seconds": 3.223,
+            "log": ".map-work/f/gates/validate.log"
+          },
+          "zones": {
+            "command": [
+              "python",
+              "-m",
+              "map_engine.cli",
+              "--output-json",
+              ".map-work/f/gates/zones.json",
+              "zones",
+              "--check"
+            ],
+            "exit_code": 0,
+            "seconds": 3.764,
+            "log": ".map-work/f/gates/zones.log"
+          },
+          "python_tests": {
+            "command": [
+              "python",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests",
+              "-p",
+              "test_map_*.py",
+              "-v"
+            ],
+            "exit_code": 0,
+            "seconds": 118.289,
+            "log": ".map-work/f/gates/python_tests.log"
+          },
+          "build": {
+            "command": [
+              "python",
+              "scripts/build_pages.py"
+            ],
+            "exit_code": 0,
+            "seconds": 3.957,
+            "log": ".map-work/f/gates/build.log"
+          }
+        },
+        "all_passed": true,
+        "build_source_bytes_identical": true,
+        "viewer_acceptance_groups": 15,
+        "verified_build_file": "public/planas/map.c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0.svg"
+      },
+      "validation_audit": "map_engine/reviews/F-map-validation-2026-12-09.json",
+      "publication_audit": "map_engine/reviews/F-publication-2026-12-09.json",
+      "recovery_verification": {
+        "date": "2026-12-09",
+        "status": "verified-before-final-evidence-commit",
+        "evidence": "map_engine/reviews/F-recovery-verification-2026-12-09.json",
+        "same_map_hash": true,
+        "fresh_live_browser_review": true,
+        "original_dense_replay_repeated": false
+      }
     }
   ],
   "quarter_roadmap": {
     "document": "map_engine/KVARTALO-PLANAS.md",
     "active_stage": 7,
     "active_label": "G — pėsčiųjų ir dviračių tinklas",
-    "status": "stage-f-accepted-next-g",
+    "status": "stage-g-applied-awaiting-publication-review",
     "next_stage": 7,
     "next_label": "G — pėsčiųjų ir dviračių tinklas",
     "whole_quarter_percent": null,
@@ -2348,16 +2400,15 @@
   },
   "quality_reassessment": {
     "date": "2026-12-09",
-    "status": "accepted",
-    "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
-    "review_document": "map_engine/reviews/F-transport-audit-2026-12-09.md",
-    "subjective_visual_score": 9,
+    "status": "candidate-reviewed-awaiting-live-review",
+    "map_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+    "subjective_visual_score": null,
+    "candidate_subjective_score": 9,
     "score_scale": 10,
     "target_score": 9,
     "completed_percent": null,
-    "reason": "Whole declared F map and affected connections reviewed in live Chrome and route figures; source-defined entries, 64 full-polygon witnesses and 57 exact joins passed; no essential remaining F defect. Local multi-point/reverse maneuver and model limits remain explicit.",
-    "publication_evidence": "map_engine/reviews/F-publication-2026-12-09.json",
-    "quality_evidence": "map_engine/reviews/F-final-quality-2026-12-09.json"
+    "review_document": "map_engine/reviews/G-cycle-seams-2026-12-09/README.md",
+    "reason": "Known G exterior drawing network reviewed across original full scope; local northern correction reviewed before/after. Final published Chrome acceptance still required."
   },
   "quality_completion_rule": {
     "required": true,
@@ -2427,6 +2478,32 @@
       "completed_percent": null,
       "reason": "Whole E and both affected connection closeups reviewed in the published Chrome viewer. Public SVG bytes, manifest and DOM hash match the tested canonical map; no essential remaining E map defect observed.",
       "publication_evidence": "map_engine/reviews/E-source-correction-publication-2026-12-09.json"
+    },
+    {
+      "date": "2026-12-09",
+      "status": "accepted",
+      "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "review_document": "map_engine/reviews/F-transport-audit-2026-12-09.md",
+      "subjective_visual_score": 9,
+      "score_scale": 10,
+      "target_score": 9,
+      "completed_percent": null,
+      "reason": "Whole declared F map and affected connections reviewed in live Chrome and route figures; source-defined entries, 64 full-polygon witnesses and 57 exact joins passed; no essential remaining F defect. Local multi-point/reverse maneuver and model limits remain explicit.",
+      "publication_evidence": "map_engine/reviews/F-publication-2026-12-09.json",
+      "quality_evidence": "map_engine/reviews/F-final-quality-2026-12-09.json"
     }
-  ]
+  ],
+  "current_prior_stage_quality_review": {
+    "date": "2026-12-09",
+    "baseline_map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "current_scoped_scores": {
+      "A": 9,
+      "B": 9,
+      "C": 9
+    },
+    "whole_quarter_score": 8,
+    "review_document": "map_engine/reviews/A-C-quality-recheck-2026-12-09/README.md",
+    "historical_numeric_scores_rewritten": false,
+    "original_geometry_and_paint_preserved_by_G": true
+  }
 }

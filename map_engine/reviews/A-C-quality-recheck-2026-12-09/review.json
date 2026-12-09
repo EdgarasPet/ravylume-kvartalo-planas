@@ -1,0 +1,215 @@
+{
+  "record_type": "independent-read-only-prior-stage-quality-review",
+  "review_date": "2026-12-09",
+  "reviewer": "quality_continuity",
+  "repository_head_at_review": "fc4dbfa4e0fa27384bc7f04d0b3fa90faf22661c",
+  "map_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "canonical_map_or_docs_modified": false,
+  "status": "accepted-after-root-live-Chrome-and-independent-source-review",
+  "whole_quarter": {
+    "subjective_score": 8,
+    "scale": 10,
+    "evidence": "live-observations.json; user supplied current overview used as initial context",
+    "basis": [
+      "Aiški pagrindinių dangų, gatvių ir aikštelių struktūra bei santūri bendra paletė.",
+      "Medžių ir stogų detalumas dar nevienodas; keliose vietose per stiprūs dvigubi kontūrai ir senos violetinės architektūrinės briaunos.",
+      "Šie likę visumos darbai sutampa su iš anksto suplanuotais G–L etapais."
+    ],
+    "limit": "Vieno bendro kadro balas nėra visų jungčių, durų ar prieinamumo patikros pakaitalas."
+  },
+  "roadmap": {
+    "unchanged": true,
+    "completed_stages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "active_stage": 7,
+    "active_label": "G — pėsčiųjų ir dviračių tinklas",
+    "total_stages": 12,
+    "whole_quarter_weighted_completion_percent": null,
+    "note": "6/12 yra etapų skaičius, o ne svertinis viso kvartalo baigtumas.",
+    "source": "map_engine/KVARTALO-PLANAS.md"
+  },
+  "historical_numeric_acceptance": [
+    {
+      "stage": "A",
+      "recorded_score": null,
+      "status": "completed; 100% scoped implementation and publication acceptance",
+      "review": "map_engine/reviews/KL-Z001-stage-a-surroundings-2026-12-08.md"
+    },
+    {
+      "stage": "B",
+      "recorded_score": null,
+      "status": "completed; 5/5 scoped acceptance checks",
+      "review": "map_engine/reviews/KL-Z002-stage-b-north-end-2026-12-08.md"
+    },
+    {
+      "stage": "C",
+      "recorded_score": null,
+      "status": "completed; 5/5 scoped acceptance checks; whole-quarter 9/10 explicitly not established",
+      "review": "map_engine/reviews/C-maxima-finishes-2026-12-08.md"
+    },
+    {
+      "stage": "D2",
+      "recorded_score": 9,
+      "scale": 10,
+      "scope": "whole D and affected connections, with source limits",
+      "review": "map_engine/reviews/D2-source-correction-publication-2026-12-09.json"
+    },
+    {
+      "stage": "E",
+      "recorded_score": 9,
+      "scale": 10,
+      "scope": "visible E and affected connections in original circle",
+      "review": "map_engine/reviews/E-source-correction-publication-2026-12-09.json"
+    },
+    {
+      "stage": "F",
+      "recorded_score": 9,
+      "scale": 10,
+      "scope": "declared vehicle/network model and affected connections, not seamless real driving or crane/lifting operations",
+      "review": "map_engine/reviews/F-final-quality-2026-12-09.json"
+    }
+  ],
+  "superseded_score_warning": {
+    "record": "map_engine/work.json prior_map_changes[3]",
+    "prior_score": 9,
+    "status": "superseded-user-contour-correction",
+    "next_record_note": "Ankstesnis 9/10 balas pakeistam kontūrui automatiškai neperkeliamas.",
+    "consequence": "Istorinis seno KL-Z001 varianto 9 negali būti pateiktas kaip dabartinių A/B/C galutinis skaitinis įvertinimas."
+  },
+  "fresh_current_stage_review": [
+    {
+      "stage": "A",
+      "subjective_score": 9,
+      "scale": 10,
+      "scope": "Visas 13 vietų kiemas, techninis pastatas, šiauriniai sodai, rytinė aplinka ir paveiktos jungtys; ne tik trys nauji medžiai.",
+      "viewed": [
+        "a-whole.png"
+      ],
+      "basis": [
+        "Kiemas, gatvės įvaža, pėsčiųjų juostos ir rytinė aplinka skaitomi kaip vienas fragmentas.",
+        "Keturi šiauriniai želdynai, trys medžiai, viengubi bortai ir esamų dangų mastelis dera tarpusavyje.",
+        "Techninio pastato prieigos ir šiaurinė jungtis nenutrūksta; neaptikta esminės baltos ar neužbaigtos dangos spragos."
+      ],
+      "essential_blockers_observed": [],
+      "limits": [
+        "Istorinis A priėmimas pats neturėjo skaitinio balo; tai nauja dabartinio šaltinio vizualinė peržiūra.",
+        "A nepatvirtina realių altitudžių, tinklų ar viso kvartalo pėsčiųjų tinklo.",
+        "Greta matomos senos lajos priklauso bendram H suvienodinimui; pastatų stogai I."
+      ]
+    },
+    {
+      "stage": "B",
+      "subjective_score": 9,
+      "scale": 10,
+      "scope": "Visa ilga 38 vietų rytinė aikštelė, šiaurinė manevravimo galva ir 1,80 m jungtis; apžiūrėtas ir pietinis prijungimas.",
+      "viewed": [
+        "b-whole.png",
+        "b-north.png"
+      ],
+      "basis": [
+        "Aiškus 19+19 vietų ritmas ir vientisa važiuojamoji danga.",
+        "Šiaurinis galas baigtas vientisu viengubu bortu bei suapvalintais kampais.",
+        "Projektinė pėsčiųjų danga be baltos spragos pasiekia esamą taką; pietinis aikštelės galas grafiškai susijungia su gatve."
+      ],
+      "essential_blockers_observed": [],
+      "limits": [
+        "Iš ankstesnio modelio žinomi tik penki apsisukimo / pirmų vietų maršrutai; 38 vietos nėra 38 atskirai patikrinti manevrai.",
+        "Esamas 4,99 m pravažiavimas išsaugotas, realios door-21 ir door-26 padėtys naujai nepatvirtintos.",
+        "Šis balas nereiškia sklandaus vairavimo, visų automobilių modelių ar norminės atitikties patvirtinimo."
+      ]
+    },
+    {
+      "stage": "C",
+      "subjective_score": 9,
+      "scale": 10,
+      "scope": "Visa komercinio centro parkavimo ir prieigų dangų sistema: vakarinė ir šiaurinė eilės, šiaurinis / vakarinis įėjimai, rytiniai laiptai, krovos slenkstis ir pietinė eilė / takas / gatvė. Vertinimas neapribotas trimis pakeistais objektais.",
+      "viewed": [
+        "c-commercial-wide.png",
+        "c-whole.png",
+        "c-westparking.png",
+        "c-north.png",
+        "c-westentry.png",
+        "c-northentry.png",
+        "c-eaststairs.png",
+        "c-loading.png",
+        "c-south.png"
+      ],
+      "basis": [
+        "Abu šiaurinės eilės dangos galai pasiekia esamus bortus, nepasiliko ankstesni tamsūs lopai.",
+        "Parkavimo, gatvės ir prieigų medžiagos skaitomos nuosekliai visame komercinio centro kadre.",
+        "Vakarinio įėjimo / grįžtamosios rampos, šiaurinio stogelio, rytinių laiptų, krovos ir pietinio tako sandūrose nematyti esminių neužpildytų dangos tarpų.",
+        "Krovos metalo grotelės ir slenkstis atskirti nuo dangos; tai pagrįstai skirtingi elementai."
+      ],
+      "essential_blockers_observed": [],
+      "nonblocking_polish": [
+        {
+          "item": "Labai plona antialiasinė briauna ties pietinio gatvės praplatėjimo sutapimu su esama gatve.",
+          "review_bbox": [
+            0,
+            245,
+            65,
+            269
+          ],
+          "interpretation": "Matoma šaltinio eksporte; tekstūra abipus vienoda. Tai smulki grafinė K etapo siūlių peržiūra, ne naujas nežinomos dangos lopas. Root paprašytas patikrinti gyvame Chrome."
+        }
+      ],
+      "limits": [
+        "door-7, rytinių laiptų tikroji geometrija ir kai kurios krovos konstrukcijų detalės tebėra tikrintinos šaltinių prielaidos.",
+        "Violetinės stogo briaunos ir skirtingos pastatų detalės yra numatyto I, bendras linijų svoris ir pavienės plonos siūlės K apimtyje.",
+        "Tikros altitudės, durų veikimas ir prieinamumas nenustatyti vien dangų vizualine peržiūra."
+      ]
+    }
+  ],
+  "fresh_scores_acceptance_limit": "Fresh current A/B/C 9/10 scores accepted after root live Chrome review. Historical absent numeric scores and superseded older courtyard scores remain unchanged. No whole-quarter 9/10 acceptance.",
+  "planned_remaining": [
+    {
+      "stage": "G",
+      "work": "Pėsčiųjų ir dviračių tęstinumas; įėjimų / perėjų / parkavimo pakraščių jungtys; šiaurinio dviračių pervažiavimo briaunų aiškumas."
+    },
+    {
+      "stage": "H",
+      "work": "Bendras želdynų ir mažų / vidutinių / didelių lajų nuoseklumas."
+    },
+    {
+      "stage": "I",
+      "work": "Visų pastatų stogų, briaunų, stogelių ir įėjimų grafikos suvienodinimas pagal šaltinius."
+    },
+    {
+      "stage": "J",
+      "work": "Teritorijos įranga ir orientavimas, neužkemšant takų."
+    },
+    {
+      "stage": "K",
+      "work": "Visumos dangų, siūlių, dvigubų kontūrų ir mastelio užbaigimas."
+    },
+    {
+      "stage": "L",
+      "work": "Viso kvartalo bei visų etapų bendras priėmimas ir pakartotinio naudojimo etalonas."
+    }
+  ],
+  "recommended_user_claim": "Planą tęsiame be restartavimo. Bendras vaizdas dabar apie 8/10. 9/10 išlieka kiekvieno etapo kriterijus; D–F jis įrašytas ankstesnėse galutinėse peržiūrose, A–C dabar vertiname iš naujo visu jų mastu, o ne automatiškai perkeliame senus balus.",
+  "renderer": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+  "render_manifest": "render-manifest.json",
+  "acceptance": {
+    "accepted_by": "root",
+    "date": "2026-12-09",
+    "fresh_current_scores": {
+      "A": 9,
+      "B": 9,
+      "C": 9
+    },
+    "whole_quarter_score": 8,
+    "source_native_renders": "render-manifest.json",
+    "actual_current_Chrome_observations": "live-observations.json",
+    "map_hash_identical_in_live_view": true,
+    "reason": "Root viewed current whole map and entire A/B/C scopes, north/south interfaces and C south seam in live Chrome; independent current SVG renders confirm no essential A/B/C surface or connection defect. Scores apply to original completed stage scopes, not future G/H/I/K or real-world accessibility.",
+    "c_south_seam_live_result": "Very thin graphic seam visible; same asphalt texture both sides, no empty surface or lost connection. Optional stage K polish.",
+    "historic_scores_rewritten": false
+  }
+}

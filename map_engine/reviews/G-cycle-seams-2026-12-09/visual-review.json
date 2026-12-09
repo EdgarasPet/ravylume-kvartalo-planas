@@ -1,0 +1,60 @@
+{
+  "reviewed_at_utc": "2026-12-09T20:22:23.277788+00:00",
+  "status": "local-candidate-visual-acceptance-pending-root-live-review",
+  "draft_id": "draft-20261209T201935Z-c5594ff9bd954b8f",
+  "base_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "candidate_sha256": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+  "local_subjective_score": 9,
+  "score_scale": 10,
+  "scope": "The two northern red-cycle seams, their adjacent original border ends and existing local marking; not whole G or quarter",
+  "whole_G_score": null,
+  "whole_quarter_score": null,
+  "technical_check_passed": true,
+  "observed_images": [
+    {
+      "file": "before-full-800.png",
+      "sha256": "9daa2715bded67e52daa48078bb7a63034533a23244ad18f2119ef18f9ec47bd"
+    },
+    {
+      "file": "after-full-800.png",
+      "sha256": "7fac00b03d281653a742009c4bc779760907758b7dcf4cdab49b2edad8888b03"
+    },
+    {
+      "file": "after-full-480.png",
+      "sha256": "89d5002c79ab1e8587423013a7556b716d2ed5443fe3b884f3d9b783e23c05f7"
+    },
+    {
+      "file": "before-north.png",
+      "sha256": "f3f4810cd7bd5079ba16d68d98de1f6d4c419bce31c8fe8b59f2fdb21d22623b"
+    },
+    {
+      "file": "after-north.png",
+      "sha256": "9b4990fcaaf14189c194a80536a66fa151bf1d90f70df33517a00edc5d4fc5ca"
+    },
+    {
+      "file": "after-north-close.png",
+      "sha256": "fb398d07f06b8ad3d98615f0ca15380a5ec14299fce78d2aec53a9ce5ef83a88"
+    }
+  ],
+  "observations": [
+    "The red crossing reads as one open continuous surface.",
+    "The two source boundary centrelines remain visible as thin seams.",
+    "No isolated heavy seam tails or apparent narrow passage remain, unlike the conservative rejected candidate.",
+    "The true outer border remains continuous at both ends; existing side boundaries retain their original coordinates and exterior graphical half.",
+    "The zebra stripes and local cycle-axis marks remain; repeated white geometry comes from original objects rather than newly invented marking.",
+    "The red material phase is continuous across the finite restoration: same userSpaceOnUse pattern, no local pattern transform."
+  ],
+  "nonblocking_limits": [
+    "A minor stroke-weight transition is visible on the inner side-edge graphic where a finite restoration ends. The outer boundary remains continuous.",
+    "A finite metric band cannot remove fixed-screen-width ink at arbitrarily small viewport scale; useful 480 and 800 px native overviews and 51.2/128 px per m close views were inspected.",
+    "The 0.015 m redraw is graphical source-boundary representation, not a measured physical kerb width or height.",
+    "Two copied cycle-axis marking objects remain needs-verification; their restoration is not new source confirmation.",
+    "Inkscape native previews do not replace root review of the actual Chrome view."
+  ],
+  "source_nuance": "TOPO 222227 code2431 may include a fully lowered curb. Both source centrelines are retained and no absence/height assertion is introduced.",
+  "preservation": "All 912 original groups and their order, all existing definitions, original NSS geometry/paint/visibility remain unchanged. Two finite red patches (7.97388402867429 and 7.672282421755298 m2) lie in the exact old red-surface union; no physical footprint or route is added.",
+  "engine_policy": "Ordinary current guard passed; no guard or policy was changed.",
+  "peer_visual_review": "quality_continuity independently reported 9/10 for the same local correction; its independent geometry/marking verification is pending in that agent work.",
+  "canonical_unchanged": true,
+  "authorized_action": "Prepared, drafted, checked and reviewed only. No approval or apply."
+}

@@ -1,0 +1,508 @@
+{
+  "input_bindings": {
+    "map_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "svg_geometry_sha256": "7fc0960326ad7f56de23477d975af0f4bd1409ffc2473ff9a5edf7b0cde80944",
+    "network_model_sha256": "b55f16873d89aad152f5ab993229ee85307a282dc93d6cbaa9472d357401c47f",
+    "F_payload_archive_sha256": "1947fa8780116025186801cfe7b54847c7fee85488513c4b1046d33b2883af6a",
+    "all_archive_bytes_verified": true,
+    "optional_current_svg_verified": true,
+    "source": "Published immutable F payload; no local absolute dependency"
+  },
+  "schema_version": 1,
+  "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "cycle_links": {
+    "north_red_south_join": {
+      "surfaces": [
+        "6fb1e8e5-36e9-4e6b-92b3-16d4ad7bff09",
+        "4e877112-1378-410e-8bc4-0b7aeb477a77"
+      ],
+      "gap_m": 0.0,
+      "shared_edge_m": 2.678834448038923,
+      "overlap_area_m2": 0.0,
+      "pass": true
+    },
+    "north_red_north_join": {
+      "surfaces": [
+        "4e877112-1378-410e-8bc4-0b7aeb477a77",
+        "6d242168-1f4c-4bd2-b76e-ccdefe41ac69"
+      ],
+      "gap_m": 0.0,
+      "shared_edge_m": 2.593014654798538,
+      "overlap_area_m2": 0.0,
+      "pass": true
+    },
+    "south_marked_road_crossing": {
+      "red_surface_gap_m": 9.89516059826654,
+      "facing_source_points": [
+        [
+          -22.135,
+          233.182
+        ],
+        [
+          -20.73,
+          234.9
+        ],
+        [
+          -27.442,
+          242.184
+        ],
+        [
+          -29.541,
+          240.958
+        ]
+      ],
+      "audit_corridor_geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -21.929823462511944,
+              232.9631334002996
+            ],
+            [
+              -29.335823462511943,
+              240.7391334002996
+            ],
+            [
+              -29.746176537488058,
+              241.1768665997004
+            ],
+            [
+              -27.647176537488058,
+              242.4028665997004
+            ],
+            [
+              -27.236823462511943,
+              241.9651334002996
+            ],
+            [
+              -20.524823462511943,
+              234.68113340029961
+            ],
+            [
+              -21.929823462511944,
+              232.9631334002996
+            ]
+          ]
+        ]
+      },
+      "dotted_marking_leaf_ids": [
+        "paint-6cc87214-62d0-52a6-9df4-cbbee7dc0812/leaf/0",
+        "paint-86d24d6f-d4c5-5180-b1b6-fb6ac01f5723/leaf/0",
+        "paint-678764b9-8d5b-5089-a361-4b3b76c2d0f4/leaf/0",
+        "paint-55789ab6-d1c3-5f9e-8da7-79ea258f5d15/leaf/0",
+        "paint-aa00b5a8-7fb9-559f-ac35-ea195d6e5cbc/leaf/0",
+        "paint-a0fb344b-8ead-5667-89c2-334eff2ef141/leaf/0",
+        "paint-10cf935c-63d6-569b-84a5-8959a0f42465/leaf/0",
+        "paint-de1a381a-a2bc-54f1-83f0-a487aad57723/leaf/0",
+        "paint-13370d7f-a0a0-5b6e-ad22-a098907bdc04/leaf/0",
+        "paint-74bc5b16-9555-55d4-be9a-5d93896024d9/leaf/0",
+        "paint-a9683a74-1743-57dc-9233-70b52bc99c79/leaf/0"
+      ],
+      "entry_overlap_m2": 0.8299963174836308,
+      "exit_overlap_m2": 0.6776858938424142,
+      "restricted_cycle_road_domain_proof": {
+        "pass": false,
+        "reason": "different eroded components",
+        "start_component": 1,
+        "end_component": 0
+      },
+      "actual_drawn_ground_proof": {
+        "pass": true,
+        "radius_m": 0.4,
+        "width_m": 0.8,
+        "length_m": 12.67320006943785,
+        "minimum_boundary_clearance_m": 0.5856459044359354,
+        "out_of_domain_area_m2": 0.0,
+        "points": [
+          [
+            -21.0,
+            232.8
+          ],
+          [
+            -29.5,
+            242.2
+          ]
+        ],
+        "visited": 353,
+        "component_area_m2": 162.7283301550379,
+        "raw_outside_area_m2": 4.6903340675703225e-15,
+        "within_raw_1micrometre_envelope": true,
+        "normalization_m": 1e-06
+      },
+      "existing_transition_walkway_owners": [
+        "07edf9ec-ce7b-41aa-a1b4-c434504bf35e",
+        "60887bca-f47c-4a6a-a0de-451a0daabefc",
+        "a0a98a3e-4d49-47e1-9a08-c96a134dfc3e"
+      ],
+      "actual_ground_missing_surface_area_m2": 2.662082905862347e-05,
+      "actual_ground_missing_components": [
+        {
+          "area_m2": 6.5870281513285666e-06,
+          "bounds": [
+            -22.13624131485132,
+            233.1758422578837,
+            -22.13241114245892,
+            233.182
+          ],
+          "max_inscribed_diameter_m": 0.0017918839056496553
+        },
+        {
+          "area_m2": 4.5465677678235894e-07,
+          "bounds": [
+            -29.541,
+            240.95768509346829,
+            -29.54,
+            240.95859440702185
+          ],
+          "max_inscribed_diameter_m": 0.000505085387871264
+        },
+        {
+          "area_m2": 1.9579144122791192e-05,
+          "bounds": [
+            -27.68741202206888,
+            242.31789202696692,
+            -27.61,
+            242.37947013140408
+          ],
+          "max_inscribed_diameter_m": 0.00020337263964824995
+        }
+      ],
+      "source_end_faces_are_linear_polylines": true,
+      "raw_corridor_missing_surface_area_m2": 0.019096274553463657,
+      "status": "existing marked road crossing; actual-ground and restricted-colour-domain conclusions kept separate",
+      "meaning": "Existing crossing over road; 9.895m discontinuous red fill is intentional. Small road/red face wedges are already filled by actual sidewalk surfaces, which complete the current ground transition. The restricted red+road-only failure is not an empty physical gap. No new path or paving is proposed."
+    }
+  },
+  "zebra_links": {
+    "north": {
+      "normalization_m": 0.001,
+      "stripe_leaf_ids": [
+        "paint-e94b69c1-6622-5253-a47b-3af7b1bea99a/leaf/0",
+        "paint-129c7397-9589-5848-8cf1-62b9aa2fa6ed/leaf/0",
+        "paint-c16f54b9-567c-53a4-ae7f-cabc0f09dd51/leaf/0",
+        "paint-63993a9f-7356-589b-8416-0d7350de6159/leaf/0",
+        "paint-0254ade8-8937-57ea-be2a-be2fe88ca965/leaf/0",
+        "paint-0ea40afc-adf5-5d47-b8bc-29a6c84970eb/leaf/0",
+        "paint-f92d270f-19ac-55c3-8244-1f3355390a3d/leaf/0"
+      ],
+      "approach_floor_owners": [
+        "07edf9ec-ce7b-41aa-a1b4-c434504bf35e",
+        "cf44fbd4-fd5a-41d1-acfc-0a056753e987"
+      ],
+      "paint_hull_to_approach_gap_m": [
+        0.0,
+        0.1975218815231876
+      ],
+      "longitudinal_extension_each_end_m": 0.75,
+      "approach_overlaps_m2": [
+        1.2393864703368025,
+        0.8012300798542475
+      ],
+      "stripe_hull_nominal_width_m": 1.524134360620381,
+      "proof": {
+        "pass": true,
+        "radius_m": 0.3,
+        "width_m": 0.6,
+        "length_m": 8.524883799215079,
+        "minimum_boundary_clearance_m": 0.300696857213935,
+        "out_of_domain_area_m2": 0.0,
+        "points": [
+          [
+            21.851299671061298,
+            191.18178819981011
+          ],
+          [
+            23.64205576198086,
+            189.01491334082593
+          ],
+          [
+            27.489277625611276,
+            184.7904048720219
+          ]
+        ],
+        "visited": 98,
+        "component_area_m2": 249.59562914544412,
+        "raw_outside_area_m2": 0.0,
+        "within_raw_1mm_envelope": true
+      },
+      "audit_corridor_geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              26.535391560729405,
+              184.29231862502613
+            ],
+            [
+              26.193391560729406,
+              184.65631862502613
+            ],
+            [
+              25.168608439270596,
+              185.75168137497388
+            ],
+            [
+              21.451608439270593,
+              189.72468137497387
+            ],
+            [
+              21.110608439270596,
+              190.08968137497388
+            ],
+            [
+              22.228608439270594,
+              191.12468137497387
+            ],
+            [
+              22.564608439270597,
+              190.76568137497387
+            ],
+            [
+              22.899608439270594,
+              190.4076813749739
+            ],
+            [
+              24.252608439270595,
+              188.96168137497386
+            ],
+            [
+              25.277391560729406,
+              187.8663186250261
+            ],
+            [
+              27.306391560729406,
+              185.69731862502613
+            ],
+            [
+              27.647391560729407,
+              185.33231862502612
+            ],
+            [
+              26.535391560729405,
+              184.29231862502613
+            ]
+          ]
+        ]
+      }
+    },
+    "south_parallel": {
+      "normalization_m": 0.001,
+      "stripe_leaf_ids": [
+        "paint-02a4924e-d0d8-5592-9f85-729cc81ca2e4/leaf/0",
+        "paint-7016de28-c8db-558a-b9ad-6c9cd48f3336/leaf/0",
+        "paint-73e0fc35-24ce-5d37-930f-18d0bc0411fe/leaf/0",
+        "paint-98a15842-0e25-5404-be1f-34184d9cbe24/leaf/0",
+        "paint-277d45ff-b950-5f1f-a002-5819b90b3355/leaf/0",
+        "paint-b190127b-6995-57fa-8c1d-4d8abc3abd54/leaf/0",
+        "paint-f192e796-5692-57d3-9b15-4cdbba93903e/leaf/0",
+        "paint-35687337-866d-508b-9563-8d3b93f77b3f/leaf/0",
+        "paint-0aa5a4bb-94ea-5265-b9c3-5b321782eb34/leaf/0",
+        "paint-5ee5f698-7820-5475-9bed-580e7701fb92/leaf/0"
+      ],
+      "approach_floor_owners": [
+        "07edf9ec-ce7b-41aa-a1b4-c434504bf35e",
+        "60887bca-f47c-4a6a-a0de-451a0daabefc"
+      ],
+      "paint_hull_to_approach_gap_m": [
+        0.0,
+        0.22887807500140253
+      ],
+      "longitudinal_extension_each_end_m": 0.75,
+      "approach_overlaps_m2": [
+        0.805947513475852,
+        0.5196258531387655
+      ],
+      "stripe_hull_nominal_width_m": 1.2484548376523643,
+      "proof": {
+        "pass": true,
+        "radius_m": 0.3,
+        "width_m": 0.6,
+        "length_m": 11.827601240679284,
+        "minimum_boundary_clearance_m": 0.3355864359274461,
+        "out_of_domain_area_m2": 0.0,
+        "points": [
+          [
+            -19.305140635356,
+            234.53238049393306
+          ],
+          [
+            -26.68752071887171,
+            242.6675475300358
+          ],
+          [
+            -27.045588816649346,
+            243.42976655260483
+          ]
+        ],
+        "visited": 340,
+        "component_area_m2": 1004.4264880407038,
+        "raw_outside_area_m2": 0.0,
+        "within_raw_1mm_envelope": true
+      },
+      "audit_corridor_geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -20.28416440750447,
+              234.2525322408983
+            ],
+            [
+              -20.63416440750447,
+              234.6395322408983
+            ],
+            [
+              -23.62816440750447,
+              237.95253224089828
+            ],
+            [
+              -24.63383559249553,
+              239.0654677591017
+            ],
+            [
+              -27.658835592495528,
+              242.4134677591017
+            ],
+            [
+              -26.73283559249553,
+              243.2504677591017
+            ],
+            [
+              -25.72716440750447,
+              242.13753224089828
+            ],
+            [
+              -22.033164407504472,
+              238.0495322408983
+            ],
+            [
+              -19.35816440750447,
+              235.0885322408983
+            ],
+            [
+              -20.20916440750447,
+              234.3195322408983
+            ],
+            [
+              -20.28416440750447,
+              234.2525322408983
+            ]
+          ]
+        ]
+      }
+    },
+    "south_inner": {
+      "normalization_m": 0.001,
+      "stripe_leaf_ids": [
+        "paint-c2d11999-5912-5cd6-bf70-fc9b68afabae/leaf/0",
+        "paint-e3de82ba-1e46-5a01-a1c6-4eb6aa4e26e5/leaf/0",
+        "paint-9bbea32e-3fe8-5573-ab4a-d6c3ab0e181b/leaf/0",
+        "paint-dfabad30-61af-5e1f-9643-a32d82e267cb/leaf/0",
+        "paint-b9bc7244-df03-50a5-b33d-e95bc83561d9/leaf/0",
+        "paint-73c370d7-4107-5df4-9198-2006b36405c9/leaf/0",
+        "paint-b24dcbb6-7f04-54ac-9e36-7591f5ca7007/leaf/0"
+      ],
+      "approach_floor_owners": [
+        "07edf9ec-ce7b-41aa-a1b4-c434504bf35e",
+        "walk-south-outside-0"
+      ],
+      "paint_hull_to_approach_gap_m": [
+        0.0,
+        0.2713867063380196
+      ],
+      "longitudinal_extension_each_end_m": 0.75,
+      "approach_overlaps_m2": [
+        1.406347491478165,
+        0.8295951963389279
+      ],
+      "stripe_hull_nominal_width_m": 1.9535534273499173,
+      "proof": {
+        "pass": true,
+        "radius_m": 0.3,
+        "width_m": 0.6,
+        "length_m": 8.568220601244425,
+        "minimum_boundary_clearance_m": 0.8437827213303764,
+        "out_of_domain_area_m2": 0.0,
+        "points": [
+          [
+            -15.79092849339808,
+            233.76012340700103
+          ],
+          [
+            -9.225260547698763,
+            239.2652490820793
+          ]
+        ],
+        "visited": 366,
+        "component_area_m2": 238.19499162208896,
+        "raw_outside_area_m2": 0.00021559981871590239,
+        "within_raw_1mm_envelope": true
+      },
+      "audit_corridor_geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -15.015865135091861,
+              233.17249731230376
+            ],
+            [
+              -15.614865135091861,
+              233.78649731230377
+            ],
+            [
+              -16.302865135091864,
+              234.64349731230377
+            ],
+            [
+              -14.741865135091862,
+              235.89749731230376
+            ],
+            [
+              -13.572134864908138,
+              236.83650268769622
+            ],
+            [
+              -10.449134864908139,
+              239.34350268769623
+            ],
+            [
+              -9.989134864908138,
+              239.71150268769622
+            ],
+            [
+              -8.767134864908138,
+              238.18950268769623
+            ],
+            [
+              -8.906134864908138,
+              238.07750268769624
+            ],
+            [
+              -10.328134864908138,
+              236.93550268769624
+            ],
+            [
+              -11.497865135091862,
+              235.99649731230377
+            ],
+            [
+              -14.620865135091861,
+              233.48949731230377
+            ],
+            [
+              -15.015865135091861,
+              233.17249731230376
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "This models existing painted crossings only. Trapezoid/stripe corridor construction is an audit footprint, not proposed map paving.",
+    "Markings stop short of footway edge as normal painting does. Extend only their existing long axis up to0.75m to reach actual sidewalk.",
+    "Positive geometric width does not certify dropped curbs, measured grades, traffic priority or regulatory accessibility. Marked crossing road fill is used instead of vehicle-only free-space: car-blocking curb/paint edges are not blanket pedestrian barriers."
+  ]
+}

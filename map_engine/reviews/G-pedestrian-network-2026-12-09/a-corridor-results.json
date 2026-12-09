@@ -1,0 +1,307 @@
+{
+  "normalization_m": 1e-06,
+  "normalization_area_change_m2": 4.493247502925055e-07,
+  "schema_version": 1,
+  "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "input_bindings": {
+    "map_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "svg_geometry_sha256": "7fc0960326ad7f56de23477d975af0f4bd1409ffc2473ff9a5edf7b0cde80944",
+    "network_model_sha256": "b55f16873d89aad152f5ab993229ee85307a282dc93d6cbaa9472d357401c47f",
+    "F_payload_archive_sha256": "1947fa8780116025186801cfe7b54847c7fee85488513c4b1046d33b2883af6a",
+    "all_archive_bytes_verified": true,
+    "optional_current_svg_verified": true,
+    "source": "Published immutable F payload; no local absolute dependency"
+  },
+  "selected_floor_leaves": [
+    "016bd838-1271-4f06-a402-38e2e5278d1b/leaf/0",
+    "a851f9a6-cf2a-449a-8802-b460b4f1b665/leaf/0",
+    "court-13-space-east-south-walk/leaf/0",
+    "court-clean-right-edge/leaf/0",
+    "court-clean-right-edge/leaf/1",
+    "court-concept13-accessible-a/leaf/0",
+    "court-contour-south-lawn/leaf/45",
+    "court-redesign-east-garden/leaf/0",
+    "court-redesign-walk-network/leaf/0",
+    "court-redesign-walk-network/leaf/12",
+    "court-redesign-walk-network/leaf/13",
+    "court-redesign-walk-network/leaf/4",
+    "court-redesign-walk-network/leaf/5",
+    "fb9a0582-ec81-4dbc-925e-c34b358653b5/leaf/0"
+  ],
+  "later_lawn_overlays": [
+    "court-contour-south-lawn/leaf/0",
+    "court-redesign-east-garden/leaf/1",
+    "court-redesign-east-garden/leaf/2",
+    "75675c48-73ad-4538-ba2b-fde01e3b15de/leaf/0",
+    "75675c48-73ad-4538-ba2b-fde01e3b15de/leaf/3",
+    "016bd838-1271-4f06-a402-38e2e5278d1b/leaf/1",
+    "stage-a-north-building-garden/leaf/0"
+  ],
+  "all_parking_occupied": true,
+  "accessible_parking_obstacle_leaf": "court-concept13-accessible-a/leaf/1",
+  "floor_area_m2": 695.4514918262917,
+  "limitations": [
+    "2D geometric path to exterior documented stair approach; exact served door, stair dimensions and step-free continuity unconfirmed.",
+    "0.6m/1.2m corridor widths are geometric audit probes, not legal accessibility standards.",
+    "Actual parked bay blocked; transfer/rear reservation floor remains a pedestrian candidate.",
+    "Physical curb polygons conservatively blocked; documented destination stair lines excluded only because route ends outside them."
+  ],
+  "routes": {
+    "a_transfer_to_kretingos51_stair_approach": {
+      "pass": true,
+      "radius_m": 0.3,
+      "width_m": 0.6,
+      "length_m": 54.71481025972502,
+      "minimum_boundary_clearance_m": 0.3038963221164225,
+      "out_of_domain_area_m2": 0.0,
+      "points": [
+        [
+          72.4,
+          278.55
+        ],
+        [
+          69.92676473993778,
+          277.8109408605509
+        ],
+        [
+          69.77676473993779,
+          277.6609408605509
+        ],
+        [
+          70.82676473993779,
+          266.4109408605509
+        ],
+        [
+          71.72676473993778,
+          265.51094086055093
+        ],
+        [
+          86.87676473993778,
+          265.0609408605509
+        ],
+        [
+          101.27676473993779,
+          260.5609408605509
+        ],
+        [
+          107.87676473993778,
+          260.8609408605509
+        ],
+        [
+          110.15,
+          261.9
+        ]
+      ],
+      "visited": 6638,
+      "component_area_m2": 547.2348771011655,
+      "raw_outside_area_m2": 0.0,
+      "within_raw_1micrometre_envelope": true
+    },
+    "a_transfer_to_north_footway": {
+      "pass": true,
+      "radius_m": 0.3,
+      "width_m": 0.6,
+      "length_m": 17.014116380296414,
+      "minimum_boundary_clearance_m": 0.3095071855944165,
+      "out_of_domain_area_m2": 0.0,
+      "points": [
+        [
+          72.4,
+          278.55
+        ],
+        [
+          69.92676473993778,
+          277.8109408605509
+        ],
+        [
+          69.77676473993779,
+          277.6609408605509
+        ],
+        [
+          70.82676473993779,
+          266.4109408605509
+        ],
+        [
+          71.42676473993778,
+          265.8109408605509
+        ],
+        [
+          73.5,
+          265.8
+        ]
+      ],
+      "visited": 929,
+      "component_area_m2": 547.2348771011655,
+      "raw_outside_area_m2": 0.0,
+      "within_raw_1micrometre_envelope": true
+    },
+    "a_transfer_to_south_footway": {
+      "pass": true,
+      "radius_m": 0.3,
+      "width_m": 0.6,
+      "length_m": 26.53718897435433,
+      "minimum_boundary_clearance_m": 0.3020236143107654,
+      "out_of_domain_area_m2": 0.0,
+      "points": [
+        [
+          72.4,
+          278.55
+        ],
+        [
+          69.92676473993778,
+          278.7109408605509
+        ],
+        [
+          69.77676473993779,
+          279.1609408605509
+        ],
+        [
+          69.17676473993778,
+          283.51094086055093
+        ],
+        [
+          68.72676473993778,
+          292.51094086055093
+        ],
+        [
+          69.92676473993778,
+          293.8609408605509
+        ],
+        [
+          71.72676473993778,
+          295.2109408605509
+        ],
+        [
+          76.0,
+          299.6
+        ]
+      ],
+      "visited": 1257,
+      "component_area_m2": 547.2348771011655,
+      "raw_outside_area_m2": 3.1766347329880204e-07,
+      "within_raw_1micrometre_envelope": true
+    },
+    "a_east_margin_north_to_middle": {
+      "pass": true,
+      "radius_m": 0.3,
+      "width_m": 0.6,
+      "length_m": 11.435471131527528,
+      "minimum_boundary_clearance_m": 0.5073005729230081,
+      "out_of_domain_area_m2": 0.0,
+      "points": [
+        [
+          88.2,
+          275.6
+        ],
+        [
+          87.3,
+          287.0
+        ]
+      ],
+      "visited": 400,
+      "component_area_m2": 547.2348771011655,
+      "raw_outside_area_m2": 0.0,
+      "within_raw_1micrometre_envelope": true
+    },
+    "a_east_margin_to_kretingos51_stair_approach": {
+      "pass": true,
+      "radius_m": 0.3,
+      "width_m": 0.6,
+      "length_m": 37.76044790206199,
+      "minimum_boundary_clearance_m": 0.3063858436113172,
+      "out_of_domain_area_m2": 0.0,
+      "points": [
+        [
+          87.3,
+          287.0
+        ],
+        [
+          88.22676473993778,
+          277.6609408605509
+        ],
+        [
+          95.42676473993778,
+          270.76094086055093
+        ],
+        [
+          95.57676473993777,
+          269.1109408605509
+        ],
+        [
+          96.62676473993778,
+          268.0609408605509
+        ],
+        [
+          103.07676473993777,
+          265.9609408605509
+        ],
+        [
+          105.02676473993779,
+          263.5609408605509
+        ],
+        [
+          110.15,
+          261.9
+        ]
+      ],
+      "visited": 5660,
+      "component_area_m2": 547.2348771011655,
+      "raw_outside_area_m2": 0.0,
+      "within_raw_1micrometre_envelope": true
+    },
+    "a_transfer_to_kretingos51_stair_approach_width1_2": {
+      "pass": true,
+      "radius_m": 0.6,
+      "width_m": 1.2,
+      "length_m": 55.75719595086801,
+      "minimum_boundary_clearance_m": 0.6003787205571964,
+      "out_of_domain_area_m2": 0.0,
+      "points": [
+        [
+          72.4,
+          278.55
+        ],
+        [
+          69.77676793811933,
+          278.11169354865297
+        ],
+        [
+          69.47676793811934,
+          277.661693548653
+        ],
+        [
+          70.52676793811933,
+          266.261693548653
+        ],
+        [
+          71.12676793811934,
+          265.661693548653
+        ],
+        [
+          71.87676793811934,
+          265.511693548653
+        ],
+        [
+          86.57676793811933,
+          265.511693548653
+        ],
+        [
+          101.12676793811934,
+          260.261693548653
+        ],
+        [
+          107.27676793811933,
+          260.561693548653
+        ],
+        [
+          110.15,
+          261.9
+        ]
+      ],
+      "visited": 4770,
+      "component_area_m2": 395.78063318697843,
+      "raw_outside_area_m2": 6.195142272736206e-09,
+      "within_raw_1micrometre_envelope": true
+    }
+  }
+}

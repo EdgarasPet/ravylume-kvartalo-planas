@@ -1,0 +1,12 @@
+{
+  "status": "applied",
+  "event_id": "event-20261209T202351Z-3b605139dd1b413f",
+  "source": "planas/map.svg",
+  "before_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "after_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+  "touched_object_ids": [
+    "g-north-cycle-full-union-restoration-20261209",
+    "svg:g-north-cycle-full-union-restoration-20261209-clip"
+  ],
+  "approval_reference": "Edgaro 2026-12-09 tesk ir tesiam toliau viska darom 9 balais pavedimas, kartu su anksciau suteikta sio zemelapio autonomisko sutvarkymo ir publikavimo autorizacija. Taikoma tik dviem perziuretoms G siaurinio kirtimo grafinems sanduroms esamu dangu viduje. Root ir dvi nepriklausomos perziuros patikrino kandidata bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98, diff ir check; jokios taisykles ar apsaugos nekeistos. Tai ankstesnio realaus pavedimo apimties taikymas, ne teiginys, kad vartotojas atskirai perziurejo si draft."
+}

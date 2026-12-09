@@ -1,0 +1,101 @@
+{
+  "record_type": "independent-full-union-candidate-review",
+  "reviewer": "quality_continuity",
+  "base_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "candidate_sha256": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+  "candidate_matches_draft_hash": true,
+  "unchanged_original_object_subtrees": 912,
+  "changed_original_objects": [],
+  "unchanged_existing_definition_ids": 33,
+  "changed_existing_definitions": [],
+  "original_nss_leaf_count": 424,
+  "all_original_nss_paint_and_geometry_unchanged": true,
+  "restoration_union_area_m2": 15.646166450429424,
+  "new_red_paint_outside_original_cycle_union_m2": 4.1088381067079826e-13,
+  "white_marking_intersections": [
+    {
+      "id": "paint-e94b69c1-6622-5253-a47b-3af7b1bea99a",
+      "area_in_R": 0.02051116585446482,
+      "source_status": "historical-source",
+      "source_order": 365,
+      "copied": true,
+      "d_fill_exact": true
+    },
+    {
+      "id": "paint-129c7397-9589-5848-8cf1-62b9aa2fa6ed",
+      "area_in_R": 0.022194594303264786,
+      "source_status": "historical-source",
+      "source_order": 366,
+      "copied": true,
+      "d_fill_exact": true
+    },
+    {
+      "id": "paint-0ea40afc-adf5-5d47-b8bc-29a6c84970eb",
+      "area_in_R": 0.01268130953505377,
+      "source_status": "historical-source",
+      "source_order": 370,
+      "copied": true,
+      "d_fill_exact": true
+    },
+    {
+      "id": "paint-f92d270f-19ac-55c3-8244-1f3355390a3d",
+      "area_in_R": 0.019663618771602245,
+      "source_status": "historical-source",
+      "source_order": 371,
+      "copied": true,
+      "d_fill_exact": true
+    },
+    {
+      "id": "paint-fc810372-80b1-512a-9874-2047a8b793ac",
+      "area_in_R": 0.018506000000000376,
+      "source_status": "needs-verification",
+      "source_order": 437,
+      "copied": true,
+      "d_fill_exact": true
+    },
+    {
+      "id": "paint-5bc7e865-cc16-559f-8056-8ba937bd7fb9",
+      "area_in_R": 0.011266301792040669,
+      "source_status": "needs-verification",
+      "source_order": 438,
+      "copied": true,
+      "d_fill_exact": true
+    }
+  ],
+  "all_intersected_white_markings_exactly_restored": true,
+  "retained_source_centreline_count": 2,
+  "retained_centrelines_exact_and_clipped": true,
+  "original_guard_passes": true,
+  "guard_affected_zone_ids": [],
+  "guard_errors": [],
+  "visual_review": {
+    "viewed": [
+      "before-north.png",
+      "after-north.png",
+      "after-north-close.png",
+      "after-full-480.png",
+      "after-full-800.png",
+      "after-full-1600.png"
+    ],
+    "local_subjective_score": 9,
+    "scale": 10,
+    "scope": "Only the two northern red-cycle material joins and affected true-side-border inner graphic halves / white markings. Not full G or whole-quarter acceptance.",
+    "basis": [
+      "Former paired cross-strokes now read as thin material seams; the red crossing is visually continuous.",
+      "No fake narrow opening or break in the genuine outer boundary was observed at close, context or whole-map review sizes.",
+      "Zebra, yield triangles and retained centre markings remain legible; all overlapping white paint was also checked geometrically.",
+      "The same existing globally phased red texture creates no new material patch."
+    ],
+    "nonblocking": [
+      "At extreme close view there is a small line-weight transition where the finite restoration ends. No gap or physical footprint change is implied.",
+      "An arbitrarily small viewport can expose original fixed-screen strokes outside any finite metric restoration. No all-viewport suppression guarantee is made."
+    ],
+    "essential_blockers_observed": []
+  },
+  "canonical_edits_or_approval_performed": false,
+  "acceptance_recommendation": "Suitable for root final current-browser/local acceptance and the ordinary authorized apply/publication workflow; this review itself does not apply or publish.",
+  "unchanged_old_leaf_records": 1966,
+  "changed_old_leaf_records": [],
+  "old_leaf_record_relative_order_exact": true,
+  "intersected_white_marking_count": 6
+}

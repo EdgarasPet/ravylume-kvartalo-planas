@@ -1,0 +1,128 @@
+{
+  "source_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "renderer": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+  "camera_only": true,
+  "warning": "Read-only exact SVG camera exports. Root reviews current live page separately.",
+  "exports": [
+    {
+      "file": "a-whole.png",
+      "bbox": [
+        56,
+        256,
+        115,
+        307
+      ],
+      "png_sha256": "c5f82423abae6c05f7992c9ad0c8b870505ec0dc8f771223e0e187c135ea0dcc"
+    },
+    {
+      "file": "b-whole.png",
+      "bbox": [
+        86,
+        187,
+        120,
+        259
+      ],
+      "png_sha256": "e2fcacc6ebae8ef9b456932a9a22d47a9011cf9530b0967d2b4a1f6e5f1b17ef"
+    },
+    {
+      "file": "b-north.png",
+      "bbox": [
+        89,
+        190,
+        115,
+        211
+      ],
+      "png_sha256": "7f3eee6cfc7dceb00153b5db62b9915efb56da28a40b76c2d33c32eec8a8d382"
+    },
+    {
+      "file": "c-whole.png",
+      "bbox": [
+        -17,
+        178,
+        119,
+        268
+      ],
+      "png_sha256": "1c6bad5a2bb69077ece7e74ba1f88626ea84f397d8da4624196dc76b52acfeb1"
+    },
+    {
+      "file": "c-north.png",
+      "bbox": [
+        35,
+        182,
+        89,
+        199
+      ],
+      "png_sha256": "1ca58c2b2622753f02706a603b852a0f6ce7f52cecc73f036c08574e4543639e"
+    },
+    {
+      "file": "c-westentry.png",
+      "bbox": [
+        11,
+        233,
+        27,
+        251
+      ],
+      "png_sha256": "fcf04d77bce84f6421b4fce9cab217b0d420d2df0bdb69ec02fcd96b7b667482"
+    },
+    {
+      "file": "c-northentry.png",
+      "bbox": [
+        23,
+        200,
+        34,
+        211
+      ],
+      "png_sha256": "b7d14d4f1f3af3a75a53435fd698050248461a6d3d30e8950cff2b0371ad0efd"
+    },
+    {
+      "file": "c-eaststairs.png",
+      "bbox": [
+        89,
+        212,
+        101,
+        228
+      ],
+      "png_sha256": "5548f3a531c1c14c5a63e41d516a1751a36220c6807b7104fe2213d3d61a0f7b"
+    },
+    {
+      "file": "c-loading.png",
+      "bbox": [
+        58,
+        228,
+        72,
+        235
+      ],
+      "png_sha256": "557ed70d176363decf1be48f45a53e5f809d68d818435829a50e9ef0b6211c65"
+    },
+    {
+      "file": "c-south.png",
+      "bbox": [
+        0,
+        245,
+        65,
+        269
+      ],
+      "png_sha256": "203505ef200b2a9303c22d723812ed40c51a33f2639165af7ce3932e67845590"
+    },
+    {
+      "file": "c-commercial-wide.png",
+      "bbox": [
+        -47,
+        164,
+        119,
+        269
+      ],
+      "png_sha256": "206cf0d1983332cf571922172c8818e7e858a835d88aafe488c96f5de97d9188"
+    },
+    {
+      "file": "c-westparking.png",
+      "bbox": [
+        -42,
+        192,
+        38,
+        245
+      ],
+      "png_sha256": "4efa0a0560e3ae0882cf30fd9c44bf0cc8123591cdface271a8c25f4578f3e8c"
+    }
+  ]
+}

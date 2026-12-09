@@ -1,0 +1,252 @@
+{
+  "draft_id": "draft-20261209T200419Z-acc6efd2896b4307",
+  "status": "invalid",
+  "title": "G — šiaurinio dviračių kirtimo dvigubų kontūrų grafinis suvienodinimas",
+  "base_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "candidate_hash": "2f53c18d5aaf5d40ec1b58d0dfc754bd6c8b783460f8395301bbb495f2a724a1",
+  "patch_digest": "551663825ae513e8022b6b2bba9c9ad84b9b53118b7cab0d464918569ddeb19f",
+  "impact": {
+    "touched_object_ids": [
+      "bb735c80-35a8-4d47-affb-5005edbb1e2b",
+      "fbd2d111-9e29-4d25-b30e-07ef909f87c9"
+    ],
+    "changed_definition_ids": [],
+    "changed_svg_ids": [],
+    "dependent_ids": [],
+    "global_style_change": false,
+    "references_before": [
+      {
+        "owner": "bb735c80-35a8-4d47-affb-5005edbb1e2b",
+        "definition_id": "district"
+      },
+      {
+        "owner": "fbd2d111-9e29-4d25-b30e-07ef909f87c9",
+        "definition_id": "district"
+      }
+    ],
+    "references_after": [
+      {
+        "owner": "bb735c80-35a8-4d47-affb-5005edbb1e2b",
+        "definition_id": "district"
+      },
+      {
+        "owner": "fbd2d111-9e29-4d25-b30e-07ef909f87c9",
+        "definition_id": "district"
+      }
+    ],
+    "constraints": [],
+    "limits": [
+      "Reference consumers may change appearance; this does not assert a geometric collision.",
+      "Nearby shapes and shared edges require explicit spatial constraints or visual review; arbitrary overlaps are not certified."
+    ]
+  },
+  "validation": {
+    "ok": false,
+    "errors": [
+      {
+        "code": "zone_shape_unsupported",
+        "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+        "object_id": "bb735c80-35a8-4d47-affb-5005edbb1e2b",
+        "state": "before"
+      },
+      {
+        "code": "zone_shape_unsupported",
+        "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+        "object_id": "bb735c80-35a8-4d47-affb-5005edbb1e2b",
+        "state": "after"
+      },
+      {
+        "code": "zone_shape_unsupported",
+        "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+        "object_id": "bb735c80-35a8-4d47-affb-5005edbb1e2b",
+        "state": "before"
+      },
+      {
+        "code": "zone_shape_unsupported",
+        "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+        "object_id": "fbd2d111-9e29-4d25-b30e-07ef909f87c9",
+        "state": "before"
+      },
+      {
+        "code": "zone_shape_unsupported",
+        "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+        "object_id": "fbd2d111-9e29-4d25-b30e-07ef909f87c9",
+        "state": "after"
+      },
+      {
+        "code": "zone_shape_unsupported",
+        "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+        "object_id": "fbd2d111-9e29-4d25-b30e-07ef909f87c9",
+        "state": "before"
+      },
+      {
+        "code": "zone_shape_unsupported",
+        "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+        "object_id": "bb735c80-35a8-4d47-affb-5005edbb1e2b",
+        "protected_object_id": "svg:stage-b-fixed-maxima-building-outline"
+      },
+      {
+        "code": "zone_shape_unsupported",
+        "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+        "object_id": "fbd2d111-9e29-4d25-b30e-07ef909f87c9",
+        "protected_object_id": "svg:stage-b-fixed-maxima-building-outline"
+      },
+      {
+        "code": "zone_shape_unsupported",
+        "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+        "object_id": "bb735c80-35a8-4d47-affb-5005edbb1e2b",
+        "protected_object_id": "74f21f99-48dd-4845-bbd0-9ed76a4af49f"
+      },
+      {
+        "code": "zone_shape_unsupported",
+        "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+        "object_id": "fbd2d111-9e29-4d25-b30e-07ef909f87c9",
+        "protected_object_id": "74f21f99-48dd-4845-bbd0-9ed76a4af49f"
+      },
+      {
+        "code": "zone_shape_unsupported",
+        "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+        "object_id": "bb735c80-35a8-4d47-affb-5005edbb1e2b",
+        "protected_object_id": "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3"
+      },
+      {
+        "code": "zone_shape_unsupported",
+        "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+        "object_id": "fbd2d111-9e29-4d25-b30e-07ef909f87c9",
+        "protected_object_id": "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3"
+      }
+    ],
+    "warnings": [],
+    "checks": {
+      "local_xml_safety_and_references": false,
+      "shared": {
+        "xml": true,
+        "ids_and_references": true,
+        "geometry_parsing": true,
+        "semantic_coverage": true,
+        "materials": true,
+        "source_safety": true,
+        "zones": {
+          "zone_metadata_and_references": true
+        }
+      },
+      "zones": {
+        "zone_guards": false
+      }
+    },
+    "zone_validation": {
+      "ok": false,
+      "errors": [
+        {
+          "code": "zone_shape_unsupported",
+          "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+          "object_id": "bb735c80-35a8-4d47-affb-5005edbb1e2b",
+          "state": "before"
+        },
+        {
+          "code": "zone_shape_unsupported",
+          "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+          "object_id": "bb735c80-35a8-4d47-affb-5005edbb1e2b",
+          "state": "after"
+        },
+        {
+          "code": "zone_shape_unsupported",
+          "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+          "object_id": "bb735c80-35a8-4d47-affb-5005edbb1e2b",
+          "state": "before"
+        },
+        {
+          "code": "zone_shape_unsupported",
+          "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+          "object_id": "fbd2d111-9e29-4d25-b30e-07ef909f87c9",
+          "state": "before"
+        },
+        {
+          "code": "zone_shape_unsupported",
+          "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+          "object_id": "fbd2d111-9e29-4d25-b30e-07ef909f87c9",
+          "state": "after"
+        },
+        {
+          "code": "zone_shape_unsupported",
+          "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+          "object_id": "fbd2d111-9e29-4d25-b30e-07ef909f87c9",
+          "state": "before"
+        },
+        {
+          "code": "zone_shape_unsupported",
+          "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+          "object_id": "bb735c80-35a8-4d47-affb-5005edbb1e2b",
+          "protected_object_id": "svg:stage-b-fixed-maxima-building-outline"
+        },
+        {
+          "code": "zone_shape_unsupported",
+          "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+          "object_id": "fbd2d111-9e29-4d25-b30e-07ef909f87c9",
+          "protected_object_id": "svg:stage-b-fixed-maxima-building-outline"
+        },
+        {
+          "code": "zone_shape_unsupported",
+          "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+          "object_id": "bb735c80-35a8-4d47-affb-5005edbb1e2b",
+          "protected_object_id": "74f21f99-48dd-4845-bbd0-9ed76a4af49f"
+        },
+        {
+          "code": "zone_shape_unsupported",
+          "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+          "object_id": "fbd2d111-9e29-4d25-b30e-07ef909f87c9",
+          "protected_object_id": "74f21f99-48dd-4845-bbd0-9ed76a4af49f"
+        },
+        {
+          "code": "zone_shape_unsupported",
+          "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+          "object_id": "bb735c80-35a8-4d47-affb-5005edbb1e2b",
+          "protected_object_id": "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3"
+        },
+        {
+          "code": "zone_shape_unsupported",
+          "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+          "object_id": "fbd2d111-9e29-4d25-b30e-07ef909f87c9",
+          "protected_object_id": "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3"
+        }
+      ],
+      "warnings": [],
+      "checks": {
+        "zone_guards": false
+      },
+      "limits": [
+        "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+        "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+        "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+        "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+        "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+      ],
+      "error_count": 12,
+      "selected_zone_id": null,
+      "affected_zone_ids": [],
+      "changed_shape_count": 4,
+      "required_zone_count": 2
+    },
+    "limits": [
+      "This validates drawing integrity, not the current real-world position of every feature.",
+      "Geographic gaps and overlaps need explicit local constraints and a before/after visual review; ordinary roof/paint/surface overlaps are intentional.",
+      "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+      "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+      "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+      "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+      "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+    ],
+    "draft_id": "draft-20261209T200419Z-acc6efd2896b4307",
+    "draft_digest": "ac0b7e5bf344820d535904c765c7fa0d051784fae522cac2784f1ab66025d8cc",
+    "candidate_hash": "2f53c18d5aaf5d40ec1b58d0dfc754bd6c8b783460f8395301bbb495f2a724a1",
+    "validated_at": "2026-12-09T20:04:32.105Z"
+  },
+  "paths": {
+    "draft": "/workspace/scratch/ed14befda31b/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T200419Z-acc6efd2896b4307/draft.json",
+    "candidate": "/workspace/scratch/ed14befda31b/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T200419Z-acc6efd2896b4307/candidate.svg",
+    "diff": "/workspace/scratch/ed14befda31b/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T200419Z-acc6efd2896b4307/diff.json",
+    "before_preview": "/workspace/scratch/ed14befda31b/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T200419Z-acc6efd2896b4307/before.svg",
+    "after_preview": "/workspace/scratch/ed14befda31b/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T200419Z-acc6efd2896b4307/after.svg",
+    "validation": "/workspace/scratch/ed14befda31b/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T200419Z-acc6efd2896b4307/validation.json"
+  }
+}

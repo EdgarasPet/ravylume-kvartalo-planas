@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "stage": "G",
+  "baseline_map_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "scope": "Entire predeclared G inventory reviewed using finite selected interfaces/corridors. This is not all-pairs pedestrian simulation or blanket source certification.",
+  "canonical_modified_by_this_audit": false,
+  "coverage": [
+    {
+      "id": "G01",
+      "group": "North red cycle strip/crossing/middle strip",
+      "status": "positive geometric interfaces",
+      "evidence": "crossings-results.json#cycle_links",
+      "detail": "Two exact zero-gap source edges,2.678834448m and2.593014655m."
+    },
+    {
+      "id": "G02",
+      "group": "South red cycle road crossing",
+      "status": "positive existing-ground corridor",
+      "evidence": "crossings-results.json#cycle_links.south_marked_road_crossing",
+      "detail": "0.80m corridor on actual marked road and existing edge paving; red-only continuity is neither expected nor claimed. Restricted-colour-model failure retained."
+    },
+    {
+      "id": "G03",
+      "group": "North zebra and approaches",
+      "status": "positive existing-ground corridor",
+      "evidence": "crossings-results.json#zebra_links.north"
+    },
+    {
+      "id": "G04",
+      "group": "South parallel zebra/residential approach",
+      "status": "positive existing-ground corridor",
+      "evidence": "crossings-results.json#zebra_links.south_parallel"
+    },
+    {
+      "id": "G05",
+      "group": "South inner zebra/Maxima approach",
+      "status": "positive existing-ground corridor with1mm drawing normalization",
+      "evidence": "crossings-results.json#zebra_links.south_inner"
+    },
+    {
+      "id": "G06",
+      "group": "A west and north footpaths",
+      "status": "positive occupied-parking corridor",
+      "evidence": "a-corridor-results.json#routes.a_transfer_to_north_footway"
+    },
+    {
+      "id": "G07",
+      "group": "A east margin and onward approach",
+      "status": "positive occupied-parking corridors",
+      "evidence": "a-corridor-results.json#routes.a_east_margin_to_kretingos51_stair_approach"
+    },
+    {
+      "id": "G08",
+      "group": "A transfer reservation onward route",
+      "status": "geometric route proved; doorway/step-free designation unverified",
+      "evidence": "a-corridor-results.json#routes.a_transfer_to_kretingos51_stair_approach_width1_2",
+      "detail": "1.20m-wide55.757m corridor to documented Kretingos51 north stair approach. Exact served accessible doorway not assigned."
+    },
+    {
+      "id": "G09",
+      "group": "A west to south diagonal continuation",
+      "status": "positive occupied-parking corridor",
+      "evidence": "a-corridor-results.json#routes.a_transfer_to_south_footway"
+    },
+    {
+      "id": "G10",
+      "group": "B1.80m nominal north head link and facade connection",
+      "status": "positive occupied-parking corridors",
+      "evidence": "b-c-corridor-results.json#routes.b_north_link",
+      "detail": "The documented new paving covers imported curb locally; F token-based vehicle curb classification must not turn this whole walkway into an obstacle."
+    },
+    {
+      "id": "G11",
+      "group": "B facade/east stairs/south-end continuation",
+      "status": "positive occupied-parking corridors; stair geometry remains source-limited",
+      "evidence": "b-c-corridor-results.json#routes.b_stairs_to_south_end"
+    },
+    {
+      "id": "G12",
+      "group": "Maxima known west covered entry/apron/ramp/south frontage",
+      "status": "positive occupied-parking corridors",
+      "evidence": "b-c-corridor-results.json#routes.c_west_covered_entry_to_ramp"
+    },
+    {
+      "id": "G13",
+      "group": "Maxima approximate north entry under canopy",
+      "status": "unverified ground continuation",
+      "evidence": "b-c-corridor-results.json#routes.c_west_north_walk_to_north_entry_approach",
+      "detail": "door-7 needs verification; explicit ground polygon does not certify the covered corner. No new paving inferred from roof."
+    },
+    {
+      "id": "G14",
+      "group": "Maxima north/east known entry sides",
+      "status": "positive exterior approach corridors",
+      "evidence": "b-c-corridor-results.json#routes.c_door19_to_b_head",
+      "detail": "Exterior geometry near door19/21 and along door26/28 side checked; marker itself does not establish current door use, level or permission."
+    },
+    {
+      "id": "G15",
+      "group": "Annex west/east perimeter approach",
+      "status": "positive occupied-parking perimeter corridor; doors unverified",
+      "evidence": "b-c-corridor-results.json#routes.annex_west_to_east_by_existing_south_walk"
+    },
+    {
+      "id": "G16",
+      "group": "D exterior and known courtyard ground, roof/wall separation",
+      "status": "two positive local witnesses; courtyard boundary entry unverified",
+      "evidence": "d-e-exterior-audit.json",
+      "detail": "Low roof excluded; L wall retained.2.9983m ground contact coincides with retained curb; do not call it open/level entrance."
+    },
+    {
+      "id": "G17",
+      "group": "Liepojos2/4/6 known exterior surfaces and approaches",
+      "status": "positive exterior witnesses and platform contacts; doors/levels/under-building passages unverified",
+      "evidence": "d-e-exterior-audit.json",
+      "detail": "Concrete/metal approach pieces distinguished from foundations; Nr.6clip retained; no inferred passages under2–4 or4–6."
+    }
+  ],
+  "known_unknowns": [
+    {
+      "id": "A-endpoint",
+      "owners": [
+        "svg:kretingos51-survey-stairs",
+        "court-concept13-accessible-a"
+      ],
+      "unknown": "Exact uniquely served doorway and step-free connection, measured slope/height. Positive path ends at documented exterior stair approach."
+    },
+    {
+      "id": "C-north-door",
+      "owners": [
+        "door-7",
+        "7c9519b5-bd0d-41f8-80ef-e5966073748b"
+      ],
+      "unknown": "Approximate north doorway and beneath-canopy ground continuation."
+    },
+    {
+      "id": "annex-doors",
+      "owners": [
+        "roof-ce1-access-east",
+        "roof-ce1-access-east-door",
+        "roof-ce1-access-west",
+        "roof-ce1-access-west-door"
+      ],
+      "unknown": "Door openings and detailed approach vertical transitions remain needs-verification."
+    },
+    {
+      "id": "D-courtyard-boundary",
+      "owners": [
+        "1dfb82c5-15c9-463c-b6d1-0cf7cb1631ae",
+        "door-turgus"
+      ],
+      "unknown": "Open/level/public courtyard entry at retained curb and hidden market-door annotation."
+    },
+    {
+      "id": "E-raised-approaches",
+      "owners": [
+        "e-liepojos2-east-concrete-20261209",
+        "e-liepojos2-south-metal-20261209",
+        "e-liepojos4-north-concrete-20261209",
+        "e-liepojos6-east-concrete-20261209"
+      ],
+      "unknown": "Exact doors, heights, slopes and step-free access."
+    },
+    {
+      "id": "E-underbuilding",
+      "owners": [
+        "Liepojos2-4 connector",
+        "Liepojos4-6 connector"
+      ],
+      "unknown": "Openings, free height and through access; historic path axes not sufficient."
+    }
+  ],
+  "recommended_edits": [
+    "Only source-supported north crossing seam readability change already scoped by root; do not extend red fill across the actual south road crossing."
+  ],
+  "no_new_path_recommendations": [
+    "Do not fill0.4474m E4 decorative facade-ribbon gap as a promised walk.",
+    "Do not change D retained courtyard curb or L wall to create an entrance.",
+    "Do not use canopy/roof silhouettes as new ground paths."
+  ],
+  "acceptance_limit": "Suitable for honest2D network/readability acceptance with source uncertainties retained. Not suitable for a claim that every exact door, step-free route, under-building passage or legal width is verified."
+}

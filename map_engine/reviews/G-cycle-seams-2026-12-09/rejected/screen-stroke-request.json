@@ -1,0 +1,48 @@
+{
+  "title": "G — šiaurinio dviračių kirtimo dvigubų kontūrų grafinis suvienodinimas",
+  "reason": "Du trumpieji raudonos dangos sandūros kontūrai turi sutampančias 5,4 px tamsias ir 3,1 px raudonas linijas, kurios ekrane sudaro dvigubas briaunas. Išsaugomos abiejų originalių centro linijų koordinatės ir jos vaizduojamos viena plona linija; išjungiama tik vidinė ekraninė apdaila. Kirtimo poligonas 4e877112-1378-410e-8bc4-0b7aeb477a77, visos dangos, tikri gretimi bortai, ženklinimas ir važiavimo geometrija neliečiami. F atlas-north-entry.jpg rodo atvirą pravažiuojamą kirtimą. TOPO 222227 (2431) remia pietvakarinės ribos tapatybę, bet ne aukštį; ši grafinė pataisa nepašalina tos ribos ir neskelbia borto neegzistuojant. TOPO 222286 (2434) per važiuojamą angą nėra pakelto skersinio borto įrodymas. Šaltinių ribos: map_engine/reviews/F-topology-correction-2026-12-09/north-crossing-review.json. Tik lokalios grafikos pasiūlymas, ne viso G užbaigimas. Abi keičiamos atkarpos yra už tikslių KL-Z001 ir KL-Z002 kontūrų. Pagal ZONES.md C/D darbo eigą paieškos langas whole-district nepateikiamas kaip redagavimo zona; visos privalomų zonų apsaugos lieka aktyvios.",
+  "operations": [
+    {
+      "op": "set_attributes",
+      "object_id": "fbd2d111-9e29-4d25-b30e-07ef909f87c9",
+      "target": [
+        0
+      ],
+      "attributes": {
+        "stroke-width": "1.1px",
+        "stroke-opacity": "0.65"
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "fbd2d111-9e29-4d25-b30e-07ef909f87c9",
+      "target": [
+        1
+      ],
+      "attributes": {
+        "stroke": "none"
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "bb735c80-35a8-4d47-affb-5005edbb1e2b",
+      "target": [
+        0
+      ],
+      "attributes": {
+        "stroke-width": "1.1px",
+        "stroke-opacity": "0.65"
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "bb735c80-35a8-4d47-affb-5005edbb1e2b",
+      "target": [
+        1
+      ],
+      "attributes": {
+        "stroke": "none"
+      }
+    }
+  ]
+}

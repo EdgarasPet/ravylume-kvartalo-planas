@@ -1,0 +1,714 @@
+{
+  "schema_version": 1,
+  "record_type": "G-bounded-D-E-exterior-pedestrian-read-only-review",
+  "map_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "extraction_sha256": "7fc0960326ad7f56de23477d975af0f4bd1409ffc2473ff9a5edf7b0cde80944",
+  "network_model_sha256": "b55f16873d89aad152f5ab993229ee85307a282dc93d6cbaa9472d357401c47f",
+  "input_bindings": {
+    "map_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "svg_geometry_sha256": "7fc0960326ad7f56de23477d975af0f4bd1409ffc2473ff9a5edf7b0cde80944",
+    "network_model_sha256": "b55f16873d89aad152f5ab993229ee85307a282dc93d6cbaa9472d357401c47f",
+    "F_payload_archive_sha256": "1947fa8780116025186801cfe7b54847c7fee85488513c4b1046d33b2883af6a",
+    "all_archive_bytes_verified": true,
+    "optional_current_svg_verified": true,
+    "source": "Published immutable F payload; no local absolute dependency"
+  },
+  "canonical_writes": false,
+  "units": "m",
+  "curve_flattening_tolerance_m": 0.0005,
+  "scope": "Selected positive interfaces and conservative disc-corridor witnesses for known D/E exterior or courtyard ground only; no full all-pairs network or pedestrian dynamics.",
+  "inventory": [
+    {
+      "owner": "dc3c85e0-f973-4783-b145-e10d2d42c757",
+      "kind": "walk",
+      "name": "Šaligatvis · fd410e6a",
+      "source_status": "user-drawing",
+      "area_m2": 350.9475090000002,
+      "bbox": [
+        52.612,
+        145.109,
+        104.351,
+        194.647
+      ],
+      "leaf_hashes": [
+        {
+          "id": "dc3c85e0-f973-4783-b145-e10d2d42c757/leaf/0",
+          "sha256": "c141a2e83280f1c9ebcbe78fe17442dbc8b44c6961b67a44cc5f936f0660e837"
+        }
+      ]
+    },
+    {
+      "owner": "be351347-ce0f-419a-9a55-614a2d6ddb37",
+      "kind": "walk",
+      "name": "Šaligatvis · 58d7c454",
+      "source_status": "user-drawing",
+      "area_m2": 1151.0375921264633,
+      "bbox": [
+        19.812,
+        145.099,
+        151.176,
+        268.108
+      ],
+      "leaf_hashes": [
+        {
+          "id": "be351347-ce0f-419a-9a55-614a2d6ddb37/leaf/0",
+          "sha256": "25847b47cc5a68e10405daa08d90a241087b2471ac75ffb0ef2e24c01fedfd33"
+        }
+      ]
+    },
+    {
+      "owner": "north-recess-court-d-20261209",
+      "kind": "paved-surface",
+      "name": "Šiaurinio pastato atviro kiemo plokščių danga",
+      "source_status": "historical-source",
+      "area_m2": 125.45578200000013,
+      "bbox": [
+        98.771,
+        156.23,
+        122.424,
+        163.593
+      ],
+      "leaf_hashes": [
+        {
+          "id": "north-recess-court-d-20261209/leaf/0",
+          "sha256": "fb03e3954b09229973fe478d7194116e7f3644671cb48a1f565382cd360d65d9"
+        }
+      ]
+    },
+    {
+      "owner": "north-side-court-d-20261209",
+      "kind": "paved-surface",
+      "name": "Šiaurinio kiemo rytinė kieta danga po želdinio ir prieigos sluoksniais",
+      "source_status": "historical-source",
+      "area_m2": 85.2625085000001,
+      "bbox": [
+        116.312,
+        141.69,
+        123.871,
+        158.483
+      ],
+      "leaf_hashes": [
+        {
+          "id": "north-side-court-d-20261209/leaf/0",
+          "sha256": "90d2e7734ba0dcdac3aec7638c20ac3b45b40dfd2cc50e15cbf0a8de33b4ad1a"
+        }
+      ]
+    },
+    {
+      "owner": "north-inner-slabs-d2-20261209",
+      "kind": "paved-surface",
+      "name": "Šiaurinio vidinio kiemo vientisa plokščių danga",
+      "source_status": "historical-source",
+      "area_m2": 552.086314,
+      "bbox": [
+        98.771,
+        132.823,
+        123.871,
+        163.593
+      ],
+      "leaf_hashes": [
+        {
+          "id": "north-inner-slabs-d2-20261209/leaf/0",
+          "sha256": "4afa67103b7addbd8d2223ce12b4ee0475c0c639fd5786b5dfa0e8a550c197a8"
+        }
+      ]
+    },
+    {
+      "owner": "north-east-paver-band-d2-20261209",
+      "kind": "paved-surface",
+      "name": "Rytinė matomų smulkių plytelių juosta",
+      "source_status": "historical-source",
+      "area_m2": 22.686862580538392,
+      "bbox": [
+        117.49,
+        142.54,
+        120.3076339777063,
+        154.228691
+      ],
+      "leaf_hashes": [
+        {
+          "id": "north-east-paver-band-d2-20261209/leaf/0",
+          "sha256": "b15729c7f403aa36b3e27eda423e7501cba49ecdffec26d485d6b366451ab39e"
+        }
+      ]
+    },
+    {
+      "owner": "60887bca-f47c-4a6a-a0de-451a0daabefc",
+      "kind": "walk",
+      "name": "Šaligatvis · bf02aedb",
+      "source_status": "user-drawing",
+      "area_m2": 1095.0654306627403,
+      "bbox": [
+        -36.042,
+        240.958,
+        52.073,
+        317.97505189128253
+      ],
+      "leaf_hashes": [
+        {
+          "id": "60887bca-f47c-4a6a-a0de-451a0daabefc/leaf/0",
+          "sha256": "e2193c267742aaa091bdd6bd19b044ffeec6731cfcf716f5332494bcd7a225f6"
+        }
+      ]
+    },
+    {
+      "owner": "e-liepojos2-east-concrete-20261209",
+      "kind": "paved-surface",
+      "name": "Liepojos g. 2 rytinė betoninė aikštelė",
+      "source_status": "historical-source",
+      "area_m2": 10.497363296154495,
+      "bbox": [
+        11.871797,
+        276.565618,
+        14.163499,
+        282.714791
+      ],
+      "leaf_hashes": [
+        {
+          "id": "e-liepojos2-east-concrete-20261209/leaf/0",
+          "sha256": "829116786e0952dee8632f5975f96068bbc505794e0f21985b7cc8c542d6401b"
+        }
+      ]
+    },
+    {
+      "owner": "e-liepojos2-south-metal-20261209",
+      "kind": "architectural-detail",
+      "name": "Liepojos g. 2 pietinė metalo dangos prieigos konstrukcija",
+      "source_status": "historical-source",
+      "area_m2": 16.427619005107296,
+      "bbox": [
+        1.451899,
+        295.15327,
+        12.710299,
+        297.575791
+      ],
+      "leaf_hashes": [
+        {
+          "id": "e-liepojos2-south-metal-20261209/leaf/0",
+          "sha256": "1fbd492fcc6eb599ffb21e7d00b1ee3abc889978604023e54908d195fee8649f"
+        }
+      ]
+    },
+    {
+      "owner": "e-liepojos4-north-concrete-20261209",
+      "kind": "paved-surface",
+      "name": "Liepojos g. 4 šiaurinių betoninių prieigų paviršiai",
+      "source_status": "historical-source",
+      "area_m2": 10.625239624192485,
+      "bbox": [
+        31.919928,
+        278.103791,
+        36.987899,
+        280.796291
+      ],
+      "leaf_hashes": [
+        {
+          "id": "e-liepojos4-north-concrete-20261209/leaf/0",
+          "sha256": "10de8d1c7cb912d982823a5300b32193694f75e66d2bd509b80148a8741a116d"
+        },
+        {
+          "id": "e-liepojos4-north-concrete-20261209/leaf/1",
+          "sha256": "5d27a82063b4efafcb2aa213ea3faa40defdede67bbdd67ab8cb8e62ca79acfd"
+        }
+      ]
+    },
+    {
+      "owner": "e-liepojos6-east-concrete-20261209",
+      "kind": "paved-surface",
+      "name": "Liepojos g. 6 matoma rytinės betoninės aikštelės dalis",
+      "source_status": "historical-source",
+      "area_m2": 7.46172592339334,
+      "bbox": [
+        43.49019883518311,
+        313.851791,
+        45.773499,
+        317.7990130571296
+      ],
+      "leaf_hashes": [
+        {
+          "id": "e-liepojos6-east-concrete-20261209/leaf/0",
+          "sha256": "c2cfec5fc7013c7c0352a07aac3bbca3b5a6eac47b2e5e9dd4c389eb6c97242f"
+        },
+        {
+          "id": "e-liepojos6-east-concrete-20261209/leaf/1",
+          "sha256": "8193ca94211bc204d03599cbcd4b03c0b348a1c9bdda94f0771006abcda559ee"
+        }
+      ]
+    },
+    {
+      "owner": "e-liepojos4-north-foundations-20261209",
+      "kind": "wall",
+      "name": "Liepojos g. 4 šiaurinės betoninės sienelių / pamatų detalės",
+      "source_status": "historical-source",
+      "area_m2": 2.5753556506695268,
+      "bbox": [
+        31.208499,
+        278.113191,
+        37.260499,
+        280.7712
+      ],
+      "leaf_hashes": [
+        {
+          "id": "e-liepojos4-north-foundations-20261209/leaf/0",
+          "sha256": "06f312ad4cfc00946750e122ed32a5de3b244a0d5352637fddd44ed4ce93462d"
+        },
+        {
+          "id": "e-liepojos4-north-foundations-20261209/leaf/1",
+          "sha256": "c64492f3f53f12e44c2441c0077679d9b3219eba530ab71665ee15b86f6650ba"
+        },
+        {
+          "id": "e-liepojos4-north-foundations-20261209/leaf/2",
+          "sha256": "40cc6d85bc369695adeac2363b4ee2518223834c90327ae6792deca9d84700c9"
+        }
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "a": "dc3c85e0-f973-4783-b145-e10d2d42c757",
+      "b": "be351347-ce0f-419a-9a55-614a2d6ddb37",
+      "distance_m": 0.0,
+      "overlap_area_m2": 350.9155104173443,
+      "shared_boundary_length_m": 28.78535581132735,
+      "intersection_length_m": 280.7870353432837,
+      "nearest_points": [
+        [
+          92.462,
+          194.647
+        ],
+        [
+          92.462,
+          194.647
+        ]
+      ],
+      "interpretation": "2D drawn support/contact only; no grade, door or public-access conclusion"
+    },
+    {
+      "a": "be351347-ce0f-419a-9a55-614a2d6ddb37",
+      "b": "north-inner-slabs-d2-20261209",
+      "distance_m": 0.0,
+      "overlap_area_m2": 0.0,
+      "shared_boundary_length_m": 2.998302352999115,
+      "intersection_length_m": 2.998302352999115,
+      "nearest_points": [
+        [
+          99.636,
+          149.653
+        ],
+        [
+          99.636,
+          149.653
+        ]
+      ],
+      "interpretation": "2D drawn support/contact only; no grade, door or public-access conclusion"
+    },
+    {
+      "a": "north-recess-court-d-20261209",
+      "b": "north-side-court-d-20261209",
+      "distance_m": 0.0,
+      "overlap_area_m2": 0.0,
+      "shared_boundary_length_m": 6.1529850479259345,
+      "intersection_length_m": 6.1529850479259345,
+      "nearest_points": [
+        [
+          122.424,
+          158.483
+        ],
+        [
+          122.424,
+          158.483
+        ]
+      ],
+      "interpretation": "2D drawn support/contact only; no grade, door or public-access conclusion"
+    },
+    {
+      "a": "north-inner-slabs-d2-20261209",
+      "b": "north-east-paver-band-d2-20261209",
+      "distance_m": 0.0,
+      "overlap_area_m2": 22.21737298395665,
+      "shared_boundary_length_m": 0.0,
+      "intersection_length_m": 25.89613152293224,
+      "nearest_points": [
+        [
+          118.38324203476898,
+          142.75269725100915
+        ],
+        [
+          118.38324203476898,
+          142.75269725100915
+        ]
+      ],
+      "interpretation": "2D drawn support/contact only; no grade, door or public-access conclusion"
+    },
+    {
+      "a": "60887bca-f47c-4a6a-a0de-451a0daabefc",
+      "b": "e-liepojos2-east-concrete-20261209",
+      "distance_m": 0.0,
+      "overlap_area_m2": 10.497363090730309,
+      "shared_boundary_length_m": 0.0,
+      "intersection_length_m": 15.561714779217718,
+      "nearest_points": [
+        [
+          13.639499,
+          282.714791
+        ],
+        [
+          13.639499,
+          282.714791
+        ]
+      ],
+      "interpretation": "2D drawn support/contact only; no grade, door or public-access conclusion"
+    },
+    {
+      "a": "60887bca-f47c-4a6a-a0de-451a0daabefc",
+      "b": "e-liepojos2-south-metal-20261209",
+      "distance_m": 0.0,
+      "overlap_area_m2": 16.427619005107296,
+      "shared_boundary_length_m": 0.0,
+      "intersection_length_m": 26.549495539383326,
+      "nearest_points": [
+        [
+          2.678699,
+          297.366491
+        ],
+        [
+          2.678699,
+          297.366491
+        ]
+      ],
+      "interpretation": "2D drawn support/contact only; no grade, door or public-access conclusion"
+    },
+    {
+      "a": "60887bca-f47c-4a6a-a0de-451a0daabefc",
+      "b": "e-liepojos4-north-concrete-20261209",
+      "distance_m": 0.0,
+      "overlap_area_m2": 10.625073038418593,
+      "shared_boundary_length_m": 0.0,
+      "intersection_length_m": 19.603753302384373,
+      "nearest_points": [
+        [
+          34.903699,
+          278.631591
+        ],
+        [
+          34.903699,
+          278.631591
+        ]
+      ],
+      "interpretation": "2D drawn support/contact only; no grade, door or public-access conclusion"
+    },
+    {
+      "a": "60887bca-f47c-4a6a-a0de-451a0daabefc",
+      "b": "e-liepojos6-east-concrete-20261209",
+      "distance_m": 0.0,
+      "overlap_area_m2": 7.461702821051959,
+      "shared_boundary_length_m": 0.0,
+      "intersection_length_m": 11.496632555729423,
+      "nearest_points": [
+        [
+          43.755699,
+          313.851791
+        ],
+        [
+          43.755699,
+          313.851791
+        ]
+      ],
+      "interpretation": "2D drawn support/contact only; no grade, door or public-access conclusion"
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "D-exterior-west-to-south",
+      "scope": "Selected exterior path; stops before B north-link transition, which is covered by the separate G B audit.",
+      "coordinates": [
+        [
+          75.5,
+          174
+        ],
+        [
+          81.5,
+          180
+        ],
+        [
+          84.1,
+          185
+        ],
+        [
+          86.6,
+          188
+        ],
+        [
+          88.3,
+          190
+        ],
+        [
+          90,
+          192
+        ]
+      ],
+      "length_m": 23.275769232996723,
+      "centreline_inside_floor": true,
+      "clearances_m": {
+        "floor_boundary": 0.4214356415871849,
+        "structure": 0.4214356415871849,
+        "curb_model": 0.6183160768159365,
+        "occupied_parking": 4.001800158361471,
+        "lawn_model": 0.6188159745251003
+      },
+      "proved_disc_diameter_m": 0.6,
+      "curve_reserve_m": 0.0005,
+      "passed": true,
+      "proof": "Polyline is contained in the selected floor; every point is at least 0.3005 m from its complement boundary and each listed obstacle. Thus a radius 0.30 m disc corridor plus the 0.0005 m extraction reserve fits. This is a finite 2D geometric witness, not a normative width or dynamic pedestrian simulation."
+    },
+    {
+      "id": "D-courtyard-internal-west-of-wall",
+      "scope": "Internal actual ground west of the real L wall; does not assert an unbarred entry across the western edge.",
+      "coordinates": [
+        [
+          101,
+          148
+        ],
+        [
+          104,
+          149
+        ],
+        [
+          106,
+          156
+        ],
+        [
+          106,
+          159
+        ]
+      ],
+      "length_m": 13.442387549448897,
+      "centreline_inside_floor": true,
+      "clearances_m": {
+        "floor_boundary": 1.74850793535518,
+        "structure": 2.143106390266238,
+        "curb_model": 1.2291585086931347,
+        "occupied_parking": 2.6750646772421347,
+        "lawn_model": 9.533000012262741
+      },
+      "proved_disc_diameter_m": 0.6,
+      "curve_reserve_m": 0.0005,
+      "passed": true,
+      "proof": "Polyline is contained in the selected floor; every point is at least 0.3005 m from its complement boundary and each listed obstacle. Thus a radius 0.30 m disc corridor plus the 0.0005 m extraction reserve fits. This is a finite 2D geometric witness, not a normative width or dynamic pedestrian simulation."
+    },
+    {
+      "id": "E-east-exterior",
+      "scope": "Known exterior eastern route around Nr.4 toward visible Nr.6; avoids under-building connectors and entry platforms.",
+      "coordinates": [
+        [
+          51,
+          270
+        ],
+        [
+          50.5,
+          277
+        ],
+        [
+          50.3,
+          280
+        ],
+        [
+          49.9,
+          290
+        ],
+        [
+          49,
+          300
+        ],
+        [
+          47.5,
+          315
+        ]
+      ],
+      "length_m": 45.14772225170105,
+      "centreline_inside_floor": true,
+      "clearances_m": {
+        "floor_boundary": 0.4756995924282664,
+        "structure": 3.8211350603147025,
+        "curb_model": 0.40080198973368864,
+        "occupied_parking": 13.8746764195096,
+        "lawn_model": 0.4756995924282664
+      },
+      "proved_disc_diameter_m": 0.6,
+      "curve_reserve_m": 0.0005,
+      "passed": true,
+      "proof": "Polyline is contained in the selected floor; every point is at least 0.3005 m from its complement boundary and each listed obstacle. Thus a radius 0.30 m disc corridor plus the 0.0005 m extraction reserve fits. This is a finite 2D geometric witness, not a normative width or dynamic pedestrian simulation."
+    },
+    {
+      "id": "E4-north-stair-approach-only",
+      "scope": "Exterior approach ends before documented concrete steps; stair and door passage not certified.",
+      "coordinates": [
+        [
+          33.5,
+          276
+        ],
+        [
+          33.5,
+          277.5
+        ],
+        [
+          33.5,
+          278
+        ]
+      ],
+      "length_m": 2.0,
+      "centreline_inside_floor": true,
+      "clearances_m": {
+        "floor_boundary": 1.4445078987952957,
+        "structure": 1.4445078987952957,
+        "curb_model": 0.41120177754817033,
+        "occupied_parking": 21.081802630470765,
+        "lawn_model": 2.616710339338304
+      },
+      "proved_disc_diameter_m": 0.6,
+      "curve_reserve_m": 0.0005,
+      "passed": true,
+      "proof": "Polyline is contained in the selected floor; every point is at least 0.3005 m from its complement boundary and each listed obstacle. Thus a radius 0.30 m disc corridor plus the 0.0005 m extraction reserve fits. This is a finite 2D geometric witness, not a normative width or dynamic pedestrian simulation."
+    }
+  ],
+  "selected_platform_cross_sections": [
+    {
+      "owner": "e-liepojos2-east-concrete-20261209",
+      "section_y": 279,
+      "segments": [
+        {
+          "coordinates": [
+            [
+              12.228241509680506,
+              279.0
+            ],
+            [
+              13.9633842718802,
+              279.0
+            ]
+          ],
+          "width_m": 1.7351427621996933
+        }
+      ],
+      "limit": "Single horizontal drawing cross-section, not minimum usable width, surveyed clearance or step-free access."
+    },
+    {
+      "owner": "e-liepojos4-north-concrete-20261209",
+      "section_y": 279,
+      "segments": [
+        {
+          "coordinates": [
+            [
+              32.058631063578474,
+              279.0
+            ],
+            [
+              34.86905258752402,
+              279.0
+            ]
+          ],
+          "width_m": 2.810421523945543
+        },
+        {
+          "coordinates": [
+            [
+              35.09049252120728,
+              279.0
+            ],
+            [
+              36.922766937002926,
+              279.0
+            ]
+          ],
+          "width_m": 1.832274415795645
+        }
+      ],
+      "limit": "Single horizontal drawing cross-section, not minimum usable width, surveyed clearance or step-free access."
+    },
+    {
+      "owner": "e-liepojos6-east-concrete-20261209",
+      "section_y": 315,
+      "segments": [
+        {
+          "coordinates": [
+            [
+              43.67754310132019,
+              315.0
+            ],
+            [
+              45.69244082360802,
+              315.0
+            ]
+          ],
+          "width_m": 2.0148977222878273
+        }
+      ],
+      "limit": "Single horizontal drawing cross-section, not minimum usable width, surveyed clearance or step-free access."
+    }
+  ],
+  "D_required_separations": {
+    "low_roof_owner": "north-recess-walk-d-20261209",
+    "low_roof_area_m2": 62.82563799999991,
+    "low_roof_excluded_from_all_walk_witnesses": true,
+    "wall_owner": "north-observed-height-wall-d2-20261209",
+    "wall_coordinates": [
+      [
+        110.448,
+        145.419
+      ],
+      [
+        109.523,
+        156.986
+      ],
+      [
+        122.424,
+        158.483
+      ]
+    ],
+    "wall_handling": "No crossing; 0.30 m graphic strip + numerical reserve additionally excluded. Actual wall height/thickness is unmeasured.",
+    "western_courtyard_interface": {
+      "shared_floor_edge_m": 2.998302352999115,
+      "barrier_owner": "1dfb82c5-15c9-463c-b6d1-0cf7cb1631ae",
+      "barrier_coordinates": [
+        [
+          99.636,
+          149.653
+        ],
+        [
+          99.872,
+          146.664
+        ]
+      ],
+      "decision": "The two ground fills have a 2.9983 m contact, but the coincident retained curb is a no-crossing barrier in the model. Do not claim a verified level/open/public courtyard entrance, and do not remove it without source evidence."
+    }
+  },
+  "E_source_limits": [
+    "Nr.2 east landing 493193/531809 is a concrete platform; actual door and vertical transition not confirmed.",
+    "Nr.2 south 478907/517342 metal ramp/terrace has source support; height, slope, exact door and accessibility remain unknown.",
+    "Nr.4 north has concrete approach/stair components and three separate 2707 wall/foundation pieces; these are not merged into one walkable platform.",
+    "Nr.6 east 493192/531822 is only partly visible inside the original circle. No continuation or step count beyond the clip is inferred.",
+    "Historic axes 33050/12361 and outside paving do not prove passage under the Nr.2–4 or Nr.4–6 connectors; all such roof projections remain excluded.",
+    "Small 4–6 facade seam is a graphic fill, not a new pedestrian connection."
+  ],
+  "E4_decorative_ribbon": {
+    "owner": "facade-paving-a2428f9f-8a2e-5fd3-9480-1e097bfdc907",
+    "distance_to_main_walk_m": 0.4474077938078157,
+    "decision": "Decorative narrow facade paving is not a promised route; no source-based mandate to bridge the gap."
+  },
+  "limitations": [
+    "A 0.60 m witness diameter is an explicitly selected finite geometry probe; it is not legal or recommended accessible-route width.",
+    "F curb input retains NSS source centre-lines as barriers with a 0.0005 m numerical enclosure; it does not turn screen stroke width into measured curb width.",
+    "The floor union does not certify surveyed grades, ownership/public rights, doors or visibility at every viewport.",
+    "Existing parking rectangles are treated occupied for these selected corridors; other traffic and pedestrians are not simulated.",
+    "No requirement to invent new under-building routes follows from unknown source facts."
+  ],
+  "source_reviews": [
+    "map_engine/reviews/D2-source-correction-2026-12-09.md",
+    "map_engine/reviews/E-residential-source-correction-2026-12-09.md",
+    "map_engine/reviews/E-source-2026-12-09/source-review.json"
+  ],
+  "reviewed_visual_evidence": [
+    "map_engine/reviews/E-after-native-full-2026-12-09.png"
+  ],
+  "summary": "Known exterior drawing continuity has positive finite witnesses. D courtyard entry level/barrier and E raised entrances/under-building openings remain explicitly unverified rather than silently connected."
+}

@@ -1,0 +1,29 @@
+{
+  "reviewed_at_utc": "2026-12-09T20:22:23.277788+00:00",
+  "status": "rejected-design-not-applied",
+  "draft_id": "draft-20261209T201451Z-858abe46d1b64015",
+  "candidate_sha256": "78ef0fe3b673bc69cf94baa7af0afc19b1bd79832f47c4689abf85869454e569",
+  "technical_check_passed": true,
+  "local_subjective_score": 7,
+  "score_scale": 10,
+  "scope": "Only the two northern red-cycle seam connections and adjacent true borders; not whole G or quarter",
+  "observed_images": [
+    "before-full-800.png",
+    "after-full-800.png",
+    "after-north.png",
+    "after-north-close.png"
+  ],
+  "decision": "Do not apply. Both seams retain long paired contour tails next to a thin middle section, reading as broken curb ends or a narrow gap. Whole-view improvement is not meaningful.",
+  "source_and_footprint": "Both finite patches stay in the exact existing red-surface union and all original SVG groups remain untouched. This does not rescue the visible defect.",
+  "remaining_twin_seam_lengths_m": [
+    1.7182269862654223,
+    1.7194919128314892
+  ],
+  "diagnostic_mask_overlap_px": {
+    "full-800": 11,
+    "full-480": 21
+  },
+  "mask_limit": "Conservative full-ink preservation objective did not hold in smaller views. A mask overlap is a conservative raster diagnostic, not proof that a physical curb moved.",
+  "canonical_unchanged": true,
+  "next_action": "Retain as rejected evidence; compare only the final distinct full-union candidate under root clarified scope."
+}

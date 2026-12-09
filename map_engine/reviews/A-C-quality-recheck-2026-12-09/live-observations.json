@@ -1,0 +1,83 @@
+{
+  "review_date": "2026-12-09",
+  "reviewer": "root",
+  "source": "actual-user-Chrome-tab",
+  "frames": [
+    {
+      "observation": "g_live_baseline",
+      "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "revision": "fc4dbfa4e0fa27384bc7f04d0b3fa90faf22661c",
+      "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-94.74564%2C106.6139%2C398.04393%2C213.94862",
+      "view_box": "-94.74563611234042,106.61390079431376,398.04393053549734,213.94862215293665"
+    },
+    {
+      "observation": "g_live_ab_before",
+      "frame": "A-courtyard-and-surroundings",
+      "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=32.00477%2C241.59048%2C119.88853%2C64.44009",
+      "view_box": "32.0047678915027,241.59047999999999,119.88853421699461,64.44009"
+    },
+    {
+      "observation": "g_live_ab_before",
+      "frame": "B-entire-east-row-and-connections",
+      "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=25.06977%2C183%2C161.86046%2C87",
+      "view_box": "25.069771031678172,183,161.86045793664366,87"
+    },
+    {
+      "observation": "g_live_c_north_before",
+      "frame": "C-commercial-surroundings",
+      "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-39.65116%2C179%2C169.30232%2C91",
+      "view_box": "-39.65115903583087,179,169.30231807166174,91"
+    },
+    {
+      "observation": "g_live_c_north_before",
+      "frame": "G-north-cycle-crossing-before",
+      "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-7.76744%2C174%2C59.53488%2C32",
+      "view_box": "-7.767440540072396,174,59.53488108014479,32"
+    },
+    {
+      "observation": "g_live_south_before",
+      "frame": "G-south-crossings-before",
+      "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-52.02325%2C217%2C106.04651%2C57",
+      "view_box": "-52.023248462003956,217,106.04650692400791,57"
+    },
+    {
+      "observation": "g_live_c_south_detail",
+      "frame": "C south current",
+      "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "revision": "fc4dbfa4e0fa27384bc7f04d0b3fa90faf22661c",
+      "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=10.17442%2C245%2C44.65116%2C24",
+      "view_box": "10.174419594945704,245,44.65116081010859,24"
+    },
+    {
+      "observation": "g_live_north_residential_detail",
+      "frame": "G northern approaches current",
+      "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "revision": "fc4dbfa4e0fa27384bc7f04d0b3fa90faf22661c",
+      "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=20.17442%2C133%2C124.65116%2C67",
+      "view_box": "20.174421369223417,133,124.65115726155317,67"
+    },
+    {
+      "observation": "g_live_north_residential_detail",
+      "frame": "G residential approaches current",
+      "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "revision": "fc4dbfa4e0fa27384bc7f04d0b3fa90faf22661c",
+      "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-5.67442%2C267%2C115.34883%2C62",
+      "view_box": "-5.67441604639027,267,115.34883209278054,62"
+    }
+  ],
+  "observations": {
+    "whole_quarter_score": 8,
+    "abc_current_scoped_scores": {
+      "A": 9,
+      "B": 9,
+      "C": 9
+    },
+    "c_south_seam": "Very thin render seam; no broad empty surface or disconnected pavement. Optional stage K graphic polish.",
+    "d_and_e": "Known exterior approach surfaces continuous in current live view; no implied passage under roofs or guaranteed accessible doorway."
+  }
+}

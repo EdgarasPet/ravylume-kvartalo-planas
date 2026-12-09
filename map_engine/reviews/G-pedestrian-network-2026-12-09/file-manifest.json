@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "baseline_map_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 5630,
+      "sha256": "8f1ae6e7cdf7732062437380461b31cf71b5df9ca13ce095734879a2bc5a0f41"
+    },
+    {
+      "path": "a-corridor-diagnostic.png",
+      "size_bytes": 235294,
+      "sha256": "b1f493dfcd5fbf4e0e37d9f82047b507c514d105d7f557108012165f188edf8e"
+    },
+    {
+      "path": "a-corridor-results.json",
+      "size_bytes": 8050,
+      "sha256": "f59cd4c03b9688f495a2edce12fd24a9ee794c0beabf22ce0edf987d049fe0e2"
+    },
+    {
+      "path": "audit_paths.py",
+      "size_bytes": 5151,
+      "sha256": "7e7ab7ab69b4a7950a4de110b9113c5ae026792c1c094f86536746f8547694ed"
+    },
+    {
+      "path": "b-c-audit.py",
+      "size_bytes": 6042,
+      "sha256": "46badd6a57a52759da75078cac920dd7045f1039ac47897ab801f935d5aeb0f3"
+    },
+    {
+      "path": "b-c-corridor-diagnostic.png",
+      "size_bytes": 201656,
+      "sha256": "62dcc0c770df7741ac6b0413102563cff0ca61a72a425057db8a9f5dbcb74369"
+    },
+    {
+      "path": "b-c-corridor-results.json",
+      "size_bytes": 14928,
+      "sha256": "549852858795d6c5deff8fdb45eff1ef33ee0f79a09609c54078cba72dbcb22a"
+    },
+    {
+      "path": "crossings-audit.py",
+      "size_bytes": 7549,
+      "sha256": "2fcc658ba291a83bdf8316740c785d99d4e9bb2dccfcfec02d41310ca14f8abd"
+    },
+    {
+      "path": "crossings-results.json",
+      "size_bytes": 15192,
+      "sha256": "4a60f5174217aebecc6893c6341796c4e0f30c9ca46d9852850c03e838224891"
+    },
+    {
+      "path": "d-e-audit.py",
+      "size_bytes": 9515,
+      "sha256": "2961c3747532445eb137105e18dbc31c43321eabf874a315494b410bd5be9905"
+    },
+    {
+      "path": "d-e-exterior-audit.json",
+      "size_bytes": 22592,
+      "sha256": "6c899a7f0372413bba749647cad92d35db4d77a3b42784a8dd3b550fdf6d4846"
+    },
+    {
+      "path": "g_geometry.py",
+      "size_bytes": 5141,
+      "sha256": "6a0bbb09f603ed4f48b9030795935e628734a0d6025c7088b4a9d58a6396752a"
+    },
+    {
+      "path": "reproduce.py",
+      "size_bytes": 2884,
+      "sha256": "4b1005b85b51563461a748761891ba6535c61596c901a00d8593fcd2cef5166a"
+    },
+    {
+      "path": "requirements.txt",
+      "size_bytes": 34,
+      "sha256": "38408a26715a042c773387e5f2a5f26436be9ba24367b17cd2a998b8245e58e9"
+    },
+    {
+      "path": "scope-and-known-unknowns.json",
+      "size_bytes": 7800,
+      "sha256": "c7bbdf1d01cc1c38d6223084435686241b36323f20ec12ee8a5abdc0134b6713"
+    }
+  ]
+}
