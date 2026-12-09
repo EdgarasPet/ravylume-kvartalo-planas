@@ -2,9 +2,9 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "E šaltinių pataisos pritaikytos; 12 vietinių objektų, visas E vietinėje peržiūroje 9/10. Privalomos patikros praėjo; laukiama paskelbimo ir gyvos peržiūros.",
+  "current_task": "E — Liepojos g. 2, 4 ir 6 aplinkos pataisos paskelbtos ir priimtos 9/10. Visas E bei šiaurinės ir pietinės jungčių detalės patikrintos gyvoje Chrome peržiūroje.",
   "current_zone": "whole-district",
-  "next_action": "Paskelbti patikrintą E SVG ir sutikrinti gyvos peržiūros hash, bendrą vaizdą bei priartintas jungtis. Tik po priėmimo pereiti prie F.",
+  "next_action": "F — pradėti bendro automobilių judėjimo ir aptarnavimo auditą: posūkiai iš pagrindinės gatvės, įvažos, aklini galai, krovos ir konteinerių maršrutai esant užimtoms parkavimo vietoms.",
   "checkpoint_map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -53,7 +53,7 @@
   "last_map_change": {
     "task": "E — Liepojos g. 2, 4 ir 6 šaltiniais pagrįstos prieigos, dangų intarpai ir grafinė sandūra",
     "date": "2026-12-09",
-    "status": "applied-validated-awaiting-publication",
+    "status": "published-verified-and-accepted",
     "before_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
     "after_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
     "candidate_map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
@@ -138,7 +138,7 @@
       "build_source_bytes_identical": true,
       "viewer_acceptance_groups": 15,
       "verified_build_file": "public/planas/map.ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779.svg",
-      "independent_review": "passed; whole E candidate 9/10, pending live review"
+      "independent_review": "passed; whole E 9/10 independently, followed by root live whole-stage and closeup acceptance"
     },
     "design": {
       "whole_stage_bbox": [
@@ -161,15 +161,27 @@
       "new_under_building_route": false
     },
     "publication": {
-      "status": "pending"
+      "status": "published-verified",
+      "implementation_commit": "029e304fb0a644515a1fec58302108d77c3cab6d",
+      "workflow_run_id": 48358046554,
+      "workflow_conclusion": "success",
+      "manifest_revision": "029e304fb0a644515a1fec58302108d77c3cab6d",
+      "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+      "public_bytes_equal_canonical": true,
+      "live_browser_hash_matches": true,
+      "evidence": "map_engine/reviews/E-source-correction-publication-2026-12-09.json"
     },
     "design_quality_acceptance": {
-      "status": "local-review-passed-live-review-pending",
+      "status": "accepted",
       "candidate_subjective_score": 9,
       "before_score": 7.5,
       "scale": 10,
       "scope": "Whole visible E surroundings and affected connections within original district clip",
-      "essential_remaining_defects": []
+      "essential_remaining_defects": [],
+      "subjective_visual_score": 9,
+      "accepted_at_utc": "2026-12-09T17:16:52.085754+00:00",
+      "published_review": "map_engine/reviews/E-source-correction-publication-2026-12-09.json",
+      "whole_quarter_score": null
     }
   },
   "zone_system": {
@@ -2170,36 +2182,34 @@
   "quarter_roadmap": {
     "document": "map_engine/KVARTALO-PLANAS.md",
     "active_stage": 5,
-    "active_label": "E — Liepojos g. 2, 4 ir 6 gyvenamųjų namų aplinka",
-    "status": "stage-e-applied-awaiting-published-review",
-    "next_stage": 5,
-    "next_label": "E — paskelbto rezultato kokybės priėmimas",
+    "active_label": "E — gyvenamųjų namų aplinka: priimta 9/10",
+    "status": "stage-e-published-verified-and-accepted",
+    "next_stage": 6,
+    "next_label": "F — bendras automobilių judėjimas ir aptarnavimas",
     "whole_quarter_percent": null,
     "note": "Stages are not equally weighted; one completed stage does not define the whole-quarter percentage.",
     "completed_stages": [
       1,
       2,
       3,
-      4
+      4,
+      5
     ],
-    "next_after_acceptance": {
-      "stage": 6,
-      "label": "F — bendras automobilių judėjimas ir aptarnavimas"
-    },
     "quality_review": "map_engine/reviews/E-residential-source-correction-2026-12-09.md"
   },
   "quality_reassessment": {
     "date": "2026-12-09",
-    "status": "pending-published-review",
+    "status": "accepted",
     "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
     "review_document": "map_engine/reviews/E-residential-source-correction-2026-12-09.md",
-    "subjective_visual_score": null,
+    "subjective_visual_score": 9,
     "candidate_subjective_score": 9,
     "previous_review_score": 7.5,
     "score_scale": 10,
     "target_score": 9,
     "completed_percent": null,
-    "reason": "Whole E, three house details and seam before/after reviewed locally; independent source and geometry review accepted. Published viewer still requires verification."
+    "reason": "Whole E and both affected connection closeups reviewed in the published Chrome viewer. Public SVG bytes, manifest and DOM hash match the tested canonical map; no essential remaining E map defect observed.",
+    "publication_evidence": "map_engine/reviews/E-source-correction-publication-2026-12-09.json"
   },
   "quality_completion_rule": {
     "required": true,

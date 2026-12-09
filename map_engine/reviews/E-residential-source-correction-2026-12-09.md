@@ -2,7 +2,7 @@
 
 ## Būsena
 
-Pataisa lokaliai pritaikyta. Visos E apimties ir paveiktų jungčių vietinė peržiūra: **9/10**; galutinis priėmimas laukia paskelbto rezultato patikros naršyklėje. Tai E aplinkos brėžinio kokybės vertinimas, ne viso kvartalo balas ar realios būklės tikslumo procentas.
+Pataisa **paskelbta, patikrinta gyvoje Chrome peržiūroje ir priimta: 9/10**. Peržiūrėta visa E apimtis bei paveiktos jungtys. Tai E aplinkos brėžinio kokybės vertinimas, ne viso kvartalo balas ar realios būklės tikslumo procentas.
 
 - Pradinė versija: `80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313`.
 - Pritaikyta versija: `ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779`.
@@ -30,7 +30,7 @@ Pataisa lokaliai pritaikyta. Visos E apimties ir paveiktų jungčių vietinė pe
 
 Peržiūrėti visas E, visų trijų namų priartinimai ir Nr. 4–6 siūlė. [Visas pataisytas E](E-after-native-full-2026-12-09.png), [Nr. 2](E-after-native-house2-2026-12-09.png), [Nr. 4](E-after-native-house4-2026-12-09.png) ir [Nr. 6](E-after-native-house6-2026-12-09.png) yra tikro SVG eksportai, ne sugeneruotos iliustracijos. Siūlės [prieš](E-before-native-junction-2026-12-09.png) ir [po](E-after-native-junction-2026-12-09.png) vaizdai rodo konkrečią papildomą korekciją po pirmos kandidato peržiūros.
 
-Pradinis E vertinimas buvo apie **7,5/10**. Balą kelia patikrintas dangų paskirties atskyrimas, pašalintos matomos vejos klaidos ir balta siūlės spraga, aiškios pakopos bei nuoseklesnė architektūrinė grafika. Testų skaičius pats savaime balo nesuteikia. Vietinėje galutinėje peržiūroje esminių likusių E brėžinio spragų nenustatyta; galutinį paskelbtos būsenos priėmimą registruoja atskiras QA įrašas.
+Pradinis E vertinimas buvo apie **7,5/10**. Balą kelia patikrintas dangų paskirties atskyrimas, pašalintos matomos vejos klaidos ir balta siūlės spraga, aiškios pakopos bei nuoseklesnė architektūrinė grafika. Testų skaičius pats savaime balo nesuteikia. Vietinėje ir paskelbtoje galutinėje peržiūroje esminių likusių E brėžinio spragų nenustatyta. [Paskelbto rezultato priėmimo įrašas](E-source-correction-publication-2026-12-09.json) saugo visos E dalies ir dviejų priartinimų įrodymus.
 
 ## Tiksliai įvardytos šaltinių ribos
 
@@ -42,4 +42,10 @@ Visas [šaltinių paketas](E-source-2026-12-09/README.md) saugo oficialią 2024 
 
 ## Techninis ir viešas patvirtinimas
 
-Galutinės patikros, publikavimo rezultatas ir naršyklėje stebėtas SVG hash registruojami atskiruose šio pakeitimo įrašuose. Iki gyvos peržiūros E etapas lieka laukiančio priėmimo būsenoje. Užbaigus E, kitas suplanuotas etapas — **F: bendras automobilių judėjimas ir aptarnavimas**.
+Praėjo 153 Python testai, 15 viewer patikrų grupių, SVG validacija, zonų patikra ir publikavimo surinkimas. [Vietinių patikrų įrašas](E-source-correction-validation-2026-12-09.json). GitHub [Publish map vykdymas](https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48358046554) baigėsi sėkmingai.
+
+Paskelbta įgyvendinimo versija `029e304fb0a644515a1fec58302108d77c3cab6d`. Viešai gauto SVG 1 200 792 baitai tiksliai sutampa su kanoniniu šaltiniu; manifestas ir gyvas Chrome DOM rodo tą patį `ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779` hash.
+
+Peržiūrėtas [visas E](E-after-live-full-2026-12-09.jpg), [šiaurinės prieigos](E-after-live-north-2026-12-09.jpg) ir [Nr. 4–6 sandūra](E-after-live-south-2026-12-09.jpg). Tai tikro paskelbto žemėlapio ekrano vaizdai. [Publikavimo ir kokybės priėmimo įrašas](E-source-correction-publication-2026-12-09.json) sieja konkrečius vaizdus, jų kameras, hash ir peržiūros išvadas.
+
+**E užbaigtas sutarta aprėptimi; 5 iš 12 etapų priimti.** Kitas suplanuotas etapas — **F: bendras automobilių judėjimas ir aptarnavimas**. Etapų skaičius nėra svertinis viso kvartalo darbo procentas.

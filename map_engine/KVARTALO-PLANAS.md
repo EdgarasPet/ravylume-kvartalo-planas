@@ -1,9 +1,9 @@
 # RAVYLUME — kvartalo užbaigimo planas iki vientiso 9/10 vaizdo
 
-Data: 2026-12-09. Būsena: A, B, C ir D užbaigti sutarta etapų apimtimi; D2 šaltinių pataisos paskelbtos ir patikrintos gyvoje peržiūroje.
+Data: 2026-12-09. Būsena: A, B, C, D ir E užbaigti sutarta etapų apimtimi; šaltinių pataisos paskelbtos ir patikrintos gyvoje peržiūroje.
 Pirmo D varianto įgyvendinimo ir jo grąžinimo pataisoms įrodymai išlieka kaip istorija. Galutinis visos D dalies subjektyvus grafikos ir šaltinių korekcijos įvertinimas — 9/10.
 Ankstesnis 6,5/10 ir tarpinis 8/10 balai pakelti tik po konkrečių stogo, kiemo, sienelės, želdinio ir architektūrinių projekcijų pataisų. Tai nėra viso kvartalo baigtumo procentas ar matavimo tikslumo garantija.
-E pataisos pagal 3D atlasą, ortofoto ir TOPO jau pritaikytos; vietinė viso E peržiūra 9/10, privalomos patikros praėjo. Paskelbto rezultato priėmimas dar laukiamas.
+E pataisos pagal 3D atlasą, ortofoto ir TOPO paskelbtos; visas E ir paveiktų jungčių priartinimai patikrinti Chrome, vieši SVG baitai bei DOM hash sutampa. E priimtas 9/10. Kitas etapas — F.
 
 ## Audito pagrindas ir dabartinė būsena
 
@@ -54,7 +54,7 @@ perėjos ir rausvas dviračių takas bendrame vaizde turi tęstinę struktūrą.
 
 Etapai apima dabartinio kvartalo 2D planą. Kiekvienas etapas turi konkrečią
 peržiūrą, o jo pakeitimai pritaikomi per galiojančią Map Engine darbo eigą.
-1, 2, 3 ir 4 etapai **užbaigti, paskelbti ir patikrinti sutarta apimtimi**. D2 galutinis visos D dalies gyvo vaizdo įvertinimas — **9/10**. 5–12 etapai
+1, 2, 3, 4 ir 5 etapai **užbaigti, paskelbti ir patikrinti sutarta apimtimi**. D ir E galutinis atskirų dalių gyvo vaizdo įvertinimas — **9/10**. 6–12 etapai
 **suplanuoti**. Viso kvartalo pradinis auditas nėra visų pataisų užbaigimas.
 
 ### 1. Etaloninis kiemas ir visa artimiausia jo aplinka — užbaigta
@@ -178,9 +178,9 @@ o visas D mazgas sudaro vientisą vaizdą. Konkretus sprendinys turi pereiti
 audituotą pritaikymą ir paskelbto vaizdo kokybės patikrą. Vien failų ar
 persidengimų patikros nėra šio kokybės priėmimo pakaitalas.
 
-### 5. Liepojos g. 2, 4 ir 6 gyvenamųjų namų aplinka
+### 5. Liepojos g. 2, 4 ir 6 gyvenamųjų namų aplinka — paskelbta ir priimta, 9/10
 
-2026-12-09: pritaikytos šaltiniais pagrįstos betoninių / metalinių prieigų, trijų klaidingos vejos intarpų, architektūrinių briaunų ir Nr.4–6 baltos siūlės pataisos. Visų senų kontūrų išsaugojimas, geometrijos patikros ir vietinė 9/10 peržiūra patvirtinti; viešos peržiūros priėmimas laukiamas. [E peržiūra](reviews/E-residential-source-correction-2026-12-09.md).
+2026-12-09: paskelbtos šaltiniais pagrįstos betoninių / metalinių prieigų, trijų klaidingos vejos intarpų, architektūrinių briaunų ir Nr.4–6 baltos siūlės pataisos. Visų senų kontūrų išsaugojimas ir privalomos patikros patvirtinti. Peržiūrėtas visas E bei šiaurinės ir pietinės jungčių detalės gyvoje Chrome versijoje; vieši SVG baitai ir DOM hash sutampa su patikrintu šaltiniu. E priimtas 9/10. [E peržiūra](reviews/E-residential-source-correction-2026-12-09.md), [publikavimo įrodymai](reviews/E-source-correction-publication-2026-12-09.json). Nr.6 vertinama esamame apskritimo apkirpime matoma šiaurinė dalis; nepatvirtinti praėjimai, aukščiai ir papildomos pakopos lieka tiksliai įvardyti šaltinių klausimai.
 
 Sutvarkyti laiptų, aikštelių, takų ir vejos mazgus kaip bendrą grandinę.
 Išsaugoti jau išmatuotas briaunas. Numanomus praėjimus po korpusais tikrinti
@@ -280,7 +280,7 @@ atskirai. Viso kvartalo procentą skaičiuoti tik suskaidžius šiuos nevienodos
 apimties etapus į patikrinamus darbus; vien 1 iš 12 etapų nereiškia 8,3 %
 visos teritorijos darbo. Kokybės balas ir darbų baigtumas yra atskiri rodikliai.
 
-Kitas konkretus darbas: **E — paskelbti pritaikytas pataisas ir patikrinti gyvą rezultatą. Po E priėmimo tęsti F — bendrą automobilių judėjimą ir aptarnavimą.**
+Kitas konkretus darbas: **F — bendras automobilių judėjimas ir aptarnavimas: posūkiai iš pagrindinės gatvės, įvažos, aklini galai, krovos ir konteinerių aptarnavimo maršrutai.**
 
 ## Šaltiniai projekte
 

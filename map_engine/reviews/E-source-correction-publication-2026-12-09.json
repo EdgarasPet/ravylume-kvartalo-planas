@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-09",
+  "accepted_at_utc": "2026-12-09T17:16:52.085754+00:00",
+  "status": "published-verified-and-accepted",
+  "implementation_commit": "029e304fb0a644515a1fec58302108d77c3cab6d",
+  "workflow": {
+    "id": 48358046554,
+    "name": "Publish map",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48358046554"
+  },
+  "http_verification": {
+    "checked_at_utc": "2026-12-09T17:13:57.359695+00:00",
+    "manifest": {
+      "revision": "029e304fb0a644515a1fec58302108d77c3cab6d",
+      "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+      "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+      "build_time": 1796836249891
+    },
+    "served_sha256": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+    "canonical_sha256": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+    "exact_bytes_equal": true,
+    "served_bytes": 1200792
+  },
+  "live_browser": {
+    "browser": "Chrome extension",
+    "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+    "views": [
+      {
+        "name": "full",
+        "screenshot": "map_engine/reviews/E-after-live-full-2026-12-09.jpg",
+        "sha256": "91804462445c1100fcfcb2f93f9f1c5ab5cd80b13a3d7e9664e85d36b2917475",
+        "bytes": 67145,
+        "dom": {
+          "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+          "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-60.8212%2C252%2C171.6424%2C86",
+          "view_box": "-60.82120173743988,252,171.64240347487976,86"
+        }
+      },
+      {
+        "name": "north",
+        "screenshot": "map_engine/reviews/E-after-live-north-2026-12-09.jpg",
+        "sha256": "29e4b54ab3c489958bcb90e3b05f40bbed389f27410f32781e51283319808d3a",
+        "bytes": 80251,
+        "dom": {
+          "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+          "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-21.90644%2C258%2C89.81289%2C45",
+          "view_box": "-21.906442769590633,258,89.81288553918127,45"
+        }
+      },
+      {
+        "name": "south",
+        "screenshot": "map_engine/reviews/E-after-live-south-2026-12-09.jpg",
+        "sha256": "9a2acd20bd786cfcf8da8218901b3239fd05c7b684910b001aa104cf4e83521a",
+        "bytes": 76946,
+        "dom": {
+          "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+          "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=24.52911%2C304%2C27.94179%2C14",
+          "view_box": "24.529106693905135,304,27.941786612189727,14"
+        }
+      }
+    ],
+    "reviewer_observed_all_views": true
+  },
+  "quality_acceptance": {
+    "status": "accepted",
+    "subjective_visual_score": 9,
+    "previous_score": 7.5,
+    "score_scale": 10,
+    "scope": "Whole visible E surroundings, including affected connections, within the original district clip",
+    "bbox": [
+      -12,
+      252,
+      62,
+      333
+    ],
+    "observations": [
+      "Whole E: source-supported access surfaces and paving repairs are visible; oval lawns and original building footprints remain coherent.",
+      "North closeup: Nr.2 east landing and south metal ramp/terrace are distinct; Nr.4 concrete treads and foundation elements remain legible; corrected grass patches no longer interrupt paving.",
+      "South closeup: the small Nr.4–6 white seam is filled beneath the preserved curb; visible Nr.6 concrete landing and neighboring slab paving meet coherently.",
+      "No new open under-building passage is asserted. Original circular district clipping remains visible and is not a building boundary."
+    ],
+    "essential_remaining_observed_map_defects": [],
+    "nonblocking_source_limits": [
+      "Open passages beneath connecting buildings are unconfirmed.",
+      "Exact doors, elevations, slopes and unmeasured extra steps are not surveyed here.",
+      "Nr.6 review covers its visible northern portion; roof equipment detail remains stage I.",
+      "Historical GIS and 2024 orthophoto plus 3D imagery do not constitute a 2026 site survey."
+    ],
+    "independent_review": "map_engine/reviews/E-source-correction-independent-2026-12-09.json",
+    "whole_quarter_score": null,
+    "whole_quarter_percent": null
+  },
+  "validation_audit": "map_engine/reviews/E-source-correction-validation-2026-12-09.json",
+  "next_stage": {
+    "number": 6,
+    "label": "F — bendras automobilių judėjimas ir aptarnavimas"
+  }
+}
