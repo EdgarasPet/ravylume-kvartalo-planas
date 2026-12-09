@@ -1,0 +1,146 @@
+{
+  "draft_id": "draft-20261209T174732Z-489d1da1fb6c4b47",
+  "status": "invalid",
+  "title": "F — atviras vakarinės įvažos kirtimas ir du krovos konteineriai",
+  "base_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "candidate_hash": "fa5937ebc469bceff5612781f9674a9a1aa31c688f0f76eb4634e51e0779ee7b",
+  "patch_digest": "d74cb99b561ab08c57e30075d56f99ead9d83203fc4cacf907c0edea30c1e869",
+  "impact": {
+    "touched_object_ids": [
+      "88505005-c9f4-41b7-b78e-a8957768da12",
+      "f-service-yard-container-north-20261209",
+      "service-yard-container-1",
+      "service-yard-container-inside-1"
+    ],
+    "changed_definition_ids": [],
+    "changed_svg_ids": [],
+    "dependent_ids": [],
+    "global_style_change": false,
+    "references_before": [
+      {
+        "owner": "88505005-c9f4-41b7-b78e-a8957768da12",
+        "definition_id": "district"
+      },
+      {
+        "owner": "service-yard-container-1",
+        "definition_id": "district"
+      },
+      {
+        "owner": "service-yard-container-inside-1",
+        "definition_id": "district"
+      }
+    ],
+    "references_after": [
+      {
+        "owner": "88505005-c9f4-41b7-b78e-a8957768da12",
+        "definition_id": "district"
+      },
+      {
+        "owner": "f-service-yard-container-north-20261209",
+        "definition_id": "district"
+      },
+      {
+        "owner": "service-yard-container-1",
+        "definition_id": "district"
+      },
+      {
+        "owner": "service-yard-container-inside-1",
+        "definition_id": "district"
+      }
+    ],
+    "constraints": [],
+    "limits": [
+      "Reference consumers may change appearance; this does not assert a geometric collision.",
+      "Nearby shapes and shared edges require explicit spatial constraints or visual review; arbitrary overlaps are not certified."
+    ]
+  },
+  "validation": {
+    "ok": false,
+    "errors": [
+      {
+        "code": "zone_shape_unsupported",
+        "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+        "object_id": "88505005-c9f4-41b7-b78e-a8957768da12",
+        "state": "before"
+      },
+      {
+        "code": "zone_shape_unsupported",
+        "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+        "object_id": "88505005-c9f4-41b7-b78e-a8957768da12",
+        "state": "before"
+      }
+    ],
+    "warnings": [],
+    "checks": {
+      "local_xml_safety_and_references": false,
+      "shared": {
+        "xml": true,
+        "ids_and_references": true,
+        "geometry_parsing": true,
+        "semantic_coverage": true,
+        "materials": true,
+        "source_safety": true,
+        "zones": {
+          "zone_metadata_and_references": true
+        }
+      },
+      "zones": {
+        "zone_guards": false
+      }
+    },
+    "zone_validation": {
+      "ok": false,
+      "errors": [
+        {
+          "code": "zone_shape_unsupported",
+          "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+          "object_id": "88505005-c9f4-41b7-b78e-a8957768da12",
+          "state": "before"
+        },
+        {
+          "code": "zone_shape_unsupported",
+          "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+          "object_id": "88505005-c9f4-41b7-b78e-a8957768da12",
+          "state": "before"
+        }
+      ],
+      "warnings": [],
+      "checks": {
+        "zone_guards": false
+      },
+      "limits": [
+        "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+        "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+        "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+        "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+        "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+      ],
+      "error_count": 2,
+      "selected_zone_id": null,
+      "affected_zone_ids": [],
+      "changed_shape_count": 6,
+      "required_zone_count": 2
+    },
+    "limits": [
+      "This validates drawing integrity, not the current real-world position of every feature.",
+      "Geographic gaps and overlaps need explicit local constraints and a before/after visual review; ordinary roof/paint/surface overlaps are intentional.",
+      "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+      "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+      "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+      "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+      "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+    ],
+    "draft_id": "draft-20261209T174732Z-489d1da1fb6c4b47",
+    "draft_digest": "4762ffa5a84c8f300c7cb02b79703fd7089a41ea6c0d699026424e7f7df8ef85",
+    "candidate_hash": "fa5937ebc469bceff5612781f9674a9a1aa31c688f0f76eb4634e51e0779ee7b",
+    "validated_at": "2026-12-09T17:47:44.450Z"
+  },
+  "paths": {
+    "draft": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T174732Z-489d1da1fb6c4b47/draft.json",
+    "candidate": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T174732Z-489d1da1fb6c4b47/candidate.svg",
+    "diff": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T174732Z-489d1da1fb6c4b47/diff.json",
+    "before_preview": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T174732Z-489d1da1fb6c4b47/before.svg",
+    "after_preview": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T174732Z-489d1da1fb6c4b47/after.svg",
+    "validation": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T174732Z-489d1da1fb6c4b47/validation.json"
+  }
+}

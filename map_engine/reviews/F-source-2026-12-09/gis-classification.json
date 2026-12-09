@@ -1,0 +1,506 @@
+{
+  "selection": "Relevant exact field domains and renderer labels; display symbols omitted. Original metadata response hashes retained.",
+  "layers": [
+    {
+      "service_url": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/1",
+      "source_response_sha256": "9da5e1615491ccfac342d3aba587ca4849633d74d1fc6fb7ba45b35b7d19b778",
+      "name": "Ribos_l",
+      "copyrightText": "",
+      "fields": [
+        {
+          "nullable": true,
+          "domain": null,
+          "name": "Kodas",
+          "alias": "EO kodas",
+          "type": "esriFieldTypeSmallInteger"
+        },
+        {
+          "nullable": true,
+          "domain": null,
+          "name": "Medziaga",
+          "length": 6,
+          "alias": "Medžiaga",
+          "type": "esriFieldTypeString"
+        },
+        {
+          "nullable": true,
+          "domain": null,
+          "name": "DATA",
+          "length": 8,
+          "alias": "DATA",
+          "type": "esriFieldTypeDate"
+        },
+        {
+          "nullable": true,
+          "domain": null,
+          "name": "GKODAS",
+          "length": 10,
+          "alias": "GKODAS",
+          "type": "esriFieldTypeString"
+        }
+      ],
+      "renderer_fields": [
+        "Kodas",
+        null
+      ],
+      "selected_renderer_labels": [
+        {
+          "value": "2433",
+          "label": "Rib d su apv 2433"
+        },
+        {
+          "value": "2707",
+          "label": "Stat a tvor pamat 2707"
+        },
+        {
+          "value": "2653",
+          "label": "Stat s antz detal  2653"
+        },
+        {
+          "value": "2654",
+          "label": "Stat s laiptai 2654"
+        }
+      ]
+    },
+    {
+      "service_url": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/3",
+      "source_response_sha256": "0e402b14acfb27be491f8c0a0f427dd1952bf2414d472d442accd91b73e780a0",
+      "name": "Dangos topo",
+      "copyrightText": "",
+      "fields": [
+        {
+          "nullable": true,
+          "domain": null,
+          "name": "Kodas",
+          "alias": "EO kodas",
+          "type": "esriFieldTypeSmallInteger"
+        },
+        {
+          "nullable": true,
+          "domain": null,
+          "name": "Aukstis",
+          "alias": "Vid. aukstis, m",
+          "type": "esriFieldTypeSmallInteger"
+        },
+        {
+          "nullable": true,
+          "domain": {
+            "splitPolicy": "esriSPTDuplicate",
+            "name": "Dangu_medziagos",
+            "description": "",
+            "type": "codedValue",
+            "codedValues": [
+              {
+                "code": "asf",
+                "name": "Asfaltas"
+              },
+              {
+                "code": "bet",
+                "name": "Betonas, blokai"
+              },
+              {
+                "code": "trink",
+                "name": "Trinkelės"
+              },
+              {
+                "code": "plyt",
+                "name": "Plytelės"
+              },
+              {
+                "code": "žvyr",
+                "name": "Žvyras"
+              },
+              {
+                "code": "akm",
+                "name": "Akmuo"
+              },
+              {
+                "code": "bžem",
+                "name": "Betonas/žemė"
+              },
+              {
+                "code": "med",
+                "name": "Medis"
+              },
+              {
+                "code": "mūr",
+                "name": "Mūras"
+              },
+              {
+                "code": "met",
+                "name": "Metalas"
+              },
+              {
+                "code": "glžb",
+                "name": "Gelžbetonis"
+              },
+              {
+                "code": "stkl",
+                "name": "Stiklas"
+              },
+              {
+                "code": "gm",
+                "name": "Guma"
+              },
+              {
+                "code": "dd",
+                "name": "Dirbtinė danga"
+              },
+              {
+                "code": "dž",
+                "name": "Dirbtinė žolė"
+              },
+              {
+                "code": "sk",
+                "name": "Skalda"
+              },
+              {
+                "code": "šl",
+                "name": "Šlakas"
+              }
+            ],
+            "mergePolicy": "esriMPTDefaultValue"
+          },
+          "name": "Medziaga",
+          "length": 6,
+          "alias": "Medžiaga",
+          "type": "esriFieldTypeString"
+        },
+        {
+          "nullable": true,
+          "domain": null,
+          "name": "GKODAS",
+          "length": 10,
+          "alias": "GKODAS_OLD",
+          "type": "esriFieldTypeString"
+        },
+        {
+          "nullable": true,
+          "domain": null,
+          "name": "DATA",
+          "length": 8,
+          "alias": "DATA",
+          "type": "esriFieldTypeDate"
+        },
+        {
+          "nullable": true,
+          "domain": {
+            "splitPolicy": "esriSPTDefaultValue",
+            "name": "Dang_paskirtis",
+            "description": "",
+            "type": "codedValue",
+            "codedValues": [
+              {
+                "code": "nt",
+                "name": "Klasifikatorius netaikomas"
+              },
+              {
+                "code": "lėtėjimo",
+                "name": "Lėtėjimo, greitėjimo juosta"
+              },
+              {
+                "code": "nuovaža",
+                "name": "Nuovaža"
+              },
+              {
+                "code": "park",
+                "name": "Automobilių stovėjimo aikštelė, kiemas, šalia kelio esanti teritorija"
+              },
+              {
+                "code": "pėsč",
+                "name": "Pėsčiųjų ir (arba) dviračių takas, šaligatvis"
+              },
+              {
+                "code": "dvir",
+                "name": "Dviračių takas"
+              },
+              {
+                "code": "aikšt",
+                "name": "Pėstiesiems skirta aikštė"
+              },
+              {
+                "code": "sport",
+                "name": "Sporto aikštės, aikštyno danga"
+              },
+              {
+                "code": "civ",
+                "name": "Civilinis pakilimo takas."
+              },
+              {
+                "code": "kar",
+                "name": "Karinis pakilimo takas"
+              },
+              {
+                "code": "stat",
+                "name": "Rampa, terasa, nuolaidi atraminė sienutė"
+              },
+              {
+                "code": "kita",
+                "name": "Kita reikšmė"
+              },
+              {
+                "code": "nn",
+                "name": "Nenustatyta reikšmė"
+              },
+              {
+                "code": "kelias",
+                "name": "Kelias, gatvė"
+              }
+            ],
+            "mergePolicy": "esriMPTDefaultValue"
+          },
+          "name": "Paskirtis",
+          "length": 16,
+          "alias": "Paskirtis",
+          "type": "esriFieldTypeString"
+        }
+      ],
+      "renderer_fields": [
+        "Kodas",
+        "GKODAS"
+      ],
+      "selected_renderer_labels": [
+        {
+          "value": "2425,gt0",
+          "label": "Gatvės"
+        },
+        {
+          "value": "2422,gt0",
+          "label": "Gatvės"
+        },
+        {
+          "value": "2421,gt0",
+          "label": "Gatvės"
+        },
+        {
+          "value": "2423,gt0",
+          "label": "Gatvės"
+        },
+        {
+          "value": "2426,gt0",
+          "label": "Gatvės"
+        },
+        {
+          "value": "2424,gt0",
+          "label": "Gatvės"
+        },
+        {
+          "value": "2422,pp1",
+          "label": "Įvažiavimai į kiemus, kiemai"
+        },
+        {
+          "value": "2425,pp1",
+          "label": "Įvažiavimai į kiemus, kiemai"
+        },
+        {
+          "value": "2426,pp1",
+          "label": "Įvažiavimai į kiemus, kiemai"
+        },
+        {
+          "value": "2423,pp1",
+          "label": "Įvažiavimai į kiemus, kiemai"
+        },
+        {
+          "value": "2421,pp1",
+          "label": "Įvažiavimai į kiemus, kiemai"
+        },
+        {
+          "value": "2424,pp1",
+          "label": "Įvažiavimai į kiemus, kiemai"
+        },
+        {
+          "value": "2427,pp1",
+          "label": "Įvažiavimai į kiemus, kiemai"
+        },
+        {
+          "value": "2428,dc4",
+          "label": "Šaligatviai, takai"
+        },
+        {
+          "value": "2421,dc4",
+          "label": "Šaligatviai, takai"
+        },
+        {
+          "value": "2422,dc4",
+          "label": "Šaligatviai, takai"
+        },
+        {
+          "value": "2423,dc4",
+          "label": "Šaligatviai, takai"
+        },
+        {
+          "value": "2424,dc4",
+          "label": "Šaligatviai, takai"
+        },
+        {
+          "value": "2425,dc4",
+          "label": "Šaligatviai, takai"
+        },
+        {
+          "value": "2426,dc4",
+          "label": "Šaligatviai, takai"
+        },
+        {
+          "value": "2427,dc4",
+          "label": "Šaligatviai, takai"
+        },
+        {
+          "value": "2422,dn2",
+          "label": "Neregių trinkelės"
+        },
+        {
+          "value": "2421,dn2",
+          "label": "Neregių trinkelės"
+        },
+        {
+          "value": "2424,dn2",
+          "label": "Neregių trinkelės"
+        }
+      ]
+    },
+    {
+      "service_url": "https://maps.klaipeda.lt/arcgis/rest/services/Miesto_svara_ir_namu_administratoriai/MapServer/5",
+      "source_response_sha256": "cf976698ec0e3a5c1bd9b2d3b66e634c064b1f07db919be4407839ea07453414",
+      "name": "Atliekų konteineriai",
+      "copyrightText": "",
+      "fields": [
+        {
+          "nullable": true,
+          "domain": {
+            "splitPolicy": "esriSPTDefaultValue",
+            "name": "Tipas_1",
+            "description": "Konteinerio tipas",
+            "type": "codedValue",
+            "codedValues": [
+              {
+                "code": 1,
+                "name": "Komunalinės atliekos"
+              },
+              {
+                "code": 5,
+                "name": "Tekstilė"
+              },
+              {
+                "code": 10,
+                "name": "Naikinama komunaliniu konteineriu stovejimo vieta kai bus irengta aiktele"
+              },
+              {
+                "code": 6,
+                "name": "Planuojamas (stiklas)"
+              },
+              {
+                "code": 7,
+                "name": "Planuojamas (popierius)"
+              },
+              {
+                "code": 8,
+                "name": "Planuojamas (plastmasė)"
+              },
+              {
+                "code": 9,
+                "name": "Planuojama komunalinių konteinerių aikštelė"
+              },
+              {
+                "code": 11,
+                "name": "Komunalinių atliekų konteineris 0,24kub."
+              },
+              {
+                "code": 12,
+                "name": "Požeminių komunalinių atliekų konteinerių aikštelė"
+              },
+              {
+                "code": 13,
+                "name": "Biodegraduojančių atliekų konteineris"
+              },
+              {
+                "code": 14,
+                "name": "Prognozuojama požeminių/pusiau požeminių konteinerių aikštelė"
+              },
+              {
+                "code": 15,
+                "name": "Planuojama biodegraduojančių atliekų pusiau požeminis konteineris"
+              },
+              {
+                "code": 16,
+                "name": "Antžeminių konteinerių aikštelė"
+              },
+              {
+                "code": 4,
+                "name": "Plastiko ir metalo pakuočių atliekų surinkimo konteineris"
+              },
+              {
+                "code": 2,
+                "name": "Stiklo pakuočių atliekų surinkimo konteineris"
+              },
+              {
+                "code": 3,
+                "name": "Popieriaus pakuočių atliekų surinkimo konteineris"
+              },
+              {
+                "code": 17,
+                "name": "Maisto atliekų surinkimo konteineris"
+              },
+              {
+                "code": 18,
+                "name": "Aliejaus atliekos"
+              },
+              {
+                "code": 19,
+                "name": "Eglučių surinkimo vieta"
+              }
+            ],
+            "mergePolicy": "esriMPTDefaultValue"
+          },
+          "name": "Tipas",
+          "alias": "Tipas",
+          "type": "esriFieldTypeSmallInteger"
+        },
+        {
+          "nullable": true,
+          "domain": {
+            "splitPolicy": "esriSPTDefaultValue",
+            "name": "Vezejai_1",
+            "description": "Atliekų surinkėjai",
+            "type": "codedValue",
+            "codedValues": [
+              {
+                "code": 2,
+                "name": "UAB \"Ekonovus\""
+              },
+              {
+                "code": 1,
+                "name": "UAB \"Ecoservice\""
+              }
+            ],
+            "mergePolicy": "esriMPTDefaultValue"
+          },
+          "name": "Vezejas",
+          "alias": "Vežėjas",
+          "type": "esriFieldTypeSmallInteger"
+        },
+        {
+          "nullable": true,
+          "domain": null,
+          "name": "Pastabos",
+          "length": 50,
+          "alias": "Pastabos",
+          "type": "esriFieldTypeString"
+        },
+        {
+          "nullable": true,
+          "domain": null,
+          "name": "Aikstele_priskirta",
+          "length": 250,
+          "alias": "Aikštelė priskirta",
+          "type": "esriFieldTypeString"
+        }
+      ],
+      "selected_renderer_labels": [
+        {
+          "value": "12",
+          "label": "Požeminių/pusiau požeminių komunalinių atliekų konteinerių aikštelė"
+        }
+      ]
+    }
+  ]
+}

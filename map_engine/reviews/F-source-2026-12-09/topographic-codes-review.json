@@ -1,0 +1,55 @@
+{
+  "review_date": "2026-12-09",
+  "official_sources": [
+    "https://www.e-tar.lt/rs/legalact/5ae454f0578e11ee81b8b446907f594f/",
+    "https://www.e-tar.lt/rs/legalact/fbe578b07fb611efabdbb4a1fc8b0b63/"
+  ],
+  "codes": [
+    {
+      "code": 2431,
+      "meaning": "Važiuojamąją dangą ribojantis bordiūras. 2023 aprašyme apima ir visiškai įleistą bordiūrą.",
+      "inference_limit": "Kodas nepatvirtina konkretaus esamo aukščio."
+    },
+    {
+      "code": 2432,
+      "meaning": "Važiuojamosios dangos kraštas be bordiūro.",
+      "inference_limit": "Tai nėra savaiminė skersinė fizinė kliūtis."
+    },
+    {
+      "code": 2433,
+      "meaning": "Nevažiuojamąją dirbtinę dangą ribojantis bordiūras. 2023 aprašyme apima ir visiškai įleistą bordiūrą.",
+      "inference_limit": "Nevažiuojamosios paskirties kraštas; konkretaus aukščio nežinome."
+    },
+    {
+      "code": 2434,
+      "meaning": "Nevažiuojamosios dirbtinės dangos kraštas be bordiūro.",
+      "inference_limit": "Nebuvimas skersinio borto nepakeičia pėsčiųjų paviršiaus paskirties."
+    },
+    {
+      "code": 2436,
+      "meaning": "Sąlyginė interpretuota riba tarp dirbtinių dangų; ji neturi fizinio atitikmens vietovėje.",
+      "inference_limit": "Gali atskirti įvažiavimo ir gatvės plotus; nekurti kliūties iš šios linijos."
+    },
+    {
+      "code": 2440,
+      "meaning": "Dirbtinės dangos kraštą ribojantis nužemintas bordiūras.",
+      "inference_limit": "Šiame projekte nenustatome centimetrinio aukščio ar teisinės pravažiavimo teisės."
+    },
+    {
+      "code": 2616,
+      "meaning": "Požeminis rezervuaras / talpykla, įskaitant atliekų konteinerį.",
+      "inference_limit": "TOPO poligono išorinis kontūras nėra tikslaus antžeminio dangčio ar krano darbo zonos įrodymas."
+    },
+    {
+      "code": 2683,
+      "meaning": "Laiptų pakopų arba nuovažos kontūras.",
+      "inference_limit": "Neišvedamas tikslus aukštis ar nuolydis."
+    },
+    {
+      "code": 2707,
+      "meaning": "Sienos / tvoros pamato tipo ribos; vietos renderer: Stat a tvor pamat 2707.",
+      "inference_limit": "Nelaikoma automobiliams pravažiuojama vien todėl, kad šalia yra danga."
+    }
+  ],
+  "warning": "Skirtingų kodyno laidų aukščių slenksčiai skiriasi. Čia naudojama tik objekto klasė, ne priskirtas fizinis borto aukštis. GIS DATA dažniausiai null; įrašo redagavimo data nėra geodezinio matavimo ar fotografavimo data."
+}

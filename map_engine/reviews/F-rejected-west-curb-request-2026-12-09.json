@@ -1,0 +1,35 @@
+{
+  "title": "F — atviras vakarinės įvažos kirtimas ir du krovos konteineriai",
+  "reason": "Vartotojas tęsia F etapą pagal realių šaltinių tikrinimo pavedimą. Ortofoto ir oficiali gatvės 472846 geometrija paneigia skersinį fizinį bortą vakarinės įvažos burnoje; senos linijos geometrija išsaugoma paslėpta su aiškia ne fizinio objekto semantika. Krovos kieme ortofoto ir 3D rodo du atskirus atvirus konteinerius, o senas SVG turėjo tik vieną per trumpą apytikrį pietinį objektą. Tai konkrečios šaltinių interpretavimo pataisos, o ne naujų kelių ar parkavimo vietų projektas.",
+  "operations": [
+    {
+      "op": "set_attributes",
+      "object_id": "88505005-c9f4-41b7-b78e-a8957768da12",
+      "target": "self",
+      "attributes": {
+        "display": "none",
+        "data-name": "Vakarinės įvažos ankstesnė klaidinga skersinio borto linija",
+        "data-kind": "reference-line",
+        "data-source-status": "needs-verification",
+        "data-physical-role": "nonphysical-historical-line",
+        "data-source": "F 2026-12-09 peržiūra: registruotas 2024 ortho vakarinės burnos kadras ir oficiali TOPO gatvės 472846 danga rodo atvirą asfaltuotą pravažiavimą su baltu punktyriniu ženklinimu. Šios visos 15,89 m linijos kaip fizinio borto paskirtis nepasitvirtino. Ankstesnė abiejų SVG takų geometrija išsaugota paslėpta; naujos ištisinės fizinės ribos nėra. Gretima 456718 interpretuota riba tik dalinai sutampa, nėra tikslaus vienas-prie-vieno ryšio."
+      }
+    },
+    {
+      "op": "replace_object",
+      "object_id": "service-yard-container-1",
+      "xml": "<g data-object-id=\"service-yard-container-1\" data-name=\"Krovos kiemo pietinis atviras konteineris\" data-kind=\"container\" data-source-status=\"needs-verification\" data-source=\"Klaipėdos oficiali Ortofoto_2024_WM, registruotas kadras [49,222,73,257], 480×700 px; tikras 3D atlaso krovos kiemo vaizdas peržiūrėtas 2026-12-09. Du atviri konteineriai patvirtinti vaizdais. Kontūras yra apytikrė matomos projekcijos interpretacija, ne pamatuotas grunto pėdsakas; modeliavimui naudojamas apimantis stačiakampis su papildoma 0,25 m neapibrėžtumo juosta. F-source-2026-12-09 paketas ir F-container-projections-2026-12-09.json.\" data-projection-uncertainty-m=\"0.25\" data-physical-role=\"solid-container\"><path d=\"M66.650000 241.850000 L68.700000 242.000000 L68.350000 247.100000 L66.300000 246.950000 Z\" fill=\"rgb(99, 123, 100)\" data-yard-part=\"container\"><title>Krovos kiemo pietinis atviras konteineris · apytikrė ortofoto projekcija; grunto matmenys nematuoti.</title></path></g>"
+    },
+    {
+      "op": "replace_object",
+      "object_id": "service-yard-container-inside-1",
+      "xml": "<g data-object-id=\"service-yard-container-inside-1\" data-name=\"Krovos kiemo pietinio konteinerio vidus\" data-kind=\"container\" data-source-status=\"needs-verification\" data-source=\"Klaipėdos oficiali Ortofoto_2024_WM, registruotas kadras [49,222,73,257], 480×700 px; tikras 3D atlaso krovos kiemo vaizdas peržiūrėtas 2026-12-09. Du atviri konteineriai patvirtinti vaizdais. Kontūras yra apytikrė matomos projekcijos interpretacija, ne pamatuotas grunto pėdsakas; modeliavimui naudojamas apimantis stačiakampis su papildoma 0,25 m neapibrėžtumo juosta. F-source-2026-12-09 paketas ir F-container-projections-2026-12-09.json.\" data-projection-uncertainty-m=\"0.25\" data-physical-role=\"container-interior-decoration\"><path d=\"M66.761465 241.978477 L66.427897 246.839038 L68.238535 246.971523 L68.572103 242.110962 Z\" fill=\"rgb(78, 96, 81)\" data-yard-part=\"containerInterior\"><title>Krovos kiemo pietinio konteinerio vidus · apytikrė ortofoto projekcija; grunto matmenys nematuoti.</title></path></g>"
+    },
+    {
+      "op": "add_object",
+      "object_id": "f-service-yard-container-north-20261209",
+      "before": "service-yard-container-1",
+      "xml": "<g data-object-id=\"f-service-yard-container-north-20261209\" data-name=\"Krovos kiemo šiaurinis atviras konteineris\" data-kind=\"container\" data-source-status=\"needs-verification\" data-source=\"Klaipėdos oficiali Ortofoto_2024_WM, registruotas kadras [49,222,73,257], 480×700 px; tikras 3D atlaso krovos kiemo vaizdas peržiūrėtas 2026-12-09. Du atviri konteineriai patvirtinti vaizdais. Kontūras yra apytikrė matomos projekcijos interpretacija, ne pamatuotas grunto pėdsakas; modeliavimui naudojamas apimantis stačiakampis su papildoma 0,25 m neapibrėžtumo juosta. F-source-2026-12-09 paketas ir F-container-projections-2026-12-09.json.\" data-projection-uncertainty-m=\"0.25\" data-physical-role=\"solid-container\"><path d=\"M66.550000 231.250000 L68.950000 231.400000 L68.550000 237.400000 L66.150000 237.250000 Z\" fill=\"rgb(99, 123, 100)\" data-yard-part=\"container\"><title>Krovos kiemo šiaurinis atviras konteineris · apytikrė ortofoto projekcija; grunto matmenys nematuoti.</title></path><path d=\"M66.661785 231.377221 L66.277750 237.137750 L68.438215 237.272779 L68.822250 231.512250 Z\" fill=\"rgb(78, 96, 81)\" data-yard-part=\"containerInterior\"/></g>"
+    }
+  ]
+}

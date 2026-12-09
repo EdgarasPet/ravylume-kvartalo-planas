@@ -1,0 +1,16 @@
+{
+ "href": "https://maps.klaipeda.lt/arcgis/rest/directories/arcgisoutput/Ortofoto_2024_WM_MapServer/_ags_map4ea71d517b414b54b8b144c76bf4167f.png",
+ "width": 480,
+ "height": 700,
+ "extent": {
+  "xmin": 319571.4235013104,
+  "ymin": 6181168.058791142,
+  "xmax": 319595.4235013104,
+  "ymax": 6181203.058791142,
+  "spatialReference": {
+   "wkid": 2600,
+   "latestWkid": 3346
+  }
+ },
+ "scale": 188.97599999999997
+}

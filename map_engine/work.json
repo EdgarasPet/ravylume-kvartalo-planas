@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "E — Liepojos g. 2, 4 ir 6 aplinkos pataisos paskelbtos ir priimtos 9/10. Visas E bei šiaurinės ir pietinės jungčių detalės patikrintos gyvoje Chrome peržiūroje.",
+  "current_task": "F — šaltinių pataisos pritaikytos; tęsiama viso tikro automobilių tinklo ir praktiškų aptarnavimo manevrų nepriklausoma patikra.",
   "current_zone": "whole-district",
-  "next_action": "F — pradėti bendro automobilių judėjimo ir aptarnavimo auditą: posūkiai iš pagrindinės gatvės, įvažos, aklini galai, krovos ir konteinerių maršrutai esant užimtoms parkavimo vietoms.",
-  "checkpoint_map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "next_action": "Patikrinti konkretų šiaurinių vartų kirtimą, normalias išvažiavimo pirmyn sekas, abu didesnio transporto privažiavimus, galutinio modelio apvalkalus ir paskelbtą SVG.",
+  "checkpoint_map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,
@@ -51,48 +51,59 @@
     "scope": "Istorinis Engine 1.0 priėmimas prieš pirmą žemėlapio pakeitimą"
   },
   "last_map_change": {
-    "task": "E — Liepojos g. 2, 4 ir 6 šaltiniais pagrįstos prieigos, dangų intarpai ir grafinė sandūra",
+    "task": "F — du krovos konteineriai ir tikros atviros vakarinės įvažos dangos atkūrimas",
     "date": "2026-12-09",
-    "status": "published-verified-and-accepted",
-    "before_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
-    "after_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
-    "candidate_map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
-    "draft_id": "draft-20261209T165909Z-8f4dc90d47cc4895",
-    "event_id": "event-20261209T170217Z-84b3dfcc70b24860",
-    "authorization": "Edgaras 2026-12-09 šiame pokalbyje po D2 rezultato ir įvardyto kito E etapo parašė „tesk“. Tai tiesioginis pavedimas tęsti Liepojos g. 2, 4 ir 6 aplinkos tvarkymą, taikant ankstesnį nurodymą tikrinti 3D atlasą ir realius šaltinius. Esamame work.json išsaugota ankstesnė platesnė map tvarkymo, publikavimo ir naršyklės patikros autorizacija: „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“.\n\nŠi autorizacija taikoma konkrečiam peržiūrėtam E draft-20261209T165909Z-8f4dc90d47cc4895, kandidato hash ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779: 12 ribotų paviršių / grafinių objektų, išsaugant visus senus pastatus, prieigų kontūrus, bendras definitions ir A/B/C/D. Operatorius perskaitė request, diff, sėkmingą check, patikrino realius 3D atlaso vaizdus, registruotą ortofoto, viso E prieš / po vaizdą, namų priartinimus ir Nr.4–6 siūlės pataisą. Tai esamo vartotojo pavedimo taikymas jo apimtyje, ne išgalvotas naujas vartotojo pritarimas. Galutinis priėmimas priklauso nuo paskelbto rezultato patikros.",
-    "review_document": "map_engine/reviews/E-residential-source-correction-2026-12-09.md",
-    "source_evidence": "map_engine/reviews/E-source-2026-12-09/README.md",
-    "geometry_audit": "map_engine/reviews/E-source-correction-geometry-2026-12-09.json",
-    "independent_review": "map_engine/reviews/E-source-correction-independent-2026-12-09.json",
-    "validation_audit": "map_engine/reviews/E-source-correction-validation-2026-12-09.json",
+    "status": "applied-awaiting-publication-and-complete-F-audit",
+    "before_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+    "after_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "candidate_map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "draft_ids": [
+      "draft-20261209T175453Z-e24124a92f074b29",
+      "draft-20261209T181213Z-38d29f6bfdeb4bd5"
+    ],
+    "event_ids": [
+      "event-20261209T175718Z-21e3ba958e5f410b",
+      "event-20261209T181629Z-fa53b7bb368e4baf"
+    ],
+    "authorization": "Existing explicit map completion/publication permission and current go; exact scoped requests reviewed via original workflow, actual native before/after and independent source/geometry proof. No policy waiver.",
+    "review_document": "map_engine/reviews/F-transport-audit-2026-12-09.md",
+    "source_evidence": "map_engine/reviews/F-source-2026-12-09/README.md",
+    "design_quality_acceptance": {
+      "status": "pending-complete-route-audit-and-live-review",
+      "scope": "Entire declared F network; no current full-stage score assigned",
+      "whole_quarter_score": null
+    },
+    "publication": {
+      "status": "pending"
+    },
     "validation": {
       "date": "2026-12-09",
-      "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+      "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
       "source_unchanged_during_gates": true,
       "python_tests": 153,
-      "python_reported_seconds": 120.135,
+      "python_reported_seconds": 117.894,
       "command_results": {
-        "validate": {
-          "command": [
-            "python",
-            "-m",
-            "map_engine.cli",
-            "--output-json",
-            ".map-work/e/gates/validate.json",
-            "validate"
-          ],
-          "exit_code": 0,
-          "seconds": 1.967,
-          "log": ".map-work/e/gates/validate.log"
-        },
         "viewer_tests": {
           "command": [
             "node",
             "tests/map-viewer.test.cjs"
           ],
           "exit_code": 0,
-          "seconds": 2.562,
-          "log": ".map-work/e/gates/viewer_tests.log"
+          "seconds": 2.427,
+          "log": ".map-work/f/gates/viewer_tests.log"
+        },
+        "validate": {
+          "command": [
+            "python",
+            "-m",
+            "map_engine.cli",
+            "--output-json",
+            ".map-work/f/gates/validate.json",
+            "validate"
+          ],
+          "exit_code": 0,
+          "seconds": 3.223,
+          "log": ".map-work/f/gates/validate.log"
         },
         "zones": {
           "command": [
@@ -100,13 +111,13 @@
             "-m",
             "map_engine.cli",
             "--output-json",
-            ".map-work/e/gates/zones.json",
+            ".map-work/f/gates/zones.json",
             "zones",
             "--check"
           ],
           "exit_code": 0,
-          "seconds": 3.849,
-          "log": ".map-work/e/gates/zones.log"
+          "seconds": 3.764,
+          "log": ".map-work/f/gates/zones.log"
         },
         "python_tests": {
           "command": [
@@ -121,8 +132,8 @@
             "-v"
           ],
           "exit_code": 0,
-          "seconds": 120.377,
-          "log": ".map-work/e/gates/python_tests.log"
+          "seconds": 118.289,
+          "log": ".map-work/f/gates/python_tests.log"
         },
         "build": {
           "command": [
@@ -130,59 +141,16 @@
             "scripts/build_pages.py"
           ],
           "exit_code": 0,
-          "seconds": 3.475,
-          "log": ".map-work/e/gates/build.log"
+          "seconds": 3.957,
+          "log": ".map-work/f/gates/build.log"
         }
       },
       "all_passed": true,
       "build_source_bytes_identical": true,
       "viewer_acceptance_groups": 15,
-      "verified_build_file": "public/planas/map.ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779.svg",
-      "independent_review": "passed; whole E 9/10 independently, followed by root live whole-stage and closeup acceptance"
+      "verified_build_file": "public/planas/map.c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0.svg"
     },
-    "design": {
-      "whole_stage_bbox": [
-        -12,
-        252,
-        62,
-        333
-      ],
-      "original_district_clip_preserved": true,
-      "existing_objects_preserved": 898,
-      "new_objects": 12,
-      "original_non_scaling_stroke_leaves_preserved": 424,
-      "named_approach_anchors_preserved": 5,
-      "false_grass_repairs_m2": [
-        13.732270142780635,
-        14.727635204724757,
-        5.733786563369904
-      ],
-      "white_seam_fill_m2": 0.17270075,
-      "new_under_building_route": false
-    },
-    "publication": {
-      "status": "published-verified",
-      "implementation_commit": "029e304fb0a644515a1fec58302108d77c3cab6d",
-      "workflow_run_id": 48358046554,
-      "workflow_conclusion": "success",
-      "manifest_revision": "029e304fb0a644515a1fec58302108d77c3cab6d",
-      "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
-      "public_bytes_equal_canonical": true,
-      "live_browser_hash_matches": true,
-      "evidence": "map_engine/reviews/E-source-correction-publication-2026-12-09.json"
-    },
-    "design_quality_acceptance": {
-      "status": "accepted",
-      "candidate_subjective_score": 9,
-      "before_score": 7.5,
-      "scale": 10,
-      "scope": "Whole visible E surroundings and affected connections within original district clip",
-      "essential_remaining_defects": [],
-      "subjective_visual_score": 9,
-      "accepted_at_utc": "2026-12-09T17:16:52.085754+00:00",
-      "published_review": "map_engine/reviews/E-source-correction-publication-2026-12-09.json",
-      "whole_quarter_score": null
-    }
+    "validation_audit": "map_engine/reviews/F-map-validation-2026-12-09.json"
   },
   "zone_system": {
     "stage": "first-exact-zone-and-viewer",
@@ -2177,15 +2145,149 @@
         "intermediate_score": 8
       },
       "publication_audit": "map_engine/reviews/D2-source-correction-publication-2026-12-09.json"
+    },
+    {
+      "task": "E — Liepojos g. 2, 4 ir 6 šaltiniais pagrįstos prieigos, dangų intarpai ir grafinė sandūra",
+      "date": "2026-12-09",
+      "status": "published-verified-and-accepted",
+      "before_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+      "after_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+      "candidate_map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+      "draft_id": "draft-20261209T165909Z-8f4dc90d47cc4895",
+      "event_id": "event-20261209T170217Z-84b3dfcc70b24860",
+      "authorization": "Edgaras 2026-12-09 šiame pokalbyje po D2 rezultato ir įvardyto kito E etapo parašė „tesk“. Tai tiesioginis pavedimas tęsti Liepojos g. 2, 4 ir 6 aplinkos tvarkymą, taikant ankstesnį nurodymą tikrinti 3D atlasą ir realius šaltinius. Esamame work.json išsaugota ankstesnė platesnė map tvarkymo, publikavimo ir naršyklės patikros autorizacija: „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“.\n\nŠi autorizacija taikoma konkrečiam peržiūrėtam E draft-20261209T165909Z-8f4dc90d47cc4895, kandidato hash ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779: 12 ribotų paviršių / grafinių objektų, išsaugant visus senus pastatus, prieigų kontūrus, bendras definitions ir A/B/C/D. Operatorius perskaitė request, diff, sėkmingą check, patikrino realius 3D atlaso vaizdus, registruotą ortofoto, viso E prieš / po vaizdą, namų priartinimus ir Nr.4–6 siūlės pataisą. Tai esamo vartotojo pavedimo taikymas jo apimtyje, ne išgalvotas naujas vartotojo pritarimas. Galutinis priėmimas priklauso nuo paskelbto rezultato patikros.",
+      "review_document": "map_engine/reviews/E-residential-source-correction-2026-12-09.md",
+      "source_evidence": "map_engine/reviews/E-source-2026-12-09/README.md",
+      "geometry_audit": "map_engine/reviews/E-source-correction-geometry-2026-12-09.json",
+      "independent_review": "map_engine/reviews/E-source-correction-independent-2026-12-09.json",
+      "validation_audit": "map_engine/reviews/E-source-correction-validation-2026-12-09.json",
+      "validation": {
+        "date": "2026-12-09",
+        "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+        "source_unchanged_during_gates": true,
+        "python_tests": 153,
+        "python_reported_seconds": 120.135,
+        "command_results": {
+          "validate": {
+            "command": [
+              "python",
+              "-m",
+              "map_engine.cli",
+              "--output-json",
+              ".map-work/e/gates/validate.json",
+              "validate"
+            ],
+            "exit_code": 0,
+            "seconds": 1.967,
+            "log": ".map-work/e/gates/validate.log"
+          },
+          "viewer_tests": {
+            "command": [
+              "node",
+              "tests/map-viewer.test.cjs"
+            ],
+            "exit_code": 0,
+            "seconds": 2.562,
+            "log": ".map-work/e/gates/viewer_tests.log"
+          },
+          "zones": {
+            "command": [
+              "python",
+              "-m",
+              "map_engine.cli",
+              "--output-json",
+              ".map-work/e/gates/zones.json",
+              "zones",
+              "--check"
+            ],
+            "exit_code": 0,
+            "seconds": 3.849,
+            "log": ".map-work/e/gates/zones.log"
+          },
+          "python_tests": {
+            "command": [
+              "python",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests",
+              "-p",
+              "test_map_*.py",
+              "-v"
+            ],
+            "exit_code": 0,
+            "seconds": 120.377,
+            "log": ".map-work/e/gates/python_tests.log"
+          },
+          "build": {
+            "command": [
+              "python",
+              "scripts/build_pages.py"
+            ],
+            "exit_code": 0,
+            "seconds": 3.475,
+            "log": ".map-work/e/gates/build.log"
+          }
+        },
+        "all_passed": true,
+        "build_source_bytes_identical": true,
+        "viewer_acceptance_groups": 15,
+        "verified_build_file": "public/planas/map.ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779.svg",
+        "independent_review": "passed; whole E 9/10 independently, followed by root live whole-stage and closeup acceptance"
+      },
+      "design": {
+        "whole_stage_bbox": [
+          -12,
+          252,
+          62,
+          333
+        ],
+        "original_district_clip_preserved": true,
+        "existing_objects_preserved": 898,
+        "new_objects": 12,
+        "original_non_scaling_stroke_leaves_preserved": 424,
+        "named_approach_anchors_preserved": 5,
+        "false_grass_repairs_m2": [
+          13.732270142780635,
+          14.727635204724757,
+          5.733786563369904
+        ],
+        "white_seam_fill_m2": 0.17270075,
+        "new_under_building_route": false
+      },
+      "publication": {
+        "status": "published-verified",
+        "implementation_commit": "029e304fb0a644515a1fec58302108d77c3cab6d",
+        "workflow_run_id": 48358046554,
+        "workflow_conclusion": "success",
+        "manifest_revision": "029e304fb0a644515a1fec58302108d77c3cab6d",
+        "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+        "public_bytes_equal_canonical": true,
+        "live_browser_hash_matches": true,
+        "evidence": "map_engine/reviews/E-source-correction-publication-2026-12-09.json"
+      },
+      "design_quality_acceptance": {
+        "status": "accepted",
+        "candidate_subjective_score": 9,
+        "before_score": 7.5,
+        "scale": 10,
+        "scope": "Whole visible E surroundings and affected connections within original district clip",
+        "essential_remaining_defects": [],
+        "subjective_visual_score": 9,
+        "accepted_at_utc": "2026-12-09T17:16:52.085754+00:00",
+        "published_review": "map_engine/reviews/E-source-correction-publication-2026-12-09.json",
+        "whole_quarter_score": null
+      }
     }
   ],
   "quarter_roadmap": {
     "document": "map_engine/KVARTALO-PLANAS.md",
-    "active_stage": 5,
-    "active_label": "E — gyvenamųjų namų aplinka: priimta 9/10",
-    "status": "stage-e-published-verified-and-accepted",
+    "active_stage": 6,
+    "active_label": "F — bendras automobilių judėjimas ir aptarnavimas",
+    "status": "stage-f-source-corrections-applied-route-audit-open",
     "next_stage": 6,
-    "next_label": "F — bendras automobilių judėjimas ir aptarnavimas",
+    "next_label": "F — bendro tinklo patikra ir pagal radinius parengtos pataisos",
     "whole_quarter_percent": null,
     "note": "Stages are not equally weighted; one completed stage does not define the whole-quarter percentage.",
     "completed_stages": [
@@ -2195,21 +2297,18 @@
       4,
       5
     ],
-    "quality_review": "map_engine/reviews/E-residential-source-correction-2026-12-09.md"
+    "quality_review": "map_engine/reviews/F-transport-audit-2026-12-09.md"
   },
   "quality_reassessment": {
     "date": "2026-12-09",
-    "status": "accepted",
-    "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
-    "review_document": "map_engine/reviews/E-residential-source-correction-2026-12-09.md",
-    "subjective_visual_score": 9,
-    "candidate_subjective_score": 9,
-    "previous_review_score": 7.5,
+    "status": "open",
+    "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "review_document": "map_engine/reviews/F-transport-audit-2026-12-09.md",
+    "subjective_visual_score": null,
     "score_scale": 10,
     "target_score": 9,
     "completed_percent": null,
-    "reason": "Whole E and both affected connection closeups reviewed in the published Chrome viewer. Public SVG bytes, manifest and DOM hash match the tested canonical map; no essential remaining E map defect observed.",
-    "publication_evidence": "map_engine/reviews/E-source-correction-publication-2026-12-09.json"
+    "reason": "Scoped source corrections reviewed; finite source-correct transport connections and practical forward exits still under independent evaluation. Prior A-E scores remain historical scoped acceptances."
   },
   "quality_completion_rule": {
     "required": true,
@@ -2265,6 +2364,20 @@
         "Historical grass geometry is not a new field survey.",
         "Roof equipment detail belongs to a later separate stage."
       ]
+    },
+    {
+      "date": "2026-12-09",
+      "status": "accepted",
+      "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+      "review_document": "map_engine/reviews/E-residential-source-correction-2026-12-09.md",
+      "subjective_visual_score": 9,
+      "candidate_subjective_score": 9,
+      "previous_review_score": 7.5,
+      "score_scale": 10,
+      "target_score": 9,
+      "completed_percent": null,
+      "reason": "Whole E and both affected connection closeups reviewed in the published Chrome viewer. Public SVG bytes, manifest and DOM hash match the tested canonical map; no essential remaining E map defect observed.",
+      "publication_evidence": "map_engine/reviews/E-source-correction-publication-2026-12-09.json"
     }
   ]
 }

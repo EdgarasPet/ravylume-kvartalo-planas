@@ -1,0 +1,843 @@
+{
+  "displayFieldName": "ZENKLO_ID",
+  "fieldAliases": {
+    "OBJECTID": "OBJECTID",
+    "ZENKLO_ID": "Inventorinis Nr.",
+    "TIPAS": "Ženklo tipas",
+    "ZENKLO_TEKSTAS": "Tekstas ant ženklo",
+    "GALIOJIMO_KRYPTIS": "Galiojimo kryptis",
+    "PASUKIMO_KAMPAS": "Pasukimo kampas",
+    "BUKLE": "Būklė",
+    "GUID": "Sisteminis ID",
+    "PADETIS_NUO_VIRSAUS": "Padėtis nuo viršaus",
+    "PASTATYMO_AUKSTIS": "Pastatymo aukštis",
+    "KET_NR": "KET numeris",
+    "INVENTORIZAVIMO_PADETIS": "Inventorizavimo padėtis",
+    "MATOMUMAS": "Matomumas",
+    "ATSPINDZIO_PLEVELE": "Atspindžio plėvelė",
+    "GALIOJIMO_ATSTUMAS": "Galiojimo atstumas, m",
+    "FIKSAVIMO_DATA": "Fiksavimo data",
+    "DYDZIO_GRUPE": "Dydžio grupė",
+    "PASTABOS": "PASTABOS",
+    "Galiojimo_zona": "Galiojimo_zona"
+  },
+  "geometryType": "esriGeometryPoint",
+  "spatialReference": {
+    "wkid": 2600,
+    "latestWkid": 3346
+  },
+  "fields": [
+    {
+      "name": "OBJECTID",
+      "type": "esriFieldTypeOID",
+      "alias": "OBJECTID"
+    },
+    {
+      "name": "ZENKLO_ID",
+      "type": "esriFieldTypeString",
+      "alias": "Inventorinis Nr.",
+      "length": 20
+    },
+    {
+      "name": "TIPAS",
+      "type": "esriFieldTypeString",
+      "alias": "Ženklo tipas",
+      "length": 50
+    },
+    {
+      "name": "ZENKLO_TEKSTAS",
+      "type": "esriFieldTypeString",
+      "alias": "Tekstas ant ženklo",
+      "length": 100
+    },
+    {
+      "name": "GALIOJIMO_KRYPTIS",
+      "type": "esriFieldTypeString",
+      "alias": "Galiojimo kryptis",
+      "length": 30
+    },
+    {
+      "name": "PASUKIMO_KAMPAS",
+      "type": "esriFieldTypeSmallInteger",
+      "alias": "Pasukimo kampas"
+    },
+    {
+      "name": "BUKLE",
+      "type": "esriFieldTypeString",
+      "alias": "Būklė",
+      "length": 50
+    },
+    {
+      "name": "GUID",
+      "type": "esriFieldTypeGUID",
+      "alias": "Sisteminis ID",
+      "length": 38
+    },
+    {
+      "name": "PADETIS_NUO_VIRSAUS",
+      "type": "esriFieldTypeSmallInteger",
+      "alias": "Padėtis nuo viršaus"
+    },
+    {
+      "name": "PASTATYMO_AUKSTIS",
+      "type": "esriFieldTypeDouble",
+      "alias": "Pastatymo aukštis"
+    },
+    {
+      "name": "KET_NR",
+      "type": "esriFieldTypeSmallInteger",
+      "alias": "KET numeris"
+    },
+    {
+      "name": "INVENTORIZAVIMO_PADETIS",
+      "type": "esriFieldTypeString",
+      "alias": "Inventorizavimo padėtis",
+      "length": 50
+    },
+    {
+      "name": "MATOMUMAS",
+      "type": "esriFieldTypeString",
+      "alias": "Matomumas",
+      "length": 50
+    },
+    {
+      "name": "ATSPINDZIO_PLEVELE",
+      "type": "esriFieldTypeString",
+      "alias": "Atspindžio plėvelė",
+      "length": 50
+    },
+    {
+      "name": "GALIOJIMO_ATSTUMAS",
+      "type": "esriFieldTypeSmallInteger",
+      "alias": "Galiojimo atstumas, m"
+    },
+    {
+      "name": "FIKSAVIMO_DATA",
+      "type": "esriFieldTypeDate",
+      "alias": "Fiksavimo data",
+      "length": 8
+    },
+    {
+      "name": "DYDZIO_GRUPE",
+      "type": "esriFieldTypeString",
+      "alias": "Dydžio grupė",
+      "length": 50
+    },
+    {
+      "name": "PASTABOS",
+      "type": "esriFieldTypeString",
+      "alias": "PASTABOS",
+      "length": 250
+    },
+    {
+      "name": "Galiojimo_zona",
+      "type": "esriFieldTypeString",
+      "alias": "Galiojimo_zona",
+      "length": 100
+    }
+  ],
+  "features": [
+    {
+      "attributes": {
+        "OBJECTID": 68244,
+        "ZENKLO_ID": "15143",
+        "TIPAS": "Draudžiamasis",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 179,
+        "BUKLE": "Gera",
+        "GUID": "{510F83D2-1315-8258-90E7-C156B0C9E064}",
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 2.2,
+        "KET_NR": 303,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478616494000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319512.00299999956,
+        "y": 6181167.622400001
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68245,
+        "ZENKLO_ID": "15144",
+        "TIPAS": "Draudžiamasis",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 92,
+        "BUKLE": "Gera",
+        "GUID": "{E7679182-7CC3-DA21-AAE8-15D1C08B34A9}",
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 2.0,
+        "KET_NR": 332,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478616554000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319532.99700000044,
+        "y": 6181172.5513
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68246,
+        "ZENKLO_ID": "15145",
+        "TIPAS": "Draudžiamasis",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 272,
+        "BUKLE": "Gera",
+        "GUID": "{4FFF3E72-6041-D137-260B-46AB16E7867D}",
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 2.4,
+        "KET_NR": 333,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478616618000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319574.6671000002,
+        "y": 6181169.865599999
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68247,
+        "ZENKLO_ID": "15146",
+        "TIPAS": "Draudžiamasis",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 3,
+        "BUKLE": "Gera",
+        "GUID": "{E8A85644-C39F-CF03-9C91-0BD032B96D0B}",
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 1.9,
+        "KET_NR": 303,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478616677000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319572.33999999985,
+        "y": 6181172.6
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68248,
+        "ZENKLO_ID": "15147",
+        "TIPAS": "Draudžiamasis",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 360,
+        "BUKLE": "Gera",
+        "GUID": "{E654711D-8D42-333C-67F6-E21FEB0359E8}",
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 2.0,
+        "KET_NR": 303,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478616746000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319592.79399999976,
+        "y": 6181169.907500001
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68256,
+        "ZENKLO_ID": "15155",
+        "TIPAS": "Pirmumo",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 311,
+        "BUKLE": "Gera",
+        "GUID": "{750F96D3-54F5-EC22-59F1-10AF9D0279F1}",
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 2.2,
+        "KET_NR": 203,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478617267000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319502.43180000037,
+        "y": 6181190.402899999
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68257,
+        "ZENKLO_ID": "15156",
+        "TIPAS": "Draudžiamasis",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 42,
+        "BUKLE": "Gera",
+        "GUID": "{3F638C2F-6F5A-A189-C829-C15C568B84F6}",
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 3.0,
+        "KET_NR": 332,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478617328000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319503.17169999983,
+        "y": 6181200.7071
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68258,
+        "ZENKLO_ID": "15157",
+        "TIPAS": "Nurodomasis",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 42,
+        "BUKLE": "Gera",
+        "GUID": "{3F638C2F-6F5A-A189-C829-C15C568B84F6}",
+        "PADETIS_NUO_VIRSAUS": 2,
+        "PASTATYMO_AUKSTIS": 2.2,
+        "KET_NR": 517,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478617351000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319501.3858000003,
+        "y": 6181198.855
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68259,
+        "ZENKLO_ID": "15158",
+        "TIPAS": "Nurodomasis",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 137,
+        "BUKLE": "Gera",
+        "GUID": "{CAE721D1-A8C5-365B-959E-F294C1005F78}",
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 2.7,
+        "KET_NR": 528,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478617468000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319547.97009999957,
+        "y": 6181219.163899999
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68260,
+        "ZENKLO_ID": "15159",
+        "TIPAS": "Papildoma lentelė",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 137,
+        "BUKLE": "Gera",
+        "GUID": "{CAE721D1-A8C5-365B-959E-F294C1005F78}",
+        "PADETIS_NUO_VIRSAUS": 2,
+        "PASTATYMO_AUKSTIS": 2.3,
+        "KET_NR": 846,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478617491000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319546.4818000002,
+        "y": 6181220.6522
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68261,
+        "ZENKLO_ID": "15160",
+        "TIPAS": "Papildoma lentelė",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 137,
+        "BUKLE": "Gera",
+        "GUID": "{CAE721D1-A8C5-365B-959E-F294C1005F78}",
+        "PADETIS_NUO_VIRSAUS": 3,
+        "PASTATYMO_AUKSTIS": 1.9,
+        "KET_NR": 814,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478617525000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319545.4565000003,
+        "y": 6181221.7436
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68262,
+        "ZENKLO_ID": "15161",
+        "TIPAS": "Papildoma lentelė",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 137,
+        "BUKLE": "Gera",
+        "GUID": "{A2EA2F01-8EAD-2E4F-D50F-370D101E280B}",
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 0.5,
+        "KET_NR": 846,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478617611000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319546.01630000025,
+        "y": 6181217.0407
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68263,
+        "ZENKLO_ID": "15162",
+        "TIPAS": "Papildoma lentelė",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 137,
+        "BUKLE": "Gera",
+        "GUID": "{EBF3BFFF-BD56-016C-2A01-A3CE6F916002}",
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 0.5,
+        "KET_NR": 846,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478617611000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319550.22580000013,
+        "y": 6181220.973999999
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68264,
+        "ZENKLO_ID": "15163",
+        "TIPAS": "Draudžiamasis",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 223,
+        "BUKLE": "Gera",
+        "GUID": "{60DB7889-4091-98C8-892F-851E65241097}",
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 2.3,
+        "KET_NR": 301,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478617742000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319544.74060000014,
+        "y": 6181234.5549
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68265,
+        "ZENKLO_ID": "15164",
+        "TIPAS": "Pirmumo",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 309,
+        "BUKLE": "Gera",
+        "GUID": "{0C69D8CF-E14C-C88A-3B59-8D337E4D5FC4}",
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 2.4,
+        "KET_NR": 203,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478617804000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319547.5393000003,
+        "y": 6181243.7928
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68266,
+        "ZENKLO_ID": "15165",
+        "TIPAS": "Nukreipiamasis",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 309,
+        "BUKLE": "Gera",
+        "GUID": "{0C69D8CF-E14C-C88A-3B59-8D337E4D5FC4}",
+        "PADETIS_NUO_VIRSAUS": 2,
+        "PASTATYMO_AUKSTIS": 1.7,
+        "KET_NR": 402,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478617826000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319549.4442999996,
+        "y": 6181242.046599999
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68404,
+        "ZENKLO_ID": "15315",
+        "TIPAS": "Pirmumo",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 222,
+        "BUKLE": "Gera",
+        "GUID": "{1E7161D9-688F-DF16-0F16-99F9E3673180}",
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 2.7,
+        "KET_NR": 201,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478706060000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319500.17789999954,
+        "y": 6181219.620999999
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68405,
+        "ZENKLO_ID": "15316",
+        "TIPAS": "Nukreipiamasis",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 329,
+        "BUKLE": "Gera",
+        "GUID": "{94F2C1B1-D625-3256-762E-1B4C051D05F6}",
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 2.2,
+        "KET_NR": 411,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478706146000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319476.483,
+        "y": 6181209.1338
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68407,
+        "ZENKLO_ID": "15318",
+        "TIPAS": "Pirmumo",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 125,
+        "BUKLE": "Gera",
+        "GUID": "{7ECCD7DF-904C-447A-BC28-C9FC3DA01AA3}",
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 1.9,
+        "KET_NR": 203,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478706274000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319469.10759999976,
+        "y": 6181197.9231
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68408,
+        "ZENKLO_ID": "15319",
+        "TIPAS": "Draudžiamasis",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 305,
+        "BUKLE": "Gera",
+        "GUID": "{7ECCD7DF-904C-447A-BC28-C9FC3DA01AA3}",
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 1.9,
+        "KET_NR": 333,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "APS",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478706294000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319471.2904000003,
+        "y": 6181196.203199999
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68409,
+        "ZENKLO_ID": "15320",
+        "TIPAS": "Nurodomasis",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 222,
+        "BUKLE": "Gera",
+        "GUID": "{57950555-1FDF-7182-1D3E-8A826795D382}",
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 4.0,
+        "KET_NR": 534,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478706365000,
+        "DYDZIO_GRUPE": "2",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319472.83189999964,
+        "y": 6181194.1117
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68410,
+        "ZENKLO_ID": "15321",
+        "TIPAS": "Nurodomasis",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 42,
+        "BUKLE": "Gera",
+        "GUID": "{57950555-1FDF-7182-1D3E-8A826795D382}",
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 4.0,
+        "KET_NR": 533,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "APS",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478706385000,
+        "DYDZIO_GRUPE": "2",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319470.9467000002,
+        "y": 6181191.994999999
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 68411,
+        "ZENKLO_ID": "15322",
+        "TIPAS": "Draudžiamasis",
+        "ZENKLO_TEKSTAS": "",
+        "GALIOJIMO_KRYPTIS": "NERA",
+        "PASUKIMO_KAMPAS": 305,
+        "BUKLE": "Gera",
+        "GUID": "{AA2AA573-ADCE-250A-19B9-E8284BC2890A}",
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 2.0,
+        "KET_NR": 333,
+        "INVENTORIZAVIMO_PADETIS": "D",
+        "MATOMUMAS": "MAT",
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1478706447000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": "",
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319477.05200000014,
+        "y": 6181200.927300001
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 72530,
+        "ZENKLO_ID": null,
+        "TIPAS": "Nurodomasis",
+        "ZENKLO_TEKSTAS": null,
+        "GALIOJIMO_KRYPTIS": " ",
+        "PASUKIMO_KAMPAS": 180,
+        "BUKLE": "Gera",
+        "GUID": null,
+        "PADETIS_NUO_VIRSAUS": 1,
+        "PASTATYMO_AUKSTIS": 2.4,
+        "KET_NR": 528,
+        "INVENTORIZAVIMO_PADETIS": null,
+        "MATOMUMAS": null,
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1682974800000,
+        "DYDZIO_GRUPE": "1",
+        "PASTABOS": null,
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319545.7697999999,
+        "y": 6181161.613
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 72531,
+        "ZENKLO_ID": null,
+        "TIPAS": "Papildoma lentelė",
+        "ZENKLO_TEKSTAS": null,
+        "GALIOJIMO_KRYPTIS": " ",
+        "PASUKIMO_KAMPAS": 180,
+        "BUKLE": "Gera",
+        "GUID": null,
+        "PADETIS_NUO_VIRSAUS": 2,
+        "PASTATYMO_AUKSTIS": 2.2,
+        "KET_NR": 809,
+        "INVENTORIZAVIMO_PADETIS": null,
+        "MATOMUMAS": null,
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1682974800000,
+        "DYDZIO_GRUPE": "0",
+        "PASTABOS": null,
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319545.9020999996,
+        "y": 6181163.9943
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 72532,
+        "ZENKLO_ID": null,
+        "TIPAS": "Papildoma lentelė",
+        "ZENKLO_TEKSTAS": null,
+        "GALIOJIMO_KRYPTIS": " ",
+        "PASUKIMO_KAMPAS": 180,
+        "BUKLE": "Gera",
+        "GUID": null,
+        "PADETIS_NUO_VIRSAUS": 3,
+        "PASTATYMO_AUKSTIS": 2.0,
+        "KET_NR": 846,
+        "INVENTORIZAVIMO_PADETIS": null,
+        "MATOMUMAS": null,
+        "ATSPINDZIO_PLEVELE": "T",
+        "GALIOJIMO_ATSTUMAS": null,
+        "FIKSAVIMO_DATA": 1682974800000,
+        "DYDZIO_GRUPE": "0",
+        "PASTABOS": null,
+        "Galiojimo_zona": null
+      },
+      "geometry": {
+        "x": 319546.03440000024,
+        "y": 6181165.8463
+      }
+    }
+  ]
+}

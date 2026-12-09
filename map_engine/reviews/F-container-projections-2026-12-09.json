@@ -1,0 +1,176 @@
+{
+  "baseline_map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "units": "m",
+  "source": "Klaipėdos oficiali Ortofoto_2024_WM, registruotas kadras [49,222,73,257], 480×700 px; tikras 3D atlaso krovos kiemo vaizdas peržiūrėtas 2026-12-09. Du atviri konteineriai patvirtinti vaizdais. Kontūras yra apytikrė matomos projekcijos interpretacija, ne pamatuotas grunto pėdsakas; modeliavimui naudojamas apimantis stačiakampis su papildoma 0,25 m neapibrėžtumo juosta. F-source-2026-12-09 paketas ir F-container-projections-2026-12-09.json.",
+  "records": [
+    {
+      "name": "north",
+      "points": [
+        [
+          66.55,
+          231.25
+        ],
+        [
+          68.95,
+          231.4
+        ],
+        [
+          68.55,
+          237.4
+        ],
+        [
+          66.15,
+          237.25
+        ]
+      ],
+      "bbox": [
+        66.15,
+        231.25,
+        68.95,
+        237.4
+      ],
+      "area_m2": 14.459999999999994,
+      "interior_points": [
+        [
+          66.66178499046245,
+          231.377220708468
+        ],
+        [
+          66.27774969042117,
+          237.13775020908722
+        ],
+        [
+          68.43821500953754,
+          237.272779291532
+        ],
+        [
+          68.82225030957883,
+          231.5122497909128
+        ]
+      ],
+      "source_status": "needs-verification",
+      "uncertainty_buffer_m": 0.25,
+      "collision_envelope": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              69.2,
+              231.0
+            ],
+            [
+              69.2,
+              237.65
+            ],
+            [
+              65.9,
+              237.65
+            ],
+            [
+              65.9,
+              231.0
+            ],
+            [
+              69.2,
+              231.0
+            ]
+          ]
+        ]
+      },
+      "uncertainty_status": "explicit project sensitivity scenario, not a measured error distribution"
+    },
+    {
+      "name": "south",
+      "points": [
+        [
+          66.65,
+          241.85
+        ],
+        [
+          68.7,
+          242.0
+        ],
+        [
+          68.35,
+          247.1
+        ],
+        [
+          66.3,
+          246.95
+        ]
+      ],
+      "bbox": [
+        66.3,
+        241.85,
+        68.7,
+        247.1
+      ],
+      "area_m2": 10.507499999999977,
+      "interior_points": [
+        [
+          66.76146521638749,
+          241.97847679997622
+        ],
+        [
+          66.42789732300136,
+          246.8390375321742
+        ],
+        [
+          68.23853478361251,
+          246.97152320002377
+        ],
+        [
+          68.57210267699864,
+          242.1109624678258
+        ]
+      ],
+      "source_status": "needs-verification",
+      "uncertainty_buffer_m": 0.25,
+      "collision_envelope": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              68.95,
+              241.6
+            ],
+            [
+              68.95,
+              247.35
+            ],
+            [
+              66.05,
+              247.35
+            ],
+            [
+              66.05,
+              241.6
+            ],
+            [
+              68.95,
+              241.6
+            ]
+          ]
+        ]
+      },
+      "uncertainty_status": "explicit project sensitivity scenario, not a measured error distribution"
+    }
+  ],
+  "source_images": [
+    {
+      "path": "map_engine/reviews/F-source-2026-12-09/ortho2024-loading.png",
+      "sha256": "a2518844e9df1214df4a2ca51c7301ebcf925b84450ba19a9908c5114c13cef2"
+    },
+    {
+      "path": "map_engine/reviews/F-source-2026-12-09/atlas-loading.jpg",
+      "sha256": "369f82d2517d81155eda2153eec51f179a3e93d06cebe4a3fb04c7424f293fb4"
+    }
+  ],
+  "rendering": "Existing muted olive outer wall and darker interior colors retained; no invented contents or new material definitions.",
+  "source_limits": [
+    "Outlines follow visible historical image projections, not a surveyed ground footprint.",
+    "The unknown northern black projection near y229 was reviewed separately: bbox [66.1,229.3,69.5,231.5] lies fully outside the driving free space, so no fictitious container extension is added.",
+    "Neither container is an assertion of its live 2026 operational placement."
+  ],
+  "applied_map_hash": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1"
+}

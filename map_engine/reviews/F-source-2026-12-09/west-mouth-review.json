@@ -1,0 +1,88 @@
+{
+  "baseline_map_sha256": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "svg_drive_id": "3453c0fe-c9e8-46e5-bf61-d45e75abd9e8",
+  "svg_line_id": "88505005-c9f4-41b7-b78e-a8957768da12",
+  "svg_line_endpoints_local": [
+    [
+      -40.396,
+      224.922
+    ],
+    [
+      -28.787,
+      214.075
+    ]
+  ],
+  "svg_line_length_m": 15.887929065803391,
+  "ortho_file": "ortho2024-west-mouth.png",
+  "positive_surface": "TOPO_sedr/3/472846",
+  "tested_points_inside_472846": [
+    [
+      -34,
+      223
+    ],
+    [
+      -36,
+      225
+    ],
+    [
+      -32,
+      221
+    ],
+    [
+      -30,
+      219
+    ],
+    [
+      -38,
+      225
+    ],
+    [
+      -40,
+      225
+    ],
+    [
+      -41,
+      226
+    ]
+  ],
+  "adjacent_interpreted_boundaries": [
+    {
+      "id": 456718,
+      "code": 2436,
+      "local_path": [
+        [
+          -48.569601309951395,
+          233.0953911403194
+        ],
+        [
+          -39.16230131080374,
+          223.77669114153832
+        ]
+      ],
+      "NE_endpoint_perpendicular_distance_to_svg_line_m": 0.005415378144873389,
+      "NE_endpoint_fraction_along_svg_line": 0.10595240801032711,
+      "limit": "Only the end region and direction align; NOT a full one-to-one feature match."
+    },
+    {
+      "id": 456744,
+      "code": 2436,
+      "local_path": [
+        [
+          -37.33030131040141,
+          241.4980911416933
+        ],
+        [
+          -21.62540131015703,
+          225.08809114154428
+        ]
+      ],
+      "limit": "Different boundary about 13–14 m to the side; not the SVG line."
+    }
+  ],
+  "finding": "Ortho and positive asphalt polygon support a real open driveway mouth. Do not model the entire 88505005 line as raised curb solely from legacy SVG metadata. Any interpretation exception remains specific to this opening, not all curb lines.",
+  "limits": [
+    "No current legal turning direction inferred",
+    "No centimeter curb height measured",
+    "GIS bbox overlaps alone do not prove exact topology"
+  ]
+}

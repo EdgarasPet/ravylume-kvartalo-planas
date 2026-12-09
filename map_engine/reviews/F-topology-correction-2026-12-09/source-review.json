@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-09",
+  "status": "source-topology-correction",
+  "scope": "Outer diagonal/front aisle to south street at second zebra, separate from inner Maxima parking south steps/wall",
+  "local_origin_lks94": {
+    "E": 319522.4235013104,
+    "N": 6181425.058791141,
+    "epsg": 3346
+  },
+  "local_transform": {
+    "x": "E−E0",
+    "z": "N0−N"
+  },
+  "conclusion": "Official surfaces have a common 4.845481962220373 m edge, and registered imagery shows an open crossing. Do not infer outer-aisle physical disconnection from the separate inner parking stairs.",
+  "surfaces": [
+    {
+      "OBJECTID": 248595,
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-1758",
+        "Kodas": 2424,
+        "Skersmuo": null,
+        "Atstumas": null,
+        "Aukstis": 0,
+        "Pavad": " ",
+        "Medziaga": "trink",
+        "Aukstai": null,
+        "GKODAS": "pp1",
+        "Shape.STArea()": 1641.060086415,
+        "Shape.STLength()": 307.0221668683078,
+        "OBJECTID": 248595,
+        "Numeris": null,
+        "DATA": null,
+        "LICENCIJA": null,
+        "META_DUOME": null,
+        "TEKSTAS": null,
+        "ORIG_FID": null,
+        "Paskirtis": null
+      }
+    },
+    {
+      "OBJECTID": 493181,
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2421,
+        "Skersmuo": null,
+        "Atstumas": null,
+        "Aukstis": null,
+        "Pavad": " ",
+        "Medziaga": "asf",
+        "Aukstai": null,
+        "GKODAS": "pp1",
+        "Shape.STArea()": 1023.06662252,
+        "Shape.STLength()": 579.333370355647,
+        "OBJECTID": 493181,
+        "Numeris": null,
+        "DATA": null,
+        "LICENCIJA": null,
+        "META_DUOME": null,
+        "TEKSTAS": null,
+        "ORIG_FID": null,
+        "Paskirtis": "kelias"
+      }
+    }
+  ],
+  "geometry_proof": {
+    "valid_polygons": true,
+    "polygon_distance_m": 0.0,
+    "polygon_overlap_m2": 0.0,
+    "common_edge_length_m": 4.845481962220373,
+    "common_edge_local": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -14.316501310560852,
+          233.51899114158005
+        ],
+        [
+          -10.861301310826093,
+          236.91609114129096
+        ]
+      ]
+    },
+    "positive_asphalt_point_probes": [
+      {
+        "point": [
+          -14,
+          235
+        ],
+        "covered_by_493181": true
+      },
+      {
+        "point": [
+          -13,
+          236
+        ],
+        "covered_by_493181": true
+      },
+      {
+        "point": [
+          -12,
+          237
+        ],
+        "covered_by_493181": true
+      },
+      {
+        "point": [
+          -12,
+          238
+        ],
+        "covered_by_493181": true
+      },
+      {
+        "point": [
+          -11,
+          238
+        ],
+        "covered_by_493181": true
+      },
+      {
+        "point": [
+          -10,
+          238
+        ],
+        "covered_by_493181": true
+      },
+      {
+        "point": [
+          -12,
+          239
+        ],
+        "covered_by_493181": true
+      },
+      {
+        "point": [
+          -11,
+          239
+        ],
+        "covered_by_493181": true
+      }
+    ]
+  },
+  "boundary_evidence": [
+    {
+      "OBJECTID": 456680,
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-1065",
+        "Kodas": 2440,
+        "Medziaga": " ",
+        "created_user": "JSLAUSGALVIENE",
+        "created_date": 1755758893000,
+        "last_edited_user": "JSLAUSGALVIENE",
+        "last_edited_date": 1755758893000,
+        "GlobalID": "{2C3C377C-2D98-4B3D-A54A-0E07F5C9D5F7}",
+        "META_DUOME": null,
+        "Shape.STLength()": 3.0214692570795543,
+        "OBJECTID": 456680,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "local_paths": [
+        [
+          [
+            -16.51350131025538,
+            235.5687911408022
+          ],
+          [
+            -15.954701310489327,
+            235.2218911414966
+          ],
+          [
+            -15.933501310180873,
+            235.20879114139825
+          ],
+          [
+            -14.316501310560852,
+            233.51899114158005
+          ]
+        ]
+      ]
+    },
+    {
+      "OBJECTID": 456683,
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-1065",
+        "Kodas": 2440,
+        "Medziaga": " ",
+        "created_user": "JSLAUSGALVIENE",
+        "created_date": 1755758893000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785993001000,
+        "GlobalID": "{7C620B31-FA35-4C1F-A3A9-28A8E2386C68}",
+        "META_DUOME": null,
+        "Shape.STLength()": 3.2315935804481706,
+        "OBJECTID": 456683,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "local_paths": [
+        [
+          [
+            -11.853501310106367,
+            240.46879114117473
+          ],
+          [
+            -11.183501310180873,
+            239.79879114124924
+          ],
+          [
+            -9.660401310306042,
+            238.09669114183635
+          ]
+        ]
+      ]
+    },
+    {
+      "OBJECTID": 392349,
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-1399",
+        "Kodas": 2432,
+        "Medziaga": " ",
+        "created_user": "JSLAUSGALVIENE",
+        "created_date": 1733388126000,
+        "last_edited_user": "JSLAUSGALVIENE",
+        "last_edited_date": 1755758432000,
+        "GlobalID": "{EAAB8AD7-3E19-4419-A880-5628E8A3609C}",
+        "META_DUOME": null,
+        "Shape.STLength()": 0.661638889425342,
+        "OBJECTID": 392349,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "local_paths": [
+        [
+          [
+            -9.213501310441643,
+            237.60879114177078
+          ],
+          [
+            -9.660401310306042,
+            238.09669114183635
+          ]
+        ]
+      ]
+    },
+    {
+      "OBJECTID": 392428,
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-1399",
+        "Kodas": 2432,
+        "Medziaga": " ",
+        "created_user": "JSLAUSGALVIENE",
+        "created_date": 1733388126000,
+        "last_edited_user": "JSLAUSGALVIENE",
+        "last_edited_date": 1733388126000,
+        "GlobalID": "{5D46E410-1E21-44D9-BD03-D1CB411927BF}",
+        "META_DUOME": null,
+        "Shape.STLength()": 1.7721368952410024,
+        "OBJECTID": 392428,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "local_paths": [
+        [
+          [
+            -8.443501309957355,
+            236.74879114050418
+          ],
+          [
+            -9.107601310592145,
+            237.49049114156514
+          ],
+          [
+            -9.213501310441643,
+            237.60879114177078
+          ],
+          [
+            -9.666201310697943,
+            237.18839114066213
+          ]
+        ]
+      ]
+    }
+  ],
+  "code_interpretation": {
+    "2440": "lowered curb; historical classification, no measured height asserted",
+    "2432": "driving surface edge without curb; not a raised physical barrier"
+  },
+  "separate_inner_constraint": {
+    "local_bbox": [
+      3,
+      243,
+      21,
+      247
+    ],
+    "description": "Inner west parking southern edge with steps/wall/pedestrian frontage. Its obstacle evidence does not apply to the outer second-zebra crossing near (−12,238)."
+  },
+  "source_dates": {
+    "ortho_service_year": 2024,
+    "exact_ortho_capture_date": null,
+    "atlas_capture_date": null,
+    "inspection_date": "2026-12-09",
+    "TOPO_date_interpretation": "Historical service records; created/edited fields are not a new field survey date."
+  },
+  "source_links": {
+    "topo_surfaces": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/3",
+    "topo_boundaries": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/1",
+    "ortho": "https://maps.klaipeda.lt/arcgis/rest/services/Ortofoto_2024_WM/MapServer"
+  },
+  "source_files": [
+    {
+      "path": "map_engine/reviews/F-source-2026-12-09/gis-selected-surfaces.json",
+      "sha256": "46929bbe67fa0ce25d0c3aefa025442b69e5517c7aa2bb8f3096e033279a40f1"
+    },
+    {
+      "path": "map_engine/reviews/F-source-2026-12-09/gis-selected-boundaries.json",
+      "sha256": "d8295db1b0374acdc15716a52032d48de8f262d072151b77b825c47023c95f44"
+    },
+    {
+      "path": "map_engine/reviews/F-source-2026-12-09/topographic-codes-review.json",
+      "sha256": "152056d01807919c100c5ba0d17472871effe952ce7a68085b5752d34e0de926"
+    },
+    {
+      "path": "map_engine/reviews/F-source-2026-12-09/ortho2024-f.jpg",
+      "sha256": "a497f075cbd477400b7c3573d7972be6176ee4b8a21c83d12925133b67c9b2a5"
+    },
+    {
+      "path": "map_engine/reviews/F-source-2026-12-09/ortho2024-f-jpg-export.json",
+      "sha256": "b7258d24b8bcdd339bad1e9df935777b4d7e32263ac8fad6a068c396555f9aa2"
+    },
+    {
+      "path": "map_engine/reviews/F-source-2026-12-09/atlas-south-entry.jpg",
+      "sha256": "a77a245d7c65b54e71b670a9afdb5d001597ea0699f247d3cd4626c7eaa6f0e4"
+    },
+    {
+      "path": "map_engine/reviews/F-source-2026-12-09/atlas-camera-views.json",
+      "sha256": "aaa2faeaed6bbd756f33eedfe52dae562779c37b03b5df578e3cd975cd23e4b0"
+    },
+    {
+      "path": "map_engine/reviews/F-source-2026-12-09/source-manifest.json",
+      "sha256": "ab81f36610076a6c3ef4baf82956101cd3b4467acb66bf524691e75b484f5a8c"
+    }
+  ],
+  "limits": [
+    "Shared edge length is not a surveyed vehicle clearance.",
+    "No legal movement direction, traffic priority, curb height, gradient or vehicle path feasibility certified.",
+    "No blanket permission to drive the whole pedestrian or cycle network.",
+    "Frozen original 38-file F-source packet was not modified.",
+    "This correction does not change SVG, engine, work state, registry or ledger."
+  ]
+}

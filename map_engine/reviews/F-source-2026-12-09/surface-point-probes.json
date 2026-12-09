@@ -1,0 +1,464 @@
+[
+  {
+    "point": [
+      9,
+      241
+    ],
+    "hits": [
+      {
+        "OBJECTID": 404156,
+        "Kodas": 2424,
+        "GKODAS": "dc4",
+        "Medziaga": "trink",
+        "Paskirtis": null
+      }
+    ]
+  },
+  {
+    "point": [
+      15,
+      241
+    ],
+    "hits": [
+      {
+        "OBJECTID": 404156,
+        "Kodas": 2424,
+        "GKODAS": "dc4",
+        "Medziaga": "trink",
+        "Paskirtis": null
+      }
+    ]
+  },
+  {
+    "point": [
+      21,
+      241
+    ],
+    "hits": [
+      {
+        "OBJECTID": 404156,
+        "Kodas": 2424,
+        "GKODAS": "dc4",
+        "Medziaga": "trink",
+        "Paskirtis": null
+      }
+    ]
+  },
+  {
+    "point": [
+      25,
+      241
+    ],
+    "hits": []
+  },
+  {
+    "point": [
+      9,
+      244
+    ],
+    "hits": []
+  },
+  {
+    "point": [
+      15,
+      244
+    ],
+    "hits": [
+      {
+        "OBJECTID": 404156,
+        "Kodas": 2424,
+        "GKODAS": "dc4",
+        "Medziaga": "trink",
+        "Paskirtis": null
+      }
+    ]
+  },
+  {
+    "point": [
+      21,
+      244
+    ],
+    "hits": [
+      {
+        "OBJECTID": 404156,
+        "Kodas": 2424,
+        "GKODAS": "dc4",
+        "Medziaga": "trink",
+        "Paskirtis": null
+      }
+    ]
+  },
+  {
+    "point": [
+      25,
+      244
+    ],
+    "hits": []
+  },
+  {
+    "point": [
+      9,
+      246
+    ],
+    "hits": []
+  },
+  {
+    "point": [
+      15,
+      246
+    ],
+    "hits": [
+      {
+        "OBJECTID": 404156,
+        "Kodas": 2424,
+        "GKODAS": "dc4",
+        "Medziaga": "trink",
+        "Paskirtis": null
+      }
+    ]
+  },
+  {
+    "point": [
+      21,
+      246
+    ],
+    "hits": [
+      {
+        "OBJECTID": 336058,
+        "Kodas": 2424,
+        "GKODAS": "dn2",
+        "Medziaga": "trink",
+        "Paskirtis": null
+      }
+    ]
+  },
+  {
+    "point": [
+      25,
+      246
+    ],
+    "hits": []
+  },
+  {
+    "point": [
+      9,
+      249
+    ],
+    "hits": [
+      {
+        "OBJECTID": 493281,
+        "Kodas": 2424,
+        "GKODAS": "pp1",
+        "Medziaga": "trink",
+        "Paskirtis": "park"
+      }
+    ]
+  },
+  {
+    "point": [
+      15,
+      249
+    ],
+    "hits": [
+      {
+        "OBJECTID": 493281,
+        "Kodas": 2424,
+        "GKODAS": "pp1",
+        "Medziaga": "trink",
+        "Paskirtis": "park"
+      }
+    ]
+  },
+  {
+    "point": [
+      21,
+      249
+    ],
+    "hits": [
+      {
+        "OBJECTID": 493281,
+        "Kodas": 2424,
+        "GKODAS": "pp1",
+        "Medziaga": "trink",
+        "Paskirtis": "park"
+      }
+    ]
+  },
+  {
+    "point": [
+      25,
+      249
+    ],
+    "hits": [
+      {
+        "OBJECTID": 493211,
+        "Kodas": 2424,
+        "GKODAS": "dc4",
+        "Medziaga": "trink",
+        "Paskirtis": "pėsč"
+      }
+    ]
+  },
+  {
+    "point": [
+      9,
+      252
+    ],
+    "hits": [
+      {
+        "OBJECTID": 493281,
+        "Kodas": 2424,
+        "GKODAS": "pp1",
+        "Medziaga": "trink",
+        "Paskirtis": "park"
+      }
+    ]
+  },
+  {
+    "point": [
+      15,
+      252
+    ],
+    "hits": [
+      {
+        "OBJECTID": 493281,
+        "Kodas": 2424,
+        "GKODAS": "pp1",
+        "Medziaga": "trink",
+        "Paskirtis": "park"
+      }
+    ]
+  },
+  {
+    "point": [
+      21,
+      252
+    ],
+    "hits": [
+      {
+        "OBJECTID": 493281,
+        "Kodas": 2424,
+        "GKODAS": "pp1",
+        "Medziaga": "trink",
+        "Paskirtis": "park"
+      }
+    ]
+  },
+  {
+    "point": [
+      25,
+      252
+    ],
+    "hits": [
+      {
+        "OBJECTID": 493281,
+        "Kodas": 2424,
+        "GKODAS": "pp1",
+        "Medziaga": "trink",
+        "Paskirtis": "park"
+      }
+    ]
+  },
+  {
+    "point": [
+      64,
+      231
+    ],
+    "hits": [
+      {
+        "OBJECTID": 336144,
+        "Kodas": 2421,
+        "GKODAS": "pp1",
+        "Medziaga": "asf",
+        "Paskirtis": "park"
+      }
+    ]
+  },
+  {
+    "point": [
+      65,
+      238
+    ],
+    "hits": [
+      {
+        "OBJECTID": 336144,
+        "Kodas": 2421,
+        "GKODAS": "pp1",
+        "Medziaga": "asf",
+        "Paskirtis": "park"
+      }
+    ]
+  },
+  {
+    "point": [
+      66.9,
+      243.4
+    ],
+    "hits": [
+      {
+        "OBJECTID": 336144,
+        "Kodas": 2421,
+        "GKODAS": "pp1",
+        "Medziaga": "asf",
+        "Paskirtis": "park"
+      }
+    ]
+  },
+  {
+    "point": [
+      64,
+      253
+    ],
+    "hits": [
+      {
+        "OBJECTID": 493180,
+        "Kodas": 2421,
+        "GKODAS": "pp1",
+        "Medziaga": "asf",
+        "Paskirtis": "kelias"
+      }
+    ]
+  },
+  {
+    "point": [
+      105,
+      250
+    ],
+    "hits": [
+      {
+        "OBJECTID": 493257,
+        "Kodas": 2424,
+        "GKODAS": "pp1",
+        "Medziaga": "trink",
+        "Paskirtis": "park"
+      }
+    ]
+  },
+  {
+    "point": [
+      105,
+      254
+    ],
+    "hits": [
+      {
+        "OBJECTID": 493191,
+        "Kodas": 2421,
+        "GKODAS": "pp1",
+        "Medziaga": "asf",
+        "Paskirtis": "kelias"
+      }
+    ]
+  },
+  {
+    "point": [
+      61,
+      285
+    ],
+    "hits": [
+      {
+        "OBJECTID": 493191,
+        "Kodas": 2421,
+        "GKODAS": "pp1",
+        "Medziaga": "asf",
+        "Paskirtis": "kelias"
+      }
+    ]
+  },
+  {
+    "point": [
+      58,
+      285
+    ],
+    "hits": [
+      {
+        "OBJECTID": 493191,
+        "Kodas": 2421,
+        "GKODAS": "pp1",
+        "Medziaga": "asf",
+        "Paskirtis": "kelias"
+      }
+    ]
+  },
+  {
+    "point": [
+      64,
+      285
+    ],
+    "hits": []
+  },
+  {
+    "point": [
+      70,
+      285
+    ],
+    "hits": [
+      {
+        "OBJECTID": 493206,
+        "Kodas": 2421,
+        "GKODAS": "pp1",
+        "Medziaga": "asf",
+        "Paskirtis": "park"
+      }
+    ]
+  },
+  {
+    "point": [
+      50,
+      180
+    ],
+    "hits": [
+      {
+        "OBJECTID": 248595,
+        "Kodas": 2424,
+        "GKODAS": "pp1",
+        "Medziaga": "trink",
+        "Paskirtis": null
+      }
+    ]
+  },
+  {
+    "point": [
+      70,
+      181
+    ],
+    "hits": [
+      {
+        "OBJECTID": 248595,
+        "Kodas": 2424,
+        "GKODAS": "pp1",
+        "Medziaga": "trink",
+        "Paskirtis": null
+      }
+    ]
+  },
+  {
+    "point": [
+      45,
+      160
+    ],
+    "hits": [
+      {
+        "OBJECTID": 248595,
+        "Kodas": 2424,
+        "GKODAS": "pp1",
+        "Medziaga": "trink",
+        "Paskirtis": null
+      }
+    ]
+  },
+  {
+    "point": [
+      60,
+      157
+    ],
+    "hits": [
+      {
+        "OBJECTID": 12162,
+        "Kodas": 2424,
+        "GKODAS": "pp1",
+        "Medziaga": "trink",
+        "Paskirtis": "park"
+      }
+    ]
+  }
+]

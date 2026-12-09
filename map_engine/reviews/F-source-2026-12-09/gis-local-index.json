@@ -1,0 +1,3076 @@
+{
+  "local_origin_lks94": [
+    319522.4235013104,
+    6181425.058791141
+  ],
+  "transform": {
+    "E": "E0+x",
+    "N": "N0-z"
+  },
+  "regions": {
+    "west-mouth": [
+      -46,
+      212,
+      -22,
+      236
+    ],
+    "north-entry": [
+      19,
+      176,
+      35,
+      194
+    ],
+    "south-entry": [
+      -27,
+      228,
+      -5,
+      250
+    ],
+    "north-D": [
+      37,
+      150,
+      78,
+      185
+    ],
+    "west-south": [
+      3,
+      239,
+      29,
+      253
+    ],
+    "loading": [
+      49,
+      222,
+      73,
+      257
+    ],
+    "B-south": [
+      94,
+      247,
+      114,
+      258
+    ],
+    "containers-west": [
+      57,
+      277,
+      68,
+      294
+    ]
+  },
+  "features": [
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 12162,
+      "Kodas": 2424,
+      "GKODAS": "pp1",
+      "Medziaga": "trink",
+      "Paskirtis": "park",
+      "DATA": null,
+      "local_bbox": [
+        55.04599868925288,
+        152.71229114104062,
+        62.29079868970439,
+        160.7060911403969
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "north-D"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 184184,
+      "Kodas": 2421,
+      "GKODAS": "pp1",
+      "Medziaga": "asf",
+      "Paskirtis": "park",
+      "DATA": 1144627200000,
+      "local_bbox": [
+        54.50059869000688,
+        42.279091141186655,
+        167.54419868951663,
+        160.96169114019722
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "north-D"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 248595,
+      "Kodas": 2424,
+      "GKODAS": "pp1",
+      "Medziaga": "trink",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -15.774901310447603,
+        152.49469114188105,
+        77.22559868963435,
+        236.91609114129096
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "north-entry",
+        "south-entry",
+        "north-D",
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 336058,
+      "Kodas": 2424,
+      "GKODAS": "dn2",
+      "Medziaga": "trink",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        3.2923986897803843,
+        244.94879114162177,
+        59.6664986894466,
+        254.76519114058465
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "west-south",
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 336068,
+      "Kodas": 2422,
+      "GKODAS": "pp1",
+      "Medziaga": "bet",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        60.35649868985638,
+        245.9103911416605,
+        68.99919868959114,
+        250.09879114013165
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 336144,
+      "Kodas": 2421,
+      "GKODAS": "pp1",
+      "Medziaga": "asf",
+      "Paskirtis": "park",
+      "DATA": null,
+      "local_bbox": [
+        51.45289869001135,
+        225.50959114078432,
+        70.62949868990108,
+        246.55819114018232
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 404156,
+      "Kodas": 2424,
+      "GKODAS": "dc4",
+      "Medziaga": "trink",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -10.64130131015554,
+        239.00879114028066,
+        22.985598689410836,
+        247.67019114177674
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "south-entry",
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 472846,
+      "Kodas": 2421,
+      "GKODAS": "gt0",
+      "Medziaga": "asf",
+      "Paskirtis": "kelias",
+      "DATA": null,
+      "local_bbox": [
+        -126.81540131056681,
+        -6237.791308858432,
+        1149.3965986897238,
+        326.3651911402121
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "west-mouth",
+        "north-entry",
+        "south-entry",
+        "north-D",
+        "west-south",
+        "loading",
+        "B-south",
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 478851,
+      "Kodas": 2421,
+      "GKODAS": "pp1",
+      "Medziaga": "asf",
+      "Paskirtis": "kelias",
+      "DATA": null,
+      "local_bbox": [
+        99.5394986900501,
+        12.63979114126414,
+        240.92659868998453,
+        147.74869114067405
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 478899,
+      "Kodas": 2425,
+      "GKODAS": "dc4",
+      "Medziaga": "plyt",
+      "Paskirtis": "pėsč",
+      "DATA": null,
+      "local_bbox": [
+        58.940798689145595,
+        129.48629114124924,
+        132.05429869005457,
+        258.2649911409244
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "north-D",
+        "loading",
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493075,
+      "Kodas": 2616,
+      "GKODAS": null,
+      "Medziaga": "mon",
+      "Paskirtis": "atlieku",
+      "DATA": null,
+      "local_bbox": [
+        63.6023986893706,
+        284.4130911407992,
+        65.39519868930802,
+        286.20589114073664
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493076,
+      "Kodas": 2616,
+      "GKODAS": null,
+      "Medziaga": "mon",
+      "Paskirtis": "atlieku",
+      "DATA": null,
+      "local_bbox": [
+        63.440098689403385,
+        286.09379114117473,
+        65.2328986893408,
+        287.88659114111215
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493077,
+      "Kodas": 2616,
+      "GKODAS": null,
+      "Medziaga": "mon",
+      "Paskirtis": "atlieku",
+      "DATA": null,
+      "local_bbox": [
+        63.76469868933782,
+        282.7323911404237,
+        65.55749868927523,
+        284.52529114019126
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493078,
+      "Kodas": 2616,
+      "GKODAS": null,
+      "Medziaga": "mon",
+      "Paskirtis": "atlieku",
+      "DATA": null,
+      "local_bbox": [
+        63.27779868943617,
+        287.77449114155024,
+        65.07059868937358,
+        289.56729114148766
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493079,
+      "Kodas": 2616,
+      "GKODAS": null,
+      "Medziaga": "mon",
+      "Paskirtis": "atlieku",
+      "DATA": null,
+      "local_bbox": [
+        63.92699868930504,
+        281.05169114191085,
+        65.71979868924245,
+        282.8445911416784
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493180,
+      "Kodas": 2421,
+      "GKODAS": "pp1",
+      "Medziaga": "asf",
+      "Paskirtis": "kelias",
+      "DATA": null,
+      "local_bbox": [
+        56.387098690029234,
+        249.7387911407277,
+        69.61639868980274,
+        256.9713911404833
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493181,
+      "Kodas": 2421,
+      "GKODAS": "pp1",
+      "Medziaga": "asf",
+      "Paskirtis": "kelias",
+      "DATA": null,
+      "local_bbox": [
+        -37.33030131040141,
+        225.08809114154428,
+        363.48659868957475,
+        512.4587911413983
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "west-mouth",
+        "south-entry",
+        "west-south",
+        "loading",
+        "B-south",
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493191,
+      "Kodas": 2421,
+      "GKODAS": "pp1",
+      "Medziaga": "asf",
+      "Paskirtis": "kelias",
+      "DATA": null,
+      "local_bbox": [
+        -10.332701310049742,
+        203.8527911407873,
+        350.06209868984297,
+        449.26579114142805
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "south-entry",
+        "west-south",
+        "loading",
+        "B-south",
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493206,
+      "Kodas": 2421,
+      "GKODAS": "pp1",
+      "Medziaga": "asf",
+      "Paskirtis": "park",
+      "DATA": null,
+      "local_bbox": [
+        64.82719868933782,
+        271.71879114117473,
+        92.47309868922457,
+        294.57469114195555
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493211,
+      "Kodas": 2424,
+      "GKODAS": "dc4",
+      "Medziaga": "trink",
+      "Paskirtis": "pėsč",
+      "DATA": null,
+      "local_bbox": [
+        2.749398689251393,
+        245.55429114121944,
+        58.88759868917987,
+        256.417191141285
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "west-south",
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493216,
+      "Kodas": 2424,
+      "GKODAS": "pp1",
+      "Medziaga": "trink",
+      "Paskirtis": "park",
+      "DATA": null,
+      "local_bbox": [
+        58.90249868994579,
+        271.8834911407903,
+        66.3351986897178,
+        312.80919114034623
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493217,
+      "Kodas": 2424,
+      "GKODAS": "pp1",
+      "Medziaga": "trink",
+      "Paskirtis": "park",
+      "DATA": null,
+      "local_bbox": [
+        48.34679868957028,
+        290.87879114132375,
+        55.09249868942425,
+        322.4544911412522
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493218,
+      "Kodas": 2424,
+      "GKODAS": "pp1",
+      "Medziaga": "trink",
+      "Paskirtis": "park",
+      "DATA": null,
+      "local_bbox": [
+        50.84209868917242,
+        271.40579114016145,
+        56.630498689133674,
+        290.74929114151746
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493219,
+      "Kodas": 2424,
+      "GKODAS": "pp1",
+      "Medziaga": "trink",
+      "Paskirtis": "park",
+      "DATA": null,
+      "local_bbox": [
+        54.119698689784855,
+        315.1244911411777,
+        80.86689868988469,
+        330.6493911417201
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493220,
+      "Kodas": 2424,
+      "GKODAS": "pp1",
+      "Medziaga": "trink",
+      "Paskirtis": "park",
+      "DATA": null,
+      "local_bbox": [
+        -0.09430131083354354,
+        258.20739114191383,
+        51.648498689290136,
+        266.0327911404893
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493257,
+      "Kodas": 2424,
+      "GKODAS": "pp1",
+      "Medziaga": "trink",
+      "Paskirtis": "park",
+      "DATA": null,
+      "local_bbox": [
+        94.40609868941829,
+        201.9507911419496,
+        112.37249868968502,
+        252.75019114185125
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493260,
+      "Kodas": 2424,
+      "GKODAS": "dc4",
+      "Medziaga": "trink",
+      "Paskirtis": "park",
+      "DATA": null,
+      "local_bbox": [
+        108.56709868973121,
+        249.70699114073068,
+        137.30849868943915,
+        256.2274911412969
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493279,
+      "Kodas": 2424,
+      "GKODAS": "dc4",
+      "Medziaga": "trink",
+      "Paskirtis": "pėsč",
+      "DATA": null,
+      "local_bbox": [
+        61.97359868930653,
+        279.8400911418721,
+        66.93649868993089,
+        289.7787911416963
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493281,
+      "Kodas": 2424,
+      "GKODAS": "pp1",
+      "Medziaga": "trink",
+      "Paskirtis": "park",
+      "DATA": null,
+      "local_bbox": [
+        4.416498689446598,
+        247.75879114028066,
+        55.42649868922308,
+        256.4887911407277
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "west-south",
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "OBJECTID": 493299,
+      "Kodas": 2425,
+      "GKODAS": "dc4",
+      "Medziaga": "plyt",
+      "Paskirtis": "pėsč",
+      "DATA": null,
+      "local_bbox": [
+        -11.012501310091466,
+        253.71139114070684,
+        82.54639868950471,
+        341.79269114043564
+      ],
+      "source_file": "gis-selected-surfaces.json",
+      "regions_with_bbox_overlap": [
+        "loading",
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 219907,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        57.7292986898683,
+        106.05289114173502,
+        95.81299868924543,
+        153.69259114097804
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "north-D"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 222209,
+      "Kodas": 2701,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        58.77099868981168,
+        223.6941911401227,
+        70.87639868957922,
+        226.88109114114195
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 222226,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -10.861301310826093,
+        204.67749114055187,
+        29.008898689877242,
+        236.91609114129096
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 222227,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        1.837598689366132,
+        185.95869114156812,
+        22.155198690015823,
+        200.88889114093035
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "north-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 222229,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -15.96430131001398,
+        249.77869114186615,
+        -11.37730131065473,
+        252.7209911411628
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 222232,
+      "Kodas": 2707,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        71.08669868996367,
+        239.83289114106447,
+        71.46479868935421,
+        240.21099114138633
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 222250,
+      "Kodas": 2654,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        70.64679868938401,
+        225.41639114078134,
+        72.0828986898996,
+        226.76189114060253
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 222257,
+      "Kodas": 2432,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        52.086398689541966,
+        225.50959114078432,
+        52.90459868917242,
+        237.94979114178568
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 222273,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        44.277598689775914,
+        236.07569114025682,
+        52.20739868981764,
+        237.45029114093632
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 222274,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -7.271001310553402,
+        205.75579114165157,
+        21.450698690023273,
+        235.29489114042372
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 222281,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        55.04599868925288,
+        152.71229114104062,
+        58.214098689612,
+        155.37989114131778
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "north-D"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 222286,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        19.43299868935719,
+        182.5544911408797,
+        23.252898689825088,
+        187.1975911417976
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "north-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 222290,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        23.09279868984595,
+        151.17969114053994,
+        48.226598689798266,
+        181.56309114117175
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "north-entry",
+        "north-D"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 222308,
+      "Kodas": 2432,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        51.58659868920222,
+        241.82529114093632,
+        51.667398689780384,
+        242.79839114192873
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 225730,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -9.447201310191303,
+        -23.42050885874778,
+        143.50179868983105,
+        189.7940911417827
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "north-entry",
+        "north-D"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 225745,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -5.659101310651749,
+        -22.88270885962993,
+        144.66079868981615,
+        189.0806911410764
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "north-entry",
+        "north-D"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 259189,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        77.62739868974313,
+        166.69629114028066,
+        77.64719868963584,
+        166.89029114041477
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "north-D"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 259190,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        76.9737986898981,
+        183.2906911401078,
+        77.22559868963435,
+        187.2254911409691
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "north-D"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 259193,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        60.1227986891754,
+        155.13369114045054,
+        67.67829868989065,
+        160.96169114019722
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "north-D"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 259197,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        41.70869868947193,
+        158.05859114136547,
+        77.22559868963435,
+        186.02819114085287
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "north-D"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 259202,
+      "Kodas": 2433,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        70.86409868998453,
+        162.2663911404088,
+        71.69179868930951,
+        166.3912911405787
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "north-D"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 259210,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        58.940798689145595,
+        157.87889114115387,
+        62.29079868970439,
+        160.7060911403969
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "north-D"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 382821,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        69.09449868975207,
+        226.88109114114195,
+        70.62949868990108,
+        245.2457911418751
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 383224,
+      "Kodas": 2440,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        68.9643986900337,
+        245.2457911418751,
+        69.09449868975207,
+        246.55819114018232
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392348,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        68.39649868989363,
+        246.56089114118367,
+        68.99919868959114,
+        255.56849114131182
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392349,
+      "Kodas": 2432,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -9.660401310306042,
+        237.60879114177078,
+        -9.213501310441643,
+        238.09669114183635
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392350,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -11.865401310380548,
+        245.52219114173204,
+        -8.304801309946924,
+        248.083591141738
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392394,
+      "Kodas": 2432,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        66.02649868978187,
+        275.7879911409691,
+        68.14649868989363,
+        289.96879114117473
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392396,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        65.71269868919626,
+        280.1845911415294,
+        66.93649868993089,
+        289.7787911416963
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392406,
+      "Kodas": 2432,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        65.51499868975952,
+        292.4187911404297,
+        75.98969868989661,
+        293.4065911406651
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392415,
+      "Kodas": 2432,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        5.110798690002412,
+        248.66879114042968,
+        5.376498689409345,
+        251.8307911409065
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392416,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        22.462198690045625,
+        246.43389114085585,
+        58.789798689540476,
+        250.04879114124924
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-south",
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392417,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        5.376498689409345,
+        245.9103911416605,
+        60.629798689391464,
+        255.5881911413744
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-south",
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392418,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        2.845498689915985,
+        244.94879114162177,
+        3.3564986898563802,
+        251.3417911408469
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392419,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        5.616498689632863,
+        245.05879114102572,
+        12.831198689993471,
+        246.40399114135653
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392420,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        3.2923986897803843,
+        245.55429114121944,
+        58.88759868917987,
+        254.76519114058465
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-south",
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392421,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        3.907698689494282,
+        245.5862911408767,
+        21.836498689372092,
+        247.67019114177674
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392422,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        21.489198689814657,
+        245.7474911408499,
+        59.6664986894466,
+        253.24309114087373
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-south",
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392423,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        20.974398689810187,
+        244.17879114020616,
+        21.674998689908534,
+        245.65179114136845
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392424,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        5.82649868959561,
+        243.02879114169627,
+        6.426498689223081,
+        243.16879114042968
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392425,
+      "Kodas": 2433,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        6.426498689223081,
+        243.0687911408022,
+        13.026498689781874,
+        243.55879114102572
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392426,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -7.5271013104356825,
+        241.01719114091247,
+        3.6264986894093454,
+        243.05879114102572
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry",
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392427,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -8.443501309957355,
+        235.3145911404863,
+        -7.145301310811192,
+        236.74879114050418
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392428,
+      "Kodas": 2432,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -9.666201310697943,
+        236.74879114050418,
+        -8.443501309957355,
+        237.60879114177078
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392429,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -9.107601310592145,
+        237.49049114156514,
+        3.7206986895762384,
+        239.26189114060253
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry",
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392430,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        3.7206986895762384,
+        237.05009114090353,
+        3.9494986892677844,
+        239.26189114060253
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392431,
+      "Kodas": 2432,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        3.6783986897207797,
+        239.26189114060253,
+        3.7206986895762384,
+        239.67049114126712
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392432,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -9.135001310613006,
+        237.97799114044756,
+        21.015398690011352,
+        243.1859911410138
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry",
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392433,
+      "Kodas": 2432,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        20.436498689930886,
+        239.63469114061445,
+        20.47209868999198,
+        240.1887911418453
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392435,
+      "Kodas": 2432,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        60.35649868985638,
+        249.7387911407277,
+        68.69649868970737,
+        250.09879114013165
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392457,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        70.14339868957177,
+        253.5392911406234,
+        85.78409868991002,
+        256.47759114112705
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392484,
+      "Kodas": 2707,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        12.816898689139634,
+        243.55879114102572,
+        21.055098689626902,
+        247.16749114077538
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 392485,
+      "Kodas": 2707,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        14.379398689139634,
+        245.13879114110023,
+        22.578898689243942,
+        245.82339114043862
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456655,
+      "Kodas": 2436,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -20.291001310106367,
+        230.42029114160687,
+        -17.46830131066963,
+        234.71879114117473
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456657,
+      "Kodas": 2436,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -19.198301310185343,
+        232.2687911419198,
+        -15.763501310255378,
+        235.5375911416486
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456659,
+      "Kodas": 2436,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -17.563501310069114,
+        230.642891141586,
+        -14.82990131014958,
+        233.7687911419198
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456662,
+      "Kodas": 2436,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -35.91730131069198,
+        243.28879114147276,
+        -26.75760131003335,
+        248.77879114169627
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456663,
+      "Kodas": 2436,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -9.223501310218126,
+        238.61659114155918,
+        -9.011601310689002,
+        238.7345911404118
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456664,
+      "Kodas": 2436,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -10.64130131015554,
+        239.00879114028066,
+        -8.672601310070604,
+        240.25829114113003
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456675,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -21.993501310702413,
+        201.35359114129096,
+        2.3101986893452704,
+        231.99879114050418
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456676,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -18.1742013101466,
+        203.63689114060253,
+        4.6324986894614995,
+        229.12699114065617
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456677,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -20.663501310627908,
+        229.60099114011973,
+        -18.301501309964806,
+        234.85879114177078
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456678,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -22.383501310367137,
+        201.85879114177078,
+        2.823998689185828,
+        232.87879114132375
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-mouth",
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456679,
+      "Kodas": 2440,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -22.683501310180873,
+        230.86879114154726,
+        -18.473501310218126,
+        235.66879114042968
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-mouth",
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456680,
+      "Kodas": 2440,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -16.51350131025538,
+        233.51899114158005,
+        -14.316501310560852,
+        235.5687911408022
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456681,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -18.473501310218126,
+        235.5687911408022,
+        -16.51350131025538,
+        235.67879114020616
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456682,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -11.183501310180873,
+        239.79879114124924,
+        -7.494901310186833,
+        240.98369114194065
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456683,
+      "Kodas": 2440,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -11.853501310106367,
+        238.09669114183635,
+        -9.660401310306042,
+        240.46879114117473
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456684,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -12.89350131014362,
+        240.46879114117473,
+        -11.853501310106367,
+        245.52819114085287
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456686,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -48.27130131004378,
+        242.96879114117473,
+        -26.3335013105534,
+        261.5418911417946
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456687,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -27.77790131000802,
+        244.5275911418721,
+        -23.66590131027624,
+        251.33139114174992
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456689,
+      "Kodas": 2440,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -33.500001310836524,
+        240.13879114110023,
+        -25.35600131051615,
+        243.53819114062935
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456690,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -25.35600131051615,
+        243.53819114062935,
+        -15.96430131001398,
+        249.77869114186615
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456718,
+      "Kodas": 2436,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -48.569601309951395,
+        223.77669114153832,
+        -39.16230131080374,
+        233.0953911403194
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-mouth"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456732,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -22.727101310621947,
+        200.88889114093035,
+        1.837598689366132,
+        230.86879114154726
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-mouth",
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456744,
+      "Kodas": 2436,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -37.33030131040141,
+        225.08809114154428,
+        -21.62540131015703,
+        241.4980911416933
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-mouth",
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456940,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -69.03240131074563,
+        183.08609114121646,
+        -43.4316013106145,
+        216.28779114130884
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-mouth"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 456947,
+      "Kodas": 2433,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -46.843901310581714,
+        191.39499114174396,
+        -7.818901310209185,
+        225.24509114120156
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-mouth"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531681,
+      "Kodas": 2433,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        61.97359868930653,
+        279.8400911418721,
+        66.4128986899741,
+        289.6725911414251
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531682,
+      "Kodas": 2440,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        65.7940986896865,
+        276.07359114009887,
+        66.11149868974462,
+        280.12009114120156
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531683,
+      "Kodas": 2440,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        68.84739868948236,
+        255.56849114131182,
+        69.61639868980274,
+        256.17579114157706
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531684,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        69.61639868980274,
+        254.59899114165455,
+        94.66139868972823,
+        258.2649911409244
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "loading",
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531685,
+      "Kodas": 2436,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        56.387098690029234,
+        256.1064911419526,
+        69.61639868980274,
+        256.9713911404833
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531686,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        54.88649868918583,
+        255.43569114152342,
+        57.07979868957773,
+        256.417191141285
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531687,
+      "Kodas": 2440,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        4.416498689446598,
+        252.84879114013165,
+        55.42649868922308,
+        256.4887911407277
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-south",
+        "loading"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531688,
+      "Kodas": 2440,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        2.749398689251393,
+        251.8307911409065,
+        5.110798690002412,
+        252.84879114013165
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531690,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -8.304801309946924,
+        248.083591141738,
+        2.749398689251393,
+        252.63919114042073
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531691,
+      "Kodas": 2436,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        -10.332701310049742,
+        248.65079114120454,
+        -7.428501310292631,
+        253.4025911418721
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "south-entry"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531731,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        94.1094986894168,
+        251.0495911417529,
+        94.40609868941829,
+        254.89109114091843
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531808,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        97.69419868988916,
+        251.4528911402449,
+        98.3957986892201,
+        253.15409114118665
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531826,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        65.049298689235,
+        289.6725911414251,
+        65.71269868919626,
+        289.73669114056975
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531827,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        64.82719868933782,
+        292.43489114101976,
+        65.51499868975952,
+        292.5081911412999
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531907,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        62.979098689276725,
+        292.6846911413595,
+        80.86689868988469,
+        325.4511911412701
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531908,
+      "Kodas": 2440,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        64.81339868949726,
+        289.6725911414251,
+        65.049298689235,
+        292.6846911413595
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531930,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        108.8108986900188,
+        249.47249114047736,
+        109.90899868914858,
+        249.70699114073068
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531931,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        104.441398689989,
+        252.00329114031047,
+        105.13389868987724,
+        253.52879114169627
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531932,
+      "Kodas": 2434,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        107.40769868949428,
+        253.08379114139825,
+        109.44859868986532,
+        253.82059114146978
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531995,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        94.66139868972823,
+        253.31489114183933,
+        97.69969868985936,
+        254.59899114165455
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531996,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        94.40609868941829,
+        251.0495911417529,
+        97.797698689159,
+        251.2957911407575
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531997,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        94.40609868941829,
+        225.85479114111513,
+        96.35149868996814,
+        251.0495911417529
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531998,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        96.35149868996814,
+        201.9507911419496,
+        112.37249868968502,
+        252.12499114032835
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 531999,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        104.9711986896582,
+        253.67609114106745,
+        108.19009868940338,
+        253.93429114017636
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 532000,
+      "Kodas": 2431,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        109.66869868943468,
+        249.70699114073068,
+        137.32749868975952,
+        261.9842911409214
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 532040,
+      "Kodas": 2440,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        58.90249868994579,
+        271.8834911407903,
+        63.242798689287156,
+        312.80919114034623
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "containers-west"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 532050,
+      "Kodas": 2440,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        97.69969868985936,
+        251.2957911407575,
+        98.68749868916348,
+        253.31489114183933
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 532051,
+      "Kodas": 2440,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        98.68749868916348,
+        203.8527911407873,
+        107.9054986895062,
+        252.75019114185125
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 532052,
+      "Kodas": 2440,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        104.1797986892052,
+        251.85289114061743,
+        108.60879868967459,
+        253.67609114106745
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 532053,
+      "Kodas": 2440,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        108.19009868940338,
+        252.625791140832,
+        109.66869868943468,
+        253.9709911411628
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "OBJECTID": 532054,
+      "Kodas": 2440,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        108.56709868973121,
+        253.96459114085883,
+        136.95769868930802,
+        256.2274911412969
+      ],
+      "source_file": "gis-selected-boundaries.json",
+      "regions_with_bbox_overlap": [
+        "B-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 0,
+      "OBJECTID": 319294,
+      "Kodas": 2683,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        3.473398689646274,
+        243.47599114011973,
+        5.793398689944297,
+        243.58599114138633
+      ],
+      "source_file": "gis-selected-step-lines.json",
+      "regions_with_bbox_overlap": [
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 0,
+      "OBJECTID": 319295,
+      "Kodas": 2683,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        3.441298689227551,
+        243.88039114046842,
+        5.7612986895255744,
+        243.99039114173502
+      ],
+      "source_file": "gis-selected-step-lines.json",
+      "regions_with_bbox_overlap": [
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 0,
+      "OBJECTID": 319296,
+      "Kodas": 2683,
+      "GKODAS": null,
+      "Medziaga": " ",
+      "Paskirtis": null,
+      "DATA": null,
+      "local_bbox": [
+        3.4046986899338663,
+        244.34119114186615,
+        5.724698689300567,
+        244.4511911412701
+      ],
+      "source_file": "gis-selected-step-lines.json",
+      "regions_with_bbox_overlap": [
+        "west-south"
+      ],
+      "selection_limit": "Bounding-box overlap is an index, not proof of actual polygon or segment intersection."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "renderer": "Inkscape 1.4",
+  "draft_id": "draft-20261209T175453Z-e24124a92f074b29",
+  "camera_changes_only": true,
+  "exports": [
+    {
+      "state": "before",
+      "name": "full",
+      "source_sha256": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+      "camera_bbox": [
+        -51.120871538942744,
+        114.07452327299706,
+        156.87912846105726,
+        322.07452327299706
+      ],
+      "max_px": 1600,
+      "png": ".map-work/f/before-native-full.png",
+      "png_sha256": "517fd8d32a9e8c971520e3a5b95147f808c54a02276e504c194a17716b4d8e87"
+    },
+    {
+      "state": "before",
+      "name": "loading",
+      "source_sha256": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+      "camera_bbox": [
+        49,
+        222,
+        73,
+        257
+      ],
+      "max_px": 1100,
+      "png": ".map-work/f/before-native-loading.png",
+      "png_sha256": "dab0246376c42ae344faba1ca0129c4819b2354984bcd731dcfd3c7074db3cdf"
+    },
+    {
+      "state": "before",
+      "name": "west-mouth",
+      "source_sha256": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+      "camera_bbox": [
+        -46,
+        212,
+        -22,
+        236
+      ],
+      "max_px": 1000,
+      "png": ".map-work/f/before-native-west-mouth.png",
+      "png_sha256": "c13c63493db41315d2be9bc3c05a8e86b3d6092a5eb514b33f356798727ecb0a"
+    },
+    {
+      "state": "candidate",
+      "name": "full",
+      "source_sha256": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1",
+      "camera_bbox": [
+        -51.120871538942744,
+        114.07452327299706,
+        156.87912846105726,
+        322.07452327299706
+      ],
+      "max_px": 1600,
+      "png": ".map-work/f/candidate-native-full.png",
+      "png_sha256": "c4746b54425261f817becd790ff33777d860daf11a648730b3712c761f9ba5ae"
+    },
+    {
+      "state": "candidate",
+      "name": "loading",
+      "source_sha256": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1",
+      "camera_bbox": [
+        49,
+        222,
+        73,
+        257
+      ],
+      "max_px": 1100,
+      "png": ".map-work/f/candidate-native-loading.png",
+      "png_sha256": "4ff4142c4724903cf694239bbda34d0c5a9c4d61807e64bc69c8800b668a511f"
+    },
+    {
+      "state": "candidate",
+      "name": "west-mouth",
+      "source_sha256": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1",
+      "camera_bbox": [
+        -46,
+        212,
+        -22,
+        236
+      ],
+      "max_px": 1000,
+      "png": ".map-work/f/candidate-native-west-mouth.png",
+      "png_sha256": "c13c63493db41315d2be9bc3c05a8e86b3d6092a5eb514b33f356798727ecb0a"
+    }
+  ]
+}

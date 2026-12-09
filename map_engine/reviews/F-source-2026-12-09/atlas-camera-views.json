@@ -1,0 +1,167 @@
+{
+  "provider": "Klaipėdos miesto savivaldybės viešas 3D atlasas",
+  "home_url": "https://3d.klaipeda.lt/",
+  "scene_capture_date": null,
+  "review_date": "2026-12-09",
+  "views": [
+    {
+      "name": "south-entry",
+      "screenshot": "atlas-south-entry.jpg",
+      "sha256": "a77a245d7c65b54e71b670a9afdb5d001597ea0699f247d3cd4626c7eaa6f0e4",
+      "dom": {
+        "name": "south-entry",
+        "ui_url": "/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A0.0012165684292426704%2C%22scale%22%3A136.48994483774962%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351740.645797353%2C%22y%22%3A7505189.822750992%2C%22z%22%3A14.94346468988806%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351740.646834228%2C%22y%22%3A7505140.989984514%2C%22z%22%3A65.22882806044072%7D%2C%22heading%22%3A359.99878343157076%2C%22tilt%22%3A28.67009472625502%7D%7D"
+      },
+      "viewpoint": {
+        "rotation": 0.0012165684292426704,
+        "scale": 136.48994483774962,
+        "targetGeometry": {
+          "spatialReference": {
+            "latestWkid": 3857,
+            "wkid": 102100
+          },
+          "x": 2351740.645797353,
+          "y": 7505189.822750992,
+          "z": 14.94346468988806
+        },
+        "camera": {
+          "position": {
+            "spatialReference": {
+              "latestWkid": 3857,
+              "wkid": 102100
+            },
+            "x": 2351740.646834228,
+            "y": 7505140.989984514,
+            "z": 65.22882806044072
+          },
+          "heading": 359.99878343157076,
+          "tilt": 28.67009472625502
+        }
+      },
+      "original_screenshot_path": ".map-work/f/atlas-south-entry.jpg",
+      "dom_file": "atlas-south-entry-dom.json",
+      "absolute_ui_url": "https://3d.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A0.0012165684292426704%2C%22scale%22%3A136.48994483774962%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351740.645797353%2C%22y%22%3A7505189.822750992%2C%22z%22%3A14.94346468988806%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351740.646834228%2C%22y%22%3A7505140.989984514%2C%22z%22%3A65.22882806044072%7D%2C%22heading%22%3A359.99878343157076%2C%22tilt%22%3A28.67009472625502%7D%7D"
+    },
+    {
+      "name": "north-entry",
+      "screenshot": "atlas-north-entry.jpg",
+      "sha256": "11630b7871816f5113adfdc3ed2a2030f198035d370bc50750142a58e5db8ac2",
+      "dom": {
+        "name": "north-entry",
+        "ui_url": "/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A0.0012165672309265574%2C%22scale%22%3A137.15078471958097%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351804.384578057%2C%22y%22%3A7505271.845321838%2C%22z%22%3A14.699999618344009%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351804.385619963%2C%22y%22%3A7505222.775600393%2C%22z%22%3A65.22882806044072%7D%2C%22heading%22%3A359.9987834327691%2C%22tilt%22%3A28.670094726098128%7D%7D"
+      },
+      "viewpoint": {
+        "rotation": 0.0012165672309265574,
+        "scale": 137.15078471958097,
+        "targetGeometry": {
+          "spatialReference": {
+            "latestWkid": 3857,
+            "wkid": 102100
+          },
+          "x": 2351804.384578057,
+          "y": 7505271.845321838,
+          "z": 14.699999618344009
+        },
+        "camera": {
+          "position": {
+            "spatialReference": {
+              "latestWkid": 3857,
+              "wkid": 102100
+            },
+            "x": 2351804.385619963,
+            "y": 7505222.775600393,
+            "z": 65.22882806044072
+          },
+          "heading": 359.9987834327691,
+          "tilt": 28.670094726098128
+        }
+      },
+      "original_screenshot_path": ".map-work/f/atlas-north-entry.jpg",
+      "dom_file": "atlas-north-entry-dom.json",
+      "absolute_ui_url": "https://3d.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A0.0012165672309265574%2C%22scale%22%3A137.15078471958097%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351804.384578057%2C%22y%22%3A7505271.845321838%2C%22z%22%3A14.699999618344009%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351804.385619963%2C%22y%22%3A7505222.775600393%2C%22z%22%3A65.22882806044072%7D%2C%22heading%22%3A359.9987834327691%2C%22tilt%22%3A28.670094726098128%7D%7D"
+    },
+    {
+      "name": "loading",
+      "screenshot": "atlas-loading.jpg",
+      "sha256": "369f82d2517d81155eda2153eec51f179a3e93d06cebe4a3fb04c7424f293fb4",
+      "dom": {
+        "name": "loading",
+        "ui_url": "/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A0.0012165678301130356%2C%22scale%22%3A136.42773109087616%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351875.9777925326%2C%22y%22%3A7505169.725627461%2C%22z%22%3A14.96638533193618%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351875.9788289345%2C%22y%22%3A7505120.915161098%2C%22z%22%3A65.22882806044072%7D%2C%22heading%22%3A359.9987834321699%2C%22tilt%22%3A28.670094726008603%7D%7D"
+      },
+      "viewpoint": {
+        "rotation": 0.0012165678301130356,
+        "scale": 136.42773109087616,
+        "targetGeometry": {
+          "spatialReference": {
+            "latestWkid": 3857,
+            "wkid": 102100
+          },
+          "x": 2351875.9777925326,
+          "y": 7505169.725627461,
+          "z": 14.96638533193618
+        },
+        "camera": {
+          "position": {
+            "spatialReference": {
+              "latestWkid": 3857,
+              "wkid": 102100
+            },
+            "x": 2351875.9788289345,
+            "y": 7505120.915161098,
+            "z": 65.22882806044072
+          },
+          "heading": 359.9987834321699,
+          "tilt": 28.670094726008603
+        }
+      },
+      "original_screenshot_path": ".map-work/f/atlas-loading.jpg",
+      "dom_file": "atlas-loading-dom.json",
+      "absolute_ui_url": "https://3d.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A0.0012165678301130356%2C%22scale%22%3A136.42773109087616%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351875.9777925326%2C%22y%22%3A7505169.725627461%2C%22z%22%3A14.96638533193618%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351875.9788289345%2C%22y%22%3A7505120.915161098%2C%22z%22%3A65.22882806044072%7D%2C%22heading%22%3A359.9987834321699%2C%22tilt%22%3A28.670094726008603%7D%7D"
+    },
+    {
+      "name": "containers",
+      "screenshot": "atlas-containers.jpg",
+      "sha256": "c505e50198b35ffc6dfdc6d8987df98617237a41408de20deeb84727df1d95b3",
+      "dom": {
+        "name": "containers",
+        "ui_url": "/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A0.0012165678301130356%2C%22scale%22%3A136.42773109087616%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351880.4278924307%2C%22y%22%3A7505093.713395475%2C%22z%22%3A14.96638533193618%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351880.4289288325%2C%22y%22%3A7505044.902929112%2C%22z%22%3A65.22882806044072%7D%2C%22heading%22%3A359.9987834321699%2C%22tilt%22%3A28.670094726008603%7D%7D"
+      },
+      "viewpoint": {
+        "rotation": 0.0012165678301130356,
+        "scale": 136.42773109087616,
+        "targetGeometry": {
+          "spatialReference": {
+            "latestWkid": 3857,
+            "wkid": 102100
+          },
+          "x": 2351880.4278924307,
+          "y": 7505093.713395475,
+          "z": 14.96638533193618
+        },
+        "camera": {
+          "position": {
+            "spatialReference": {
+              "latestWkid": 3857,
+              "wkid": 102100
+            },
+            "x": 2351880.4289288325,
+            "y": 7505044.902929112,
+            "z": 65.22882806044072
+          },
+          "heading": 359.9987834321699,
+          "tilt": 28.670094726008603
+        }
+      },
+      "original_screenshot_path": ".map-work/f/atlas-containers.jpg",
+      "dom_file": "atlas-containers-dom.json",
+      "absolute_ui_url": "https://3d.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A0.0012165678301130356%2C%22scale%22%3A136.42773109087616%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351880.4278924307%2C%22y%22%3A7505093.713395475%2C%22z%22%3A14.96638533193618%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351880.4289288325%2C%22y%22%3A7505044.902929112%2C%22z%22%3A65.22882806044072%7D%2C%22heading%22%3A359.9987834321699%2C%22tilt%22%3A28.670094726008603%7D%7D"
+    }
+  ],
+  "observations": {
+    "south-entry": "Open vehicular junction and zebra/cycle crossing visible. No raised barrier spans the carriageway opening; exact vertical curb measurements are not established.",
+    "north-entry": "Open driveway across red cycle surface and zebra is visible. Main-street center markings remain continuous in this imagery; turn legality is not inferred from geometric turning feasibility.",
+    "loading": "Two distinct open containers are visible on the eastern side of the loading corridor; the north larger container near loading door and south smaller container both require obstacle coverage, with perspective and ground-plane limits.",
+    "containers": "Actual underground modules and platform visible with a street to the west and parked vehicles to the east. Street-side stop scenario is geometric, not proof of actual crane operations."
+  },
+  "render_note": "Initial container frame had transient unrendered/stretched mesh artifacts; only settled final frame retained. Project proposals checkbox remained mixed after uncheck attempt; no claim that all optional layers were disabled. Exact dimensions use registered orthophoto/GIS, not image perspective."
+}

@@ -1,0 +1,119 @@
+{
+  "renderer": "Inkscape 1.4",
+  "draft_id": "draft-20261209T181213Z-38d29f6bfdeb4bd5",
+  "camera_changes_only": true,
+  "exports": [
+    {
+      "state": "before",
+      "name": "full",
+      "source_sha256": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1",
+      "camera_bbox": [
+        -51.120871538942744,
+        114.07452327299706,
+        156.87912846105726,
+        322.07452327299706
+      ],
+      "max_px": 1600,
+      "png": ".map-work/f/west-before-native-full.png",
+      "png_sha256": "c4746b54425261f817becd790ff33777d860daf11a648730b3712c761f9ba5ae"
+    },
+    {
+      "state": "before",
+      "name": "west-mouth",
+      "source_sha256": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1",
+      "camera_bbox": [
+        -46,
+        212,
+        -22,
+        236
+      ],
+      "max_px": 1000,
+      "png": ".map-work/f/west-before-native-west-mouth.png",
+      "png_sha256": "c13c63493db41315d2be9bc3c05a8e86b3d6092a5eb514b33f356798727ecb0a"
+    },
+    {
+      "state": "before",
+      "name": "west-ne-cap",
+      "source_sha256": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1",
+      "camera_bbox": [
+        -31.2,
+        211.5,
+        -26.2,
+        216.5
+      ],
+      "max_px": 1000,
+      "png": ".map-work/f/west-before-native-west-ne-cap.png",
+      "png_sha256": "7459b60b5d1c5ad4d4857092e6ceabc13d558c94a817919d127ff41171046ba8"
+    },
+    {
+      "state": "before",
+      "name": "west-sw-cap",
+      "source_sha256": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1",
+      "camera_bbox": [
+        -42.9,
+        222.4,
+        -37.9,
+        227.4
+      ],
+      "max_px": 1000,
+      "png": ".map-work/f/west-before-native-west-sw-cap.png",
+      "png_sha256": "45718f7b34af91d1c967a14996e5e0de863cd30edc0c25f5b5f17a8bbe1927c9"
+    },
+    {
+      "state": "candidate",
+      "name": "full",
+      "source_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "camera_bbox": [
+        -51.120871538942744,
+        114.07452327299706,
+        156.87912846105726,
+        322.07452327299706
+      ],
+      "max_px": 1600,
+      "png": ".map-work/f/west-candidate-native-full.png",
+      "png_sha256": "358b1448fe176dc02f545690214e0d8ed8f47d803239d50ad1d6371ceca57b77"
+    },
+    {
+      "state": "candidate",
+      "name": "west-mouth",
+      "source_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "camera_bbox": [
+        -46,
+        212,
+        -22,
+        236
+      ],
+      "max_px": 1000,
+      "png": ".map-work/f/west-candidate-native-west-mouth.png",
+      "png_sha256": "a58799865aa5629ce3c7fea0eee5f9887cc3f198168eb0d832b41a9ee7c51728"
+    },
+    {
+      "state": "candidate",
+      "name": "west-ne-cap",
+      "source_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "camera_bbox": [
+        -31.2,
+        211.5,
+        -26.2,
+        216.5
+      ],
+      "max_px": 1000,
+      "png": ".map-work/f/west-candidate-native-west-ne-cap.png",
+      "png_sha256": "7dc37eef69d9edfee5de814316ec2dd761e15483dc1a060d1b934f5924c3564a"
+    },
+    {
+      "state": "candidate",
+      "name": "west-sw-cap",
+      "source_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "camera_bbox": [
+        -42.9,
+        222.4,
+        -37.9,
+        227.4
+      ],
+      "max_px": 1000,
+      "png": ".map-work/f/west-candidate-native-west-sw-cap.png",
+      "png_sha256": "0e477d4e175ebbe032fcef7914283dc612c6d85fb10a2915446e7157381263a3"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "review_date": "2026-12-09",
+  "privacy": "Atrinkta tik institucijos atsakymo esmė; gyventojo vardas ir asmeniniai duomenys neperkelti.",
+  "records": [
+    {
+      "url": "https://www.klaipeda.lt/lt/e.miestas/praneskite-apie-problema-mieste/8999/view9646",
+      "response_timestamp_as_published": "2026.10.21 12:11",
+      "official_response_summary": "Darbo grupė pritarė krovininių transporto priemonių bendrosios masės ribojimui įvažiavimuose link parduotuvės iš Liepojos ir Kretingos gatvių. Atsakyme nurodyta, kad atitinkamų ženklų įrengimas bus organizuojamas.",
+      "not_established": [
+        "Konkreti tonų riba",
+        "Tikslūs ženklų taškai",
+        "Ar ženklai jau įrengti šiandien",
+        "Sunkiasvorės transporto priemonės teisė važiuoti konkrečia modelio trajektorija"
+      ],
+      "resident_report_context": "Gyventojo pranešimas apie sunkiasvorių manevrus ir šaligatvių pažeidimus nėra šio paketo savarankiškai patikrintas fizinės žalos faktas."
+    },
+    {
+      "url": "https://www.klaipeda.lt/lt/e.miestas/praneskite-apie-problema-mieste/8999/view9647",
+      "response_timestamp_as_published": "2026.09.30 14:31",
+      "official_response_summary": "Savivaldybė patvirtino Liepojos g.4 konteinerių aikštelės esamą vietą ir nurodė, kad vežėjas įspėtas ją aptarnauti ne anksčiau kaip 07:00.",
+      "not_established": [
+        "Tiksli sunkvežimio sustojimo pusė",
+        "Krano darbo gabaritas",
+        "Ratinių Maxima konteinerių tikslios vietos ar dydžiai"
+      ]
+    }
+  ]
+}

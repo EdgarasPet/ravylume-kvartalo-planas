@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "package": "F-source-2026-12-09",
+  "created_utc": "2026-12-09T17:49:07.739710+00:00",
+  "source_attribution": "Klaipėdos miesto savivaldybės viešos GIS / 3D paslaugos; oficialūs E-TAR kodų aprašai; savivaldybės atsakymai. Žr. README ir source-selection.",
+  "review_date": "2026-12-09",
+  "baseline_git_commit": "f35f49152bfcd51844b21d3dd1c176a03efc0ea0",
+  "baseline_svg_sha256": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "primary_capture_dates": {
+    "ortho_service_year": 2024,
+    "exact_ortho_capture_day": null,
+    "atlas_photography_date": null,
+    "topo_measurement_dates": "usually null; preserved per feature"
+  },
+  "file_count_excluding_manifest": 37,
+  "total_bytes_excluding_manifest": 4359527,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 8248,
+      "sha256": "347f1f8c3e7392d33a3bdfd2e346524669d8a55413bbc91773bc3c7aa66b072c"
+    },
+    {
+      "path": "atlas-camera-views.json",
+      "bytes": 11671,
+      "sha256": "aaa2faeaed6bbd756f33eedfe52dae562779c37b03b5df578e3cd975cd23e4b0"
+    },
+    {
+      "path": "atlas-containers-dom.json",
+      "bytes": 757,
+      "sha256": "726f74315ba8136f38f7ff838853f491b4cb37914df61ccb800b15a76e709819"
+    },
+    {
+      "path": "atlas-containers.jpg",
+      "bytes": 155076,
+      "sha256": "c505e50198b35ffc6dfdc6d8987df98617237a41408de20deeb84727df1d95b3"
+    },
+    {
+      "path": "atlas-loading-dom.json",
+      "bytes": 754,
+      "sha256": "eed0043c91adff3b035f2709b9dfe4c449aa3efefdc9afbcf0fcab42cfee76b3"
+    },
+    {
+      "path": "atlas-loading.jpg",
+      "bytes": 142661,
+      "sha256": "369f82d2517d81155eda2153eec51f179a3e93d06cebe4a3fb04c7424f293fb4"
+    },
+    {
+      "path": "atlas-north-entry-dom.json",
+      "bytes": 757,
+      "sha256": "494ff5382234be6cc91d18eeb1596ff2c892412adceec63403b17cc5da08f8ae"
+    },
+    {
+      "path": "atlas-north-entry.jpg",
+      "bytes": 118875,
+      "sha256": "11630b7871816f5113adfdc3ed2a2030f198035d370bc50750142a58e5db8ac2"
+    },
+    {
+      "path": "atlas-south-entry-dom.json",
+      "bytes": 756,
+      "sha256": "9b14d2d2a0ede8e52070e70b6d448a8c95924e835b98eaad75700a98c48f7839"
+    },
+    {
+      "path": "atlas-south-entry.jpg",
+      "bytes": 156872,
+      "sha256": "a77a245d7c65b54e71b670a9afdb5d001597ea0699f247d3cd4626c7eaa6f0e4"
+    },
+    {
+      "path": "camera-centres.json",
+      "bytes": 3581,
+      "sha256": "2739ef941b23baa22f5cd1df1a829dfd46dd018c6ce9cd33b0fe99306e23d89a"
+    },
+    {
+      "path": "crop-registration.json",
+      "bytes": 2184,
+      "sha256": "a19e0a098e7084b9a4755d80a1f9f52efbad89d18f22a0ebb1cf217074a97f7e"
+    },
+    {
+      "path": "gis-classification.json",
+      "bytes": 13863,
+      "sha256": "dd436b31bfe1eaddb16fc9461a39191de07a479969951d7206cf0ade13be7f88"
+    },
+    {
+      "path": "gis-containers.json",
+      "bytes": 2860,
+      "sha256": "59ee1421dffb2c721c3fd7deefb0b743a69f9e04cdb7260ee0cac3bc5aef850c"
+    },
+    {
+      "path": "gis-local-index.json",
+      "bytes": 82861,
+      "sha256": "b5354d13322c01e3e029b45b04ffb17cc77cbdc3a4992d9525ed5765079608c0"
+    },
+    {
+      "path": "gis-selected-boundaries.json",
+      "bytes": 159430,
+      "sha256": "d8295db1b0374acdc15716a52032d48de8f262d072151b77b825c47023c95f44"
+    },
+    {
+      "path": "gis-selected-signs.json",
+      "bytes": 23039,
+      "sha256": "f951ef4d725757f13a0b895eb16377430d2acc6ade9e792966041966e3c950d8"
+    },
+    {
+      "path": "gis-selected-step-lines.json",
+      "bytes": 5697,
+      "sha256": "7e8628e36377c0020afa340fe5db17bc6ef05d80babf80209f04c38034cbfb43"
+    },
+    {
+      "path": "gis-selected-surfaces.json",
+      "bytes": 646679,
+      "sha256": "46929bbe67fa0ce25d0c3aefa025442b69e5517c7aa2bb8f3096e033279a40f1"
+    },
+    {
+      "path": "loading-containers-review.json",
+      "bytes": 3333,
+      "sha256": "9798ab9299d952734a16801e14e6cbe2bf742c9bc7af8f8e314921984d1de6ab"
+    },
+    {
+      "path": "municipal-responses-review.json",
+      "bytes": 1574,
+      "sha256": "99d1e623c25a24b3b7bd15099961cc60a27e6dbae5d6196e180935afea10e5e0"
+    },
+    {
+      "path": "ortho2024-containers-export.json",
+      "bytes": 409,
+      "sha256": "2bdec5a573316ad11d98c41ab64cb85290eee3a9b89f4b1912ca1821f3e880b2"
+    },
+    {
+      "path": "ortho2024-containers.png",
+      "bytes": 290135,
+      "sha256": "7b44c1e033fa8d0431de30d809a858e18f8201d43c6a7dee36cd4d73d84b1e4b"
+    },
+    {
+      "path": "ortho2024-f-jpg-export.json",
+      "bytes": 413,
+      "sha256": "b7258d24b8bcdd339bad1e9df935777b4d7e32263ac8fad6a068c396555f9aa2"
+    },
+    {
+      "path": "ortho2024-f.jpg",
+      "bytes": 1485774,
+      "sha256": "a497f075cbd477400b7c3573d7972be6176ee4b8a21c83d12925133b67c9b2a5"
+    },
+    {
+      "path": "ortho2024-loading-export.json",
+      "bytes": 409,
+      "sha256": "b179a9f389e95f0be9f2b77bab88047cf6f5fec7e23da9df363ffb60c7eaa817"
+    },
+    {
+      "path": "ortho2024-loading.png",
+      "bytes": 383814,
+      "sha256": "a2518844e9df1214df4a2ca51c7301ebcf925b84450ba19a9908c5114c13cef2"
+    },
+    {
+      "path": "ortho2024-west-crossing-export.json",
+      "bytes": 409,
+      "sha256": "992fec591f91afecbd7186b465ea33e3102d4648f09f12e070ed963ed371938d"
+    },
+    {
+      "path": "ortho2024-west-crossing.png",
+      "bytes": 346684,
+      "sha256": "d9cf828e6b576dbc705aa62e157ae13eaf0d85ac30de078eee04668a97a78266"
+    },
+    {
+      "path": "ortho2024-west-mouth-export.json",
+      "bytes": 409,
+      "sha256": "38648dece1f470b98355b999ca2de73c8dd449268dcb258bc8a249ba87a37582"
+    },
+    {
+      "path": "ortho2024-west-mouth.png",
+      "bytes": 256921,
+      "sha256": "f02825a780939d17396be214eec4e2e9ccac01ad943f7ccbfa82c689a6d95ed5"
+    },
+    {
+      "path": "source-review.json",
+      "bytes": 11285,
+      "sha256": "439e0819faefd39dface07f22cff6731aa8b4a3327012154610b14b72298ffa2"
+    },
+    {
+      "path": "source-selection.json",
+      "bytes": 13112,
+      "sha256": "325776f741ccd5f959f79fa3fd64b94038e67f36b5f0a18da10dbed901f37e8a"
+    },
+    {
+      "path": "surface-point-probes.json",
+      "bytes": 6533,
+      "sha256": "2d0e238ffa38ec91cb9963aec55fb1a439e00f9f871d0496df4445a2263ec111"
+    },
+    {
+      "path": "svg-loading-context.json",
+      "bytes": 17184,
+      "sha256": "a2490f59ad0f24c15452e48300eadfa7dd79dd21da10eba29dab28fbf59de2f6"
+    },
+    {
+      "path": "topographic-codes-review.json",
+      "bytes": 2491,
+      "sha256": "152056d01807919c100c5ba0d17472871effe952ce7a68085b5752d34e0de926"
+    },
+    {
+      "path": "west-mouth-review.json",
+      "bytes": 2017,
+      "sha256": "29171a31b47e6705ccd3b7581849a27c07f5f0012b37cf719809581d2848480c"
+    }
+  ]
+}

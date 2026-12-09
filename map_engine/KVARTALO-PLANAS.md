@@ -3,7 +3,7 @@
 Data: 2026-12-09. Būsena: A, B, C, D ir E užbaigti sutarta etapų apimtimi; šaltinių pataisos paskelbtos ir patikrintos gyvoje peržiūroje.
 Pirmo D varianto įgyvendinimo ir jo grąžinimo pataisoms įrodymai išlieka kaip istorija. Galutinis visos D dalies subjektyvus grafikos ir šaltinių korekcijos įvertinimas — 9/10.
 Ankstesnis 6,5/10 ir tarpinis 8/10 balai pakelti tik po konkrečių stogo, kiemo, sienelės, želdinio ir architektūrinių projekcijų pataisų. Tai nėra viso kvartalo baigtumo procentas ar matavimo tikslumo garantija.
-E pataisos pagal 3D atlasą, ortofoto ir TOPO paskelbtos; visas E ir paveiktų jungčių priartinimai patikrinti Chrome, vieši SVG baitai bei DOM hash sutampa. E priimtas 9/10. Kitas etapas — F.
+E pataisos pagal 3D atlasą, ortofoto ir TOPO paskelbtos; visas E ir paveiktų jungčių priartinimai patikrinti Chrome, vieši SVG baitai bei DOM hash sutampa. E priimtas 9/10. F vyksta: pagal šaltinius patikslinti du krovos konteineriai ir atvira vakarinė įvaža; viso transporto tinklo priėmimas dar nebaigtas.
 
 ## Audito pagrindas ir dabartinė būsena
 
@@ -191,6 +191,8 @@ turi skirtingą statusą.
 užbaigtos, o kiekvienas likęs neaiškus mazgas turi tiksliai įvardytą klausimą.
 
 ### 6. Bendras automobilių judėjimas ir aptarnavimas
+
+**Dabartinė būsena — vyksta.** [F auditas](reviews/F-transport-audit-2026-12-09.md) atskiria pritaikytas šaltinių pataisas nuo dar tikrinamų praktiškų manevrų. A–E priėmimas neperkeliamas naujam F etapui.
 
 Sujungti zonų manevrų patikras į bendrą kelių sistemą: posūkiai iš pagrindinės
 gatvės, įvažiavimai, aklini galai, krovos maršrutas ir konteinerių aptarnavimas.

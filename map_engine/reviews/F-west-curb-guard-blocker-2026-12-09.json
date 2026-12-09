@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "reviewed_utc": "2026-12-09T17:56:09.691227+00:00",
+  "status": "blocked; no guard waiver or engine modification",
+  "invalid_draft_id": "draft-20261209T174732Z-489d1da1fb6c4b47",
+  "invalid_candidate_sha256": "fa5937ebc469bceff5612781f9674a9a1aa31c688f0f76eb4634e51e0779ee7b",
+  "baseline_svg_sha256": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "source_path": "planas/map.svg",
+  "object_id": "88505005-c9f4-41b7-b78e-a8957768da12",
+  "source_fragment_before": "<g data-object-id=\"88505005-c9f4-41b7-b78e-a8957768da12\"><path vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\" stroke-linecap=\"round\" d=\"M-28.787 214.075 L-40.396 224.922\" fill=\"none\" stroke=\"rgb(24, 38, 33)\" stroke-opacity=\"0.8\" stroke-width=\"5.4px\"/><path vector-effect=\"non-scaling-stroke\" stroke-linejoin=\"round\" stroke-linecap=\"round\" d=\"M-28.787 214.075 L-40.396 224.922\" fill=\"none\" fill-rule=\"evenodd\" fill-opacity=\"1\" stroke=\"rgb(225, 207, 173)\" stroke-width=\"3.1px\"/></g>",
+  "source_fragment_sha256": "a80e01b6c4a14a1a01e73d297953de5319043539f161b78a22d6e3f3931473eb",
+  "attempted_operation": {
+    "op": "set_attributes",
+    "display": "none",
+    "additional_attributes": "source-supported nonphysical historical reference classification"
+  },
+  "actual_validation_errors": [
+    {
+      "code": "zone_shape_unsupported",
+      "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+      "object_id": "88505005-c9f4-41b7-b78e-a8957768da12",
+      "state": "before"
+    },
+    {
+      "code": "zone_shape_unsupported",
+      "message": "A screen-space/nonstandard stroke cannot prove a metric zone boundary",
+      "object_id": "88505005-c9f4-41b7-b78e-a8957768da12",
+      "state": "before"
+    }
+  ],
+  "why": {
+    "guard": "map_engine/zones.py: validate_zone_change checks both states of every changed visible leaf; _shape rejects a positive-width non-scaling-stroke without a proved metric envelope.",
+    "intentional_design": "Module documentation and test_stroke_paint_cannot_escape_and_screen_space_paint_fails_closed explicitly require fail-closed handling.",
+    "line_geometry": "M-28.787 214.075 L-40.396 224.922",
+    "leaf_strokes": [
+      {
+        "width": "5.4px",
+        "vector_effect": "non-scaling-stroke",
+        "paint_order": 1480
+      },
+      {
+        "width": "3.1px",
+        "vector_effect": "non-scaling-stroke",
+        "paint_order": 1481
+      }
+    ],
+    "visibility_after_attempt": "After state is hidden and skipped, but both before-state leaves still require proof.",
+    "required_zones": [
+      "small-courtyard / KL-Z001",
+      "maxima-east-parking / KL-Z002"
+    ],
+    "selected_zone_id": null
+  },
+  "rejected_shortcuts": {
+    "bbox_exemption": "A centerline or geometry bbox is not a finite NSS paint envelope when arbitrary render scale is allowed. No distance-only or one-object exemption is justified.",
+    "omit_zone_or_split_hide_delete_normalize": "The same before-state NSS leaves remain changed and fail the original guard.",
+    "occlusion_proof": "Unavailable: points(80,280),(75,278),(83,280) are strictly inside KL-Z001, but no later visible fill geometry bbox covers them. Earlier ground fills do not occlude later old NSS paint.",
+    "engine_or_policy_waiver": "No rules, registry, checkpoint, validation mode, protected-zone requirement or engine guard was changed."
+  },
+  "occlusion_counterexamples": [
+    {
+      "point": [
+        80,
+        280
+      ],
+      "inside_zone": "small-courtyard",
+      "later_fill_bbox_candidates": 0
+    },
+    {
+      "point": [
+        75,
+        278
+      ],
+      "inside_zone": "small-courtyard",
+      "later_fill_bbox_candidates": 0
+    },
+    {
+      "point": [
+        83,
+        280
+      ],
+      "inside_zone": "small-courtyard",
+      "later_fill_bbox_candidates": 0
+    }
+  ],
+  "earlier_fill_orders": [
+    {
+      "object_id": "a851f9a6-cf2a-449a-8802-b460b4f1b665",
+      "order": 262
+    },
+    {
+      "object_id": "f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0",
+      "order": 264
+    },
+    {
+      "object_id": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+      "order": 272
+    }
+  ],
+  "source_vs_rendered_state": {
+    "source_evidence": "F-source-2026-12-09/ortho2024-west-mouth.png and TOPO street472846 support an open asphalt driveway mouth and do not support this entire line as a raised physical curb. Adjacent2436line456718 is only a partial match.",
+    "physical_model_interpretation": "A source-supported nonphysical interpretation may be reported distinctly from geometry; it is not permission to hide the rendered object through a failed draft.",
+    "rendered_source_state": "Original two NSS paths remain visible and unchanged; the visual correction is pending.",
+    "stage_status": "F remains open if this required visual correction lacks a rigorous authorized implementation; do not claim stage completion from the separate container edit."
+  },
+  "legitimate_next_step": "Root prepares only the three intended container operations through the original draft/diff/check/review/approve/apply workflow. The invalid four-operation candidate is not applied.",
+  "future_distinct_engine_feature_work": {
+    "scope": "A separately reviewed and authorized general rendering-envelope capability, not a narrow exception for88505005.",
+    "required_proof": [
+      "Define the supported render-transform/viewport/zoom domain mathematically, including how NSS widths map into document units.",
+      "Require a finite, positive lower bound on relevant scale (or another exact finite paint bound such as a genuinely restrictive supported clip); a single screenshot is not the whole render contract.",
+      "Compute a conservative envelope accounting for cap/join, transforms, clipping and all supported effects for both before and after states.",
+      "Retain fail-closed behavior outside the proven domain and retain zone/anchor/connection checks.",
+      "Add focused regression cases for unknown scale, near-boundary strokes, ancestor transformations, hidden-before and hidden-after changes, and zone/footprint protection."
+    ],
+    "not_acceptable": [
+      "Ignoring NSS width",
+      "Converting px directly to metres without a render contract",
+      "Skipping all before-state validation for removals",
+      "Disabling required zones",
+      "Hardcoding the current object ID or its western location"
+    ]
+  },
+  "writes_in_this_review": [
+    ".map-work/f/curb-guard-blocker.json"
+  ],
+  "source_packet_unchanged": {
+    "path": "map_engine/reviews/F-source-2026-12-09",
+    "manifest_sha256": "ab81f36610076a6c3ef4baf82956101cd3b4467acb66bf524691e75b484f5a8c"
+  }
+}

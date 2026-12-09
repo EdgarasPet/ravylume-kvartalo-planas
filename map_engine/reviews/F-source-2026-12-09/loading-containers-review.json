@@ -1,0 +1,99 @@
+{
+  "baseline_map_sha256": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "evidence": [
+    "ortho2024-loading.png",
+    "ortho2024-loading-export.json",
+    "atlas-loading.jpg",
+    "atlas-camera-views.json",
+    "svg-loading-context.json"
+  ],
+  "finding": "Du atskiri atviri konteineriai yra rytinėje krovos kiemo pusėje; abu turi būti įtraukti į kliūčių scenarijų.",
+  "objects": [
+    {
+      "position": "north",
+      "svg_id": null,
+      "approx_visible_ortho_projection_bbox": [
+        66.2,
+        231.1,
+        68.9,
+        237.5
+      ],
+      "baseline_status": "Atskiras šiaurinio konteinerio objektas nerastas nei find container, nei visame 21 objekto context [64,228,71,248]."
+    },
+    {
+      "position": "south",
+      "svg_id": "service-yard-container-1",
+      "svg_bbox": [
+        66.098,
+        241.685,
+        67.764,
+        245.074
+      ],
+      "interior_decoration_id": "service-yard-container-inside-1",
+      "approx_visible_ortho_projection_bbox": [
+        66.5,
+        241.8,
+        68.6,
+        247.1
+      ],
+      "baseline_status": "Esamas SVG mažesnis už apytikrę matomą ortofoto projekciją; vidaus dekoras nėra antras konteineris."
+    }
+  ],
+  "limits": [
+    "Apytikrės bbox yra rankinis registruoto rasterio perskaitymas, ne geodezinis ground footprint matavimas.",
+    "Konteineriai yra perkeliami; 2024 rasteris ir nežinomos vaizdų datos 3D neįrodo šiandieninės padėties.",
+    "Perspektyva, aukštis, šešėliai ir ortofoto projekcija riboja centimetro tikslumą.",
+    "Konservatyvių modelio kliūčių išplėtimas turi būti įvardytas kaip scenarijaus prielaida.",
+    "Prie vartų skaičiuojamas privažiavimas iki slenksčio; 3.04 m projekto vartų plotis nėra šiuo paketu iš naujo išmatuotas."
+  ],
+  "proposed_projection_quads_review": {
+    "reviewer": "Independent source reviewer comparing root proposal with the registered ortho and atlas identity",
+    "north_quad": [
+      [
+        66.55,
+        231.25
+      ],
+      [
+        68.95,
+        231.4
+      ],
+      [
+        68.55,
+        237.4
+      ],
+      [
+        66.15,
+        237.25
+      ]
+    ],
+    "south_quad": [
+      [
+        66.65,
+        241.85
+      ],
+      [
+        68.7,
+        242.0
+      ],
+      [
+        68.35,
+        247.1
+      ],
+      [
+        66.3,
+        246.95
+      ]
+    ],
+    "finding": "No obvious visual mismatch with visible container bodies; substantial eastern shadows are not included as bodies. These are provisional image interpretations, not surveyed ground footprints.",
+    "suggested_source_status": "needs-verification",
+    "sensitivity_scenario_bbox_expansion_m": 0.25,
+    "expansion_limit": "A model sensitivity assumption, not measured source positional accuracy or guaranteed safety clearance.",
+    "unresolved_north_dark_piece_bbox": [
+      66.1,
+      229.3,
+      69.5,
+      231.5
+    ],
+    "north_dark_piece_note": "Its physical function is unclear; do not automatically classify it as the main container body. Designer reported the full 7.48 m² box already excluded by existing grass/walk/facade surfaces in baseline networkfree (0.0 m² free overlap), so the body need not be lengthened solely to cover it. This package does not independently certify the swept-path solver."
+  }
+}

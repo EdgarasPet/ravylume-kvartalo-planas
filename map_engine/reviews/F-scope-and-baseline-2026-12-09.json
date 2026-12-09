@@ -1,0 +1,57 @@
+{
+  "stage": "F",
+  "scope_declared_before_changes": true,
+  "baseline_commit": "f35f49152bfcd51844b21d3dd1c176a03efc0ea0",
+  "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "scope": "All modeled vehicle connections within the existing clipped district: both Liepojos entries and road extent portals; D and Maxima north parking court, western diagonal aisle and western internal parking, southern road, A street entry joined to existing 13-bay maneuver routes, B southern entry joined to its northern terminal return, loading approach/exit, residential container street-side stop/exit. Occupied parking and physical obstacles remain excluded.",
+  "completion": "Each modeled connection has reproducible curvature-constrained vehicle arrival and departure paths, full-footprint and conservative continuous-sweep containment against the current SVG/source-derived drive surface; unresolved geometry defects are corrected through draft/apply and final live review.",
+  "separate_limits": [
+    "Not all legacy parking bays individually parked in this network stage; all their occupied areas remain obstacles.",
+    "Road continuation clipped by source extent is not an invented cul-de-sac.",
+    "No automatic permission to drive on pedestrian paving or under buildings.",
+    "Operational traffic rules, slopes and service equipment details require source-specific evidence; geometric pass is scoped to the stated models."
+  ],
+  "baseline_live_views": [
+    {
+      "name": "full",
+      "screenshot": ".map-work/f/before-live-full.jpg",
+      "sha256": "3f8a5eb435d7c03194b86d449f35fada8fec9877fcbef14869e26317f6c2d6b8",
+      "dom": {
+        "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-140.60924%2C114.07452%2C386.97673%2C208&full=1",
+        "view_box": "-140.60923504941331,114.07452327299706,386.97672702094115,208"
+      }
+    },
+    {
+      "name": "service",
+      "screenshot": ".map-work/f/before-live-service.jpg",
+      "sha256": "08ebaa7f475f84cf3b1b411c1352ef827e956bd5a3e6e003e685d308e77506b9",
+      "dom": {
+        "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=21.68605%2C220%2C111.6279%2C60",
+        "view_box": "21.68604898736426,220,111.62790202527148,60"
+      }
+    },
+    {
+      "name": "south-entry",
+      "screenshot": ".map-work/f/before-live-south-entry.jpg",
+      "sha256": "57147d9fc7b71ae0e4a6b5bd4189176958ad1ca66c95f7bcdb6ec30f8d10bd14",
+      "dom": {
+        "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-52.02325%2C217%2C106.04651%2C57",
+        "view_box": "-52.02325346200396,217,106.04650692400791,57"
+      }
+    },
+    {
+      "name": "north-entry",
+      "screenshot": ".map-work/f/before-live-north-entry.jpg",
+      "sha256": "04fa61acb20aa3404c8691089e42c307875ebb8398600faad2a862b66d232607",
+      "dom": {
+        "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=2.04651%2C146%2C107.90697%2C58",
+        "view_box": "2.0465140211187816,146,107.90697195776244,58"
+      }
+    }
+  ],
+  "declared_at_utc": "2026-12-09T17:26:31.317321+00:00"
+}

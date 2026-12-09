@@ -1,0 +1,23 @@
+{
+  "reviewed_candidate_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "draft_id": "draft-20261209T181213Z-38d29f6bfdeb4bd5",
+  "reviewer": "root",
+  "review_kind": "actual native SVG before/after, full quarter and both curb ends",
+  "views": [
+    "west-before-native-west-mouth.png",
+    "west-candidate-native-west-mouth.png",
+    "west-candidate-native-west-ne-cap.png",
+    "west-candidate-native-west-sw-cap.png",
+    "west-candidate-native-full.png"
+  ],
+  "observations": [
+    "The western mouth now reads as open asphalt, consistent with the source orthophoto; no rendered transverse kerb body remains in reviewed cameras.",
+    "Both original ground tones and world-anchored asphalt texture retain their phase with no rectangular repair boundary.",
+    "Four original white markings remain in their exact positions. The v1 clipping hairline was corrected by a 0.02m overlap of identical original white paint; v2 closeup is continuous.",
+    "NE real curb terminates at the original endpoint, with its forward continuation preserved; SW curved kerb remains above the restored ground.",
+    "The complete district view remains coherent, including both loading containers and all earlier A-E geometry."
+  ],
+  "acceptance": "Accept scoped bounded surface restoration for apply under existing task authorization; full F routing acceptance still pending.",
+  "scope_limit": "This is a finite painted restoration over the original historical NSS underlay, not an all-scale mathematical deletion of that underlay. Very small resized canvases at maximum zoom-out are outside the demonstrated ink-coverage range.",
+  "render_manifest_sha256": "213e0e5d94230bad9725d6c89b55af770c74a3254a0442cf047362477f239f2b"
+}

@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "reviewed_utc": "2026-12-09T18:19:06.451708+00:00",
+  "status": "PASS",
+  "review_scope": "Independent read-only structural, source parity, finite-floor containment, original guard and one negative control review. Native visual acceptance is separate.",
+  "draft_id": "draft-20261209T181213Z-38d29f6bfdeb4bd5",
+  "baseline_sha256": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1",
+  "candidate_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "checks": {
+    "candidate_and_baseline_hashes_verified": true,
+    "existing_XML_identical_except_only_false_line_data_attributes": true,
+    "false_line_attributes_metadata_only": true,
+    "all_existing_render_signatures_identical": true,
+    "old_NSS_paths_remain_visible": true,
+    "old_relative_render_order_identical": true,
+    "only_one_new_object": true,
+    "only_one_new_definition": true,
+    "all_existing_definitions_identical": true,
+    "six_new_filled_metric_leaves": true,
+    "base_is_finite_exact_flat_band": true,
+    "no_area_outside_existing_road_floors": true,
+    "main_road_material_split_exact": true,
+    "source_pattern_phase_and_definition_unchanged": true,
+    "base_and_pattern_opaque": true,
+    "exact_four_white_source_paths_preserved": true,
+    "inserted_after_false_before_SW_real_curb": true,
+    "all_A_B_boundaries_anchors_connections_unchanged": true,
+    "unmodified_original_zone_guard_passes": true,
+    "negative_A_zone_translation_rejected": true,
+    "white_clip_is_finite_0_02m_mitre_expansion": true,
+    "white_paint_never_outside_exact_existing_source_white_geometry": true,
+    "only_new_clip_differs_from_v1": true,
+    "floor_repair_unchanged_from_v1": true
+  },
+  "geometric_measurements": {
+    "band_area_m2": 127.10343252642741,
+    "added_base_area_m2": 127.10343252643102,
+    "added_base_outside_existing_floor_m2": 0.0,
+    "added_base_vs_exact_band_symmetric_difference_m2": 5.995270058178899e-12,
+    "pattern_vs_exact_original_road_half_symmetric_difference_m2": 3.0664359940146824e-12,
+    "clip_vs_0_02m_mitre_expansion_symmetric_difference_m2": 7.505760121803423e-12,
+    "clip_area_m2": 128.06054968905227,
+    "floor_band_did_not_expand": true,
+    "numeric_area_tolerance_m2": 1e-08
+  },
+  "white_marking_parity": [
+    {
+      "source_object_id": "paint-d456e712-5e5e-5086-a502-552fd205f482",
+      "all_original_path_attributes_and_children_identical": true,
+      "transform_identical": true,
+      "clipped_to_expanded_band": true,
+      "visible_area_m2": 2.6859127577115958,
+      "white_added_outside_original_white_geometry_m2": 8.140459560084859e-17,
+      "overlap_outside_floor_repair_m2": 0.004324691654522851,
+      "opacity": 1.0,
+      "fill_opacity": "1",
+      "stroke": "none"
+    },
+    {
+      "source_object_id": "paint-1af28bb4-cc40-564f-bd41-5de120b17784",
+      "all_original_path_attributes_and_children_identical": true,
+      "transform_identical": true,
+      "clipped_to_expanded_band": true,
+      "visible_area_m2": 0.2502499999999994,
+      "white_added_outside_original_white_geometry_m2": 0.0,
+      "overlap_outside_floor_repair_m2": 0.0,
+      "opacity": 1.0,
+      "fill_opacity": "1",
+      "stroke": "none"
+    },
+    {
+      "source_object_id": "paint-32513083-00b5-5744-bdc8-6d51da78d6d6",
+      "all_original_path_attributes_and_children_identical": true,
+      "transform_identical": true,
+      "clipped_to_expanded_band": true,
+      "visible_area_m2": 0.3912499999999941,
+      "white_added_outside_original_white_geometry_m2": 0.0,
+      "overlap_outside_floor_repair_m2": 0.0,
+      "opacity": 1.0,
+      "fill_opacity": "1",
+      "stroke": "none"
+    },
+    {
+      "source_object_id": "paint-3c86d79c-986d-5dea-ad97-0e9a33215fa2",
+      "all_original_path_attributes_and_children_identical": true,
+      "transform_identical": true,
+      "clipped_to_expanded_band": true,
+      "visible_area_m2": 0.625,
+      "white_added_outside_original_white_geometry_m2": 0.0,
+      "overlap_outside_floor_repair_m2": 0.0,
+      "opacity": 1.0,
+      "fill_opacity": "1",
+      "stroke": "none"
+    }
+  ],
+  "insertion_order": {
+    "false_order": 1481,
+    "new_orders": [
+      1482,
+      1483,
+      1484,
+      1485,
+      1486,
+      1487
+    ],
+    "SW_real_curb_order": 1488,
+    "NE_real_curb_order": 1472
+  },
+  "protected_zone_checks": [
+    {
+      "zone_id": "small-courtyard",
+      "boundary_unchanged": true,
+      "all_anchors_unchanged": true,
+      "all_connections_unchanged": true
+    },
+    {
+      "zone_id": "maxima-east-parking",
+      "boundary_unchanged": true,
+      "all_anchors_unchanged": true,
+      "all_connections_unchanged": true
+    }
+  ],
+  "zone_validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "zone_guards": true
+    },
+    "limits": [
+      "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+      "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+      "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+      "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+      "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+    ],
+    "selected_zone_id": null,
+    "affected_zone_ids": [],
+    "changed_shape_count": 6,
+    "required_zone_count": 2
+  },
+  "negative_test": {
+    "kind": "in-memory translation of only v2 restoration group by 113 m east, 58 m south into A; no test SVG written",
+    "sha256": "7c8b5b6ad198f4b552f8e1a35ff246b90ffe614b133f85560435199704acc0cd",
+    "expected": "zone_required",
+    "observed_error_codes": [
+      "zone_protected_footprint",
+      "zone_required"
+    ],
+    "rejected": true
+  },
+  "engine_guard_sha256": "b437a7eb0978289ae51c66d99b640a8898449fec9b71dc3c225e9ac54622e63f",
+  "engine_matches_original_f35f4915": true,
+  "interpretation": "This adds a finite source-backed local restoration of existing floor/marking paint; it neither normalizes/hides NSS nor adds driving area. Existing NSS rendering signatures and A–E source geometry remain unchanged. The new bounded fills are validated normally.",
+  "render_scale_limit": {
+    "outer_NSS_stroke_px": 5.4,
+    "restoration_half_width_m": 4,
+    "ordinary_viewer_max_span_m": 500,
+    "full_fit_span_before_aspect_m": 208,
+    "body_coverage_condition": "For regular aspect-matched viewports: H>=337.5 CSSpx at maxSpan500; full fit min(W,H)>=140.4 CSSpx. Add practical antialiasing margin.",
+    "global_guarantee": "Not asserted: viewer CSS has no minimum canvas size and showFull is not clamped to maxSpan. Very small/short viewports may expose old NSS halo outside the finite restoration.",
+    "endpoint_limit": "Flat band meets NE true-curb centerline only at endpoint. Endpoint stroke cap can be locally repainted; before/after native cap review remains necessary."
+  },
+  "pending_native_review": [],
+  "files_written": [
+    ".map-work/f/west-restoration-independent-review-v1.json",
+    ".map-work/f/west-restoration-independent-review.json"
+  ],
+  "mutation_scope": "Only scratch audit code/reports written; SVG, engine, rules, registry, checkpoint, ledger and frozen F-source packet unchanged by this review.",
+  "v1_to_v2_delta": {
+    "changed_XML_element_count": 1,
+    "element": "new marking clip path",
+    "attribute": "d",
+    "change": "exact 0.02 m outward mitre expansion; only repeated existing white source paint can appear beyond unchanged floor repair"
+  },
+  "native_review_source": "Parent reported exact v2 full, mouth, NE and SW cap native review; fine white antialias seam fixed. This independent report does not claim another live browser observation."
+}

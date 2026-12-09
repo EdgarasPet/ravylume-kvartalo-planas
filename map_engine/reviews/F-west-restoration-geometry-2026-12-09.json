@@ -1,0 +1,141 @@
+{
+  "base_map_hash": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1",
+  "source_geometry_hash": "87ee7288411a7580922d826b65d5c8d636582567fb716700fbb50c321b611e97",
+  "scope": "Only repaint the same physical road footprint; no new drivable area or route permission.",
+  "band": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -43.12687825482472,
+          221.9992779883599
+        ],
+        [
+          -37.665121745175284,
+          227.8447220116401
+        ],
+        [
+          -26.056121745175282,
+          216.9977220116401
+        ],
+        [
+          -31.517878254824716,
+          211.15227798835988
+        ],
+        [
+          -43.12687825482472,
+          221.9992779883599
+        ]
+      ]
+    ]
+  },
+  "band_area_m2": 127.10343252642741,
+  "original_floor_intersections": [
+    {
+      "id": "3453c0fe-c9e8-46e5-bf61-d45e75abd9e8",
+      "fill": "rgb(96, 110, 116)",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -28.787,
+              214.075
+            ],
+            [
+              -31.517878254824716,
+              211.15227798835988
+            ],
+            [
+              -43.12687825482472,
+              221.9992779883599
+            ],
+            [
+              -40.396,
+              224.922
+            ],
+            [
+              -28.787,
+              214.075
+            ]
+          ]
+        ]
+      },
+      "area_m2": 63.5517162632137
+    },
+    {
+      "id": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+      "fill": "url(#site-finish-pavement-_2362717a)",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -40.396,
+              224.922
+            ],
+            [
+              -37.665121745175284,
+              227.8447220116401
+            ],
+            [
+              -26.056121745175282,
+              216.9977220116401
+            ],
+            [
+              -28.787,
+              214.075
+            ],
+            [
+              -40.396,
+              224.922
+            ]
+          ]
+        ]
+      },
+      "area_m2": 63.5517162632137
+    }
+  ],
+  "new_area_outside_existing_ground_union_m2": 0.0,
+  "restored_markings": [
+    {
+      "source_object_id": "paint-d456e712-5e5e-5086-a502-552fd205f482",
+      "source_path_sha256": "28a15dda8c5b3f27a082dbb5398ae5e1c33ba6a53dc55a449920aef71ce3dccc",
+      "restored_area_m2": 2.6815880660570737,
+      "original_d_reused_exactly": true,
+      "identity_transform": true
+    },
+    {
+      "source_object_id": "paint-1af28bb4-cc40-564f-bd41-5de120b17784",
+      "source_path_sha256": "3b2047ffeb0c81355ecac6cc100c339589ca1595361cda6329424a24bb9ae04c",
+      "restored_area_m2": 0.2502499999999994,
+      "original_d_reused_exactly": true,
+      "identity_transform": true
+    },
+    {
+      "source_object_id": "paint-32513083-00b5-5744-bdc8-6d51da78d6d6",
+      "source_path_sha256": "2b539fdc710f83f3609f37e1488ad7b5cec8b26042a1257527cf961a3e98b359",
+      "restored_area_m2": 0.3912499999999941,
+      "original_d_reused_exactly": true,
+      "identity_transform": true
+    },
+    {
+      "source_object_id": "paint-3c86d79c-986d-5dea-ad97-0e9a33215fa2",
+      "source_path_sha256": "76baa83ce37b4d24614837fe5d2d27af8b8941e715300934c3faf2b01393e405",
+      "restored_area_m2": 0.625,
+      "original_d_reused_exactly": true,
+      "identity_transform": true
+    }
+  ],
+  "original_nss_paths_paint_visibility_unchanged": true,
+  "marking_clip_edge_overlap_m": 0.02,
+  "marking_clip_overlap_reason": "Exact original white paint is repeated 0.02m past the floor repair boundary so a clip antialias edge cannot expose a seam across the marking. Outside the repair the same original white paint remains below.",
+  "new_pattern_definitions": false,
+  "original_pattern_phase_preserved": true,
+  "original_southwest_curb_draws_after_restoration": true,
+  "northeast_cap": "The finite band ends at the original NE endpoint. The genuine NE curb centreline continues outside this band; endpoint ink needs native visual review.",
+  "rendering_limit": "The old NSS source ink still exists below the finite repair. The 4m half-width covers its body for span<=500m at canvas height>=337.5px, and full fit with min(width,height)>=140.4px. Include antialias margin in visual checks. Arbitrarily tiny resized canvases are not an all-scale erasure guarantee.",
+  "policy_changes": false,
+  "engine_changes": false,
+  "approval_waiver": false
+}

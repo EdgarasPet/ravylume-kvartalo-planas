@@ -1,0 +1,28 @@
+{
+  "reviewed_candidate_hash": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1",
+  "draft_id": "draft-20261209T175453Z-e24124a92f074b29",
+  "reviewer": "root",
+  "review_kind": "actual native SVG before/after review",
+  "full_scope_viewed": "candidate-native-full.png",
+  "detail_views": [
+    "before-native-loading.png",
+    "candidate-native-loading.png"
+  ],
+  "source_comparison": [
+    "map_engine/reviews/F-source-2026-12-09/ortho2024-loading.png",
+    ".map-work/f/atlas-loading.jpg"
+  ],
+  "observations": [
+    "Two separate olive container bodies now match the source-observed count and approximate visible projection lengths.",
+    "Southern object retains its ID and material colors; interior inset remains within body.",
+    "Northern object leaves the western loading lane and landing visually readable; precise vehicle clearance requires the separate F solver.",
+    "No invented contents, route paint or ground surface is added.",
+    "Whole quarter retains A-E geometry and common material appearance."
+  ],
+  "acceptance": "Accept scoped container correction for apply under existing task authorization; not acceptance of full F stage.",
+  "unresolved": [
+    "Original western false transverse NSS curb remains unchanged after fail-closed validation; rejected 4-operation draft never applied.",
+    "Network and service maneuvers still under independent evaluation."
+  ],
+  "render_manifest_sha256": "8ff311aad14fbbaac9df29324aa7d693118d26520ebe7c657b19edac5f68ffe6"
+}

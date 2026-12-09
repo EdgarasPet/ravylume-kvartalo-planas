@@ -1,0 +1,771 @@
+{
+  "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "bbox": [
+    64.0,
+    228.0,
+    71.0,
+    248.0
+  ],
+  "neighbor_bbox": [
+    61.0,
+    225.0,
+    74.0,
+    251.0
+  ],
+  "selected": [
+    {
+      "id": "service-yard-container-1",
+      "name": "Krovos kiemas · 077b677f",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        66.098,
+        241.685,
+        67.764,
+        245.074
+      ],
+      "source_status": "needs-verification",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "service-yard-container-inside-1",
+      "name": "Krovos kiemas · 994c8ba2",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        66.204,
+        241.792,
+        67.658,
+        244.968
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "annex-road2",
+      "name": "Gatvė · 0c29a684",
+      "kind": "road",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        68.8,
+        237.145,
+        69.847,
+        251.092
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "b75a1aa1-9528-490d-b357-9fd8a0a43091",
+      "name": "Bortelis · be30a4c1",
+      "kind": "kerb",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        66.942,
+        231.542,
+        70.327,
+        231.709
+      ],
+      "source_status": "proposal",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "roof-ce1-access-west",
+      "name": "Įėjimas · 8cf6a4af",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        70.736,
+        240.991,
+        72.145,
+        246.084
+      ],
+      "source_status": "needs-verification",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "c6338def-9721-4e54-84b5-702094adcf46",
+      "name": "Bortelis · 34c6f5bf",
+      "kind": "kerb",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        61.583,
+        231.185,
+        66.942,
+        231.542
+      ],
+      "source_status": "proposal",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "service-yard-apron",
+      "name": "Maxima — krovos kiemo įvaža",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        62.072,
+        229.999,
+        65.371,
+        232.702
+      ],
+      "source_status": "proposal",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "service-yard-threshold",
+      "name": "Krovos kiemas · 40527b14",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        62.281,
+        229.967,
+        65.324,
+        230.319
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "door-37",
+      "name": "Pastaba · d0af18c9",
+      "kind": "unknown",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        62.27340034443666,
+        229.82431917566328,
+        65.33059965556333,
+        230.46168082433672
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "auto-building-0682bbb0-a884-561b-8101-28094eec32c2",
+      "name": "Pastatas · f6810d28",
+      "kind": "building",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        70.171,
+        224.057,
+        87.935,
+        254.502
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "roof-ce1-finish",
+      "name": "Pastato detalė · 4e9920e6",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        70.171,
+        224.057,
+        87.935,
+        254.502
+      ],
+      "source_status": "needs-verification",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "roof-ce1-rim",
+      "name": "Stogo detalė · e360c068",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        70.171,
+        224.057,
+        87.935,
+        254.502
+      ],
+      "source_status": "needs-verification",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "4584bda6-4b40-4542-9730-b98d2ab934a5",
+      "name": "Bortelis · 15dcdb85",
+      "kind": "kerb",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        66.942,
+        220.1,
+        67.753,
+        231.542
+      ],
+      "source_status": "proposal",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "annex-pave0",
+      "name": "Takelis · 4ee83f10",
+      "kind": "walk",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building",
+        "maxima-east-parking"
+      ],
+      "bbox": [
+        68.708,
+        222.917,
+        96.122,
+        258.227
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "8fa292a6-eca6-4071-84ac-adc13eff1c78",
+      "name": "Balkonas · 82d3a19d",
+      "kind": "balcony",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        59.864,
+        218.704,
+        90.547,
+        231.04
+      ],
+      "source_status": "user-drawing",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "annex-outer-edge0",
+      "name": "Betoninis bortelis · 96b64aca",
+      "kind": "kerb",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building",
+        "maxima-east-parking"
+      ],
+      "bbox": [
+        68.633,
+        231.755,
+        94.302,
+        258.302
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "facade-paving-ebd56251-7e6f-5cb8-b856-2edc111e3851",
+      "name": "Fasado trinkelės · 6cf902cb",
+      "kind": "walk",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building",
+        "maxima-east-parking"
+      ],
+      "bbox": [
+        30.86,
+        192.754,
+        92.56,
+        249.512
+      ],
+      "source_status": "proposal",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "d284c7d7-7c59-449e-8df5-a48eaf4ce54a",
+      "name": "Veja · 55b64cc7",
+      "kind": "lawn",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building",
+        "maxima-east-parking"
+      ],
+      "bbox": [
+        66.942,
+        218.684,
+        94.67,
+        231.706
+      ],
+      "source_status": "user-drawing",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+      "name": "Maxima — pagrindinis pastatas",
+      "kind": "building",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building",
+        "maxima-east-parking"
+      ],
+      "bbox": [
+        22.893,
+        193.266,
+        93.99961469601001,
+        248.756
+      ],
+      "source_status": "proposal",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+      "name": "Gatvė · 20e56915",
+      "kind": "road",
+      "zone_ids": [
+        "whole-district",
+        "small-courtyard",
+        "maxima-building",
+        "technical-building",
+        "kretingos51-north-stairs",
+        "liepojos2-east-landing",
+        "liepojos2-south-approach",
+        "liepojos4-north-stairs",
+        "liepojos6-landing",
+        "liepojos6-paving-seam",
+        "maxima-east-parking"
+      ],
+      "bbox": [
+        -46.943,
+        118.085,
+        139.462,
+        318.074
+      ],
+      "source_status": "user-drawing",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "be351347-ce0f-419a-9a55-614a2d6ddb37",
+      "name": "Šaligatvis · 58d7c454",
+      "kind": "walk",
+      "zone_ids": [
+        "whole-district",
+        "small-courtyard",
+        "maxima-building",
+        "technical-building",
+        "kretingos51-north-stairs",
+        "maxima-east-parking"
+      ],
+      "bbox": [
+        19.812,
+        145.099,
+        151.176,
+        268.108
+      ],
+      "source_status": "user-drawing",
+      "bounds_conservative": true,
+      "is_container": false
+    }
+  ],
+  "neighbors": [
+    {
+      "id": "roof-ce1-access-west-door",
+      "name": "Įėjimas · 5a1aca42",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        71.949,
+        241.717,
+        72.176,
+        242.626
+      ],
+      "source_status": "needs-verification",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "a47e2146-94c0-4e53-80f4-172b958afb33",
+      "name": "Bortelis · 20cba751",
+      "kind": "kerb",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        60.186,
+        231.185,
+        61.583,
+        252.169
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "roof-ce1-base4",
+      "name": "Stogo detalė · 7dc693da",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        73.924,
+        239.003,
+        76.125,
+        240.268
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "service-yard-rail-1",
+      "name": "Krovos kiemas · 007cfe79",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        61.503,
+        231.046,
+        61.603,
+        231.917
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "service-yard-landing-guard",
+      "name": "Krovos kiemas · ac0c5375",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        61.637,
+        231.016,
+        62.218,
+        231.09
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "service-yard-nosing-3",
+      "name": "Krovos kiemas · cbc85b82",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        60.298,
+        231.864,
+        61.577,
+        231.987
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "service-yard-nosing-2",
+      "name": "Krovos kiemas · e7e368aa",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        60.317,
+        231.565,
+        61.597,
+        231.688
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "service-yard-stairs",
+      "name": "Krovos kiemas · da0d4ecd",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        60.299,
+        230.966,
+        61.637,
+        231.959
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "service-yard-nosing-1",
+      "name": "Krovos kiemas · 66a4d94a",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        60.337,
+        231.265,
+        61.617,
+        231.388
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "service-yard-nosing-0",
+      "name": "Krovos kiemas · a0efd2da",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        60.357,
+        230.966,
+        61.637,
+        231.089
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "59eea544-94ac-43bf-8b68-8a8a65f4fc28",
+      "name": "Šaligatvis · 26221dd2",
+      "kind": "walk",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        59.864,
+        231.04,
+        61.583,
+        231.185
+      ],
+      "source_status": "user-drawing",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "service-yard-side-landing",
+      "name": "Krovos kiemas · d98ad1b5",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        59.871,
+        229.896,
+        62.285,
+        231.09
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "roof-ce1-shade5",
+      "name": "Pastato detalė · 64dac828",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        72.657,
+        245.073,
+        74.92,
+        246.204
+      ],
+      "source_status": "needs-verification",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "service-yard-jamb-1.12",
+      "name": "Krovos kiemas · 946412e6",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        61.542,
+        229.883,
+        61.594,
+        230.075
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "roof-ce1-top5",
+      "name": "Stogo detalė · 5cbf9245",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        72.878,
+        245.438,
+        74.875,
+        246.443
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "roof-ce1-base5",
+      "name": "Stogo detalė · bf0c77a4",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        72.737,
+        245.313,
+        75.0,
+        246.584
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "service-yard-staff-door",
+      "name": "Krovos kiemas · 9ffd8425",
+      "kind": "marking",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building"
+      ],
+      "bbox": [
+        60.563,
+        229.828,
+        61.574,
+        230.094
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "annex-lawn-edge0",
+      "name": "Vejos bortelis · bd67246e",
+      "kind": "kerb",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building",
+        "maxima-east-parking"
+      ],
+      "bbox": [
+        71.094,
+        229.523,
+        93.623,
+        256.227
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    },
+    {
+      "id": "annex-lawn0",
+      "name": "Veja · e9ec2d67",
+      "kind": "lawn",
+      "zone_ids": [
+        "whole-district",
+        "maxima-building",
+        "maxima-east-parking"
+      ],
+      "bbox": [
+        71.094,
+        229.523,
+        93.623,
+        256.227
+      ],
+      "source_status": "historical-source",
+      "bounds_conservative": true,
+      "is_container": false
+    }
+  ],
+  "counts": {
+    "selected": 21,
+    "neighbors": 19,
+    "returned": 40
+  },
+  "truncation": {
+    "selected": false,
+    "neighbors": false
+  },
+  "truncated": false,
+  "selection_basis": "Geometric bbox intersection; clipping and stroke paint are not resolved",
+  "zone_membership_note": "Object lists are spatial search candidates. Actual editing requires the declared zone, its exact boundary, protected anchors and connection checks."
+}

@@ -1,0 +1,13 @@
+{
+  "status": "applied",
+  "event_id": "event-20261209T175718Z-21e3ba958e5f410b",
+  "source": "planas/map.svg",
+  "before_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "after_hash": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1",
+  "touched_object_ids": [
+    "f-service-yard-container-north-20261209",
+    "service-yard-container-1",
+    "service-yard-container-inside-1"
+  ],
+  "approval_reference": "Edgaro ankstesnis aiškus pavedimas: taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus; šio pokalbio go tęsia paskelbtą F etapą. Konkrečios 3 konteinerių operacijos patikrintos diff/check, šaltiniais ir tikra prieš/po peržiūra; neįtraukiamas atmestas NSS borto keitimas."
+}

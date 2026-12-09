@@ -1,0 +1,17 @@
+{
+  "status": "approved",
+  "schema": "ravylume.map-patch.v1",
+  "kind": "operator_attestation",
+  "draft_id": "draft-20261209T181213Z-38d29f6bfdeb4bd5",
+  "draft_digest": "9099a93b76d8d134bb1345ab63d3fa1a6173efbb3aff946c82b11da662e508d0",
+  "patch_digest": "1dfff4374b1a7d1937c375f809ef6ce779102eb0a47599c8fb583e6a5bbb7ee6",
+  "base_hash": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1",
+  "candidate_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "policy_hashes": {
+    "map_engine/DESIGN-DNA.md": "f14f857fa2c5c1ad4dfa2b1247d7c513f016878da1dd056ae6888db0a7e91105",
+    "map_engine/registry.json": "c3cf9b7610d50072ce4cbe9787c6d32a94ae00bcefbdb88fc70d97c637349d75",
+    "map_engine/work.json": "c8232b4340164c619629287124605af154d92272a49ec786c42676315546fb16"
+  },
+  "approval_reference": "Edgaro ankstesnis aiškus pavedimas visada tęsti iki galo ir suteikti map tvarkymo leidimai; šio pokalbio go tęsia F etapą. Konkrečios 3 operacijos: naujas baigtinis dangos atkūrimas, jo baltų ženklų clip ir tik senos linijos metaduomenys. Tikras prieš/po bendras vaizdas bei abu bortų galai peržiūrėti; diff/check praeina originalias apsaugas. Seno NSS paint/visibility ir engine taisyklės nekeičiami.",
+  "approved_at": "2026-12-09T18:14:13.104Z"
+}

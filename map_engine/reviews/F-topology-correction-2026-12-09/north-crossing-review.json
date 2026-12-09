@@ -1,0 +1,535 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-09",
+  "status": "source-supported-local-model-classification",
+  "map_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "svg_crossing_object_id": "4e877112-1378-410e-8bc4-0b7aeb477a77",
+  "svg_existing_kind": "cycle",
+  "svg_import_source": {
+    "record_source": "atlasas",
+    "role": "districtSurface",
+    "source_status": "historical-source"
+  },
+  "geometry_local": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          19.879,
+          187.556
+        ],
+        [
+          24.199,
+          183.056
+        ],
+        [
+          26.186,
+          184.722
+        ],
+        [
+          21.744,
+          189.479
+        ],
+        [
+          19.879,
+          187.556
+        ]
+      ]
+    ]
+  },
+  "area_m2": 16.776195499999993,
+  "local_origin_lks94": {
+    "E": 319522.4235013104,
+    "N": 6181425.058791141,
+    "epsg": 3346
+  },
+  "local_transform": {
+    "E": "E0+x",
+    "N": "N0−z"
+  },
+  "conclusion": "Classify only this existing discrete cycle polygon as a locally crossable vehicle entrance in the movement model, using actual atlas crossing appearance and positive TOPO approach geometry. Do not convert the adjacent cycle/pedestrian network to general vehicle road.",
+  "surface_intersections": [
+    {
+      "OBJECTID": 248595,
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-1758",
+        "Kodas": 2424,
+        "Skersmuo": null,
+        "Atstumas": null,
+        "Aukstis": 0,
+        "Pavad": " ",
+        "Medziaga": "trink",
+        "Aukstai": null,
+        "GKODAS": "pp1",
+        "Shape.STArea()": 1641.060086415,
+        "Shape.STLength()": 307.0221668683078,
+        "OBJECTID": 248595,
+        "Numeris": null,
+        "DATA": null,
+        "LICENCIJA": null,
+        "META_DUOME": null,
+        "TEKSTAS": null,
+        "ORIG_FID": null,
+        "Paskirtis": null
+      },
+      "quad_overlap_m2": 16.02960662745526,
+      "quad_coverage_percent": 95.54971285030189,
+      "overlap_geometry_local": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.859198689926416,
+              184.86429114174098
+            ],
+            [
+              24.02328219145283,
+              183.2390393839033
+            ],
+            [
+              19.879,
+              187.556
+            ],
+            [
+              21.383582545296726,
+              189.10737385233546
+            ],
+            [
+              21.661898689810187,
+              189.37989114131778
+            ],
+            [
+              21.753132436241668,
+              189.46921994615002
+            ],
+            [
+              26.00569838923556,
+              184.9150875196773
+            ],
+            [
+              25.859198689926416,
+              184.86429114174098
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "OBJECTID": 184172,
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": null,
+        "Kodas": 2425,
+        "Skersmuo": null,
+        "Atstumas": null,
+        "Aukstis": null,
+        "Pavad": null,
+        "Medziaga": "plyt",
+        "Aukstai": null,
+        "GKODAS": "dc4",
+        "Shape.STArea()": 441.59395936,
+        "Shape.STLength()": 366.23937195370536,
+        "OBJECTID": 184172,
+        "Numeris": null,
+        "DATA": 1144627200000,
+        "LICENCIJA": 112,
+        "META_DUOME": "v500",
+        "TEKSTAS": " ",
+        "ORIG_FID": 159514,
+        "Paskirtis": "pėsč"
+      },
+      "quad_overlap_m2": 0.7431300577805265,
+      "quad_coverage_percent": 4.429669753076774,
+      "overlap_geometry_local": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25.859198689926416,
+              184.86429114174098
+            ],
+            [
+              26.00569838923556,
+              184.9150875196773
+            ],
+            [
+              26.186,
+              184.722
+            ],
+            [
+              24.199,
+              183.056
+            ],
+            [
+              24.02328219145283,
+              183.2390393839033
+            ],
+            [
+              25.859198689926416,
+              184.86429114174098
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "OBJECTID": 404202,
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-1065",
+        "Kodas": 2421,
+        "Skersmuo": null,
+        "Atstumas": null,
+        "Aukstis": null,
+        "Pavad": " ",
+        "Medziaga": "asf",
+        "Aukstai": null,
+        "GKODAS": "dn1",
+        "Shape.STArea()": 162.064838125,
+        "Shape.STLength()": 131.64036675367703,
+        "OBJECTID": 404202,
+        "Numeris": null,
+        "DATA": null,
+        "LICENCIJA": null,
+        "META_DUOME": null,
+        "TEKSTAS": null,
+        "ORIG_FID": null,
+        "Paskirtis": null
+      },
+      "quad_overlap_m2": 0.00195349959698818,
+      "quad_coverage_percent": 0.011644473247752632,
+      "overlap_geometry_local": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.661898689810187,
+              189.37989114131778
+            ],
+            [
+              21.383582545296726,
+              189.10737385233546
+            ],
+            [
+              21.653883354371594,
+              189.38608079917245
+            ],
+            [
+              21.661898689810187,
+              189.37989114131778
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "OBJECTID": 461428,
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-1758",
+        "Kodas": 2424,
+        "Skersmuo": null,
+        "Atstumas": null,
+        "Aukstis": 0,
+        "Pavad": " ",
+        "Medziaga": "trink",
+        "Aukstai": null,
+        "GKODAS": "dc4",
+        "Shape.STArea()": 134.62252845,
+        "Shape.STLength()": 214.95227240643712,
+        "OBJECTID": 461428,
+        "Numeris": null,
+        "DATA": null,
+        "LICENCIJA": null,
+        "META_DUOME": null,
+        "TEKSTAS": null,
+        "ORIG_FID": null,
+        "Paskirtis": null
+      },
+      "quad_overlap_m2": 0.0015053151672399703,
+      "quad_coverage_percent": 0.008972923373717068,
+      "overlap_geometry_local": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.661898689810187,
+              189.37989114131778
+            ],
+            [
+              21.653883354371594,
+              189.38608079917245
+            ],
+            [
+              21.744,
+              189.479
+            ],
+            [
+              21.753132436241668,
+              189.46921994615002
+            ],
+            [
+              21.661898689810187,
+              189.37989114131778
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "covered_by_four_source_surfaces_m2": 16.776195499999996,
+  "uncovered_quad_m2": 0.0,
+  "road_court_adjacency": {
+    "road_OBJECTID": 472846,
+    "court_OBJECTID": 248595,
+    "polygon_distance_m": 0.0,
+    "north_shared_edge_length_m": 6.006839254183228,
+    "north_shared_edge_geometry_local": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          19.43299868935719,
+          187.1975911417976
+        ],
+        [
+          23.24959868984297,
+          182.5590911405161
+        ]
+      ]
+    },
+    "street_to_svg_quad_distance_m": 0.5721279000406589,
+    "interpretation": "TOPO connection is direct, while source and drawn crossing edges are not centimetre-identical. Use exact existing SVG object for its drawing model, not an arbitrary bbox bridge."
+  },
+  "boundary_evidence": [
+    {
+      "OBJECTID": 222227,
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": " ",
+        "Kodas": 2431,
+        "Medziaga": " ",
+        "created_user": "SKROLIENE",
+        "created_date": 1669029438000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1774006252000,
+        "GlobalID": "{7C1C71BD-4BC5-46A3-A093-BB8BE20F1435}",
+        "META_DUOME": null,
+        "Shape.STLength()": 28.046084974970785,
+        "OBJECTID": 222227,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "geometry_local": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              1.837598689366132,
+              200.88889114093035
+            ],
+            [
+              6.129698689561337,
+              196.46529114153236
+            ],
+            [
+              7.066398689989001,
+              195.49989114049822
+            ],
+            [
+              15.415598690044135,
+              186.82529114093632
+            ],
+            [
+              15.649398689623922,
+              186.5852911407128
+            ],
+            [
+              16.02699868986383,
+              186.30709114018828
+            ],
+            [
+              16.530398689676076,
+              186.0780911417678
+            ],
+            [
+              16.534998689312488,
+              186.07689114194363
+            ],
+            [
+              16.635598689783365,
+              186.05409114155918
+            ],
+            [
+              16.975998689886183,
+              185.97749114129692
+            ],
+            [
+              17.201798690017313,
+              185.95869114156812
+            ],
+            [
+              17.57499868934974,
+              185.97329114098102
+            ],
+            [
+              17.928598689381033,
+              186.04049114044756
+            ],
+            [
+              18.398598690051585,
+              186.27489114087075
+            ],
+            [
+              18.41029868973419,
+              186.28409114014357
+            ],
+            [
+              18.936798689421266,
+              186.69969114195555
+            ],
+            [
+              19.427798689808697,
+              187.1924911411479
+            ],
+            [
+              19.43299868935719,
+              187.1975911417976
+            ],
+            [
+              19.737298689316958,
+              187.49539114069194
+            ],
+            [
+              21.661898689810187,
+              189.37989114131778
+            ],
+            [
+              22.155198690015823,
+              189.8628911403939
+            ]
+          ]
+        ]
+      },
+      "intersection_with_svg_quad_local": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            21.383582545296726,
+            189.10737385233546
+          ],
+          [
+            21.661898689810187,
+            189.37989114131778
+          ],
+          [
+            21.753132436241668,
+            189.46921994615002
+          ]
+        ]
+      }
+    },
+    {
+      "OBJECTID": 222286,
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": " ",
+        "Kodas": 2434,
+        "Medziaga": " ",
+        "created_user": "SKROLIENE",
+        "created_date": 1669029438000,
+        "last_edited_user": "SKROLIENE",
+        "last_edited_date": 1669029438000,
+        "GlobalID": "{03473574-0B2F-4701-9686-7F822E365B57}",
+        "META_DUOME": null,
+        "Shape.STLength()": 6.012500524826885,
+        "OBJECTID": 222286,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "geometry_local": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              19.43299868935719,
+              187.1975911417976
+            ],
+            [
+              23.24959868984297,
+              182.5590911405161
+            ],
+            [
+              23.252898689825088,
+              182.5544911408797
+            ]
+          ]
+        ]
+      },
+      "intersection_with_svg_quad_local": {
+        "type": "LineString",
+        "coordinates": []
+      }
+    }
+  ],
+  "boundary_interpretation": {
+    "222286": "2434: non-driving artificial surface edge without curb. It coincides with the 6.0068 m road/court common edge; not a raised cross-mouth obstruction. This code alone does not grant vehicle permission.",
+    "222227": "2431: driving-surface curb at southwest side, not a transversal barrier across the entrance. Source centreline intersects only 0.5172 m of the SVG quad near its side/end because outlines differ locally. No exact height is inferred."
+  },
+  "image_observation": {
+    "file": "../F-source-2026-12-09/atlas-north-entry.jpg",
+    "observed": "Open road-to-parking entrance across red cycle strip and pedestrian zebra, bounded by side islands. No raised transverse barrier is visible in the opening.",
+    "measurement_limit": "Perspective image supports crossing identity and obstruction interpretation, not metric clearances or a legal traffic rule."
+  },
+  "scope_limits": [
+    "Local movement-model classification only; no new SVG road polygon is created.",
+    "The 0.7431301 m² historical pedestrian surface overlap at the northeast edge remains explicitly recorded.",
+    "Source/SVG outlines differ by decimetres; do not promote drawn coordinates to a surveyed ground boundary.",
+    "No legal movement direction, traffic priority, turning permission, gradient, curb height or vehicle feasibility certified.",
+    "No whole cycle/pedestrian network reclassification.",
+    "TOPO record edit timestamps and inspection date are not new field-survey or image acquisition dates.",
+    "Frozen original 38-file package remains unchanged."
+  ],
+  "source_files": [
+    {
+      "path": "map_engine/reviews/F-source-2026-12-09/gis-selected-surfaces.json",
+      "sha256": "46929bbe67fa0ce25d0c3aefa025442b69e5517c7aa2bb8f3096e033279a40f1"
+    },
+    {
+      "path": "map_engine/reviews/F-source-2026-12-09/gis-selected-boundaries.json",
+      "sha256": "d8295db1b0374acdc15716a52032d48de8f262d072151b77b825c47023c95f44"
+    },
+    {
+      "path": "map_engine/reviews/F-topology-correction-2026-12-09/north-crossing-supplemental-surfaces.json",
+      "sha256": "e64b1b71b70b41ce7d2e7c370e930d4c984359a6ee02ff2e16ecfb0eb0d7c64a"
+    },
+    {
+      "path": "map_engine/reviews/F-source-2026-12-09/topographic-codes-review.json",
+      "sha256": "152056d01807919c100c5ba0d17472871effe952ce7a68085b5752d34e0de926"
+    },
+    {
+      "path": "map_engine/reviews/F-source-2026-12-09/atlas-north-entry.jpg",
+      "sha256": "11630b7871816f5113adfdc3ed2a2030f198035d370bc50750142a58e5db8ac2"
+    },
+    {
+      "path": "map_engine/reviews/F-source-2026-12-09/atlas-camera-views.json",
+      "sha256": "aaa2faeaed6bbd756f33eedfe52dae562779c37b03b5df578e3cd975cd23e4b0"
+    },
+    {
+      "path": "map_engine/reviews/F-source-2026-12-09/ortho2024-f.jpg",
+      "sha256": "a497f075cbd477400b7c3573d7972be6176ee4b8a21c83d12925133b67c9b2a5"
+    },
+    {
+      "path": "map_engine/reviews/F-source-2026-12-09/ortho2024-f-jpg-export.json",
+      "sha256": "b7258d24b8bcdd339bad1e9df935777b4d7e32263ac8fad6a068c396555f9aa2"
+    }
+  ]
+}

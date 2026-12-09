@@ -1,0 +1,132 @@
+{
+ "displayFieldName": "Pastabos",
+ "fieldAliases": {
+  "OBJECTID": "OBJECTID",
+  "Tipas": "Tipas",
+  "Vezejas": "Vežėjas",
+  "Pastabos": "Pastabos",
+  "Patikslinti": "Patikslinti",
+  "Adresas": "Adresas",
+  "Gyv_rajonas": "Gyvenamasis rajonas",
+  "Aplinkos_ministerijos": "Aplinkos ministerijos",
+  "Aikstele_priskirta": "Aikštelė priskirta",
+  "Aiksteles_Nr": "Aikštelės Nr.",
+  "Papild_info": "Papildoma informacija",
+  "GlobalID": "GlobalID"
+ },
+ "geometryType": "esriGeometryPoint",
+ "spatialReference": {
+  "wkid": 2600,
+  "latestWkid": 3346
+ },
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID",
+   "alias": "OBJECTID"
+  },
+  {
+   "name": "Tipas",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "Tipas"
+  },
+  {
+   "name": "Vezejas",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "Vežėjas"
+  },
+  {
+   "name": "Pastabos",
+   "type": "esriFieldTypeString",
+   "alias": "Pastabos",
+   "length": 50
+  },
+  {
+   "name": "Patikslinti",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "Patikslinti"
+  },
+  {
+   "name": "Adresas",
+   "type": "esriFieldTypeString",
+   "alias": "Adresas",
+   "length": 20
+  },
+  {
+   "name": "Gyv_rajonas",
+   "type": "esriFieldTypeString",
+   "alias": "Gyvenamasis rajonas",
+   "length": 30
+  },
+  {
+   "name": "Aplinkos_ministerijos",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "Aplinkos ministerijos"
+  },
+  {
+   "name": "Aikstele_priskirta",
+   "type": "esriFieldTypeString",
+   "alias": "Aikštelė priskirta",
+   "length": 250
+  },
+  {
+   "name": "Aiksteles_Nr",
+   "type": "esriFieldTypeSmallInteger",
+   "alias": "Aikštelės Nr."
+  },
+  {
+   "name": "Papild_info",
+   "type": "esriFieldTypeString",
+   "alias": "Papildoma informacija",
+   "length": 50
+  },
+  {
+   "name": "GlobalID",
+   "type": "esriFieldTypeGlobalID",
+   "alias": "GlobalID",
+   "length": 38
+  }
+ ],
+ "features": [
+  {
+   "attributes": {
+    "OBJECTID": 45580,
+    "Tipas": 12,
+    "Vezejas": 1,
+    "Pastabos": "2 mišrių, 3 pakuočių, 1 maisto",
+    "Patikslinti": null,
+    "Adresas": null,
+    "Gyv_rajonas": null,
+    "Aplinkos_ministerijos": 1,
+    "Aikstele_priskirta": "Liepojos g. 2, 4, 6, 8, Kretingos g. 51",
+    "Aiksteles_Nr": null,
+    "Papild_info": null,
+    "GlobalID": "{F774B278-3D20-4F15-B784-7DBD56FF7E1F}"
+   },
+   "geometry": {
+    "x": 319586.15930000041,
+    "y": 6181140.1757999994
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 82934,
+    "Tipas": 18,
+    "Vezejas": null,
+    "Pastabos": "Vežėjas UAB \"Biomotorai\"",
+    "Patikslinti": null,
+    "Adresas": "Liepojos g. 4",
+    "Gyv_rajonas": null,
+    "Aplinkos_ministerijos": 1,
+    "Aikstele_priskirta": null,
+    "Aiksteles_Nr": null,
+    "Papild_info": null,
+    "GlobalID": "{D5C7598C-E32D-4A57-9233-B64D966A8823}"
+   },
+   "geometry": {
+    "x": 319587.97009999957,
+    "y": 6181144.3828999996
+   }
+  }
+ ]
+}

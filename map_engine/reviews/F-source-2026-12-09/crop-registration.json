@@ -1,0 +1,106 @@
+[
+  {
+    "name": "containers",
+    "local_bbox": [
+      52,
+      272,
+      74,
+      297
+    ],
+    "output_size_px": [
+      440,
+      500
+    ],
+    "output_pixels_per_metre": 20,
+    "registration_file": "ortho2024-containers-export.json",
+    "image_file": "ortho2024-containers.png",
+    "returned_extent": {
+      "xmin": 319574.4235013104,
+      "ymin": 6181128.058791142,
+      "xmax": 319596.4235013104,
+      "ymax": 6181153.058791142,
+      "spatialReference": {
+        "wkid": 2600,
+        "latestWkid": 3346
+      }
+    }
+  },
+  {
+    "name": "west-crossing",
+    "local_bbox": [
+      0,
+      232,
+      31,
+      255
+    ],
+    "output_size_px": [
+      620,
+      460
+    ],
+    "output_pixels_per_metre": 20,
+    "registration_file": "ortho2024-west-crossing-export.json",
+    "image_file": "ortho2024-west-crossing.png",
+    "returned_extent": {
+      "xmin": 319522.4235013104,
+      "ymin": 6181170.058791142,
+      "xmax": 319553.4235013104,
+      "ymax": 6181193.058791142,
+      "spatialReference": {
+        "wkid": 2600,
+        "latestWkid": 3346
+      }
+    }
+  },
+  {
+    "name": "loading",
+    "local_bbox": [
+      49,
+      222,
+      73,
+      257
+    ],
+    "output_size_px": [
+      480,
+      700
+    ],
+    "output_pixels_per_metre": 20,
+    "registration_file": "ortho2024-loading-export.json",
+    "image_file": "ortho2024-loading.png",
+    "returned_extent": {
+      "xmin": 319571.4235013104,
+      "ymin": 6181168.058791142,
+      "xmax": 319595.4235013104,
+      "ymax": 6181203.058791142,
+      "spatialReference": {
+        "wkid": 2600,
+        "latestWkid": 3346
+      }
+    }
+  },
+  {
+    "name": "west-mouth",
+    "local_bbox": [
+      -46,
+      212,
+      -22,
+      236
+    ],
+    "output_size_px": [
+      480,
+      480
+    ],
+    "output_pixels_per_metre": 20,
+    "registration_file": "ortho2024-west-mouth-export.json",
+    "image_file": "ortho2024-west-mouth.png",
+    "returned_extent": {
+      "xmin": 319476.4235013104,
+      "ymin": 6181189.058791142,
+      "xmax": 319500.4235013104,
+      "ymax": 6181213.058791142,
+      "spatialReference": {
+        "wkid": 2600,
+        "latestWkid": 3346
+      }
+    }
+  }
+]

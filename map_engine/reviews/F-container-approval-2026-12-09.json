@@ -1,0 +1,17 @@
+{
+  "status": "approved",
+  "schema": "ravylume.map-patch.v1",
+  "kind": "operator_attestation",
+  "draft_id": "draft-20261209T175453Z-e24124a92f074b29",
+  "draft_digest": "dc51f6e4b2fc24823cb9a085b2012a958056fb3546093f1a5337632d2791e1c4",
+  "patch_digest": "d50fce4580edcb044765e0dd1118fae675c07293a7df0b10f4825d5cbd34a24b",
+  "base_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "candidate_hash": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1",
+  "policy_hashes": {
+    "map_engine/DESIGN-DNA.md": "f14f857fa2c5c1ad4dfa2b1247d7c513f016878da1dd056ae6888db0a7e91105",
+    "map_engine/registry.json": "c3cf9b7610d50072ce4cbe9787c6d32a94ae00bcefbdb88fc70d97c637349d75",
+    "map_engine/work.json": "c8232b4340164c619629287124605af154d92272a49ec786c42676315546fb16"
+  },
+  "approval_reference": "Edgaro ankstesnis aiškus pavedimas: taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus; šio pokalbio go tęsia paskelbtą F etapą. Konkrečios 3 konteinerių operacijos patikrintos diff/check, šaltiniais ir tikra prieš/po peržiūra; neįtraukiamas atmestas NSS borto keitimas.",
+  "approved_at": "2026-12-09T17:56:35.009Z"
+}

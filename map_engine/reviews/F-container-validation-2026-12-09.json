@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-09",
+  "map_hash": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1",
+  "source_unchanged_during_gates": true,
+  "python_tests": 153,
+  "python_reported_seconds": 110.403,
+  "command_results": {
+    "viewer_tests": {
+      "command": [
+        "node",
+        "tests/map-viewer.test.cjs"
+      ],
+      "exit_code": 0,
+      "seconds": 2.778,
+      "log": ".map-work/f/gates/viewer_tests.log"
+    },
+    "validate": {
+      "command": [
+        "python",
+        "-m",
+        "map_engine.cli",
+        "--output-json",
+        ".map-work/f/gates/validate.json",
+        "validate"
+      ],
+      "exit_code": 0,
+      "seconds": 3.172,
+      "log": ".map-work/f/gates/validate.log"
+    },
+    "zones": {
+      "command": [
+        "python",
+        "-m",
+        "map_engine.cli",
+        "--output-json",
+        ".map-work/f/gates/zones.json",
+        "zones",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 5.867,
+      "log": ".map-work/f/gates/zones.log"
+    },
+    "python_tests": {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_map_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 110.599,
+      "log": ".map-work/f/gates/python_tests.log"
+    },
+    "build": {
+      "command": [
+        "python",
+        "scripts/build_pages.py"
+      ],
+      "exit_code": 0,
+      "seconds": 3.224,
+      "log": ".map-work/f/gates/build.log"
+    }
+  },
+  "all_passed": true,
+  "build_source_bytes_identical": true,
+  "viewer_acceptance_groups": 15
+}

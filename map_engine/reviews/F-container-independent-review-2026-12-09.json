@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "reviewed_utc": "2026-12-09T17:57:44.682885+00:00",
+  "status": "PASS",
+  "review_scope": "Read-only independent structural/zone review of the exact three-container-operation candidate. Not a native-render, swept-path, legal-traffic or stage-quality acceptance.",
+  "draft_id": "draft-20261209T175453Z-e24124a92f074b29",
+  "baseline_sha256": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "candidate_sha256": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1",
+  "working_source_sha256_at_review": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1",
+  "baseline_read_from": "exact baseline Git blob f35f49152bfcd51844b21d3dd1c176a03efc0ea0:planas/map.svg",
+  "checks": {
+    "exact_three_intended_operations": true,
+    "added_only_north_container": true,
+    "removed_no_objects": true,
+    "changed_only_two_existing_container_groups": true,
+    "all_XML_outside_three_allowed_groups_identical": true,
+    "all_other_rendered_leaf_signatures_unchanged": true,
+    "unchanged_relative_render_order": true,
+    "defs_unchanged": true,
+    "clipPaths_unchanged": true,
+    "old_NSS_group_unchanged": true,
+    "old_NSS_leaves_still_visible": true,
+    "all_required_boundaries_anchors_connections_unchanged": true,
+    "original_zone_guard_passes": true,
+    "candidate_hash_matches": true,
+    "baseline_hash_matches": true,
+    "source_packet_manifest_unchanged": true
+  },
+  "operations": [
+    {
+      "op": "replace_object",
+      "object_id": "service-yard-container-1"
+    },
+    {
+      "op": "replace_object",
+      "object_id": "service-yard-container-inside-1"
+    },
+    {
+      "op": "add_object",
+      "object_id": "f-service-yard-container-north-20261209"
+    }
+  ],
+  "counts": {
+    "baseline_object_groups": 910,
+    "candidate_object_groups": 911,
+    "unchanged_other_object_groups": 908,
+    "changed_leaf_records": 4
+  },
+  "added_object_ids": [
+    "f-service-yard-container-north-20261209"
+  ],
+  "changed_existing_object_ids": [
+    "service-yard-container-1",
+    "service-yard-container-inside-1"
+  ],
+  "removed_object_ids": [],
+  "changed_leaf_keys": [
+    [
+      "f-service-yard-container-north-20261209",
+      0
+    ],
+    [
+      "f-service-yard-container-north-20261209",
+      1
+    ],
+    [
+      "service-yard-container-1",
+      0
+    ],
+    [
+      "service-yard-container-inside-1",
+      0
+    ]
+  ],
+  "all_A_through_E_other_geometry": "Whole-document canonical XML equality after removing only the three allowed groups proves that every other geometry, attribute, reference, ancestor transform and relative XML order is unchanged, including A–E. Insignificant whitespace is normalized.",
+  "protected_zone_checks": [
+    {
+      "zone_id": "small-courtyard",
+      "boundary_unchanged": true,
+      "anchors": [
+        {
+          "id": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+          "unchanged": true
+        },
+        {
+          "id": "74f21f99-48dd-4845-bbd0-9ed76a4af49f",
+          "unchanged": true
+        },
+        {
+          "id": "a851f9a6-cf2a-449a-8802-b460b4f1b665",
+          "unchanged": true
+        },
+        {
+          "id": "auto-building-0682bbb0-a884-561b-8101-28094eec32c2",
+          "unchanged": true
+        },
+        {
+          "id": "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc",
+          "unchanged": true
+        },
+        {
+          "id": "auto-building-37b9c739-532c-556a-8230-0181429f0756",
+          "unchanged": true
+        },
+        {
+          "id": "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+          "unchanged": true
+        },
+        {
+          "id": "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
+          "unchanged": true
+        },
+        {
+          "id": "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee",
+          "unchanged": true
+        },
+        {
+          "id": "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3",
+          "unchanged": true
+        },
+        {
+          "id": "auto-building-d345e56d-5ba2-5161-99c7-0bfe3e89935a",
+          "unchanged": true
+        },
+        {
+          "id": "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0",
+          "unchanged": true
+        },
+        {
+          "id": "c82651a6-37b9-4ed4-bbd7-f55e08f98948",
+          "unchanged": true
+        },
+        {
+          "id": "court-redesign-west-road-edge",
+          "unchanged": true
+        },
+        {
+          "id": "d1404555-9f35-4da3-9b2f-e4de92ead552",
+          "unchanged": true
+        },
+        {
+          "id": "door-081E37ED",
+          "unchanged": true
+        },
+        {
+          "id": "e30fb92c-7ec1-4d6d-8cf5-92a420f5d273",
+          "unchanged": true
+        },
+        {
+          "id": "e8517428-9246-4f66-be03-84ab83ce01e8",
+          "unchanged": true
+        },
+        {
+          "id": "f7333572-7a38-4ef9-a66c-a70ec214fefd",
+          "unchanged": true
+        },
+        {
+          "id": "facade-paving-c637a063-3168-516f-9294-14629afb0cd9",
+          "unchanged": true
+        },
+        {
+          "id": "fb9a0582-ec81-4dbc-925e-c34b358653b5",
+          "unchanged": true
+        },
+        {
+          "id": "svg:court-fixed-east-middle-connection",
+          "unchanged": true
+        },
+        {
+          "id": "svg:court-fixed-east-north-connection",
+          "unchanged": true
+        },
+        {
+          "id": "svg:court-fixed-north-connection",
+          "unchanged": true
+        },
+        {
+          "id": "svg:stage-a-fixed-northwest-garden-south-curb-base",
+          "unchanged": true
+        },
+        {
+          "id": "svg:stage-a-fixed-northwest-garden-south-curb-finish",
+          "unchanged": true
+        }
+      ],
+      "connections": [
+        {
+          "id": "KL-Z001-W-ENTRY",
+          "geometry_ref": "zone-kl-z001-entry-west",
+          "unchanged": true
+        },
+        {
+          "id": "KL-Z001-N-WALK",
+          "geometry_ref": {
+            "object_id": "court-redesign-walk-network",
+            "data_part": "north-connection"
+          },
+          "unchanged": true
+        },
+        {
+          "id": "KL-Z001-EN-WALK",
+          "geometry_ref": {
+            "object_id": "court-redesign-walk-network",
+            "data_part": "east-north-connection"
+          },
+          "unchanged": true
+        },
+        {
+          "id": "KL-Z001-EM-WALK",
+          "geometry_ref": {
+            "object_id": "court-redesign-walk-network",
+            "data_part": "east-middle-connection"
+          },
+          "unchanged": true
+        },
+        {
+          "id": "KL-Z001-S-WALK",
+          "geometry_ref": "f7333572-7a38-4ef9-a66c-a70ec214fefd",
+          "unchanged": true
+        }
+      ]
+    },
+    {
+      "zone_id": "maxima-east-parking",
+      "boundary_unchanged": true,
+      "anchors": [
+        {
+          "id": "11c19a2b-9aed-4d8b-8204-a37c31aa7e5b",
+          "unchanged": true
+        },
+        {
+          "id": "15b4fdd6-9d78-43ba-855b-3f20d017f720",
+          "unchanged": true
+        },
+        {
+          "id": "161d38cf-bd60-4e94-ace0-9d7a17491f85",
+          "unchanged": true
+        },
+        {
+          "id": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+          "unchanged": true
+        },
+        {
+          "id": "4723d082-18f4-4f47-a819-9407dac90d39",
+          "unchanged": true
+        },
+        {
+          "id": "6277648c-12e6-4eb2-ad1c-34c0c6bd593e",
+          "unchanged": true
+        },
+        {
+          "id": "9a13894d-2531-44be-ade9-a186a388a989",
+          "unchanged": true
+        },
+        {
+          "id": "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+          "unchanged": true
+        },
+        {
+          "id": "be351347-ce0f-419a-9a55-614a2d6ddb37",
+          "unchanged": true
+        },
+        {
+          "id": "door-21",
+          "unchanged": true
+        },
+        {
+          "id": "door-26",
+          "unchanged": true
+        },
+        {
+          "id": "facade-paving-ebd56251-7e6f-5cb8-b856-2edc111e3851",
+          "unchanged": true
+        },
+        {
+          "id": "svg:stage-b-fixed-maxima-building-outline",
+          "unchanged": true
+        }
+      ],
+      "connections": [
+        {
+          "id": "KL-Z002-NW-WALK",
+          "geometry_ref": "be351347-ce0f-419a-9a55-614a2d6ddb37",
+          "unchanged": true
+        },
+        {
+          "id": "KL-Z002-S-ROAD",
+          "geometry_ref": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+          "unchanged": true
+        }
+      ]
+    }
+  ],
+  "zone_validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "zone_guards": true
+    },
+    "limits": [
+      "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+      "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+      "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+      "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+      "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+    ],
+    "selected_zone_id": null,
+    "affected_zone_ids": [],
+    "changed_shape_count": 4,
+    "required_zone_count": 2
+  },
+  "NSS_blocker": "curb-guard-blocker.json",
+  "NSS_visual_state": "Both old NSS paths remain visibly unchanged; source-supported nonphysical interpretation does not mean the visual correction was applied.",
+  "container_uncertainty": "Both outer contours remain needs-verification; they interpret visible ortho projections, with0.25m sensitivity metadata, not surveyed ground footprints.",
+  "pending_root_checks": [
+    "Native render of this exact29d46bdc candidate",
+    "Separate swept-path checks with both conservative container obstacles",
+    "F stage remains open until all material issues, including the visible false curb, are legitimately resolved"
+  ],
+  "files_written": [
+    ".map-work/f/container-independent-review.json"
+  ],
+  "mutation_scope": "No SVG, engine, rules, registry, checkpoint or ledger modified by this review."
+}
