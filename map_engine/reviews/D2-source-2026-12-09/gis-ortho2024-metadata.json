@@ -1,0 +1,251 @@
+{
+ "documentInfo": {
+  "Category": "",
+  "Keywords": "",
+  "Version": "3.5.0",
+  "Comments": "",
+  "AntialiasingMode": "Fast",
+  "Title": "Map",
+  "Author": "",
+  "TextAntialiasingMode": "Force",
+  "Subject": ""
+ },
+ "maxImageWidth": 4096,
+ "wmtsScaleFactor": 0.00028000000000003521,
+ "maxRecordCount": 2000,
+ "tileInfo": {
+  "lods": [
+   {
+    "level": 0,
+    "scale": 591657527.591555,
+    "resolution": 156543.03392799999
+   },
+   {
+    "level": 1,
+    "scale": 295828763.79577702,
+    "resolution": 78271.516963999893
+   },
+   {
+    "level": 2,
+    "scale": 147914381.89788899,
+    "resolution": 39135.758482000099
+   },
+   {
+    "level": 3,
+    "scale": 73957190.948944002,
+    "resolution": 19567.879240999901
+   },
+   {
+    "level": 4,
+    "scale": 36978595.474472001,
+    "resolution": 9783.9396204999593
+   },
+   {
+    "level": 5,
+    "scale": 18489297.737236001,
+    "resolution": 4891.9698102499797
+   },
+   {
+    "level": 6,
+    "scale": 9244648.8686180003,
+    "resolution": 2445.9849051249898
+   },
+   {
+    "level": 7,
+    "scale": 4622324.4343090001,
+    "resolution": 1222.9924525624899
+   },
+   {
+    "level": 8,
+    "scale": 2311162.2171550002,
+    "resolution": 611.49622628138002
+   },
+   {
+    "level": 9,
+    "scale": 1155581.108577,
+    "resolution": 305.74811314055802
+   },
+   {
+    "level": 10,
+    "scale": 577790.55428899999,
+    "resolution": 152.874056570411
+   },
+   {
+    "level": 11,
+    "scale": 288895.27714399999,
+    "resolution": 76.437028285073197
+   },
+   {
+    "level": 12,
+    "scale": 144447.638572,
+    "resolution": 38.218514142536598
+   },
+   {
+    "level": 13,
+    "scale": 72223.819285999998,
+    "resolution": 19.109257071268299
+   },
+   {
+    "level": 14,
+    "scale": 36111.909642999999,
+    "resolution": 9.5546285356341496
+   },
+   {
+    "level": 15,
+    "scale": 18055.954822,
+    "resolution": 4.7773142679493699
+   },
+   {
+    "level": 16,
+    "scale": 9027.9774109999998,
+    "resolution": 2.38865713397468
+   },
+   {
+    "level": 17,
+    "scale": 4513.9887049999998,
+    "resolution": 1.1943285668550501
+   },
+   {
+    "level": 18,
+    "scale": 2256.994353,
+    "resolution": 0.59716428355981699
+   },
+   {
+    "level": 19,
+    "scale": 1128.4971760000001,
+    "resolution": 0.29858214164761698
+   },
+   {
+    "level": 20,
+    "scale": 564.24858800000004,
+    "resolution": 0.14929107082380833
+   },
+   {
+    "level": 21,
+    "scale": 282.12429400000002,
+    "resolution": 0.074645535411904163
+   },
+   {
+    "level": 22,
+    "scale": 141.06214700000001,
+    "resolution": 0.037322767705952081
+   },
+   {
+    "level": 23,
+    "scale": 70.531073500000005,
+    "resolution": 0.018661383852976041
+   }
+  ],
+  "origin": {
+   "x": -20037508.342787001,
+   "y": 20037508.342787001
+  },
+  "format": "Mixed",
+  "compressionQuality": 80,
+  "rows": 256,
+  "dpi": 96,
+  "spatialReference": {
+   "falseM": -100000,
+   "xyTolerance": 0.001,
+   "mUnits": 10000,
+   "zUnits": 10000,
+   "latestWkid": 3857,
+   "zTolerance": 0.001,
+   "wkid": 102100,
+   "xyUnits": 148923141.928385377,
+   "mTolerance": 0.001,
+   "falseX": -20037700,
+   "falseY": -30241100,
+   "falseZ": -100000
+  },
+  "cols": 256
+ },
+ "description": "",
+ "datesInUnknownTimezone": false,
+ "supportsQueryDomains": true,
+ "units": "esriMeters",
+ "maxSelectionCount": 2000,
+ "supportedImageFormatTypes": "PNG32,PNG24,PNG,JPG,DIB,TIFF,EMF,PS,PDF,GIF,SVG,SVGZ,BMP",
+ "supportsClipping": true,
+ "exportTilesAllowed": false,
+ "maxImageHeight": 4096,
+ "tables": [],
+ "hasVersionedData": false,
+ "supportsDatumTransformation": true,
+ "cimVersion": "3.7.0",
+ "supportsQueryDataElements": true,
+ "layers": [{
+  "subLayerIds": null,
+  "maxScale": 0,
+  "name": "Map",
+  "defaultVisibility": true,
+  "id": 0,
+  "minScale": 0,
+  "supportsDynamicLegends": true,
+  "type": "Raster Layer",
+  "parentLayerId": -1
+ }],
+ "mapName": "Map",
+ "minScale": 591657527.591555,
+ "archivingInfo": {"supportsHistoricMoment": false},
+ "spatialReference": {
+  "falseM": -100000,
+  "xyTolerance": 0.001,
+  "mUnits": 10000,
+  "zUnits": 10000,
+  "latestWkid": 3857,
+  "zTolerance": 0.001,
+  "wkid": 102100,
+  "xyUnits": 10000,
+  "mTolerance": 0.001,
+  "falseX": -20037700,
+  "falseY": -30241100,
+  "falseZ": -100000
+ },
+ "tileImageInfo": {
+  "bandCount": 1,
+  "lercError": 0,
+  "format": "Mixed",
+  "compressionQuality": 80
+ },
+ "fullExtent": {
+  "ymin": 7479787.8240113044,
+  "xmin": 2344943.4698640294,
+  "ymax": 7519584.5686974134,
+  "xmax": 2365995.6942320974,
+  "spatialReference": {
+   "cs": "pcs",
+   "wkid": 102100
+  }
+ },
+ "supportedExtensions": "",
+ "serviceItemId": "845965919b7c4507951d933b8c0bf107",
+ "capabilities": "Map,Query,Data",
+ "supportsDynamicLayers": true,
+ "maxScale": 70.531073500000005,
+ "singleFusedMapCache": true,
+ "currentVersion": 12.1,
+ "storageInfo": {
+  "storageFormat": "esriMapCacheStorageModeCompactV2",
+  "packetSize": 128
+ },
+ "resampling": true,
+ "hasBranchVersionedData": false,
+ "mapUnits": {"uwkid": 9001},
+ "referenceScale": 0,
+ "supportsSpatialFilter": true,
+ "supportedQueryFormats": "JSON, geoJSON, PBF",
+ "initialExtent": {
+  "ymin": 7467882.3199939802,
+  "xmin": 2303217.4518342367,
+  "ymax": 7536282.9749232288,
+  "xmax": 2402187.2883491502,
+  "spatialReference": {
+   "cs": "pcs",
+   "wkid": 102100
+  }
+ },
+ "serviceDescription": "",
+ "copyrightText": "",
+ "supportsTimeRelation": true
+}

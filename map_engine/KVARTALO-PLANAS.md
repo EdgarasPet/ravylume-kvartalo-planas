@@ -1,9 +1,9 @@
 # RAVYLUME — kvartalo užbaigimo planas iki vientiso 9/10 vaizdo
 
-Data: 2026-12-09. Būsena: A, B ir C užbaigti; D pirmas variantas paskelbtas, tačiau grąžintas kokybės pataisoms.
-D techninio pritaikymo ir publikavimo įrodymai išlieka, bet bendros zonos kokybės užbaigimas atšauktas.
-Pakartotinės peržiūros subjektyvus balas — apie 6,5/10; tai nėra darbų procentas.
-Kitas darbas — D pataisos: rytinis kiemo mazgas, pėsčiųjų jungtis, bortų galai ir grafikos aiškumas. E etapas seka po D priėmimo.
+Data: 2026-12-09. Būsena: A, B ir C užbaigti; D2 šaltinių pataisos pritaikytos, tačiau D lieka atviras ir laukia galutinės gyvo vaizdo kokybės peržiūros.
+Pirmo D varianto techninio pritaikymo ir publikavimo įrodymai išlieka kaip istorija; bendros zonos kokybės priėmimas nesuteiktas.
+Ankstesnio D varianto peržiūros subjektyvus balas buvo apie 6,5/10; tai nėra darbų procentas ar naujas D2 įvertinimas.
+Kitas darbas — patikrinti dabartinį D2 gyvą vaizdą: žemesnio stogo atskyrimą, plokščių kiemą, L formos atitvarą, ribotą žolinę juostą ir bendrą grafikos aiškumą. E etapas seka po D priėmimo.
 
 ## Audito pagrindas ir dabartinė būsena
 
@@ -42,8 +42,8 @@ inventorizacija.
 | Šiaurinės ilgos eilės galuose lieka tamsūs intarpai tarp trinkelių ir šoninių ribų | `row33-0`; `[37.2,185.8,84.2,194.4]` | C etape abu galai užbaigti iki esamų bortų; vietų ženklinimas išsaugotas. Paskelbtas vaizdas patikrintas. |
 | Pietinėje gatvelėje didelis vientisos tamsios spalvos lopas nesutampa su aplinkine faktūra | `1e35016f-1918-45bb-9f9d-36ba749f9208`; `[1.1,258.2,46.2,265.9]` | C etape pritaikytas gretimos gatvės raštas; pradinis kontūras išsaugotas. Paskelbtas vaizdas patikrintas. |
 | Šiauriau centro parkavimo linijų ritmas neužbaigtas; atskirai palikti trumpi brūkšniai | `[35,136,88,178]` | D etape pritaikytos dvi nuoseklios 17 + 7 vietų eilės ir statinės 5,25 / 6,00 m laisvos juostos. Paskelbtas vaizdas patikrintas. |
-| Šiaurinio pastato išpjovoje matomi balti paviršiaus tarpai | Apytikriai `[99,156,122,166]`; atviros „Aikštelė“ polilinijos `cc59de5d…`, `d93c0ae7…` | D etape pritaikyti trys tikslūs kiemo ir pėsčiųjų užpildai, iš viso 273,5439285 m²; pastatai ir išorinis fonas išsaugoti. Paskelbtas vaizdas patikrintas. |
-| Apytikslio įėjimo anotacija vizualiai maišosi su architektūriniu elementu | `door-turgus`; violetinis `f7cdb796…` registre yra balkonas | D etape redakcinis door-turgus paslėptas, jo vidinė geometrija ir tikrintinas statusas išsaugoti; abu balkonai lieka. Paskelbtas vaizdas patikrintas. |
+| Šiaurinio pastato išpjovoje matomi balti paviršiaus tarpai | Apytikriai `[99,156,122,166]`; atviros „Aikštelė“ polilinijos `cc59de5d…`, `d93c0ae7…` | Pirmame D variante pritaikytų trijų užpildų 273,5439285 m² suma yra istorinis techninis įrašas. D2 šaltiniai paneigė viso šio ploto priskyrimą kiemui ir takams: 62,825638 m² juosta yra žemesnis stogas / dengta konstrukcija. Dabartinę interpretaciją nustato [D2 šaltinių pataisa](reviews/D2-source-correction-2026-12-09.md). |
+| Apytikslio įėjimo anotacija vizualiai maišosi su architektūriniu elementu | `door-turgus`; violetinis `f7cdb796…` istoriniame registre pavadintas balkonu | Pirmame D variante redakcinis `door-turgus` paslėptas, jo vidinė geometrija ir tikrintinas statusas išsaugoti. Ankstesni „balkonų“ pavadinimai nėra patvirtinta architektūrinė paskirtis; violetines projekcijas vertinti pagal konkretų šaltinį. |
 | Stogų ir medžių vaizdavimo detalumas skiriasi | Šiaurinis pastatas, Liepojos g. 2/4/6, senos lajos ir naujas kiemas | Suvienodinti bendrą detalumo lygį, išsaugant prasmingus pastatų ir augalijos skirtumus. |
 
 Artimame vaizde patikrinta, kad rytinio „Maximos“ fasado laiptai jungiasi su
@@ -54,7 +54,7 @@ perėjos ir rausvas dviračių takas bendrame vaizde turi tęstinę struktūrą.
 
 Etapai apima dabartinio kvartalo 2D planą. Kiekvienas etapas turi konkrečią
 peržiūrą, o jo pakeitimai pritaikomi per galiojančią Map Engine darbo eigą.
-1, 2 ir 3 etapai **užbaigti, paskelbti ir patikrinti**. 4 etapas (D) **grąžintas kokybės pataisoms** po pirmo varianto peržiūros. 5–12 etapai
+1, 2 ir 3 etapai **užbaigti, paskelbti ir patikrinti**. 4 etapas (D) **atviras: D2 šaltinių pataisos pritaikytos, galutinė gyvo vaizdo kokybės peržiūra dar neatlikta**. 5–12 etapai
 **suplanuoti**. Viso kvartalo pradinis auditas nėra visų pataisų užbaigimas.
 
 ### 1. Etaloninis kiemas ir visa artimiausia jo aplinka — užbaigta
@@ -117,21 +117,60 @@ C priėmimas — 5/5: vieši SVG baitai ir gyvas Chrome patikrinti;
 **Baigta, kai:** visas komercinis centras turi vientisą parkavimo ir
 pėsčiųjų dangų sistemą; galai, kampai ir įėjimų mazgai nepalieka atsitiktinių lopų.
 
-### 4. Šiaurinis pastatas ir jo aikštelės — grąžinta kokybės pataisoms
+### 4. Šiaurinis pastatas ir jo aikštelės — D2 pritaikytas, kokybės priėmimas atviras
 
-D etape pritaikytos 17 + 7 projektinės 2,50 × 5,10 m vietos, pilnas
-ženklinimo ritmas ir trys tikslūs 273,5439285 m² dangų užpildai.
-Patikrintos 5,25 / 6,00 m statinės laisvos juostos; net atėmus visus
-faktinius eilių dangų poligonus lieka vientisas 1 348,3413 m² plotas.
-Redakcinė įėjimo anotacija paslėpta išsaugant jos vidinę geometriją;
-pastatai ir balkonai lieka tikslūs. A/B/C ir bendros medžiagos išsaugotos.
+**Pirmo D varianto istorija.** Pritaikytos 17 + 7 projektinės
+2,50 × 5,10 m vietos, pilnas ženklinimo ritmas ir trys užpildai, kurių
+bendras geometrinis plotas buvo 273,5439285 m². Patikrintos 5,25 / 6,00 m
+statinės laisvos juostos; atėmus faktinius eilių dangų poligonus buvo
+užfiksuotas vientisas 1 348,3413 m² plotas. Redakcinė įėjimo anotacija
+paslėpta išsaugant jos vidinę geometriją. A/B/C ir bendros medžiagos
+išsaugotos. Šie įgyvendinimo faktai savaime nepatvirtino dangų ir
+architektūrinių projekcijų paskirties.
 
-[D peržiūra](reviews/D-north-building-2026-12-09.md) saugo geometrijos,
-išsaugojimo, vaizdo ir pritaikymo įrodymus. Privalomos vietinės patikros
-praėjo. **5/5, 100 % buvo pirmo techninio pakeitimų paketo atlikimo įrašas.** Pakartotinėje peržiūroje D zonos kokybės užbaigimas atšauktas: trūksta aiškios naujos pėsčiųjų juostos jungties, nebaigta vidinių bortų logika ir bendras grafikos aiškumas. [Kokybės peržiūra](reviews/D-quality-reassessment-2026-12-09.md) nustato pataisų eilę.
-[Publikavimo įrodymai](reviews/D-north-building-publication-2026-12-09.json) išsaugoti.
+[D peržiūra](reviews/D-north-building-2026-12-09.md) saugo ankstesnės
+geometrijos, išsaugojimo, vaizdo ir pritaikymo įrodymus. To varianto
+privalomos vietinės patikros praėjo. **5/5, 100 % buvo pirmo techninio
+pakeitimų paketo atlikimo įrašas.** [Pakartotinė kokybės peržiūra](reviews/D-quality-reassessment-2026-12-09.md)
+atšaukė D kokybės užbaigimą; jos ankstesnį siūlymą prijungti naują
+pėsčiųjų juostą pakeičia žemiau pateikta D2 šaltinių pataisa.
+[Pirmo varianto publikavimo įrodymai](reviews/D-north-building-publication-2026-12-09.json)
+išsaugoti kaip istorija.
 
-**Baigta, kai:** aiškiai parodytos pėsčiųjų jungtys, išspręsta vidinių bortų ir dangų ribų logika, o pastato ir kiemo grafika sudaro vientisą vaizdą. Konkretus sprendinys turi pereiti audituotą pritaikymą ir paskelbto vaizdo patikrą. Vien failų ar persidengimų patikros nėra šio kokybės priėmimo pakaitalas.
+**D2 šaltinių pataisa.** 3D atlasas, registruota 2024 m. ortofotografija
+ir atrinkti savivaldybės GIS įrašai patikslino Liepojos g. 12 mazgą:
+
+- Ankstesnis `north-recess-walk-d-20261209`, kurio plotas 62,825638 m²,
+  vaizdavo žemesnį stogą / dengtą konstrukciją. Ankstesnė užduotis sujungti
+  šią juostą su pėsčiųjų prieiga panaikinta. Istorinė 273,5439285 m²
+  užpildų suma nebenaudojama kaip patvirtinto kiemo ir takų ploto rodiklis.
+  Po uždengimu esantys topo paviršiai neįrodo atviro ar praeinamo maršruto.
+- Atvirame kieme matoma plokščių danga ir jos siūlės; ankstesnis asfalto
+  užpildas nebuvo šaltiniu pagrįstas medžiagos pasirinkimas.
+- `fe5b0cc2…` ir `c9f2abea…` atitinka tikrą L formos sieną / atitvarą.
+  Jos negalima traktuoti kaip nereikalingos vienodos dangos siūlės.
+  Atskira `7c774564…` linija grindinyje nėra šios sienos tęsinio įrodymas.
+- Istorinė žolinė juosta (GIS 40888) baigiasi ties vietine
+  z = 154,23–154,45, maždaug 4 m prieš L sieną. Jos negalima pratęsti
+  per visą šešėlį iki sienos; 2006 m. įrašas nėra dabartinės vejos
+  inventorizacija.
+- Istoriniai violetinių objektų „balkonų“ vardai nepatvirtina balkonų,
+  laiptų, durų ar angų funkcijos. Likusias projekcijas sieti su konkrečiais
+  šaltiniais ir išlaikyti aiškiai įvardytą neapibrėžtumą.
+
+D2 pataisa pritaikyta SVG, kurio SHA-256:
+`a2cce98e44423bb688c2ab481b6dd9dd8ce6deefdfba2d4b522b8e77a7069cfd`.
+Pakeitimų apimtį ir patikras fiksuoja [D2 šaltinių pataisos peržiūra](reviews/D2-source-correction-2026-12-09.md),
+o pirminius vaizdus, koordinates, kilmę ir interpretavimo ribas —
+[D2 šaltinių paketas](reviews/D2-source-2026-12-09/README.md).
+**D lieka atviras: galutinė gyvo dabartinio vaizdo kokybės peržiūra dar
+neatlikta. Naujas balas ar užbaigimo statusas čia nesuteikiamas.**
+
+**Baigta, kai:** šaltiniais pagrįsti stogo ir žemės paviršiaus lygiai,
+patvirtintos prieigos, tikros atitvaros ir dangų ribos aiškiai perskaitomi,
+o visas D mazgas sudaro vientisą vaizdą. Konkretus sprendinys turi pereiti
+audituotą pritaikymą ir paskelbto vaizdo kokybės patikrą. Vien failų ar
+persidengimų patikros nėra šio kokybės priėmimo pakaitalas.
 
 ### 5. Liepojos g. 2, 4 ir 6 gyvenamųjų namų aplinka
 
@@ -233,7 +272,7 @@ atskirai. Viso kvartalo procentą skaičiuoti tik suskaidžius šiuos nevienodos
 apimties etapus į patikrinamus darbus; vien 1 iš 12 etapų nereiškia 8,3 %
 visos teritorijos darbo. Kokybės balas ir darbų baigtumas yra atskiri rodikliai.
 
-Kitas konkretus darbas: **D kokybės pataisos — rytinis kiemo mazgas, naujos pėsčiųjų juostos jungtis ir neaiškių bortų galai; po D priėmimo — E.**
+Kitas konkretus darbas: **galutinė dabartinio D2 gyvo vaizdo kokybės peržiūra — žemesnis stogas, plokščių kiemas, L formos atitvara, ribota žolinė juosta ir paveiktos jungtys; po D priėmimo — E.**
 
 ## Šaltiniai projekte
 
@@ -243,6 +282,8 @@ Kitas konkretus darbas: **D kokybės pataisos — rytinis kiemo mazgas, naujos p
 - [13 vietų projekto peržiūra](reviews/KL-Z001-concept13-2026-12-08.md)
 - [B etapo peržiūra](reviews/KL-Z002-stage-b-north-end-2026-12-08.md)
 - [B etapo manevrų santrauka](reviews/KL-Z002-stage-b-maneuver-2026-12-08.json)
+- [D2 šaltinių pataisos peržiūra](reviews/D2-source-correction-2026-12-09.md)
+- [D2 šaltinių ir įrodymų paketas](reviews/D2-source-2026-12-09/README.md)
 - [Zonų sistema](ZONES.md)
 - [Darbo eiga](WORKFLOW.md)
 - [Istorinis vietos duomenų ir pataisų žurnalas](../MAP-WORK-QUEUE.md)

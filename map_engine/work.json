@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "D pirmas variantas paskelbtas; pakartotinė kokybės peržiūra apie 6,5/10. D grąžintas pataisoms prieš E etapą.",
+  "current_task": "D2 šaltinio klaida pataisyta, neutralios iškyšos pritaikytos, 153 testai ir kitos privalomos patikros praėjo. Laukia paskelbto vaizdo priėmimas.",
   "current_zone": "whole-district",
-  "next_action": "D pataisos: patikslinti rytinio kiemo paskirtį ir vidinius bortus, sujungti naują pėsčiųjų juostą su konkrečia prieiga, peržiūrėti visą mazgą.",
-  "checkpoint_map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+  "next_action": "Paskelbti 80bd559c… rezultatą, patikrinti tikslius SVG baitus ir visą D su jungtimis gyvoje peržiūroje. Tik tada užbaigti D arba tęsti konkrečias pataisas.",
+  "checkpoint_map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,
@@ -25,7 +25,8 @@
   },
   "known_map_work": [
     "Kvartalo tikslinimą tęsti po vieną Edgaro parodytą vietą",
-    "Istorinis objekto šaltinis savaime nepatvirtina dabartinės realios būklės"
+    "Istorinis objekto šaltinis savaime nepatvirtina dabartinės realios būklės",
+    "D2 šaltinio pataisa: istorinis north-recess-walk ID yra žemojo stogo figūra, ne atviras takas. Nesukurti pėsčiųjų jungties iš tuščios atlasRoof projekcijos vietos; naudoti išsaugotą 3D / ortofoto šaltinių paketą."
   ],
   "verification": {
     "date": "2026-12-07",
@@ -49,131 +50,134 @@
     "scope": "Istorinis Engine 1.0 priėmimas prieš pirmą žemėlapio pakeitimą"
   },
   "last_map_change": {
-    "task": "D — šiaurinis pastatas, 17 + 7 parkavimo vietos, dangos ir anotacija",
+    "task": "D2 — Liepojos g. 12 žemo stogo, tikro kiemo, L sienelės ir architektūrinių projekcijų pataisa pagal 3D atlasą ir ortofoto",
     "date": "2026-12-09",
-    "status": "completed-project-proposal",
-    "source_status": "proposal",
-    "baseline_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
-    "before_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
-    "after_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
-    "candidate_map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
-    "event_id": "event-20261209T052837Z-9bd898f079f24808",
-    "draft_id": "draft-20261209T052508Z-9add85c282694da8",
-    "authorization": "Edgaras 2026-12-09 šiame pokalbyje parašė „tesk“ po konkrečiai įvardyto D etapo: šiaurinis pastatas ir jo aikštelės, baltų dangos tarpų, neužbaigtų parkavimo linijų bei įėjimo žymėjimo tvarkymas. Ankstesnė tiesioginė autorizacija tame pačiame projekte: „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“, kartu su pavedimu tvarkyti pagrindinį mapą, paskelbti ir patikrinti Chrome. Šis įrašas taiko tą tikrą pavedimą konkrečiam peržiūrėtam D projektiniam variantui: 17 + 7 vietų, trys paviršių užpildai, apytikslės įėjimo anotacijos atskyrimas. Tai nėra naujai išgalvotas vartotojo atsakymas ar jo tapatybės autentifikacija. Operatorius prieš pritaikymą patikrino diff, check, nepriklausomus geometrijos ir išsaugojimo auditus bei tikro prieš ir vektorinio po vaizdus.",
-    "design": {
-      "west_bays": 17,
-      "north_bays": 7,
-      "total_proposed_bays": 24,
-      "nominal_bay_size_m": [
-        2.5,
-        5.1
-      ],
-      "divider_count": 26,
-      "paint_width_m": 0.12,
-      "static_clear_strip_depths_m": {
-        "west": 5.25,
-        "north": 6.0
-      },
-      "static_free_area_after_entire_row_surfaces_occupied_m2": 1348.3412675594836,
-      "static_free_area_single_component": true,
-      "kinematic_maneuvers_certified": false,
-      "new_infill_surfaces": 3,
-      "new_infill_surface_area_m2": 273.54392850000016,
-      "annotation_hidden": "door-turgus",
-      "annotation_inner_geometry_and_title_preserved": true,
-      "new_required_zones": 0,
-      "A_B_C_preserved": true
-    },
-    "review_document": "map_engine/reviews/D-north-building-2026-12-09.md",
-    "geometry_audit": "map_engine/reviews/D-north-building-geometry-2026-12-09.json",
-    "scope_audit": "map_engine/reviews/D-north-building-scope-2026-12-09.json",
-    "qa_audit": "map_engine/reviews/D-north-building-qa-2026-12-09.json",
-    "validation_audit": "map_engine/reviews/D-north-building-validation-2026-12-09.json",
-    "publication_audit": "map_engine/reviews/D-north-building-publication-2026-12-09.json",
-    "acceptance": [
-      {
-        "id": "layout",
-        "description": "17 + 7 vietų geometrija, pilnas ženklinimas ir statinė laisva erdvė patikrinti.",
-        "passed": true
-      },
-      {
-        "id": "surfaces",
-        "description": "Trys paviršių užpildai ir anotacijos atskyrimas turi geometrijos bei vaizdo peržiūrą.",
-        "passed": true
-      },
-      {
-        "id": "preservation",
-        "description": "Nepriklausomai patvirtintas A/B/C, kitų objektų, bendrų aprašų ir zonų apsaugų išsaugojimas.",
-        "passed": true
-      },
-      {
-        "id": "local_checks",
-        "description": "Pritaikyto šaltinio testai, source, zonų ir build patikros praėjo.",
-        "passed": true
-      },
-      {
-        "id": "publication",
-        "description": "GitHub leidinys, viešo SVG baitai ir gyvas Chrome sutampa.",
-        "passed": true
-      }
+    "status": "applied-and-tested-awaiting-publication",
+    "source_status": "historical-source-with-explicit-uncertainties",
+    "before_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+    "after_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+    "candidate_map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+    "draft_ids": [
+      "draft-20261209T154435Z-70197d8c409e4074",
+      "draft-20261209T155204Z-693afa350ad0441c"
     ],
-    "acceptance_passed": 5,
-    "acceptance_total": 5,
-    "completed_percent": 100,
-    "completion_scope": "Only D-stage project changes and their explicit acceptance criteria; not whole-quarter completion.",
+    "event_ids": [
+      "event-20261209T154827Z-ec8f8924d3ad4019",
+      "event-20261209T155429Z-dc55322591b54c3d"
+    ],
+    "authorization": "Edgaras 2026-12-09 šiame pokalbyje pavedė tęsti RAVYLUME 2D mapą ir patikrinti per 3D atlasą klaidingą takelį virš namo („o tu isvis paziurek per 3d atlasa ar dar kur nes ten nesamone jau vbyksta taakelis kazkoks virsui namo nors ten isvis ne taip realiai yra“). Tai ankstesnio map tvarkymo, paskelbimo ir peržiūros pavedimo tąsa; work.json išsaugota ankstesnė tiesioginė autorizacija „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“. Autorizacija taikoma šiai konkrečiai peržiūrėtai D2 šaltinio korekcijai: tikro žemo denginio, kiemo dangų, istorinio žolės ploto ir L sienelės vaizdavimui. Operatorius prieš pritaikymą pats perskaitė request, diff ir sėkmingą check, patikrino 3D / ortofoto ir visos D dalies bei kiemo prieš / po vaizdus, geometrijos išsaugojimo auditą. Tai esamo vartotojo pavedimo taikymas jo apimtyje, ne išgalvotas naujas draft pritarimas. D bendras 9/10 priėmimas šiuo techniniu veiksmu neskelbiamas.",
+    "review_document": "map_engine/reviews/D2-source-correction-2026-12-09.md",
+    "source_evidence": "map_engine/reviews/D2-source-2026-12-09/README.md",
+    "geometry_audit": "map_engine/reviews/D2-source-correction-geometry-2026-12-09.json",
+    "independent_review": "map_engine/reviews/D2-source-correction-independent-2026-12-09.json",
+    "final_qa": "map_engine/reviews/D2-source-correction-final-qa-2026-12-09.json",
+    "validation_audit": "map_engine/reviews/D2-source-correction-validation-2026-12-09.json",
     "validation": {
-      "status": "passed",
-      "scope": "Required local checks for the exact applied D source",
-      "map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+      "date": "2026-12-09",
+      "map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+      "source_unchanged_during_gates": true,
       "python_tests": 153,
-      "python_tests_seconds": 61.212,
-      "python_tests_result": "passed",
-      "viewer_acceptance_groups": 15,
-      "source_validation": true,
-      "required_zones_validation": true,
-      "required_zone_count": 2,
+      "python_reported_seconds": 129.173,
+      "command_results": {
+        "validate": {
+          "command": [
+            "python",
+            "-m",
+            "map_engine.cli",
+            "--output-json",
+            ".map-work/d2/gates/validate.json",
+            "validate"
+          ],
+          "exit_code": 0,
+          "seconds": 1.993,
+          "log": ".map-work/d2/gates/validate.log"
+        },
+        "viewer_tests": {
+          "command": [
+            "node",
+            "tests/map-viewer.test.cjs"
+          ],
+          "exit_code": 0,
+          "seconds": 2.754,
+          "log": ".map-work/d2/gates/viewer_tests.log"
+        },
+        "zones": {
+          "command": [
+            "python",
+            "-m",
+            "map_engine.cli",
+            "--output-json",
+            ".map-work/d2/gates/zones.json",
+            "zones",
+            "--check"
+          ],
+          "exit_code": 0,
+          "seconds": 5.035,
+          "log": ".map-work/d2/gates/zones.log"
+        },
+        "python_tests": {
+          "command": [
+            "python",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-p",
+            "test_map_*.py",
+            "-v"
+          ],
+          "exit_code": 0,
+          "seconds": 129.473,
+          "log": ".map-work/d2/gates/python_tests.log"
+        },
+        "build": {
+          "command": [
+            "python",
+            "scripts/build_pages.py"
+          ],
+          "exit_code": 0,
+          "seconds": 4.059,
+          "log": ".map-work/d2/gates/build.log"
+        }
+      },
+      "all_passed": true,
       "build_source_bytes_identical": true,
+      "verified_build_file": "public/planas/map.80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313.svg",
+      "verification_note": "Verified the actual versioned SVG named in the Pages build. An initial auxiliary comparison looked for non-existent public/planas/map.svg; all five required commands had already passed. Corrected the auxiliary filename and compared exact bytes without rerunning successful tests.",
+      "viewer_acceptance_groups": 15,
       "build": {
         "status": "ready",
         "source": "planas/map.svg",
-        "objects": 892,
-        "map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+        "objects": 898,
+        "map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
         "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
         "output": "public/planas/"
-      },
-      "command_results": {
-        "python_tests": 0,
-        "viewer_tests": 0,
-        "validate": 0,
-        "zones": 0,
-        "build": 0
-      },
-      "commands": [
-        "python -m unittest discover -s tests -p 'test_map_*.py' -v",
-        "node tests/map-viewer.test.cjs",
-        "python -m map_engine.cli validate",
-        "python -m map_engine.cli zones --check",
-        "python scripts/build_pages.py"
-      ],
-      "independent_scope_and_geometry_review_passed": true,
-      "independent_visual_review_passed": true,
-      "applied_bytes_identical_to_reviewed_candidate": true,
-      "publication_verified": true,
-      "live_browser_verified": true,
-      "published_bytes_identical_to_tested_source": true,
-      "verified_implementation_commit": "39646e338badf339d9869ea2ae6db437b69fc175",
-      "publication_audit": "map_engine/reviews/D-north-building-publication-2026-12-09.json"
+      }
     },
-    "object_changes": {
-      "operations": 25,
-      "modified": 18,
-      "added": 7,
-      "removed": 0,
-      "native_objects_before": 885,
-      "native_objects_after": 892,
-      "unchanged_native_objects": 867,
-      "unchanged_other_paint_records": 1881,
-      "unchanged_root_definitions": 30
+    "design": {
+      "false_walkway_reclassified_as_lower_roof": true,
+      "lower_roof_area_m2": 62.825638,
+      "slab_courtyard_area_m2": 552.086314,
+      "grass_area_m2": 38.502979,
+      "east_pavers_area_m2": 24.371736,
+      "real_L_wall_preserved": true,
+      "neutral_projection_overlays": 2,
+      "existing_building_geometry_preserved": true,
+      "A_B_C_preserved": true,
+      "previous_24_bay_proposal_preserved": true,
+      "new_route_claimed": false,
+      "original_screen_space_leaves_preserved": 424
+    },
+    "publication": {
+      "status": "pending",
+      "published_map_hash": null
+    },
+    "design_quality_acceptance": {
+      "status": "awaiting-live-review",
+      "candidate_subjective_score": 9,
+      "score_scale": 10,
+      "completed_percent": null
     }
   },
   "zone_system": {
@@ -1887,15 +1891,143 @@
         "operation_count": 6,
         "changed_paint_leaves": 3
       }
+    },
+    {
+      "task": "D — šiaurinis pastatas, 17 + 7 parkavimo vietos, dangos ir anotacija",
+      "date": "2026-12-09",
+      "status": "completed-project-proposal",
+      "source_status": "proposal",
+      "baseline_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+      "before_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+      "after_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+      "candidate_map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+      "event_id": "event-20261209T052837Z-9bd898f079f24808",
+      "draft_id": "draft-20261209T052508Z-9add85c282694da8",
+      "authorization": "Edgaras 2026-12-09 šiame pokalbyje parašė „tesk“ po konkrečiai įvardyto D etapo: šiaurinis pastatas ir jo aikštelės, baltų dangos tarpų, neužbaigtų parkavimo linijų bei įėjimo žymėjimo tvarkymas. Ankstesnė tiesioginė autorizacija tame pačiame projekte: „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“, kartu su pavedimu tvarkyti pagrindinį mapą, paskelbti ir patikrinti Chrome. Šis įrašas taiko tą tikrą pavedimą konkrečiam peržiūrėtam D projektiniam variantui: 17 + 7 vietų, trys paviršių užpildai, apytikslės įėjimo anotacijos atskyrimas. Tai nėra naujai išgalvotas vartotojo atsakymas ar jo tapatybės autentifikacija. Operatorius prieš pritaikymą patikrino diff, check, nepriklausomus geometrijos ir išsaugojimo auditus bei tikro prieš ir vektorinio po vaizdus.",
+      "design": {
+        "west_bays": 17,
+        "north_bays": 7,
+        "total_proposed_bays": 24,
+        "nominal_bay_size_m": [
+          2.5,
+          5.1
+        ],
+        "divider_count": 26,
+        "paint_width_m": 0.12,
+        "static_clear_strip_depths_m": {
+          "west": 5.25,
+          "north": 6.0
+        },
+        "static_free_area_after_entire_row_surfaces_occupied_m2": 1348.3412675594836,
+        "static_free_area_single_component": true,
+        "kinematic_maneuvers_certified": false,
+        "new_infill_surfaces": 3,
+        "new_infill_surface_area_m2": 273.54392850000016,
+        "annotation_hidden": "door-turgus",
+        "annotation_inner_geometry_and_title_preserved": true,
+        "new_required_zones": 0,
+        "A_B_C_preserved": true
+      },
+      "review_document": "map_engine/reviews/D-north-building-2026-12-09.md",
+      "geometry_audit": "map_engine/reviews/D-north-building-geometry-2026-12-09.json",
+      "scope_audit": "map_engine/reviews/D-north-building-scope-2026-12-09.json",
+      "qa_audit": "map_engine/reviews/D-north-building-qa-2026-12-09.json",
+      "validation_audit": "map_engine/reviews/D-north-building-validation-2026-12-09.json",
+      "publication_audit": "map_engine/reviews/D-north-building-publication-2026-12-09.json",
+      "acceptance": [
+        {
+          "id": "layout",
+          "description": "17 + 7 vietų geometrija, pilnas ženklinimas ir statinė laisva erdvė patikrinti.",
+          "passed": true
+        },
+        {
+          "id": "surfaces",
+          "description": "Trys paviršių užpildai ir anotacijos atskyrimas turi geometrijos bei vaizdo peržiūrą.",
+          "passed": true
+        },
+        {
+          "id": "preservation",
+          "description": "Nepriklausomai patvirtintas A/B/C, kitų objektų, bendrų aprašų ir zonų apsaugų išsaugojimas.",
+          "passed": true
+        },
+        {
+          "id": "local_checks",
+          "description": "Pritaikyto šaltinio testai, source, zonų ir build patikros praėjo.",
+          "passed": true
+        },
+        {
+          "id": "publication",
+          "description": "GitHub leidinys, viešo SVG baitai ir gyvas Chrome sutampa.",
+          "passed": true
+        }
+      ],
+      "acceptance_passed": 5,
+      "acceptance_total": 5,
+      "completed_percent": 100,
+      "completion_scope": "Only D-stage project changes and their explicit acceptance criteria; not whole-quarter completion.",
+      "validation": {
+        "status": "passed",
+        "scope": "Required local checks for the exact applied D source",
+        "map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+        "python_tests": 153,
+        "python_tests_seconds": 61.212,
+        "python_tests_result": "passed",
+        "viewer_acceptance_groups": 15,
+        "source_validation": true,
+        "required_zones_validation": true,
+        "required_zone_count": 2,
+        "build_source_bytes_identical": true,
+        "build": {
+          "status": "ready",
+          "source": "planas/map.svg",
+          "objects": 892,
+          "map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+          "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+          "output": "public/planas/"
+        },
+        "command_results": {
+          "python_tests": 0,
+          "viewer_tests": 0,
+          "validate": 0,
+          "zones": 0,
+          "build": 0
+        },
+        "commands": [
+          "python -m unittest discover -s tests -p 'test_map_*.py' -v",
+          "node tests/map-viewer.test.cjs",
+          "python -m map_engine.cli validate",
+          "python -m map_engine.cli zones --check",
+          "python scripts/build_pages.py"
+        ],
+        "independent_scope_and_geometry_review_passed": true,
+        "independent_visual_review_passed": true,
+        "applied_bytes_identical_to_reviewed_candidate": true,
+        "publication_verified": true,
+        "live_browser_verified": true,
+        "published_bytes_identical_to_tested_source": true,
+        "verified_implementation_commit": "39646e338badf339d9869ea2ae6db437b69fc175",
+        "publication_audit": "map_engine/reviews/D-north-building-publication-2026-12-09.json"
+      },
+      "object_changes": {
+        "operations": 25,
+        "modified": 18,
+        "added": 7,
+        "removed": 0,
+        "native_objects_before": 885,
+        "native_objects_after": 892,
+        "unchanged_native_objects": 867,
+        "unchanged_other_paint_records": 1881,
+        "unchanged_root_definitions": 30
+      }
     }
   ],
   "quarter_roadmap": {
     "document": "map_engine/KVARTALO-PLANAS.md",
     "active_stage": 4,
     "active_label": "D — šiaurinis pastatas ir jo aikštelės",
-    "status": "stage-d-quality-reopened",
+    "status": "stage-d2-applied-awaiting-publication",
     "next_stage": 4,
-    "next_label": "D — kokybės pataisos prieš E etapą",
+    "next_label": "D2 — galutinė gyvo vaizdo kokybės peržiūra",
     "whole_quarter_percent": null,
     "note": "Stages are not equally weighted; one completed stage does not define the whole-quarter percentage.",
     "completed_stages": [
@@ -1907,19 +2039,20 @@
       "stage": 5,
       "label": "E — Liepojos g. 2, 4 ir 6 gyvenamųjų namų aplinka"
     },
-    "quality_review": "map_engine/reviews/D-quality-reassessment-2026-12-09.md"
+    "quality_review": "map_engine/reviews/D2-source-correction-2026-12-09.md"
   },
   "quality_reassessment": {
     "date": "2026-12-09",
-    "status": "reopened-for-quality",
-    "review_document": "map_engine/reviews/D-quality-reassessment-2026-12-09.md",
-    "subjective_visual_score": 6.5,
+    "status": "awaiting-final-live-review",
+    "review_document": "map_engine/reviews/D2-source-correction-2026-12-09.md",
+    "subjective_visual_score": null,
+    "candidate_subjective_score": 9,
+    "previous_accepted_review_score": 6.5,
     "score_scale": 10,
     "target_score": 9,
     "completed_percent": null,
-    "reason": "First technical change package was published successfully, but the wider D design quality remains incomplete: isolated walkway strip, unresolved internal curbs and unclear architectural/surface hierarchy.",
-    "historical_technical_acceptance_preserved": true,
-    "map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236"
+    "map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+    "reason": "The false walkway is confirmed as a lower roof; source-backed courtyard slabs, real L wall and limited grass restored. Neutral projections remove the remaining palette defect. Final published view and map hash must still be verified."
   },
   "quality_completion_rule": {
     "required": true,
@@ -1942,5 +2075,19 @@
     "technical_checks_are_quality_score": false,
     "workflow_document": "map_engine/WORKFLOW.md",
     "workflow_section": "Galutinis 9/10 kokybės priėmimas"
-  }
+  },
+  "quality_review_history": [
+    {
+      "date": "2026-12-09",
+      "status": "reopened-for-quality",
+      "review_document": "map_engine/reviews/D-quality-reassessment-2026-12-09.md",
+      "subjective_visual_score": 6.5,
+      "score_scale": 10,
+      "target_score": 9,
+      "completed_percent": null,
+      "reason": "First technical change package was published successfully, but the wider D design quality remains incomplete: isolated walkway strip, unresolved internal curbs and unclear architectural/surface hierarchy.",
+      "historical_technical_acceptance_preserved": true,
+      "map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236"
+    }
+  ]
 }

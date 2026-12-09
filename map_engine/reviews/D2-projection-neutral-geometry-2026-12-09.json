@@ -1,0 +1,23 @@
+{
+  "draft_id": "draft-20261209T155204Z-693afa350ad0441c",
+  "base_hash": "a2cce98e44423bb688c2ab481b6dd9dd8ce6deefdfba2d4b522b8e77a7069cfd",
+  "candidate_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+  "existing_owner_count": 896,
+  "added_ids": [
+    "northwest-projection-neutral-d2-20261209",
+    "south-projection-neutral-d2-20261209"
+  ],
+  "modified_existing_ids": [],
+  "old_definition_changes": [],
+  "exact_source_contours": {
+    "northwest-projection-neutral-d2-20261209": true,
+    "south-projection-neutral-d2-20261209": true
+  },
+  "all_original_owner_bytes_identical": true,
+  "graphic_stroke_widths_m": [
+    0.4,
+    0.25
+  ],
+  "stroke_is_measured_physical_width": false,
+  "passed": true
+}

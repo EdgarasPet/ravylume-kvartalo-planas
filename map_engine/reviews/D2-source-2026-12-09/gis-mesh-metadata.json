@@ -1,0 +1,164 @@
+{
+ "fullExtent": {
+  "ymin": 55.61275329156779,
+  "zmin": -45.63812935817987,
+  "xmin": 21.07532160459971,
+  "ymax": 55.796278328095276,
+  "zmax": 228.0900906668976,
+  "xmax": 21.239835462270428,
+  "spatialReference": {
+   "latestVcsWkid": 105700,
+   "latestWkid": 4326,
+   "wkid": 4326,
+   "vcsWkid": 105700
+  }
+ },
+ "layerType": "IntegratedMesh",
+ "capabilities": [
+  "View",
+  "Query"
+ ],
+ "nodePages": {
+  "lodSelectionMetricType": "maxScreenThresholdSQ",
+  "nodesPerPage": 64
+ },
+ "store": {
+  "extent": [
+   21.07532160459971,
+   55.61275329156779,
+   21.239835462270428,
+   55.796278328095276
+  ],
+  "lodModel": "node-switching",
+  "vertexCRS": "http://www.opengis.net/def/crs/EPSG/0/4326",
+  "textureEncoding": ["image/jpeg"],
+  "defaultGeometrySchema": {
+   "featureAttributeOrder": [
+    "id",
+    "faceRange"
+   ],
+   "vertexAttributes": {
+    "normal": {
+     "valueType": "Float32",
+     "valuesPerElement": 3
+    },
+    "position": {
+     "valueType": "Float32",
+     "valuesPerElement": 3
+    },
+    "uv0": {
+     "valueType": "Float32",
+     "valuesPerElement": 2
+    }
+   },
+   "topology": "PerAttributeArray",
+   "ordering": [
+    "position",
+    "normal",
+    "uv0"
+   ],
+   "featureAttributes": {
+    "faceRange": {
+     "valueType": "UInt32",
+     "valuesPerElement": 2
+    },
+    "id": {
+     "valueType": "UInt64",
+     "valuesPerElement": 1
+    }
+   },
+   "header": [
+    {
+     "property": "vertexCount",
+     "type": "UInt32"
+    },
+    {
+     "property": "featureCount",
+     "type": "UInt32"
+    }
+   ]
+  },
+  "indexCRS": "http://www.opengis.net/def/crs/EPSG/0/4326",
+  "profile": "meshpyramids",
+  "version": "1.10",
+  "rootNode": "./nodes/root",
+  "lodType": "MeshPyramid",
+  "resourcePattern": [
+   "3dNodeIndexDocument",
+   "SharedResource",
+   "Geometry",
+   "Attributes"
+  ],
+  "normalReferenceFrame": "east-north-up",
+  "id": "0"
+ },
+ "geometryDefinitions": [{"geometryBuffers": [
+  {
+   "normal": {
+    "component": 3,
+    "type": "Float32"
+   },
+   "offset": 8,
+   "faceRange": {
+    "component": 2,
+    "binding": "per-feature",
+    "type": "UInt32"
+   },
+   "position": {
+    "component": 3,
+    "type": "Float32"
+   },
+   "uv0": {
+    "component": 2,
+    "type": "Float32"
+   },
+   "featureId": {
+    "component": 1,
+    "binding": "per-feature",
+    "type": "UInt64"
+   }
+  },
+  {"compressedAttributes": {
+   "attributes": [
+    "position",
+    "normal",
+    "uv0",
+    "feature-index"
+   ],
+   "encoding": "draco"
+  }}
+ ]}],
+ "version": "bc9d49d9-e73f-47bd-aee2-c322eb489b2f",
+ "heightModelInfo": {
+  "vertCRS": "WGS_1984_Geoid",
+  "heightModel": "gravity_related_height",
+  "heightUnit": "meter"
+ },
+ "textureSetDefinitions": [{"formats": [
+  {
+   "name": "0",
+   "format": "jpg"
+  },
+  {
+   "name": "0_0_1",
+   "format": "dds"
+  }
+ ]}],
+ "serviceUpdateTimeStamp": {"lastUpdate": 1603805881000},
+ "name": "24069-00-Klajpeda_ukosne_Build_1_V1_1",
+ "alias": "24069-00-Klajpeda_ukosne_Build_1_V1_1",
+ "id": 0,
+ "materialDefinitions": [{
+  "doubleSided": true,
+  "pbrMetallicRoughness": {
+   "baseColorTexture": {"textureSetDefinitionId": 0},
+   "metallicFactor": 0
+  }
+ }],
+ "spatialReference": {
+  "latestVcsWkid": 105700,
+  "latestWkid": 4326,
+  "wkid": 4326,
+  "vcsWkid": 105700
+ }
+}

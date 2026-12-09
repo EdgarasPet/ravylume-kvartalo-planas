@@ -1,0 +1,283 @@
+{
+  "title": "D2 — šaltiniais pagrįsta šiaurinio vidinio kiemo ir žemo stogo korekcija",
+  "reason": "Edgaras 2026-12-09 nurodė tikrinti 3D atlasą, nes tariamas takelis ant namo neatitinka realybės. Patikrinta savivaldybės 3D scena, 2024 ortofoto ir TOPO duomenys. Ankstesnė juosta iš tikrųjų yra stogas; kiemas — plokščių danga; rytų pusėje atkuriamas tikras žolės plotas, o L sienelė atskiriama nuo nepatvirtintų pagalbinių linijų. Naujo tako, sodo ar pastato kontūro nekuriama.",
+  "operations": [
+    {
+      "op": "replace_definition",
+      "object_id": "svg:north-observed-slabs-d2-20261209",
+      "create": true,
+      "xml": "<pattern id=\"north-observed-slabs-d2-20261209\" width=\"3.0\" height=\"3.0\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(4.8)\"><rect width=\"3.0\" height=\"3.0\" fill=\"#999b92\"/><path d=\"M0 3V0H3\" fill=\"none\" stroke=\"#7c8078\" stroke-width=\"0.035\"/></pattern>"
+    },
+    {
+      "op": "replace_definition",
+      "object_id": "svg:north-covered-roof-d2-20261209",
+      "create": true,
+      "xml": "<pattern id=\"north-covered-roof-d2-20261209\" width=\"0.42\" height=\"4\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(4.935)\"><rect width=\"0.42\" height=\"4\" fill=\"#5d6e7c\"/><path d=\"M0.06 0V4\" fill=\"none\" stroke=\"#84909a\" stroke-opacity=\"0.5\" stroke-width=\"0.025\"/></pattern>"
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "north-recess-walk-d-20261209",
+      "target": "self",
+      "attributes": {
+        "data-name": "Šiaurinio pastato žemasis denginio stogas",
+        "data-kind": "roof",
+        "data-source-status": "historical-source",
+        "data-source": "Klaipėdos savivaldybės realaus miesto 3D atlasas, patikrintas 2026-12-09; 2024 ortofoto. Tamsus žemasis denginio stogas matomas atskirai nuo atviro kiemo; tiksli medžiaga nepatvirtinta. Išsaugotas ankstesnės klaidingai taku laikytos figūros kontūras; ribos apytikslės pagal vaizdą. Paviršius po denginiu nėra naujai projektuojamas ar pripažįstamas atviru taku.",
+        "data-render-role": "lower-roof",
+        "data-previous-interpretation": "pedestrian-strip-rejected-by-3d-source",
+        "data-texture-note": "Siūlių ritmas grafinis; medžiaga nepatvirtinta, konstrukcijos matmenys nematuoti."
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "north-recess-walk-d-20261209",
+      "target": [
+        0
+      ],
+      "attributes": {
+        "fill": "url(#north-covered-roof-d2-20261209)",
+        "stroke": "#3c4a55",
+        "stroke-width": "0.10",
+        "stroke-linejoin": "round"
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "d93c0ae7-706b-4a6c-ba3d-1c222de5c3ec",
+      "target": "self",
+      "attributes": {
+        "data-name": "Žemojo denginio stogo priekinė briauna",
+        "data-kind": "architectural-detail",
+        "data-source-status": "historical-source",
+        "data-source": "Klaipėdos savivaldybės realaus miesto 3D atlasas ir 2024 ortofoto patvirtina žemo denginio priekinę briauną ties šia linija. Išsaugota ankstesnė linijos geometrija; kontūro atitikimas vaizdui apytikslis. Importuotas aikštelės pavadinimas atmestas; linija nežymi naujo tako ar parkavimo ribos.",
+        "data-render-role": "lower-roof-front-edge"
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "north-recess-court-d-20261209",
+      "target": "self",
+      "attributes": {
+        "data-name": "Šiaurinio pastato atviro kiemo plokščių danga",
+        "data-kind": "paved-surface",
+        "data-source-status": "historical-source",
+        "data-source": "2024 savivaldybės ortofoto ir realaus miesto 3D atlasas: matoma atvira plokščių danga. TOPO_sedr feature478899: kodas2425, Paskirtis pėsč, Medziaga plyt, DATA null. Dabartinės naudojimo teisės, aukščiai ir transporto maršrutai šiuo 2D piešiniu nepatvirtinami.",
+        "data-texture-note": "Plokščių siūlių raštas grafinis; 3 m pasikartojimas nėra išmatuotas konstrukcinis modulis."
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "north-recess-court-d-20261209",
+      "target": [
+        0
+      ],
+      "attributes": {
+        "fill": "url(#north-observed-slabs-d2-20261209)",
+        "stroke": "none"
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "north-side-court-d-20261209",
+      "target": "self",
+      "attributes": {
+        "data-name": "Šiaurinio kiemo rytinė kieta danga po želdinio ir prieigos sluoksniais",
+        "data-kind": "paved-surface",
+        "data-source-status": "historical-source",
+        "data-source": "2024 savivaldybės ortofoto ir realaus miesto 3D atlasas: matoma atvira plokščių danga. TOPO_sedr feature478899: kodas2425, Paskirtis pėsč, Medziaga plyt, DATA null. Dabartinės naudojimo teisės, aukščiai ir transporto maršrutai šiuo 2D piešiniu nepatvirtinami.",
+        "data-texture-note": "Plokščių siūlių raštas grafinis; 3 m pasikartojimas nėra išmatuotas konstrukcinis modulis."
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "north-side-court-d-20261209",
+      "target": [
+        0
+      ],
+      "attributes": {
+        "fill": "url(#north-observed-slabs-d2-20261209)",
+        "stroke": "none"
+      }
+    },
+    {
+      "op": "add_object",
+      "object_id": "north-inner-slabs-d2-20261209",
+      "before": "d93c0ae7-706b-4a6c-ba3d-1c222de5c3ec",
+      "xml": "<g data-object-id=\"north-inner-slabs-d2-20261209\" data-name=\"Šiaurinio vidinio kiemo vientisa plokščių danga\" data-kind=\"paved-surface\" data-source-status=\"historical-source\" data-source=\"2024 savivaldybės ortofoto rodo dideles plokštes iki denginio ir abiejose L sienelės pusėse; 3D patvirtina aukščių skirtumą. Tik šaltinio pagrįstas kiemas perdažomas vientisu paviršiumi virš senų pagalbinių linijų; originalūs ekraniniai brūkšniai, jų transformacijos, apkirpimas ir sluoksnių tvarka išsaugoti. Vakarinė medžiagų siūlė apytikslė. Pastatai, žemėlapio aprėptis ir 17+7 parkavimo eilės nepakeistos.\" data-texture-note=\"Grafinis maždaug 3 m plokščių raštas, ne statybos specifikacija.\" data-geometry-note=\"Boolean union iš dviejų ankstesnių kiemo užpildų ir šaltinio pagrįstos vidinės asfalto dalies; atimtos išsaugotos stogų projekcijos.\"><path d=\"M98.771000 161.580000 L99.159000 156.230000 L99.636000 149.653000 L99.872000 146.664000 L99.822000 138.393000 L102.480000 138.531000 L102.542000 138.623000 L102.543000 138.532000 L102.572000 136.444000 L104.905000 132.823000 L117.191000 141.690000 L123.845000 147.621000 L123.871000 147.650000 L122.941000 148.358000 L122.424000 158.483000 L122.083000 163.593000 Z\" fill=\"url(#north-observed-slabs-d2-20261209)\" stroke=\"none\" fill-rule=\"evenodd\"/></g>"
+    },
+    {
+      "op": "add_object",
+      "object_id": "north-east-paver-band-d2-20261209",
+      "before": "d93c0ae7-706b-4a6c-ba3d-1c222de5c3ec",
+      "xml": "<g data-object-id=\"north-east-paver-band-d2-20261209\" data-name=\"Rytinė matomų smulkių plytelių juosta\" data-kind=\"paved-surface\" data-source-status=\"historical-source\" data-source=\"2024 savivaldybės ortofoto matoma smulkesnė plytelių juosta prie tikro želdinio. Vakarinė medžiagos sandūra trasuota apytiksliai pagal vaizdą; ji nėra aukštas bortas. Ši juosta neprojektuojama kaip naujas maršrutas, nepratęsiama per denginį ir neteigia patvirtinto įėjimo.\" data-boundary-precision=\"approximate-ortho-material-edge\"><path d=\"M117.490000 154.090000 L118.400000 142.540000 L121.216599 142.788691 L120.376599 143.168691 L119.656599 154.228691 Z\" fill=\"url(#walkway-bond)\" stroke=\"none\" fill-rule=\"evenodd\"/></g>"
+    },
+    {
+      "op": "add_object",
+      "object_id": "north-east-observed-grass-d2-20261209",
+      "before": "d93c0ae7-706b-4a6c-ba3d-1c222de5c3ec",
+      "xml": "<g data-object-id=\"north-east-observed-grass-d2-20261209\" data-name=\"Rytinis šaltinio patvirtintas žolės plotas\" data-kind=\"lawn\" data-source-status=\"historical-source\" data-source=\"Klaipėdos TOPO_sedr feature40888, GKODAS ms9 (žolinė augalija), istorinis DATA 2006-04-10; matoma ir 2024 ortofoto. Naudotas tikslus to sluoksnio kontūras, atimta esamų atlasRoof projekcijų sankirta; neekstrapoliuojama į šešėlį iki L sienelės. Tai šaltinio atkūrimas, ne naujai suprojektuotas želdynas.\" data-source-feature=\"TOPO_sedr/40888\" data-source-gkodas=\"ms9\" data-source-date=\"2006-04-10\"><path d=\"M119.656599 154.228691 L120.376599 143.168691 L121.216599 142.788691 L124.356499 143.038791 L123.965477 147.745538 L123.871000 147.650000 L122.941000 148.358000 L122.631489 154.419500 Z\" fill=\"url(#site-finish-lawn-_23819a78)\" stroke=\"none\" fill-rule=\"evenodd\"/></g>"
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "fe5b0cc2-29f7-45df-9b29-52661e3d91e4",
+      "target": "self",
+      "attributes": {
+        "data-name": "Vidinio kiemo L formos aukščių sienelė",
+        "data-kind": "wall",
+        "data-source-status": "historical-source",
+        "data-source": "Klaipėdos savivaldybės 3D atlaso vertikali sienelė ir 2024 ortofoto matoma L riba. Esama linijos geometrija išsaugota; viršaus plotis grafiškai supaprastintas, sienelės aukštis nematuotas."
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "c9f2abea-516b-4eb0-a8c6-6caf3b3101ec",
+      "target": "self",
+      "attributes": {
+        "data-name": "Vidinio kiemo L formos aukščių sienelė",
+        "data-kind": "wall",
+        "data-source-status": "historical-source",
+        "data-source": "Klaipėdos savivaldybės 3D atlaso vertikali sienelė ir 2024 ortofoto matoma L riba. Esama linijos geometrija išsaugota; viršaus plotis grafiškai supaprastintas, sienelės aukštis nematuotas."
+      }
+    },
+    {
+      "op": "add_object",
+      "object_id": "north-observed-height-wall-d2-20261209",
+      "before": "d93c0ae7-706b-4a6c-ba3d-1c222de5c3ec",
+      "xml": "<g data-object-id=\"north-observed-height-wall-d2-20261209\" data-name=\"Šaltinyje matoma vidinio kiemo L formos aukščių sienelė\" data-kind=\"wall\" data-source-status=\"historical-source\" data-source=\"Klaipėdos savivaldybės realaus miesto 3D atlasas ir 2024 ortofoto: tikra vertikali L formos kiemo aukščių sienelė. Centro linijos tiksliai sutampa su išsaugotomis fe5b0cc2 ir c9f2abea atramomis. Metrinis grafinis plotis scheminis; sienelės aukštis nematuotas.\"><path d=\"M110.448 145.419 L109.523 156.986 L122.424 158.483\" fill=\"none\" stroke=\"#4e5852\" stroke-width=\"0.30\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M110.448 145.419 L109.523 156.986 L122.424 158.483\" fill=\"none\" stroke=\"#c3c0ae\" stroke-width=\"0.15\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g>"
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "cc59de5d-8096-4c43-b820-9991ed1b42b4",
+      "target": "self",
+      "attributes": {
+        "data-kind": "annotation",
+        "data-name": "Istorinė nepatvirtinta kiemo pagalbinė linija",
+        "data-source-status": "needs-verification",
+        "data-source": "Ankstesnis user-drawing išsaugotas auditui. Šioje kairėje horizontalioje atkarpoje 2024 ortofoto rodo vientisą plokščių dangą be atskiro borto. Ji neberodoma kaip patvirtinta fizinė aukščių riba.",
+        "data-render-role": "source-construction-line"
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "7c774564-b521-45ca-9dd7-6cd4a6b76409",
+      "target": "self",
+      "attributes": {
+        "data-kind": "annotation",
+        "data-name": "Istorinė nepatvirtinta kiemo pagalbinė linija",
+        "data-source-status": "needs-verification",
+        "data-source": "Ankstesnis user-drawing išsaugotas auditui. Linija eina per plokščių ir plytelių plotą; tikras želdinys atkurtas pagal feature40888, šios linijos padėtis neatitinka jo ribos. Ji neberodoma kaip patvirtinta fizinė aukščių riba.",
+        "data-render-role": "source-construction-line"
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc",
+      "target": "self",
+      "attributes": {
+        "data-finish-note": "3D ir 2024 ortofoto matomos pilkos stogo plokštumos ir šviesus parapeto kraštas; apdailos detalumas scheminis. Esamas atlasRoof kontūras nepakeistas."
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc",
+      "target": [
+        0
+      ],
+      "attributes": {
+        "fill": "url(#grain-roof-ce1-finish)",
+        "stroke": "#c5c5b9"
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0",
+      "target": "self",
+      "attributes": {
+        "data-finish-note": "3D ir 2024 ortofoto matomos pilkos stogo plokštumos ir šviesus parapeto kraštas; apdailos detalumas scheminis. Esamas atlasRoof kontūras nepakeistas."
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0",
+      "target": [
+        0
+      ],
+      "attributes": {
+        "fill": "url(#grain-roof-ce1-finish)",
+        "stroke": "#c5c5b9"
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "f7cdb796-2989-47ad-a448-b97092de4e82",
+      "target": "self",
+      "attributes": {
+        "data-name": "Matoma konstrukcijos briauna / iškyša; paskirtis tikrintina",
+        "data-kind": "architectural-detail",
+        "data-source-status": "needs-verification",
+        "data-source": "2024 savivaldybės ortofoto ir nepriklausoma šaltinio peržiūra rodo fizinę briauną / iškyšą šioje vietoje. Pietinis trapecinis elementas siejasi su stogo / fasado projekcija; šiaurės vakarinės įstrižainės tiksli konstrukcinė paskirtis nepatvirtinta. Išsaugoti visi ankstesni kontūrai. Importuotas balkono pavadinimas nelaikomas tikru paskirties patvirtinimu.",
+        "data-render-role": "source-visible-architectural-projection"
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "db16cf28-e411-4cc0-89b0-a821984484ff",
+      "target": "self",
+      "attributes": {
+        "data-name": "Matoma konstrukcijos briauna / iškyša; paskirtis tikrintina",
+        "data-kind": "architectural-detail",
+        "data-source-status": "needs-verification",
+        "data-source": "2024 savivaldybės ortofoto ir nepriklausoma šaltinio peržiūra rodo fizinę briauną / iškyšą šioje vietoje. Pietinis trapecinis elementas siejasi su stogo / fasado projekcija; šiaurės vakarinės įstrižainės tiksli konstrukcinė paskirtis nepatvirtinta. Išsaugoti visi ankstesni kontūrai. Importuotas balkono pavadinimas nelaikomas tikru paskirties patvirtinimu.",
+        "data-render-role": "source-visible-architectural-projection"
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "32365a03-0172-435c-903d-db83496fa6ce",
+      "target": "self",
+      "attributes": {
+        "data-name": "Matoma konstrukcijos briauna / iškyša; paskirtis tikrintina",
+        "data-kind": "architectural-detail",
+        "data-source-status": "needs-verification",
+        "data-source": "2024 savivaldybės ortofoto ir nepriklausoma šaltinio peržiūra rodo fizinę briauną / iškyšą šioje vietoje. Pietinis trapecinis elementas siejasi su stogo / fasado projekcija; šiaurės vakarinės įstrižainės tiksli konstrukcinė paskirtis nepatvirtinta. Išsaugoti visi ankstesni kontūrai. Importuotas balkono pavadinimas nelaikomas tikru paskirties patvirtinimu.",
+        "data-render-role": "source-visible-architectural-projection"
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "b2bd057c-a57c-489c-a585-3a62b2f03341",
+      "target": "self",
+      "attributes": {
+        "data-name": "Matoma konstrukcijos briauna / iškyša; paskirtis tikrintina",
+        "data-kind": "architectural-detail",
+        "data-source-status": "needs-verification",
+        "data-source": "2024 savivaldybės ortofoto ir nepriklausoma šaltinio peržiūra rodo fizinę briauną / iškyšą šioje vietoje. Pietinis trapecinis elementas siejasi su stogo / fasado projekcija; šiaurės vakarinės įstrižainės tiksli konstrukcinė paskirtis nepatvirtinta. Išsaugoti visi ankstesni kontūrai. Importuotas balkono pavadinimas nelaikomas tikru paskirties patvirtinimu.",
+        "data-render-role": "source-visible-architectural-projection"
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "f652076e-b77a-451f-adef-95a870357651",
+      "target": "self",
+      "attributes": {
+        "data-name": "Matoma konstrukcijos briauna / iškyša; paskirtis tikrintina",
+        "data-kind": "architectural-detail",
+        "data-source-status": "needs-verification",
+        "data-source": "2024 savivaldybės ortofoto ir nepriklausoma šaltinio peržiūra rodo fizinę briauną / iškyšą šioje vietoje. Pietinis trapecinis elementas siejasi su stogo / fasado projekcija; šiaurės vakarinės įstrižainės tiksli konstrukcinė paskirtis nepatvirtinta. Išsaugoti visi ankstesni kontūrai. Importuotas balkono pavadinimas nelaikomas tikru paskirties patvirtinimu.",
+        "data-render-role": "source-visible-architectural-projection"
+      }
+    },
+    {
+      "op": "set_attributes",
+      "object_id": "33616dfb-d341-45d6-8493-477f51144dc1",
+      "target": "self",
+      "attributes": {
+        "data-name": "Matoma konstrukcijos briauna / iškyša; paskirtis tikrintina",
+        "data-kind": "architectural-detail",
+        "data-source-status": "needs-verification",
+        "data-source": "2024 savivaldybės ortofoto ir nepriklausoma šaltinio peržiūra rodo fizinę briauną / iškyšą šioje vietoje. Pietinis trapecinis elementas siejasi su stogo / fasado projekcija; šiaurės vakarinės įstrižainės tiksli konstrukcinė paskirtis nepatvirtinta. Išsaugoti visi ankstesni kontūrai. Importuotas balkono pavadinimas nelaikomas tikru paskirties patvirtinimu.",
+        "data-render-role": "source-visible-architectural-projection"
+      }
+    }
+  ]
+}

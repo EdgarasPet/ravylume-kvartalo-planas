@@ -1,0 +1,115 @@
+{
+ "displayFieldName": "NAMO_NR",
+ "fieldAliases": {
+  "OBJECTID": "OBJECTID",
+  "ADRESAS": "Adresas",
+  "X_KOORD": "x koordinatės",
+  "Y_KOORD": "y koordinatės",
+  "DATA_R": "Data r.",
+  "ISAK_DATA": "Įsakymo data",
+  "ISAK_NR": "Įsakymo Nr.",
+  "GTV_PAV": "Gatvės pavadinimas",
+  "NAMO_NR": "Namo Nr.",
+  "Rangovas": "Rangovas",
+  "Adr_zenklo_data": "Adr_zenklo_data",
+  "Iskabos_naujinimas": "Adr_Iskabos_naujinimas"
+ },
+ "geometryType": "esriGeometryPoint",
+ "spatialReference": {
+  "wkid": 2600,
+  "latestWkid": 3346
+ },
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID",
+   "alias": "OBJECTID"
+  },
+  {
+   "name": "ADRESAS",
+   "type": "esriFieldTypeString",
+   "alias": "Adresas",
+   "length": 30
+  },
+  {
+   "name": "X_KOORD",
+   "type": "esriFieldTypeDouble",
+   "alias": "x koordinatės"
+  },
+  {
+   "name": "Y_KOORD",
+   "type": "esriFieldTypeDouble",
+   "alias": "y koordinatės"
+  },
+  {
+   "name": "DATA_R",
+   "type": "esriFieldTypeDate",
+   "alias": "Data r.",
+   "length": 8
+  },
+  {
+   "name": "ISAK_DATA",
+   "type": "esriFieldTypeDate",
+   "alias": "Įsakymo data",
+   "length": 8
+  },
+  {
+   "name": "ISAK_NR",
+   "type": "esriFieldTypeString",
+   "alias": "Įsakymo Nr.",
+   "length": 10
+  },
+  {
+   "name": "GTV_PAV",
+   "type": "esriFieldTypeString",
+   "alias": "Gatvės pavadinimas",
+   "length": 30
+  },
+  {
+   "name": "NAMO_NR",
+   "type": "esriFieldTypeString",
+   "alias": "Namo Nr.",
+   "length": 10
+  },
+  {
+   "name": "Rangovas",
+   "type": "esriFieldTypeString",
+   "alias": "Rangovas",
+   "length": 255
+  },
+  {
+   "name": "Adr_zenklo_data",
+   "type": "esriFieldTypeDate",
+   "alias": "Adr_zenklo_data",
+   "length": 8
+  },
+  {
+   "name": "Iskabos_naujinimas",
+   "type": "esriFieldTypeString",
+   "alias": "Adr_Iskabos_naujinimas",
+   "length": 255
+  }
+ ],
+ "features": [
+  {
+   "attributes": {
+    "OBJECTID": 60145,
+    "ADRESAS": "Liepojos g. 12",
+    "X_KOORD": 6181254.96190355,
+    "Y_KOORD": 319624.14890105,
+    "DATA_R": 1073512800000,
+    "ISAK_DATA": null,
+    "ISAK_NR": " ",
+    "GTV_PAV": "Liepojos g.",
+    "NAMO_NR": "12",
+    "Rangovas": null,
+    "Adr_zenklo_data": null,
+    "Iskabos_naujinimas": "N"
+   },
+   "geometry": {
+    "x": 319624.14890105161,
+    "y": 6181254.9619035544
+   }
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "kind": "source-evidence-review",
+  "reviewed_utc": "2026-12-09T15:46:30.481774+00:00",
+  "place": {
+    "address": "Liepojos g. 12, Klaipėda",
+    "official_address_id": 60145,
+    "wgs84_latitude": 55.73226170336245,
+    "wgs84_longitude": 21.12782972322828
+  },
+  "baseline_map_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+  "purpose": "Išsaugoti šaltinius, kurie paneigia žemesnio stogo traktavimą kaip atvirą taką, ir atskirti matomą dangą, atitvarą bei nepatvirtintą prieigą.",
+  "local_origin_lks94": [
+    319522.4235013104,
+    6181425.058791141
+  ],
+  "coordinate_transform": {
+    "x": "E - 319522.4235013104",
+    "z": "6181425.058791141 - N"
+  },
+  "registration_manifest": "source-manifest.json",
+  "primary_images": [
+    "ortho2024-north-d.png",
+    "atlas-oblique.jpg",
+    "atlas-overview.jpg"
+  ],
+  "camera_reference": "atlas-camera.txt",
+  "source_feature_ids": [
+    40888,
+    49807,
+    478899
+  ],
+  "intersection_method": "Intersect exact archived D proposal polygons with exact current public TOPO rings using repository polygon-clipping 0.15.7; rings XOR for parity; coordinates translated/reflected to local metres. Review source rasters without geometric edits.",
+  "measured_intersections": [
+    {
+      "id": 40888,
+      "code": 2402,
+      "use": null,
+      "material": " ",
+      "date": 1144627200000,
+      "overlap_m2": {
+        "north-side-court-d-20261209": 25.99139
+      }
+    },
+    {
+      "id": 49807,
+      "code": 2601,
+      "use": null,
+      "material": "mūr",
+      "date": null,
+      "overlap_m2": {
+        "north-recess-walk-d-20261209": 9.982011
+      }
+    },
+    {
+      "id": 478899,
+      "code": 2425,
+      "use": "pėsč",
+      "material": "plyt",
+      "date": null,
+      "overlap_m2": {
+        "north-recess-court-d-20261209": 125.455782,
+        "north-recess-walk-d-20261209": 52.843627,
+        "north-side-court-d-20261209": 58.466315
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "inner-band-is-covered-structure",
+      "type": "visual-observation-with-georeferenced-correspondence",
+      "objects": [
+        "north-recess-walk-d-20261209"
+      ],
+      "evidence": [
+        "atlas-oblique.jpg",
+        "atlas-overview.jpg",
+        "ortho2024-north-d.png"
+      ],
+      "finding": "Pietinė horizontali įdubos juosta yra žemesnis stogas arba dengta konstrukcija. Matoma priekinė briauna ir vertikalios konstrukcijos po ja. Senojo objekto walk žyma nėra tako įrodymas.",
+      "confidence": "Aukšta vizualinė klasifikacija; tikslus karnizo kontūras ir aukštis šiuo paketu nesuteikiami.",
+      "do_not_infer": [
+        "Atviras pėsčiųjų takas virš stogo",
+        "Praeinamas maršrutas po uždengimu",
+        "Durų vieta ar viešos prieigos teisė"
+      ]
+    },
+    {
+      "id": "ground-versus-roof-level",
+      "type": "measured-source-conflict",
+      "evidence": [
+        "gis-selected-features.json",
+        "gis-topo-classification.json",
+        "atlas-oblique.jpg"
+      ],
+      "finding": "478899 žymi pėsčiųjų plytelių žemės dangą. D juostos sankirta su ja 52.843627 m², su pastato kontūru 49807 – 9.982011 m². Žemės sluoksnis gali būti po uždengimu; jis neperkeliamas virš stogo."
+    },
+    {
+      "id": "court-slab-material",
+      "type": "visual-observation-and-topographic-material",
+      "evidence": [
+        "ortho2024-north-d.png",
+        "gis-selected-features.json",
+        "gis-topo-classification.json"
+      ],
+      "finding": "Atvirame kieme ir šoninėje prieigoje matomas stambių plokščių siūlių tinklelis. Visas 125.455782 m² north-recess-court plotas sutampa su 478899 plytelių danga. Automobiliai neįrodo kitos dangos medžiagos arba visos teritorijos paskirties."
+    },
+    {
+      "id": "l-shaped-enclosure",
+      "type": "visual-correspondence",
+      "objects": [
+        "fe5b0cc2-29f7-45df-9b29-52661e3d91e4",
+        "c9f2abea-516b-4eb0-a8c6-6caf3b3101ec"
+      ],
+      "evidence": [
+        "ortho2024-north-d.png",
+        "atlas-overview.jpg"
+      ],
+      "finding": "Šių dviejų linijų vieta atitinka matomą L formos sieną arba atitvarą. Tai nėra vien bereikšmė medžiagų siūlė. Jos aukštis ir tiksli konstrukcija nepatvirtinami."
+    },
+    {
+      "id": "separate-east-line-not-l-wall",
+      "type": "visual-limitation",
+      "objects": [
+        "7c774564-b521-45ca-9dd7-6cd4a6b76409"
+      ],
+      "evidence": [
+        "ortho2024-north-d.png"
+      ],
+      "finding": "Atskira išilginė linija kerta matomą grįstą dalį; jos buvimas sename piešinyje neįrodo L sienos tęsinio ar fizinio borto. Matomos plokščių siūlės nėra automatiškai bortai."
+    },
+    {
+      "id": "historic-grass-stops-before-wall",
+      "type": "exact-historical-geometry-and-verified-legacy-classification",
+      "evidence": [
+        "gis-selected-features.json",
+        "grass-40888-classification-review.json",
+        "ortho2024-north-d.png"
+      ],
+      "finding": "40888 GKODAS ms9 reiškia žolinę augaliją. Istorinis plotas baigiasi ties z apie 154.3, apie 4 m prieš L sieną ties z apie 158.4. Šis poligonas nepagrindžia vejos tęsinio per visą šešėlį.",
+      "south_edge_local_m": [
+        [
+          123.086599,
+          154.448691
+        ],
+        [
+          119.656599,
+          154.228691
+        ]
+      ],
+      "record_date": "2006-04-10",
+      "current_edge_verified": false
+    },
+    {
+      "id": "purple-projections-not-classified",
+      "type": "unresolved-semantics",
+      "evidence": [
+        "../D-north-building-2026-12-09.md"
+      ],
+      "finding": "Senojo brėžinio violetinė grafika ir bendriniai pavadinimai nepatvirtina kiekvieno balkono, durų, laiptų ar praėjimo. Šis paketas neklasifikuoja visų projekcijų pagal spalvą; keičiamai konstrukcijai reikalingas atskiras vaizdinis susiejimas."
+    }
+  ],
+  "limits": [
+    "Ortofoto paslauga vadinama 2024; užklausos data nėra fotografavimo data.",
+    "20 px/m yra eksportavimo mastelis, ne patvirtinta natyvi ortofoto raiška.",
+    "3D mesh fotografavimo data šiame pakete nenustatyta.",
+    "Istorinė pėsč paskirtis nepatvirtina dabartinės maršruto prieigos ar judėjimo po konstrukcija.",
+    "40888 istorinio želdyno kontūras nelaikomas tikslia dabartine šešėlyje esančia riba.",
+    "Kameros URL tikras, tačiau dviejų kadrų atskiras susiejimas su konkrečiais kameros parametrais neužregistruotas.",
+    "Paketas fiksuoja šaltinių interpretaciją; jis nėra geometrijos originalas ar kokybės priėmimo dokumentas."
+  ],
+  "evidence_files": [
+    {
+      "path": "README.md",
+      "sha256": "f8b3ee30d0c98aca25601f7a6515fd3a26c3faa644d0e9a8201d59d0024a8673",
+      "bytes": 5217
+    },
+    {
+      "path": "atlas-camera.txt",
+      "sha256": "c4504fce216e66a7510fe4717edbfa88e196d83f2f515bccd33a7d3651cb0098",
+      "bytes": 740
+    },
+    {
+      "path": "atlas-oblique.jpg",
+      "sha256": "e7832a34fd559755c03cf9d918871b129900d878c3c332e555290903748acca8",
+      "bytes": 155437
+    },
+    {
+      "path": "atlas-overview.jpg",
+      "sha256": "147ba20f8e4cecf94f53fb5766800c9cbd84e172c73c03027d2f371362724272",
+      "bytes": 172628
+    },
+    {
+      "path": "gis-address-point-lks94.json",
+      "sha256": "34b36883f1deba9a7a35c961319b381d8c5cb4cdf43a3072f3d9f349a97d3657",
+      "bytes": 2275
+    },
+    {
+      "path": "gis-address-point-wgs84.json",
+      "sha256": "eed127fe1544237c0292c60bcc122c21e7b955ff79e20abb57a049459eefe901",
+      "bytes": 2275
+    },
+    {
+      "path": "gis-mesh-metadata.json",
+      "sha256": "d73858cfe669988a0dfa16b089f8e665c5008539cf21818194e3f99822d256a8",
+      "bytes": 3226
+    },
+    {
+      "path": "gis-ortho2024-metadata.json",
+      "sha256": "05d0b30046c2c7f0d1c7b0ae5f9ab51779b59898387760ac8b6fcd9eef120926",
+      "bytes": 5311
+    },
+    {
+      "path": "gis-selected-features.json",
+      "sha256": "d6f31bd3226fb1747ed27ed1914535a1d4aee7fa702f3c6524a1f8705bcef3cc",
+      "bytes": 26470
+    },
+    {
+      "path": "gis-topo-classification.json",
+      "sha256": "0df2c56bb666aacd1ea55741d8fb367c761babc5c35b99a18e27fddf103f1f6c",
+      "bytes": 5272
+    },
+    {
+      "path": "grass-40888-classification-review.json",
+      "sha256": "185f9ab6935102c4b113a832dde88135a8898ad49bd67f0eff4e05b535790b4f",
+      "bytes": 3423
+    },
+    {
+      "path": "ortho2024-north-d-export.json",
+      "sha256": "bcf245832cbf332b3825d27d98c3d3ef6611682639d0e2f4314547880be6c050",
+      "bytes": 411
+    },
+    {
+      "path": "ortho2024-north-d.png",
+      "sha256": "4e214b5dab9c8c76c5c777562f19c26fbae979c1c33e35afbc45ef3774dbea27",
+      "bytes": 2076704
+    },
+    {
+      "path": "source-manifest.json",
+      "sha256": "4e33dd8eda4988fc475e69be0e4b0764ab266f97534bff7e347eb803a5f9e4d6",
+      "bytes": 7198
+    }
+  ]
+}

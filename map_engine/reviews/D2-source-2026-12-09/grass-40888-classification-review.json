@@ -1,0 +1,116 @@
+{
+  "schema_version": 2,
+  "reviewed_utc": "2026-12-09T15:29:51.935437+00:00",
+  "source_feature": {
+    "endpoint": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/3/40888",
+    "attributes": {
+      "Tikslumas": null,
+      "Kval_nr": null,
+      "Kodas": 2402,
+      "Skersmuo": null,
+      "Atstumas": null,
+      "Aukstis": null,
+      "Pavad": null,
+      "Medziaga": " ",
+      "Aukstai": null,
+      "GKODAS": "ms9",
+      "Shape.STArea()": 42.690286,
+      "Shape.STLength()": 31.159464683393626,
+      "OBJECTID": 40888,
+      "Numeris": null,
+      "DATA": 1144627200000,
+      "LICENCIJA": 112,
+      "META_DUOME": "v500",
+      "TEKSTAS": " ",
+      "ORIG_FID": 10242,
+      "Paskirtis": null
+    },
+    "local_rings_m": [
+      [
+        [
+          124.356499,
+          143.038791
+        ],
+        [
+          123.816499,
+          149.538791
+        ],
+        [
+          123.146499,
+          149.498791
+        ],
+        [
+          123.086499,
+          149.848791
+        ],
+        [
+          123.546499,
+          149.918791
+        ],
+        [
+          123.136499,
+          154.008791
+        ],
+        [
+          123.086599,
+          154.448691
+        ],
+        [
+          119.656599,
+          154.228691
+        ],
+        [
+          120.376599,
+          143.168691
+        ],
+        [
+          121.216599,
+          142.788691
+        ],
+        [
+          124.356499,
+          143.038791
+        ]
+      ]
+    ],
+    "evidence_file": "gis-selected-features.json"
+  },
+  "classification_evidence": [
+    {
+      "field": "GKODAS",
+      "value": "ms9",
+      "verified_label": "Žolinė augalija",
+      "source": "Integruotos geoinformacinės sistemos (InGIS) geoduomenų specifikacija. II redakcija; approved 2000-04-25",
+      "table": "A.6.1",
+      "page": 26,
+      "url": "https://www.geoportal.lt/geoportal/documents/10182/18112/Integruotos%2Bgeoinformacin%C4%97s%2Bsistemos%2B%28InGIS%29%2Bgeoduomen%C5%B3%2Bspecifikacija.%2BII%2Bredakcija/c8d60db2-06c4-4be5-8b33-b66c7e1725c0?version=1.0"
+    },
+    {
+      "field": "Kodas",
+      "value": 2402,
+      "verified_label": "Kultūrinė pieva, ganykla",
+      "source": "GKTR 3.01:2020 code table",
+      "url": "https://e-tar.lt/portal/lt/legalActPrint?documentId=14ab4bd0280511eb932eb1ed7f923910",
+      "caution": "Separate modern code 2405 means Veja,gėlynas. Do not equate 2402 with that exact cultivated-lawn subclass; legacy ms9 supports general grassy vegetation."
+    }
+  ],
+  "local_extent_m": [
+    119.656599,
+    142.788691,
+    124.356499,
+    154.448691
+  ],
+  "south_edge_local_m": [
+    [
+      123.086599,
+      154.448691
+    ],
+    [
+      119.656599,
+      154.228691
+    ]
+  ],
+  "conclusion": "Official historical geometry and legacy ms9 support grassy vegetation in this strip, but end at z approximately 154.3. They do not support extending green to the current L-wall at z approximately 158.4. The hidden current portion requires independent oblique-view evidence.",
+  "distance_note": "About 4 m of remaining north-south gap before the wall; not a measured perpendicular distance or survey of current vegetation.",
+  "image_relation": "Current 2024 ortho green is directly visible only to roughly z 152.5 before shadow. Historical polygon extends about 2 m into shadow and stops about 4 m before the wall; exact historical and current edges are not assumed identical."
+}

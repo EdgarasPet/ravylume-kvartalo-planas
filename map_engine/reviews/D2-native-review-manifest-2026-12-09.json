@@ -1,0 +1,14 @@
+{
+  "map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+  "native_source_renderer": "Inkscape 1.4",
+  "render_bbox": [
+    30,
+    114,
+    142,
+    192
+  ],
+  "review_image": "D2-reviewed-native-full-D-2026-12-09.jpg",
+  "review_image_sha256": "cd8641c43f163386dd6d1ba2fd4257ddd020637d871d16f0970671565ff1082e",
+  "original_native_png_sha256": "0cbc65b67e6cfcf2a3c5712a8654c46933593b9cc5d762b2199d2e2802737cb4",
+  "conversion": "Native PNG converted to JPEG quality 95, RGB, no crop or geometry/style modification. Final browser review remains separate."
+}

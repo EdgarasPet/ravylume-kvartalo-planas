@@ -1,0 +1,225 @@
+{
+  "source_url": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/3?f=pjson",
+  "source_response_sha256": "0e402b14acfb27be491f8c0a0f427dd1952bf2414d472d442accd91b73e780a0",
+  "selection": "Metadata subset only; original values preserved.",
+  "name": "Dangos topo",
+  "copyrightText": "",
+  "fields": [
+    {
+      "nullable": true,
+      "domain": null,
+      "name": "Kodas",
+      "alias": "EO kodas",
+      "type": "esriFieldTypeSmallInteger"
+    },
+    {
+      "nullable": true,
+      "domain": {
+        "splitPolicy": "esriSPTDuplicate",
+        "name": "Dangu_medziagos",
+        "description": "",
+        "type": "codedValue",
+        "codedValues": [
+          {
+            "code": "asf",
+            "name": "Asfaltas"
+          },
+          {
+            "code": "bet",
+            "name": "Betonas, blokai"
+          },
+          {
+            "code": "trink",
+            "name": "Trinkelės"
+          },
+          {
+            "code": "plyt",
+            "name": "Plytelės"
+          },
+          {
+            "code": "žvyr",
+            "name": "Žvyras"
+          },
+          {
+            "code": "akm",
+            "name": "Akmuo"
+          },
+          {
+            "code": "bžem",
+            "name": "Betonas/žemė"
+          },
+          {
+            "code": "med",
+            "name": "Medis"
+          },
+          {
+            "code": "mūr",
+            "name": "Mūras"
+          },
+          {
+            "code": "met",
+            "name": "Metalas"
+          },
+          {
+            "code": "glžb",
+            "name": "Gelžbetonis"
+          },
+          {
+            "code": "stkl",
+            "name": "Stiklas"
+          },
+          {
+            "code": "gm",
+            "name": "Guma"
+          },
+          {
+            "code": "dd",
+            "name": "Dirbtinė danga"
+          },
+          {
+            "code": "dž",
+            "name": "Dirbtinė žolė"
+          },
+          {
+            "code": "sk",
+            "name": "Skalda"
+          },
+          {
+            "code": "šl",
+            "name": "Šlakas"
+          }
+        ],
+        "mergePolicy": "esriMPTDefaultValue"
+      },
+      "name": "Medziaga",
+      "length": 6,
+      "alias": "Medžiaga",
+      "type": "esriFieldTypeString"
+    },
+    {
+      "nullable": true,
+      "domain": null,
+      "name": "GKODAS",
+      "length": 10,
+      "alias": "GKODAS_OLD",
+      "type": "esriFieldTypeString"
+    },
+    {
+      "nullable": true,
+      "domain": null,
+      "name": "DATA",
+      "length": 8,
+      "alias": "DATA",
+      "type": "esriFieldTypeDate"
+    },
+    {
+      "nullable": true,
+      "domain": {
+        "splitPolicy": "esriSPTDefaultValue",
+        "name": "Dang_paskirtis",
+        "description": "",
+        "type": "codedValue",
+        "codedValues": [
+          {
+            "code": "nt",
+            "name": "Klasifikatorius netaikomas"
+          },
+          {
+            "code": "lėtėjimo",
+            "name": "Lėtėjimo, greitėjimo juosta"
+          },
+          {
+            "code": "nuovaža",
+            "name": "Nuovaža"
+          },
+          {
+            "code": "park",
+            "name": "Automobilių stovėjimo aikštelė, kiemas, šalia kelio esanti teritorija"
+          },
+          {
+            "code": "pėsč",
+            "name": "Pėsčiųjų ir (arba) dviračių takas, šaligatvis"
+          },
+          {
+            "code": "dvir",
+            "name": "Dviračių takas"
+          },
+          {
+            "code": "aikšt",
+            "name": "Pėstiesiems skirta aikštė"
+          },
+          {
+            "code": "sport",
+            "name": "Sporto aikštės, aikštyno danga"
+          },
+          {
+            "code": "civ",
+            "name": "Civilinis pakilimo takas."
+          },
+          {
+            "code": "kar",
+            "name": "Karinis pakilimo takas"
+          },
+          {
+            "code": "stat",
+            "name": "Rampa, terasa, nuolaidi atraminė sienutė"
+          },
+          {
+            "code": "kita",
+            "name": "Kita reikšmė"
+          },
+          {
+            "code": "nn",
+            "name": "Nenustatyta reikšmė"
+          },
+          {
+            "code": "kelias",
+            "name": "Kelias, gatvė"
+          }
+        ],
+        "mergePolicy": "esriMPTDefaultValue"
+      },
+      "name": "Paskirtis",
+      "length": 16,
+      "alias": "Paskirtis",
+      "type": "esriFieldTypeString"
+    }
+  ],
+  "renderer_fields": {
+    "field1": "Kodas",
+    "field2": "GKODAS",
+    "fieldDelimiter": ","
+  },
+  "selected_renderer_entries": [
+    {
+      "value": "2425,gt0",
+      "label": "Gatvės",
+      "description": null
+    },
+    {
+      "value": "2425,pp1",
+      "label": "Įvažiavimai į kiemus, kiemai",
+      "description": null
+    },
+    {
+      "value": "2425,dc4",
+      "label": "Šaligatviai, takai",
+      "description": null
+    },
+    {
+      "value": "2425,<Null>",
+      "label": "Šaligatviai, takai",
+      "description": null
+    },
+    {
+      "value": "2425,dn1",
+      "label": "Pėsčiųjų/dviračių takai",
+      "description": null
+    },
+    {
+      "value": "2425,sd4",
+      "label": "Suverstos žemės",
+      "description": null
+    }
+  ]
+}

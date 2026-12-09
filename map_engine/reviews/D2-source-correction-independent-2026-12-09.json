@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "reviewer": "independent source_review agent",
+  "date": "2026-12-09",
+  "draft_id": "draft-20261209T154435Z-70197d8c409e4074",
+  "baseline_git_ref": "HEAD at review time",
+  "baseline_map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+  "candidate_map_hash": "a2cce98e44423bb688c2ab481b6dd9dd8ce6deefdfba2d4b522b8e77a7069cfd",
+  "decision": "accept targeted source correction; not a claim that the entire D stage reaches 9/10",
+  "essential_blockers_for_this_draft": [],
+  "checks": {
+    "exact_candidate_hash": true,
+    "no_original_leaf_removed": true,
+    "all_original_coordinates_and_world_transforms_preserved": true,
+    "all_original_non_scaling_stroke_leaves_identical": true,
+    "all_original_visibility_opacity_effects_preserved": true,
+    "relative_order_of_all_original_leaves_preserved": true,
+    "shared_existing_definition_bytes_preserved": true,
+    "existing_paint_changes_only_five_declared_D_owners": true,
+    "four_added_objects_are_bounded_inside_D_overview": true,
+    "all_24_proposed_bays_and_completion_marks_preserved": true,
+    "required_A_B_zone_guard_passes": true,
+    "A_B_C_paint_and_geometry_preserved_by_local_difference": true
+  },
+  "all_checks_passed": true,
+  "original_leaf_count": 1914,
+  "candidate_leaf_count": 1919,
+  "original_non_scaling_stroke_leaf_count": 424,
+  "non_scaling_stroke_failures": [],
+  "original_geometry_failures": [],
+  "shared_definition_failures": [],
+  "paint_changes": [
+    {
+      "owner": "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc",
+      "leaf_index": 0,
+      "change": "paint-only",
+      "after_envelope_bbox": [
+        71.446,
+        148.69299999999998,
+        135.22500000000002,
+        186.20600000000002
+      ],
+      "original_coordinates_preserved": true
+    },
+    {
+      "owner": "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0",
+      "leaf_index": 0,
+      "change": "paint-only",
+      "after_envelope_bbox": [
+        122.37400000000001,
+        147.6,
+        132.27100000000002,
+        159.613
+      ],
+      "original_coordinates_preserved": true
+    },
+    {
+      "owner": "north-east-observed-grass-d2-20261209",
+      "leaf_index": 0,
+      "change": "added",
+      "after_envelope_bbox": [
+        119.656599,
+        142.788691,
+        124.356499,
+        154.4195
+      ],
+      "original_coordinates_preserved": false
+    },
+    {
+      "owner": "north-east-paver-band-d2-20261209",
+      "leaf_index": 0,
+      "change": "added",
+      "after_envelope_bbox": [
+        117.49,
+        142.54,
+        121.216599,
+        154.228691
+      ],
+      "original_coordinates_preserved": false
+    },
+    {
+      "owner": "north-inner-slabs-d2-20261209",
+      "leaf_index": 0,
+      "change": "added",
+      "after_envelope_bbox": [
+        98.771,
+        132.823,
+        123.871,
+        163.593
+      ],
+      "original_coordinates_preserved": false
+    },
+    {
+      "owner": "north-observed-height-wall-d2-20261209",
+      "leaf_index": 0,
+      "change": "added",
+      "after_envelope_bbox": [
+        109.37299999999999,
+        145.269,
+        122.57400000000001,
+        158.633
+      ],
+      "original_coordinates_preserved": false
+    },
+    {
+      "owner": "north-observed-height-wall-d2-20261209",
+      "leaf_index": 1,
+      "change": "added",
+      "after_envelope_bbox": [
+        109.448,
+        145.34400000000002,
+        122.49900000000001,
+        158.558
+      ],
+      "original_coordinates_preserved": false
+    },
+    {
+      "owner": "north-recess-court-d-20261209",
+      "leaf_index": 0,
+      "change": "paint-only",
+      "after_envelope_bbox": [
+        98.771,
+        156.23,
+        122.424,
+        163.593
+      ],
+      "original_coordinates_preserved": true
+    },
+    {
+      "owner": "north-recess-walk-d-20261209",
+      "leaf_index": 0,
+      "change": "paint-only",
+      "after_envelope_bbox": [
+        98.49600000000001,
+        161.53,
+        122.133,
+        165.882
+      ],
+      "original_coordinates_preserved": true
+    },
+    {
+      "owner": "north-side-court-d-20261209",
+      "leaf_index": 0,
+      "change": "paint-only",
+      "after_envelope_bbox": [
+        116.312,
+        141.69,
+        123.871,
+        158.483
+      ],
+      "original_coordinates_preserved": true
+    }
+  ],
+  "new_paint_union_envelope_bbox": [
+    98.771,
+    132.823,
+    124.356499,
+    163.593
+  ],
+  "parking_preservation": [
+    {
+      "id": "proposal-d-west-parking-surface",
+      "nominal_bay_count": 17,
+      "serialized_subtree_identical": true
+    },
+    {
+      "id": "proposal-d-north-parking-surface",
+      "nominal_bay_count": 7,
+      "serialized_subtree_identical": true
+    },
+    {
+      "id": "proposal-d-west-parking-completion-marks",
+      "nominal_bay_count": null,
+      "serialized_subtree_identical": true
+    },
+    {
+      "id": "proposal-d-north-parking-completion-marks",
+      "nominal_bay_count": null,
+      "serialized_subtree_identical": true
+    }
+  ],
+  "zone_report": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      {
+        "code": "zone_conservative_envelope",
+        "message": "Analytic enclosing rectangles or stroke envelopes were used; passing proves containment of that enclosure.",
+        "object_count": 4
+      }
+    ],
+    "checks": {
+      "zone_guards": true
+    },
+    "limits": [
+      "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+      "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+      "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+      "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+      "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+    ],
+    "selected_zone_id": null,
+    "affected_zone_ids": [],
+    "changed_shape_count": 10,
+    "required_zone_count": 2
+  },
+  "visual_evidence": {
+    "renders": {
+      "candidate-overview-native.png": {
+        "sha256": "322db2fa62733329a4b0ddba0fefa6edbed527aed2b8cd1ab7590f1a222cc1f3",
+        "visually_inspected": true
+      },
+      "candidate-courtyard-native.png": {
+        "sha256": "b5ccfc6e9665f79b538e8cc746dd78dfa52ace51cce906524a26acfb6dd41d6d",
+        "visually_inspected": true
+      }
+    },
+    "manifest": ".map-work/d2/final-render-manifest.json",
+    "overview_bbox": [
+      48,
+      114,
+      142,
+      192
+    ],
+    "courtyard_bbox": [
+      94,
+      132,
+      137,
+      168
+    ],
+    "render_method": "export_view to SVG then native Inkscape SVG-to-PNG; designer confirmed exact a2cce98e candidate; no filters removed"
+  },
+  "visual_findings": [
+    "Previously invented pedestrian strip is now separately legible as the observed lower roof.",
+    "Courtyard paving is continuous; previous infill seams do not remain visible in either inspected final native image.",
+    "Source-backed eastern grass and small-paver band are localized; no new entrance or public route is asserted.",
+    "Observed L-shaped height wall is retained over the paving. New wall paint is metric; all old screen-space leaves remain unchanged.",
+    "Northwestern triangle and southern projection still use saturated violet; their exact function remains correctly marked needs-verification."
+  ],
+  "subjective_whole_D_score": 8.0,
+  "score_scale": 10,
+  "stage_quality_complete": false,
+  "remaining_findings": [
+    {
+      "severity": "visual finish, not essential source correction blocker",
+      "finding": "Two violet projection fills remain outside the established material palette. Exact-contour neutral new fills can be reviewed as a separate bounded overlay change while preserving old strokes."
+    },
+    {
+      "severity": "declared source limitation",
+      "finding": "Lower-roof edge, western paving seam, texture module and wall graphical width are approximate or schematic. They are documented as such; no invented dimensions or access status are asserted."
+    }
+  ],
+  "files_changed_by_this_review": [
+    ".map-work/d2/independent-review.json"
+  ],
+  "map_ledger_work_or_engine_mutated_by_reviewer": false
+}

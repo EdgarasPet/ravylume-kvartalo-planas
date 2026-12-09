@@ -1,0 +1,171 @@
+{
+  "schema_version": 2,
+  "scope": "Viešų pirminių šaltinių iškarpos ir metaduomenys Liepojos g. 12 D2 interpretacijai; tai nėra naujas geometrijos originalas.",
+  "retrieved_utc": "2026-12-09T15:23:40.067000+00:00",
+  "local_origin_lks94": [
+    319522.4235013104,
+    6181425.058791141
+  ],
+  "coordinate_transform": {
+    "x": "E - origin_E",
+    "z": "origin_N - N"
+  },
+  "ortho_registration": {
+    "source_service": "https://maps.klaipeda.lt/arcgis/rest/services/Ortofoto_2024_WM/MapServer",
+    "service_label_year": 2024,
+    "capture_date": null,
+    "requested_local_bbox": [
+      68,
+      133,
+      138,
+      188
+    ],
+    "returned_lks94_extent": {
+      "xmin": 319590.4235013104,
+      "ymin": 6181237.058791142,
+      "xmax": 319660.4235013104,
+      "ymax": 6181292.058791142,
+      "spatialReference": {
+        "wkid": 2600,
+        "latestWkid": 3346
+      }
+    },
+    "output_size_px": [
+      1400,
+      1100
+    ],
+    "output_pixels_per_metre": 20,
+    "native_resolution_verified": false,
+    "pixel_transform": {
+      "px": "(local_x-68)*20",
+      "py": "(local_z-133)*20"
+    },
+    "export_request_url": "https://maps.klaipeda.lt/arcgis/rest/services/Ortofoto_2024_WM/MapServer/export?f=pjson&bbox=319590.4235013104%2C6181237.058791141%2C319660.4235013104%2C6181292.058791141&bboxSR=3346&imageSR=3346&size=1400%2C1100&format=png32&transparent=false&dpi=96",
+    "raster_file": "ortho2024-north-d.png"
+  },
+  "atlas": {
+    "provider": "Klaipėdos miesto savivaldybės viešas 3D atlasas",
+    "home_url": "https://3d.klaipeda.lt/",
+    "experience_url": "https://maps.klaipeda.lt/portal/apps/experiencebuilder/experience?id=c95ca39425d2479aa717ea91c7f63c01",
+    "reality_scene_item": "768917e03c904808b9591cf64865e598",
+    "portal_url": "https://klaipeda.maps.arcgis.com",
+    "scene_data_url": "https://klaipeda.maps.arcgis.com/sharing/rest/content/items/768917e03c904808b9591cf64865e598/data?f=pjson",
+    "mesh_service": "https://maps.klaipeda.lt/arcgis/rest/services/Klaipeda_3D/SceneServer/layers/0",
+    "camera_file": "atlas-camera.txt",
+    "screenshots": [
+      "atlas-oblique.jpg",
+      "atlas-overview.jpg"
+    ],
+    "camera_pairing_limit": "Saved actual camera URL; individual exact screenshot-to-camera pairing is not independently recorded here.",
+    "mesh_capture_date": null
+  },
+  "source_requests": [
+    {
+      "file": "ortho2024-north-d.png",
+      "url": "https://maps.klaipeda.lt/arcgis/rest/directories/arcgisoutput/Ortofoto_2024_WM_MapServer/_ags_map0c96da538bd548329e2ee876aa724945.png",
+      "source_request_url": "https://maps.klaipeda.lt/arcgis/rest/services/Ortofoto_2024_WM/MapServer/export?f=pjson&bbox=319590.4235013104%2C6181237.058791141%2C319660.4235013104%2C6181292.058791141&bboxSR=3346&imageSR=3346&size=1400%2C1100&format=png32&transparent=false&dpi=96",
+      "retrieved_utc": "2026-12-09T15:23:40.067000+00:00"
+    },
+    {
+      "file": "gis-address-point-lks94.json",
+      "url": "https://maps.klaipeda.lt/arcgis/rest/services/Adresai/MapServer/0/query?f=pjson&objectIds=60145&outFields=*&returnGeometry=true&outSR=3346",
+      "retrieved_utc": "2026-12-09T15:23:40.067000+00:00"
+    },
+    {
+      "file": "gis-address-point-wgs84.json",
+      "url": "https://maps.klaipeda.lt/arcgis/rest/services/Adresai/MapServer/0/query?f=pjson&objectIds=60145&outFields=*&returnGeometry=true&outSR=4326",
+      "retrieved_utc": "2026-12-09T15:23:40.067000+00:00"
+    },
+    {
+      "file": "gis-ortho2024-metadata.json",
+      "url": "https://maps.klaipeda.lt/arcgis/rest/services/Ortofoto_2024_WM/MapServer?f=pjson",
+      "retrieved_utc": "2026-12-09T15:23:40.067000+00:00"
+    },
+    {
+      "file": "gis-mesh-metadata.json",
+      "url": "https://maps.klaipeda.lt/arcgis/rest/services/Klaipeda_3D/SceneServer/layers/0?f=pjson",
+      "retrieved_utc": "2026-12-09T15:23:40.067000+00:00"
+    }
+  ],
+  "raw_responses_not_archived": [
+    {
+      "description": "Full topo query response; only selected exact features retained.",
+      "sha256": "f214aa25bff980a843b2eb18558e602cac540244ca3b8ea2d1406b94d8abdbd9",
+      "url": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/3/query?f=pjson&where=1%3D1&geometry=319590%2C6181255%2C319655%2C6181305&geometryType=esriGeometryEnvelope&inSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true"
+    },
+    {
+      "description": "Full reality scene configuration; relevant service IDs retained.",
+      "sha256": "df78c600b5d2b70c73600d9b0d594074f059e0df2b04b44a431b092630baff12",
+      "url": "https://klaipeda.maps.arcgis.com/sharing/rest/content/items/768917e03c904808b9591cf64865e598/data?f=pjson"
+    }
+  ],
+  "attribution": "Šaltiniai: Klaipėdos miesto savivaldybės GIS ir 3D atlasas. Atlaso ekrano vaizduose paliktos teikėjų ir autorių nuorodos. Ortofoto paslaugos copyrightText tuščias; jokia bendra platinimo licencija šiame pakete nepatvirtinama.",
+  "date_limit": "Ortofoto paslaugos pavadinimas nurodo 2024; užklausos ir ekrano fiksavimo data nėra fotografavimo data. TOPO 478899 DATA null; 40888 DATA 2006-04-10.",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "f8b3ee30d0c98aca25601f7a6515fd3a26c3faa644d0e9a8201d59d0024a8673",
+      "bytes": 5217
+    },
+    {
+      "path": "atlas-camera.txt",
+      "sha256": "c4504fce216e66a7510fe4717edbfa88e196d83f2f515bccd33a7d3651cb0098",
+      "bytes": 740
+    },
+    {
+      "path": "atlas-oblique.jpg",
+      "sha256": "e7832a34fd559755c03cf9d918871b129900d878c3c332e555290903748acca8",
+      "bytes": 155437
+    },
+    {
+      "path": "atlas-overview.jpg",
+      "sha256": "147ba20f8e4cecf94f53fb5766800c9cbd84e172c73c03027d2f371362724272",
+      "bytes": 172628
+    },
+    {
+      "path": "gis-address-point-lks94.json",
+      "sha256": "34b36883f1deba9a7a35c961319b381d8c5cb4cdf43a3072f3d9f349a97d3657",
+      "bytes": 2275
+    },
+    {
+      "path": "gis-address-point-wgs84.json",
+      "sha256": "eed127fe1544237c0292c60bcc122c21e7b955ff79e20abb57a049459eefe901",
+      "bytes": 2275
+    },
+    {
+      "path": "gis-mesh-metadata.json",
+      "sha256": "d73858cfe669988a0dfa16b089f8e665c5008539cf21818194e3f99822d256a8",
+      "bytes": 3226
+    },
+    {
+      "path": "gis-ortho2024-metadata.json",
+      "sha256": "05d0b30046c2c7f0d1c7b0ae5f9ab51779b59898387760ac8b6fcd9eef120926",
+      "bytes": 5311
+    },
+    {
+      "path": "gis-selected-features.json",
+      "sha256": "d6f31bd3226fb1747ed27ed1914535a1d4aee7fa702f3c6524a1f8705bcef3cc",
+      "bytes": 26470
+    },
+    {
+      "path": "gis-topo-classification.json",
+      "sha256": "0df2c56bb666aacd1ea55741d8fb367c761babc5c35b99a18e27fddf103f1f6c",
+      "bytes": 5272
+    },
+    {
+      "path": "grass-40888-classification-review.json",
+      "sha256": "185f9ab6935102c4b113a832dde88135a8898ad49bd67f0eff4e05b535790b4f",
+      "bytes": 3423
+    },
+    {
+      "path": "ortho2024-north-d-export.json",
+      "sha256": "bcf245832cbf332b3825d27d98c3d3ef6611682639d0e2f4314547880be6c050",
+      "bytes": 411
+    },
+    {
+      "path": "ortho2024-north-d.png",
+      "sha256": "4e214b5dab9c8c76c5c777562f19c26fbae979c1c33e35afbc45ef3774dbea27",
+      "bytes": 2076704
+    }
+  ]
+}

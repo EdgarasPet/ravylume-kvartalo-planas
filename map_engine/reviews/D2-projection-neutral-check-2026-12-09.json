@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "zone_conservative_envelope",
+      "message": "Analytic enclosing rectangles or stroke envelopes were used; passing proves containment of that enclosure.",
+      "object_count": 2
+    }
+  ],
+  "checks": {
+    "local_xml_safety_and_references": true,
+    "shared": {
+      "xml": true,
+      "ids_and_references": true,
+      "geometry_parsing": true,
+      "semantic_coverage": true,
+      "materials": true,
+      "source_safety": true,
+      "zones": {
+        "zone_metadata_and_references": true
+      }
+    },
+    "zones": {
+      "zone_guards": true
+    }
+  },
+  "zone_validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      {
+        "code": "zone_conservative_envelope",
+        "message": "Analytic enclosing rectangles or stroke envelopes were used; passing proves containment of that enclosure.",
+        "object_count": 2
+      }
+    ],
+    "checks": {
+      "zone_guards": true
+    },
+    "limits": [
+      "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+      "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+      "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+      "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+      "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+    ],
+    "selected_zone_id": null,
+    "affected_zone_ids": [],
+    "changed_shape_count": 4,
+    "required_zone_count": 2
+  },
+  "limits": [
+    "This validates drawing integrity, not the current real-world position of every feature.",
+    "Geographic gaps and overlaps need explicit local constraints and a before/after visual review; ordinary roof/paint/surface overlaps are intentional.",
+    "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+    "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+    "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+    "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+    "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+  ],
+  "draft_id": "draft-20261209T155204Z-693afa350ad0441c",
+  "draft_digest": "8246dc49f927e8dc9b375ade666d8768254b4fc664ea633b9998bcb8a1a802ea",
+  "candidate_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+  "validated_at": "2026-12-09T15:52:47.023Z"
+}

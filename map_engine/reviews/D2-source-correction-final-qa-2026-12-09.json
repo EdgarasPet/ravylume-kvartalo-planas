@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "reviewer": "independent source_review agent",
+  "date": "2026-12-09",
+  "draft_id": "draft-20261209T155204Z-693afa350ad0441c",
+  "baseline_map_hash": "a2cce98e44423bb688c2ab481b6dd9dd8ce6deefdfba2d4b522b8e77a7069cfd",
+  "candidate_map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+  "decision": "accept final D drawing and source-correction stage after root verifies published hash and live Chrome views",
+  "essential_remaining_graphic_or_connection_defects": [],
+  "checks": {
+    "exact_final_hash": true,
+    "exactly_two_added_projection_objects": true,
+    "all_896_existing_object_subtrees_identical": true,
+    "all_existing_leaf_geometry_paint_transform_effects_identical": true,
+    "all_original_non_scaling_strokes_preserved": true,
+    "original_leaf_relative_order_preserved": true,
+    "all_existing_definition_resources_identical": true,
+    "both_overlay_contours_match_source_d_exactly": true,
+    "all_new_envelopes_remain_inside_D": true,
+    "function_and_material_remain_needs_verification": true,
+    "all_24_bays_and_completion_marks_identical": true,
+    "required_zone_guard_passes_without_bypass": true
+  },
+  "all_checks_passed": true,
+  "existing_object_count": 896,
+  "final_object_count": 898,
+  "existing_leaf_count": 1919,
+  "final_leaf_count": 1923,
+  "existing_non_scaling_stroke_leaf_count": 424,
+  "old_object_subtree_failures": [],
+  "old_leaf_failures": [],
+  "new_shapes": [
+    {
+      "object_id": "northwest-projection-neutral-d2-20261209",
+      "source_object_id": "f7cdb796-2989-47ad-a448-b97092de4e82",
+      "source_status": "needs-verification",
+      "exact_original_d": true,
+      "paint_envelope_bboxes": [
+        [
+          81.69,
+          149.41400000000002,
+          87.319,
+          154.563
+        ],
+        [
+          81.765,
+          149.489,
+          87.244,
+          154.488
+        ]
+      ],
+      "new_metric_edge_widths": [
+        "0.40",
+        "0.25"
+      ]
+    },
+    {
+      "object_id": "south-projection-neutral-d2-20261209",
+      "source_object_id": "32365a03-0172-435c-903d-db83496fa6ce",
+      "source_status": "needs-verification",
+      "exact_original_d": true,
+      "paint_envelope_bboxes": [
+        [
+          117.036,
+          185.34300000000002,
+          120.554,
+          186.796
+        ],
+        [
+          117.111,
+          185.418,
+          120.479,
+          186.721
+        ]
+      ],
+      "new_metric_edge_widths": [
+        "0.40",
+        "0.25"
+      ]
+    }
+  ],
+  "parking_preservation": [
+    {
+      "object_id": "proposal-d-west-parking-surface",
+      "nominal_bay_count": 17,
+      "serialized_subtree_identical": true
+    },
+    {
+      "object_id": "proposal-d-north-parking-surface",
+      "nominal_bay_count": 7,
+      "serialized_subtree_identical": true
+    },
+    {
+      "object_id": "proposal-d-west-parking-completion-marks",
+      "nominal_bay_count": null,
+      "serialized_subtree_identical": true
+    },
+    {
+      "object_id": "proposal-d-north-parking-completion-marks",
+      "nominal_bay_count": null,
+      "serialized_subtree_identical": true
+    }
+  ],
+  "zone_report": {
+    "ok": true,
+    "errors": [],
+    "warnings": [
+      {
+        "code": "zone_conservative_envelope",
+        "message": "Analytic enclosing rectangles or stroke envelopes were used; passing proves containment of that enclosure.",
+        "object_count": 2
+      }
+    ],
+    "checks": {
+      "zone_guards": true
+    },
+    "limits": [
+      "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+      "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+      "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+      "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+      "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+    ],
+    "selected_zone_id": null,
+    "affected_zone_ids": [],
+    "changed_shape_count": 4,
+    "required_zone_count": 2
+  },
+  "previous_independent_score": 8.0,
+  "current_subjective_whole_D_score": 9.0,
+  "score_scale": 10,
+  "quality_scope": "Declared D stage: north building and its parking/approaches, corrected roof/courtyard/grass interpretation and coherent 2D finish; includes full western row and affected connections. Not whole-quarter completion, physical survey, access certification or future roof-equipment detailing.",
+  "score_change_reasons": [
+    "Both saturated violet fills are now neutral and consistent with the architectural palette; they no longer compete with functional map surfaces.",
+    "Exact source contour coordinates remain unchanged. The final wider frame includes the complete western 17-bay row rather than hiding its end outside the crop.",
+    "The previously verified lower roof, continuous courtyard paving, source-backed grass and L-shaped wall remain unchanged and visually clear.",
+    "No new seam, false walkway across a roof, detached proposed connector or obvious material-connection defect appears in either inspected final native image."
+  ],
+  "minor_remaining_source_limits": [
+    {
+      "issue": "Exact function and material of two projections remain unconfirmed.",
+      "classification": "Minor documented source uncertainty; current graphic does not name them as balconies or assert access.",
+      "blocks_stage": false
+    },
+    {
+      "issue": "Metric graphic edges, paving module and selected material boundaries are schematic or approximate.",
+      "classification": "Explicitly documented map convention; not presented as measured construction specifications.",
+      "blocks_stage": false
+    },
+    {
+      "issue": "Detailed roof equipment is not depicted.",
+      "classification": "Future architecture detail outside the agreed D correction stage.",
+      "blocks_stage": false
+    }
+  ],
+  "visual_evidence": {
+    "candidate-projection-overview-native.png": {
+      "sha256": "0b3361c92d29a087ebdf7dc95b22b6d2e56d9049d3be305734f7a158a506eb11",
+      "bbox": [
+        48,
+        114,
+        142,
+        192
+      ],
+      "visually_inspected": true
+    },
+    "candidate-projection-full-d-native.png": {
+      "sha256": "0cbc65b67e6cfcf2a3c5712a8654c46933593b9cc5d762b2199d2e2802737cb4",
+      "bbox": [
+        30,
+        114,
+        142,
+        192
+      ],
+      "visually_inspected": true
+    }
+  },
+  "render_manifest": ".map-work/d2/projection-render-manifest.json",
+  "publication_and_live_browser_acceptance": "pending root verification; not performed by this reviewer",
+  "map_engine_policy_ledger_work_or_source_mutated_by_reviewer": false,
+  "files_written_by_this_review": [
+    ".map-work/d2/independent-final-qa.json"
+  ]
+}

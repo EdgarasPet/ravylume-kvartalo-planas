@@ -1,0 +1,69 @@
+{
+  "draft_id": "draft-20261209T154435Z-70197d8c409e4074",
+  "candidate_sha256": "a2cce98e44423bb688c2ab481b6dd9dd8ce6deefdfba2d4b522b8e77a7069cfd",
+  "base_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+  "request_sha256": "ccddfeebbbddb1b8bb6392c5f208e72a09141c5922745d9b20c8988ca8f30322",
+  "native_objects_before": 892,
+  "native_objects_after": 896,
+  "modified_existing_ids": [
+    "north-recess-court-d-20261209",
+    "north-recess-walk-d-20261209",
+    "north-side-court-d-20261209",
+    "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0",
+    "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc",
+    "32365a03-0172-435c-903d-db83496fa6ce",
+    "f7cdb796-2989-47ad-a448-b97092de4e82",
+    "b2bd057c-a57c-489c-a585-3a62b2f03341",
+    "f652076e-b77a-451f-adef-95a870357651",
+    "33616dfb-d341-45d6-8493-477f51144dc1",
+    "db16cf28-e411-4cc0-89b0-a821984484ff",
+    "7c774564-b521-45ca-9dd7-6cd4a6b76409",
+    "fe5b0cc2-29f7-45df-9b29-52661e3d91e4",
+    "c9f2abea-516b-4eb0-a8c6-6caf3b3101ec",
+    "cc59de5d-8096-4c43-b820-9991ed1b42b4",
+    "d93c0ae7-706b-4a6c-ba3d-1c222de5c3ec"
+  ],
+  "added_ids": [
+    "north-east-observed-grass-d2-20261209",
+    "north-east-paver-band-d2-20261209",
+    "north-inner-slabs-d2-20261209",
+    "north-observed-height-wall-d2-20261209"
+  ],
+  "removed_ids": [],
+  "unexpected_modified_ids": [],
+  "original_geometry_changed_ids": [],
+  "shared_existing_definition_changed_ids": [],
+  "screen_space_path_bytes_preserved": {
+    "fe5b0cc2-29f7-45df-9b29-52661e3d91e4": true,
+    "c9f2abea-516b-4eb0-a8c6-6caf3b3101ec": true,
+    "cc59de5d-8096-4c43-b820-9991ed1b42b4": true,
+    "7c774564-b521-45ca-9dd7-6cd4a6b76409": true,
+    "d93c0ae7-706b-4a6c-ba3d-1c222de5c3ec": true,
+    "f7cdb796-2989-47ad-a448-b97092de4e82": true,
+    "db16cf28-e411-4cc0-89b0-a821984484ff": true,
+    "32365a03-0172-435c-903d-db83496fa6ce": true,
+    "b2bd057c-a57c-489c-a585-3a62b2f03341": true,
+    "f652076e-b77a-451f-adef-95a870357651": true,
+    "33616dfb-d341-45d6-8493-477f51144dc1": true
+  },
+  "all_proposal_d_parking_owners_byte_identical": true,
+  "spatial": {
+    "canopy_area_m2": 62.825637999997525,
+    "slabs_area_m2": 552.0863140000029,
+    "grass_area_m2": 38.50297879469508,
+    "pavers_area_m2": 24.371735555851046,
+    "apron_outside_original_asphalt_m2": 0,
+    "slabs_outside_original_three_surface_union_m2": 0,
+    "new_ground_overlap_roof_fill_m2": 0,
+    "new_ground_overlap_parking_rows_m2": 0,
+    "new_ground_overlap_canopy_m2": 0,
+    "grass_south_y_max": 154.41950045266915
+  },
+  "limitations": [
+    "Existing 17+7 parking layout is preserved as the earlier proposal; no parking or maneuver certification is added.",
+    "Ground fills do not overlap preserved roof projections; symbolic metric L wall stroke ends at an original roof-edge anchor.",
+    "Original screen-space paint remains unchanged at all view scales; the real bounded local surfaces cover only their actual footprint.",
+    "Roof material and exact architectural purpose of the violet projections remain unverified."
+  ],
+  "passed": true
+}

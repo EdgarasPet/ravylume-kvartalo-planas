@@ -1,0 +1,18 @@
+{
+  "title": "D2 — dviejų šaltinyje matomų konstrukcijų neutralus grafinis vaizdavimas",
+  "reason": "Po realaus miesto šaltinių peržiūros abiejose ankstesnių violetinių figūrų vietose yra matoma fizinė briauna / iškyša. Paskirtis nepatvirtinta. Išsaugant tikslius kontūrus ir visus ankstesnius screen-space path, pridedami tik du riboti neutralūs architektūriniai užpildai. Naujos konstrukcijos ar balkonai neprojektuojami.",
+  "operations": [
+    {
+      "op": "add_object",
+      "object_id": "northwest-projection-neutral-d2-20261209",
+      "before": "7c774564-b521-45ca-9dd7-6cd4a6b76409",
+      "xml": "<g data-object-id=\"northwest-projection-neutral-d2-20261209\" data-name=\"Šiaurės vakarinė matoma konstrukcijos iškyša; paskirtis tikrintina\" data-kind=\"architectural-detail\" data-source-status=\"needs-verification\" data-source=\"2024 savivaldybės ortofoto ir nepriklausoma šaltinio peržiūra rodo briauną / iškyšą tiksliai šioje vietoje. Paskirtis, medžiaga ir konstrukcinis tipas nepatvirtinti. Neutralus grafinis užpildas tiksliai pakartoja išsaugotą ankstesnį kontūrą; originalūs ekraniniai path, jų geometrija, dažas, apkirpimas ir tvarka nepakeisti.\" data-source-object=\"f7cdb796-2989-47ad-a448-b97092de4e82\" data-render-role=\"neutral-source-projection-graphic\" data-edge-note=\"0.40 m metrinė linija yra scheminė žemėlapio briauna, ne išmatuotas fizinis konstrukcijos plotis.\"><path d=\"M86.795 154.363 L81.89 154.02 L87.119 149.614 L86.795 154.363 Z\" fill=\"#989b96\" stroke=\"#515b55\" stroke-width=\"0.40\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M86.795 154.363 L81.89 154.02 L87.119 149.614 L86.795 154.363 Z\" fill=\"none\" stroke=\"#989b96\" stroke-width=\"0.25\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g>"
+    },
+    {
+      "op": "add_object",
+      "object_id": "south-projection-neutral-d2-20261209",
+      "before": "7c774564-b521-45ca-9dd7-6cd4a6b76409",
+      "xml": "<g data-object-id=\"south-projection-neutral-d2-20261209\" data-name=\"Pietinė matoma konstrukcijos iškyša; paskirtis tikrintina\" data-kind=\"architectural-detail\" data-source-status=\"needs-verification\" data-source=\"2024 savivaldybės ortofoto ir nepriklausoma šaltinio peržiūra rodo briauną / iškyšą tiksliai šioje vietoje. Paskirtis, medžiaga ir konstrukcinis tipas nepatvirtinti. Neutralus grafinis užpildas tiksliai pakartoja išsaugotą ankstesnį kontūrą; originalūs ekraniniai path, jų geometrija, dažas, apkirpimas ir tvarka nepakeisti.\" data-source-object=\"32365a03-0172-435c-903d-db83496fa6ce\" data-render-role=\"neutral-source-projection-graphic\" data-edge-note=\"0.40 m metrinė linija yra scheminė žemėlapio briauna, ne išmatuotas fizinis konstrukcijos plotis.\"><path d=\"M117.236 185.543 L120.354 185.827 L119.651 186.596 L117.818 186.411 L117.236 185.543 Z\" fill=\"#989b96\" stroke=\"#515b55\" stroke-width=\"0.40\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M117.236 185.543 L120.354 185.827 L119.651 186.596 L117.818 186.411 L117.236 185.543 Z\" fill=\"none\" stroke=\"#989b96\" stroke-width=\"0.25\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g>"
+    }
+  ]
+}

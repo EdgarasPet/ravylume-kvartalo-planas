@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-09",
+  "map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+  "source_unchanged_during_gates": true,
+  "python_tests": 153,
+  "python_reported_seconds": 129.173,
+  "command_results": {
+    "validate": {
+      "command": [
+        "python",
+        "-m",
+        "map_engine.cli",
+        "--output-json",
+        ".map-work/d2/gates/validate.json",
+        "validate"
+      ],
+      "exit_code": 0,
+      "seconds": 1.993,
+      "log": ".map-work/d2/gates/validate.log"
+    },
+    "viewer_tests": {
+      "command": [
+        "node",
+        "tests/map-viewer.test.cjs"
+      ],
+      "exit_code": 0,
+      "seconds": 2.754,
+      "log": ".map-work/d2/gates/viewer_tests.log"
+    },
+    "zones": {
+      "command": [
+        "python",
+        "-m",
+        "map_engine.cli",
+        "--output-json",
+        ".map-work/d2/gates/zones.json",
+        "zones",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 5.035,
+      "log": ".map-work/d2/gates/zones.log"
+    },
+    "python_tests": {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_map_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "seconds": 129.473,
+      "log": ".map-work/d2/gates/python_tests.log"
+    },
+    "build": {
+      "command": [
+        "python",
+        "scripts/build_pages.py"
+      ],
+      "exit_code": 0,
+      "seconds": 4.059,
+      "log": ".map-work/d2/gates/build.log"
+    }
+  },
+  "all_passed": true,
+  "build_source_bytes_identical": true,
+  "verified_build_file": "public/planas/map.80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313.svg",
+  "verification_note": "Verified the actual versioned SVG named in the Pages build. An initial auxiliary comparison looked for non-existent public/planas/map.svg; all five required commands had already passed. Corrected the auxiliary filename and compared exact bytes without rerunning successful tests.",
+  "viewer_acceptance_groups": 15,
+  "build": {
+    "status": "ready",
+    "source": "planas/map.svg",
+    "objects": 898,
+    "map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+    "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+    "output": "public/planas/"
+  }
+}
