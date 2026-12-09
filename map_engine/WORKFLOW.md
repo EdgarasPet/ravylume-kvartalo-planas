@@ -128,6 +128,20 @@ python -m map_engine.cli work --task "Trumpas atlikto darbo aprašas" --zone sma
 
 Atšaukimas veikia naujame clone, jei į Git įkeltas ledger. Jis atsisako perrašyti vėlesnį neatitinkantį brėžinį. Nutrauktas įrašymas palieka write-ahead įvykį; pirmiausia perskaityk jo būseną, nekartok apply aklai. Kiekvienas atšaukimas irgi yra naujas audituotas pakeitimas.
 
+## Galutinis 9/10 kokybės priėmimas
+
+Privaloma pagal Edgaro 2026-12-09 nurodymą pačiam tikrai įvertinti užbaigiamą rezultatą. Šis priėmimas taikomas braižymo etapo vizualinei ir funkcinei visumai; techninio pakeitimų paketo testai bei publikavimas registruojami atskirai.
+
+1. **Apimtis prieš pataisas.** Įvardyk tvarkomą zoną, jos paveiktas jungtis ir siekiamą rezultatą. Po peržiūros nemažink apimties tam, kad paslėptum rastą trūkumą. Patikrinta viena zona nėra viso kvartalo priėmimas.
+2. **Tikras vaizdas.** Pats peržiūrėk dabartinį bendrą ir priartintus vaizdus, jų prieš / po palyginimą. Galutinei būsenai naudok paskelbtą peržiūrą su patikrintu map hash; maketas ar ankstesnė ekrano nuotrauka nėra naujos versijos patvirtinimas.
+3. **Vietos logika.** Patikrink esmines takų bei įvažiavimų jungtis, dangų paskirtį, parkavimo ritmą ir tinkamą laisvą erdvę pagal šio etapo apimtį. Prireikus jungtį įrodyk geometrija, o ne vien nepersidengimo testu. Statinė geometrija nepristatoma kaip nepadarytas posūkių modelis.
+4. **DNR ir brėžinio švara.** Įvertink medžiagų bei spalvų nuoseklumą, bortų galus, nereikalingus dubliavimus, tarpus, siūles, sluoksnių tvarką ir pastato / kiemo grafikos aiškumą. Esamų kontūrų nekeisk vien dėl gražesnio vaizdo be pagrįsto projektinio sprendinio.
+5. **Sąžininga išvada.** Įvardyk likusius konkrečius trūkumus ir tik tada skirk argumentuotą subjektyvų balą iš 10. Aiškiai atskirk patvirtintus duomenis nuo projektinių prielaidų. Balas nėra testų procentas, darbų procentas, realios būklės tikslumo garantija ar statybos normų atitiktis.
+6. **Taisyti arba priimti.** Kai balas mažesnis nei 9 arba neišspręstas bent vienas esminis vertinamos vietos trūkumas, etapas lieka atviras ir tęsiamos autorizuotos pataisos. Nepakelk balo vien todėl, kad pasibaigė iteracija. Pakėlimą pagrįsk konkrečiu patikrintu pagerėjimu; esminio trūkumo nepaslepia kitų sričių vidurkis. Jei darbą blokuoja konkretus trūkstamas šaltinis ar prieiga, tai užfiksuok kartu su tikru dabartiniu įvertinimu. 9/10 leidžia aiškiai įvardytus smulkius pasirenkamus patobulinimus — nereikia siekti begalinės 10/10 tobulybės.
+7. **Išsaugoti įrodymus.** Peržiūros įraše nurodyk etapą ir apimtį, SVG hash, tikrus bendro bei priartintų vaizdų įrodymus, balą su pagrindimu, likusius trūkumus ir priėmimo būseną. `work.json` bei kvartalo planas turi rodyti tą pačią tikrą būseną. Tik šiam kokybės priėmimui praėjus etapą galima žymėti užbaigtu ir pereiti prie kito.
+
+Ši taisyklė nekeičia galiojančių geometrijos patvirtinimo, saugomų objektų ir publikavimo reikalavimų. D etapo pakartotinė 6,5/10 peržiūra lieka atvira iki realių pataisų ir naujo įvertinimo.
+
 ## Sistemos užbaigimo kriterijai
 
 1. Vienas source ir visi esami objektai pasiekiami per katalogą.

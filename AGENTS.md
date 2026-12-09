@@ -29,6 +29,18 @@
 
 Geometrijos neperrašinėk per bendrą failų redaktorių apeidamas šią eigą. Engine programos ir dokumentacijos taisymai yra atskiras autorizuotas darbas; jie nesuteikia leidimo tyliai keisti žemėlapį.
 
+## Privalomas galutinis kokybės įvertinimas
+
+Edgaro 2026-12-09 nurodymas: „Svarbu visada kai baigi pats tikrai ivertink ar tikrai yra 9 balai“.
+
+- Prieš paskelbdamas braižymo etapą užbaigtu, pats apžiūrėk tikro dabartinio rezultato bendrą vaizdą ir priartintas jungtis. Palygink su ankstesniu vaizdu ir patvirtintu etalonu; sutikrink peržiūrimo SVG hash.
+- Patikrink takų ir įvažiavimų tęstinumą, vietų bei dangų logiką, bortų galus, tarpus, sluoksnių persidengimus, pastato grafikos aiškumą ir bendrą DNR. Vien nepersidengimas neįrodo jungties; vien užpildyta spraga neįrodo pagrįstos paskirties.
+- Pateik sąžiningą, argumentuotą subjektyvų balą iš 10 ir likusius trūkumus. Testų skaičius, sėkmingas įkėlimas ar įvykdytas operacijų sąrašas nėra 9/10 įrodymas. Nepriskirk pageidaujamo balo automatiškai. Esminio trūkumo nepaslepia kitų sričių vidurkis; pakeldamas balą nurodyk patikrintą pagerėjimą.
+- Jei rezultatas nesiekia 9/10 arba liko esminis neišspręstas vietos trūkumas, tęsk autorizuotas pataisas pagal įprastą draft / peržiūros / apply eigą. Etapas lieka atviras; jo nežymėk „baigta“ ar „100 %“. Jei būtinas šaltinis ar prieiga nepasiekiami, įvardyk tikrą kliūtį ir dabartinį balą.
+- Vertink iš anksto apibrėžtą etapą kartu su jo paveiktomis jungtimis. Neužmaskuok trūkumo siaurindamas kadrą ar apimtį po peržiūros. Vienos vietos balas neperkeliamas visam kvartalui.
+- 9/10 reiškia labai gerą, vientisą rezultatą sutartoje apimtyje, be esminių neužbaigtų vietų. Smulkūs pasirenkami patobulinimai gali likti aiškiai įvardyti; nereikalauk begalinio dekoravimo ar 10/10 tobulybės.
+- Peržiūros įrodymus, balo pagrindimą ir tikrą būseną išsaugok projekte. Techninį pritaikymą ir publikavimą fiksuok atskirai nuo dizaino kokybės priėmimo. Išsami eiga — `map_engine/WORKFLOW.md`, skyrius „Galutinis 9/10 kokybės priėmimas“.
+
 ## Atšaukimas ir atmintis
 
 - `history` rodo paskutinius audituotus įvykius; `history <id>` — vieno pakeitimo santrauką. Visą geometriją skaityk tik su `--geometry`.

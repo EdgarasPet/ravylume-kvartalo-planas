@@ -1920,5 +1920,27 @@
     "reason": "First technical change package was published successfully, but the wider D design quality remains incomplete: isolated walkway strip, unresolved internal curbs and unclear architectural/surface hierarchy.",
     "historical_technical_acceptance_preserved": true,
     "map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236"
+  },
+  "quality_completion_rule": {
+    "required": true,
+    "user_instruction_date": "2026-12-09",
+    "user_instruction": "Svarbu visada kai baigi pats tikrai ivertink ar tikrai yra 9 balai",
+    "minimum_subjective_score": 9,
+    "score_scale": 10,
+    "essential_unresolved_defects_allowed": false,
+    "review_scope": "Declared drawing stage plus affected connections; never infer whole-quarter acceptance from one area.",
+    "required_evidence": [
+      "current_map_hash",
+      "actual_overview",
+      "actual_closeups",
+      "before_after_review",
+      "reasoned_score",
+      "remaining_defects",
+      "acceptance_status"
+    ],
+    "below_target_action": "Continue authorized corrections and keep the stage open; report a concrete blocker if necessary.",
+    "technical_checks_are_quality_score": false,
+    "workflow_document": "map_engine/WORKFLOW.md",
+    "workflow_section": "Galutinis 9/10 kokybės priėmimas"
   }
 }
