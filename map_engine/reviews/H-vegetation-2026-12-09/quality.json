@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-09",
+  "status": "accepted",
+  "stage": "H",
+  "map_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
+  "implementation_commit": "0350a88bc1b4c0ad8924f4d7cb09240dcdc736ca",
+  "subjective_visual_score": 9,
+  "score_scale": 10,
+  "scope": "All existing district greenery/islands and canopy graphic detail, with unchanged vegetation and movement footprints.",
+  "whole_quarter_subjective_score": 8.5,
+  "whole_quarter_acceptance": "pending I-L; this is a visual estimate, not a completion percentage",
+  "basis": [
+    "Root reviewed the actual published overview and east, northwest, courtyard and southwest close views; all five DOM map hashes and revisions matched the reviewed H implementation.",
+    "Previously flat original canopy masses now use the same restrained internal foliage and lower-shade family as the seven existing courtyard trees. Small, medium and merged silhouettes read consistently at overview and close scale.",
+    "Existing lawn islands, two ovals, narrow residential strips and courtyard planting composition remain coherent with their surrounding paving. No essential H geometry defect was observed.",
+    "Original foliage outlines, turf boundaries, seven courtyard tree graphics, roads, paths, parking, roofs and object order remain intact. The local before/after, independent scope review and exact candidate match support the observed result.",
+    "The served versioned SVG bytes exactly match the canonical source; deployment CI passed."
+  ],
+  "remaining_nonblocking": [
+    "Original angular canopy boundaries are preserved; smoothing them beyond their verified silhouette would change the source extent.",
+    "A minor pre-existing south-A lawn layer seam remains assigned to K contour finishing; it is not a new gap or movement barrier.",
+    "46 source silhouettes include joined foliage masses and are not a verified count of individual trees. Species, trunks, heights and current real-world condition remain unspecified."
+  ],
+  "essential_blockers_observed": [],
+  "whole_quarter_remaining": [
+    "I: roofs and entrance graphics",
+    "J: equipment and wayfinding",
+    "K: global surface/contour finishing",
+    "L: whole-quarter acceptance"
+  ],
+  "verification": {
+    "python_tests": 153,
+    "viewer_acceptance_groups": 15,
+    "local_validation": "passed",
+    "required_zone_checks": "passed",
+    "published_ci": "success",
+    "public_source_bytes": "exact",
+    "current_live_views": 5
+  },
+  "review_document": "map_engine/reviews/H-vegetation-2026-12-09/README.md",
+  "live_evidence": "map_engine/reviews/H-vegetation-2026-12-09/live-observations.json"
+}

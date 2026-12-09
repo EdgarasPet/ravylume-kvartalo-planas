@@ -2,9 +2,9 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "H — esamų želdynų ir lajų grafika pritaikyta; laukia paskelbto vaizdo priėmimo.",
+  "current_task": "H paskelbtas ir priimtas 9/10; toliau I — visų pastatų stogai ir įėjimų grafika.",
   "current_zone": "whole-district",
-  "next_action": "Patikrinti tikslų 69cacd28 SVG paskelbimą ir gyvą visų želdynų vaizdą; tik tada priimti H ir pereiti prie I stogų bei įėjimų grafikos.",
+  "next_action": "I: pagal reviews/I-preflight-2026-12-09.md inventorizuoti ir suvienodinti stogų plokštumas, briaunas, stogelius ir įėjimų grafiką; pirmiausia dvi violetinės Maximos projekcijos, po to likusių pastatų šeimos. Neaiškių durų ar stogo įrangos paskirties nespėti.",
   "checkpoint_map_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -54,7 +54,7 @@
   "last_map_change": {
     "task": "H — visų želdynų ir lajų grafinis suvienodinimas",
     "date": "2026-12-09",
-    "status": "applied-awaiting-publication-and-live-quality-acceptance",
+    "status": "completed-published-quality-accepted",
     "before_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
     "after_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
     "event_ids": [
@@ -69,28 +69,37 @@
     "review_document": "map_engine/reviews/H-vegetation-2026-12-09/README.md",
     "application_record": "map_engine/reviews/H-vegetation-2026-12-09/application.json",
     "design_quality_acceptance": {
-      "status": "candidate-reviewed-awaiting-final-live-review",
+      "status": "accepted",
       "candidate_whole_stage_score": 9,
-      "subjective_visual_score": null,
+      "subjective_visual_score": 9,
       "score_scale": 10,
       "scope": "All existing district greenery/islands and canopy graphic detail, with unchanged vegetation and movement footprints.",
       "limits": [
         "46 source silhouettes include canopy groups, not a verified count of individual trees.",
         "Foliage highlights are schematic graphics; no species, trunks or present-day tree inventory are inferred.",
         "Original angular silhouettes and a minor pre-existing A south lawn layer seam remain."
-      ]
+      ],
+      "evidence": "map_engine/reviews/H-vegetation-2026-12-09/quality.json",
+      "reviewed_map_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d"
     },
     "publication": {
-      "status": "pending"
+      "status": "published-verified",
+      "implementation_commit": "0350a88bc1b4c0ad8924f4d7cb09240dcdc736ca",
+      "map_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
+      "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48405723760",
+      "github_actions_conclusion": "success",
+      "public_source_bytes": "exact",
+      "chrome_views": 5,
+      "evidence": "map_engine/reviews/H-vegetation-2026-12-09/publication.json"
     },
-    "completed_percent": null,
+    "completed_percent": 100,
     "verification": {
       "source_preservation": "passed",
       "independent_review": "passed",
       "exact_combined_candidate_match": "passed",
       "sequential_zone_guards": "passed",
       "reproducible_package": "passed",
-      "published_review": "pending",
+      "published_review": "passed",
       "status": "passed",
       "checked_at": "2026-12-09T21:08:21.564337+00:00",
       "map_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
@@ -2459,11 +2468,11 @@
   ],
   "quarter_roadmap": {
     "document": "map_engine/KVARTALO-PLANAS.md",
-    "active_stage": 8,
-    "active_label": "H — visi želdynai ir medžiai",
-    "status": "stage-h-applied-awaiting-publication-review",
-    "next_stage": 8,
-    "next_label": "H — visi želdynai ir medžiai",
+    "active_stage": 9,
+    "active_label": "I — visų pastatų stogai ir įėjimų grafika",
+    "status": "stage-h-accepted-stage-i-preflight-ready",
+    "next_stage": 9,
+    "next_label": "I — visų pastatų stogai ir įėjimų grafika",
     "whole_quarter_percent": null,
     "note": "Stages are not equally weighted; one completed stage does not define the whole-quarter percentage.",
     "completed_stages": [
@@ -2473,20 +2482,28 @@
       4,
       5,
       6,
-      7
+      7,
+      8
     ],
-    "quality_review": "map_engine/reviews/H-vegetation-2026-12-09/README.md"
+    "quality_review": "map_engine/reviews/H-vegetation-2026-12-09/README.md",
+    "completed_stage_count": 8,
+    "total_stage_count": 12,
+    "stage_count_ratio_percent": 66.67,
+    "next_stage_preflight": "map_engine/reviews/I-preflight-2026-12-09.md"
   },
   "quality_reassessment": {
     "date": "2026-12-09",
-    "status": "candidate-reviewed-awaiting-live-review",
+    "status": "accepted",
     "map_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
-    "subjective_visual_score": null,
+    "subjective_visual_score": 9,
     "candidate_subjective_score": 9,
     "score_scale": 10,
     "target_score": 9,
-    "completed_percent": null,
-    "review_document": "map_engine/reviews/H-vegetation-2026-12-09/README.md"
+    "completed_percent": 100,
+    "review_document": "map_engine/reviews/H-vegetation-2026-12-09/README.md",
+    "whole_quarter_subjective_score": 8.5,
+    "scope": "All existing district greenery/islands and canopy graphic detail, with unchanged vegetation and movement footprints.",
+    "evidence": "map_engine/reviews/H-vegetation-2026-12-09/quality.json"
   },
   "quality_completion_rule": {
     "required": true,
@@ -2600,6 +2617,48 @@
         "current_live_views": 6
       },
       "review_document": "map_engine/reviews/G-live-acceptance-2026-12-09/README.md"
+    },
+    {
+      "date": "2026-12-09",
+      "status": "accepted",
+      "stage": "H",
+      "map_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
+      "implementation_commit": "0350a88bc1b4c0ad8924f4d7cb09240dcdc736ca",
+      "subjective_visual_score": 9,
+      "score_scale": 10,
+      "scope": "All existing district greenery/islands and canopy graphic detail, with unchanged vegetation and movement footprints.",
+      "whole_quarter_subjective_score": 8.5,
+      "whole_quarter_acceptance": "pending I-L; this is a visual estimate, not a completion percentage",
+      "basis": [
+        "Root reviewed the actual published overview and east, northwest, courtyard and southwest close views; all five DOM map hashes and revisions matched the reviewed H implementation.",
+        "Previously flat original canopy masses now use the same restrained internal foliage and lower-shade family as the seven existing courtyard trees. Small, medium and merged silhouettes read consistently at overview and close scale.",
+        "Existing lawn islands, two ovals, narrow residential strips and courtyard planting composition remain coherent with their surrounding paving. No essential H geometry defect was observed.",
+        "Original foliage outlines, turf boundaries, seven courtyard tree graphics, roads, paths, parking, roofs and object order remain intact. The local before/after, independent scope review and exact candidate match support the observed result.",
+        "The served versioned SVG bytes exactly match the canonical source; deployment CI passed."
+      ],
+      "remaining_nonblocking": [
+        "Original angular canopy boundaries are preserved; smoothing them beyond their verified silhouette would change the source extent.",
+        "A minor pre-existing south-A lawn layer seam remains assigned to K contour finishing; it is not a new gap or movement barrier.",
+        "46 source silhouettes include joined foliage masses and are not a verified count of individual trees. Species, trunks, heights and current real-world condition remain unspecified."
+      ],
+      "essential_blockers_observed": [],
+      "whole_quarter_remaining": [
+        "I: roofs and entrance graphics",
+        "J: equipment and wayfinding",
+        "K: global surface/contour finishing",
+        "L: whole-quarter acceptance"
+      ],
+      "verification": {
+        "python_tests": 153,
+        "viewer_acceptance_groups": 15,
+        "local_validation": "passed",
+        "required_zone_checks": "passed",
+        "published_ci": "success",
+        "public_source_bytes": "exact",
+        "current_live_views": 5
+      },
+      "review_document": "map_engine/reviews/H-vegetation-2026-12-09/README.md",
+      "live_evidence": "map_engine/reviews/H-vegetation-2026-12-09/live-observations.json"
     }
   ],
   "current_prior_stage_quality_review": {

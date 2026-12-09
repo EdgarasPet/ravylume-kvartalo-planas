@@ -1,0 +1,51 @@
+{
+  "observed_on": "2026-12-09",
+  "recorded_at": "2026-12-09T21:15:22.955468+00:00",
+  "status": "passed",
+  "source": "Root personally reviewed actual connected Chrome screenshots and DOM attributes in this conversation.",
+  "views": [
+    {
+      "name": "full",
+      "map_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
+      "revision": "0350a88bc1b4c0ad8924f4d7cb09240dcdc736ca",
+      "viewBox": "-154.68842922949497,114.07452327299706,415.13511538110447,208",
+      "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-154.68843%2C114.07452%2C415.13512%2C208&full=1",
+      "visual_review": "passed"
+    },
+    {
+      "name": "east",
+      "map_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
+      "revision": "0350a88bc1b4c0ad8924f4d7cb09240dcdc736ca",
+      "viewBox": "61.63098012257312,197,125.73803975485376,63",
+      "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=61.63098%2C197%2C125.73804%2C63",
+      "visual_review": "passed"
+    },
+    {
+      "name": "northwest",
+      "map_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
+      "revision": "0350a88bc1b4c0ad8924f4d7cb09240dcdc736ca",
+      "viewBox": "-67.32951793569848,112,163.65903587139695,82",
+      "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-67.32952%2C112%2C163.65904%2C82",
+      "visual_review": "passed"
+    },
+    {
+      "name": "courtyard",
+      "map_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
+      "revision": "0350a88bc1b4c0ad8924f4d7cb09240dcdc736ca",
+      "viewBox": "42.09563627997402,260,91.80872744005195,46",
+      "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=42.09564%2C260%2C91.80873%2C46",
+      "visual_review": "passed"
+    },
+    {
+      "name": "southwest",
+      "map_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
+      "revision": "0350a88bc1b4c0ad8924f4d7cb09240dcdc736ca",
+      "viewBox": "-60.352387480909655,251,141.7047749618193,71",
+      "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-60.35239%2C251%2C141.70477%2C71",
+      "visual_review": "passed"
+    }
+  ],
+  "browser_images": "Actual browser image blocks were displayed and reviewed in the conversation. Their bytes were not retained after the connector context changed; they are not misrepresented as files in this package.",
+  "retained_images": "Five exact before/after source-rendered pairs are retained and hash-bound in render-manifest.json. Those PNGs are Inkscape exports, not browser screenshots.",
+  "last_observed_state": "Full plan restored and marked as the deliverable at the same map hash and implementation revision."
+}

@@ -1,8 +1,8 @@
 # RAVYLUME — kvartalo užbaigimo planas iki vientiso 9/10 vaizdo
 
-Data: 2026-12-09. A–G užbaigti ir paskelbti sutarta etapų apimtimi. A/B/C dabartinė atskira peržiūra ir D/E/F/G galutiniai priėmimai — po 9/10 savo apimtyse. Tai nėra viso kvartalo 9/10. Prieš H bendras vaizdas vertintas apie 8/10.
+Data: 2026-12-09. A–H užbaigti ir paskelbti sutarta etapų apimtimi. A/B/C dabartinė atskira peržiūra ir D/E/F/G/H galutiniai priėmimai — po 9/10 savo apimtyse. Tai nėra viso kvartalo 9/10. Po H bendras vaizdas vertinamas apie 8,5/10; I–L etapai dar laukia. Prieš H jis vertintas apie 8/10.
 
-G priimtas pagal tikrą Chrome bendrą vaizdą ir penkias jungčių peržiūras, tikslų viešo SVG baitų sutapimą ir sėkmingą publikavimą. Užbaigti 7 iš 12 etapų; toliau H želdynai. Etapų skaičius nėra svertinis viso kvartalo baigtumo procentas. [G galutinis priėmimas](reviews/G-live-acceptance-2026-12-09/README.md), [A–C dabartinis įvertinimas](reviews/A-C-quality-recheck-2026-12-09/README.md). Ankstesnė D grąžinimo pataisoms istorija ir visi šaltinių ribojimai išsaugomi toliau.
+G priimtas pagal tikrą Chrome bendrą vaizdą ir penkias jungčių peržiūras, tikslų viešo SVG baitų sutapimą ir sėkmingą publikavimą. H taip pat priimtas pagal tikrą bendrą ir keturis artimus Chrome vaizdus bei tikslų paskelbtą SVG. Užbaigti 8 iš 12 etapų; toliau I — stogai ir įėjimų grafika. [H galutinis priėmimas](reviews/H-vegetation-2026-12-09/README.md). Etapų skaičius nėra svertinis viso kvartalo baigtumo procentas. [G galutinis priėmimas](reviews/G-live-acceptance-2026-12-09/README.md), [A–C dabartinis įvertinimas](reviews/A-C-quality-recheck-2026-12-09/README.md). Ankstesnė D grąžinimo pataisoms istorija ir visi šaltinių ribojimai išsaugomi toliau.
 
 ## Audito pagrindas ir dabartinė būsena
 
@@ -43,7 +43,7 @@ inventorizacija.
 | Šiauriau centro parkavimo linijų ritmas neužbaigtas; atskirai palikti trumpi brūkšniai | `[35,136,88,178]` | D etape pritaikytos dvi nuoseklios 17 + 7 vietų eilės ir statinės 5,25 / 6,00 m laisvos juostos. Paskelbtas vaizdas patikrintas. |
 | Šiaurinio pastato išpjovoje matomi balti paviršiaus tarpai | Apytikriai `[99,156,122,166]`; atviros „Aikštelė“ polilinijos `cc59de5d…`, `d93c0ae7…` | Pirmame D variante pritaikytų trijų užpildų 273,5439285 m² suma yra istorinis techninis įrašas. D2 šaltiniai paneigė viso šio ploto priskyrimą kiemui ir takams: 62,825638 m² juosta yra žemesnis stogas / dengta konstrukcija. Dabartinę interpretaciją nustato [D2 šaltinių pataisa](reviews/D2-source-correction-2026-12-09.md). |
 | Apytikslio įėjimo anotacija vizualiai maišosi su architektūriniu elementu | `door-turgus`; violetinis `f7cdb796…` istoriniame registre pavadintas balkonu | Pirmame D variante redakcinis `door-turgus` paslėptas, jo vidinė geometrija ir tikrintinas statusas išsaugoti. Ankstesni „balkonų“ pavadinimai nėra patvirtinta architektūrinė paskirtis; violetines projekcijas vertinti pagal konkretų šaltinį. |
-| Stogų ir medžių vaizdavimo detalumas skiriasi | Šiaurinis pastatas, Liepojos g. 2/4/6, senos lajos ir naujas kiemas | Suvienodinti bendrą detalumo lygį, išsaugant prasmingus pastatų ir augalijos skirtumus. |
+| Stogų ir medžių vaizdavimo detalumas skiriasi | Šiaurinis pastatas, Liepojos g. 2/4/6, senos lajos ir naujas kiemas | H etape augalijos detalumas suvienodintas ir priimtas 9/10. I etape liko stogų bei įėjimų grafika, išsaugant prasmingus pastatų skirtumus. |
 
 Artimame vaizde patikrinta, kad rytinio „Maximos“ fasado laiptai jungiasi su
 viršutiniu ir apatiniu takais. Tariamo tarpo taisyti nereikia. Vakarinės
@@ -53,7 +53,7 @@ perėjos ir rausvas dviračių takas bendrame vaizde turi tęstinę struktūrą.
 
 Etapai apima dabartinio kvartalo 2D planą. Kiekvienas etapas turi konkrečią
 peržiūrą, o jo pakeitimai pritaikomi per galiojančią Map Engine darbo eigą.
-1–7 etapai **užbaigti, paskelbti ir patikrinti sutarta apimtimi**; dabartinis jų atskirų dalių įvertinimas — **9/10**. 8 etapas H pritaikytas ir laukia paskelbto vaizdo priėmimo; 9–12 etapai **suplanuoti**. Viso kvartalo pradinis auditas nėra visų pataisų užbaigimas.
+1–8 etapai **užbaigti, paskelbti ir patikrinti sutarta apimtimi**; dabartinis jų atskirų dalių įvertinimas — **9/10**. 9–12 etapai **suplanuoti**; I konkretūs radiniai ir šaltinių ribos parengti [išankstinėje peržiūroje](reviews/I-preflight-2026-12-09.md). Viso kvartalo pradinis auditas nėra visų pataisų užbaigimas.
 
 ### 1. Etaloninis kiemas ir visa artimiausia jo aplinka — užbaigta
 
@@ -217,9 +217,9 @@ nelaiko patvirtintu fiziniu transporto barjeru.
 **Baigta, kai:** maršrutai perskaitomi kaip vientisas tinklas; stovintys
 automobiliai, nauji želdynai ir bortai nepanaikina deklaruojamų jungčių.
 
-### 8. Visi želdynai ir medžiai — pritaikyta, laukia gyvo priėmimo
+### 8. Visi želdynai ir medžiai — paskelbta ir priimta, 9/10
 
-[H peržiūros paketas](reviews/H-vegetation-2026-12-09/README.md) apima visus želdynus ir lajų grafiką. Esamų 46 augalijos siluetų vidinis detalumas suderintas su septyniais kiemo medžiais; pridėta 13 grafikos grupių, nepakeitus jokio vejos, lajos ar judėjimo ploto. 46 siluetai nėra atskirų medžių inventorius. Salelių, ovalių vejų ir siaurų juostų geometrijos esminių trūkumų peržiūroje nenustatyta. Kandidato ir nepriklausomas H įvertinimas — 9/10; galutinis priėmimas po tikro paskelbto vaizdo.
+[H peržiūros paketas](reviews/H-vegetation-2026-12-09/README.md) apima visus želdynus ir lajų grafiką. Esamų 46 augalijos siluetų vidinis detalumas suderintas su septyniais kiemo medžiais; pridėta 13 grafikos grupių, nepakeitus jokio vejos, lajos ar judėjimo ploto. 46 siluetai nėra atskirų medžių inventorius. Salelių, ovalių vejų ir siaurų juostų geometrijos esminių trūkumų peržiūroje nenustatyta. Galutinis H įvertinimas po root gyvos peržiūros — 9/10. Visų penkių Chrome peržiūrų hash sutapo; tikslūs viešo SVG baitai ir sėkminga publikacija patvirtinti. [Kokybės pagrindimas ir likusios ribos](reviews/H-vegetation-2026-12-09/quality.json).
 
 Sutvarkyti likutines saleles ir jų kampus, parinkti kelis nuoseklius mažų,
 vidutinių bei didelių lajų variantus. Išsaugoti esamus augalijos plotus ir
@@ -274,9 +274,7 @@ nepaskelbia jau veikiančiu.
 
 ## Lygiagretūs darbai ir duomenų ribos
 
-Kol tvarkomi 1–3 etapai, galima tikslinti šiaurinio pastato paviršių paskirtį,
-neaiškius įėjimus ir numanomus praėjimus. Tai neturi stabdyti aiškių dangų
-ir ženklinimo pataisų kitose zonose.
+Likusių I–L etapų metu neaiškius įėjimus, architektūrines projekcijas ir numanomus praėjimus tikrinti pagal konkrečius šaltinius. Ankstesnės D2 / E šaltinių pataisos galioja; nauja grafika neturi pakeisti patvirtintos stogo ir žemės paviršiaus interpretacijos. Šaltinio klausimai neturi stabdyti aiškių pataisų kitose vietose.
 
 Išorinis 100 m apskritimas yra turimo šaltinio aprėptis. Kai kurių pietinių
 figūrų raw kontūrai jau baigiasi tuo lanku. Šio krašto užpildymas išgalvotais
@@ -290,7 +288,7 @@ atskirai. Viso kvartalo procentą skaičiuoti tik suskaidžius šiuos nevienodos
 apimties etapus į patikrinamus darbus; vien 1 iš 12 etapų nereiškia 8,3 %
 visos teritorijos darbo. Kokybės balas ir darbų baigtumas yra atskiri rodikliai.
 
-Kitas konkretus darbas: **G — pėsčiųjų ir dviračių tinklas: įėjimų, A rezervacijos, parkavimo, perėjų ir bendrų takų jungtys bei dangų perėjimai abiejose pagrindinėse įvažose.**
+Kitas konkretus darbas: **I — visų pastatų stogų ir įėjimų grafika: dvi violetinės „Maximos“ projekcijos, likusių stogų plokštumų / briaunų šeimos ir aiškus tikrų įėjimų bei redakcinių anotacijų atskyrimas.** [I peržiūros radiniai ir šaltinių ribos](reviews/I-preflight-2026-12-09.md).
 
 ## Šaltiniai projekte
 
