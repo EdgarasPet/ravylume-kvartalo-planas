@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "G — pėsčiųjų ir dviračių tinklas: baigtinė jungčių peržiūra ir šiaurinio kirtimo grafikos pataisa pritaikyta; laukia paskelbto vaizdo priėmimo.",
+  "current_task": "H — esamų želdynų ir lajų grafika pritaikyta; laukia paskelbto vaizdo priėmimo.",
   "current_zone": "whole-district",
-  "next_action": "Patikrinti būtent bb1e90de G SVG paskelbimą ir gyvą Chrome bendrą bei artimą vaizdą; tik tada užbaigti G ir pereiti prie H želdynų.",
-  "checkpoint_map_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+  "next_action": "Patikrinti tikslų 69cacd28 SVG paskelbimą ir gyvą visų želdynų vaizdą; tik tada priimti H ir pereiti prie I stogų bei įėjimų grafikos.",
+  "checkpoint_map_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,
@@ -52,34 +52,32 @@
     "scope": "Istorinis Engine 1.0 priėmimas prieš pirmą žemėlapio pakeitimą"
   },
   "last_map_change": {
-    "task": "G — pėsčiųjų ir dviračių tinklo peržiūra; dviejų šiaurinio kirtimo sandūrų grafika",
+    "task": "H — visų želdynų ir lajų grafinis suvienodinimas",
     "date": "2026-12-09",
     "status": "applied-awaiting-publication-and-live-quality-acceptance",
-    "before_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
-    "after_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
-    "candidate_map_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
-    "draft_ids": [
-      "draft-20261209T201935Z-c5594ff9bd954b8f"
-    ],
+    "before_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+    "after_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
     "event_ids": [
-      "event-20261209T202351Z-3b605139dd1b413f"
+      "event-20261209T210356Z-ee160af4e3294737",
+      "event-20261209T210522Z-91a44932d66843d6"
     ],
-    "authorization": "Edgaro 2026-12-09 tesk ir tesiam toliau viska darom 9 balais pavedimas, kartu su anksciau suteikta sio zemelapio autonomisko sutvarkymo ir publikavimo autorizacija. Taikoma tik dviem perziuretoms G siaurinio kirtimo grafinems sanduroms esamu dangu viduje. Root ir dvi nepriklausomos perziuros patikrino kandidata bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98, diff ir check; jokios taisykles ar apsaugos nekeistos. Tai ankstesnio realaus pavedimo apimties taikymas, ne teiginys, kad vartotojas atskirai perziurejo si draft.",
-    "review_document": "map_engine/reviews/G-cycle-seams-2026-12-09/README.md",
-    "network_review": "map_engine/reviews/G-pedestrian-network-2026-12-09/README.md",
-    "preservation_audit": "map_engine/reviews/G-cycle-seams-2026-12-09/independent-quality-review.json",
+    "draft_ids": [
+      "draft-20261209T210124Z-b9698dc985034193",
+      "draft-20261209T210418Z-55c5f44c5a1744f4"
+    ],
+    "authorization": "Edgaro 2026-12-09 sio pokalbio pavedimas: tesiam toliau etapus, kartu su ankstesniu sio RAVYLUME zemelapio autonomisko sutvarkymo iki 9/10 ir kelimo i GitHub pavedimu. Taikoma perziuretam H vidines lapijos grafikos sprendiniui esamu laju ir veju viduje. Root perziurejo bendra ir visus keturis artimus vaizdus, tikslu diff, nauja draft ir check; nepriklausoma perziura patvirtino nepakitusius 913 originaliu objektu, 1976 lapus, sluoksnius ir jokios naujos augalijos. Tai tikro esamo pavedimo taikymas jo apimtyje, ne teiginys apie atskira vartotojo sio draft perziura. Apsaugos nekeistos.",
+    "review_document": "map_engine/reviews/H-vegetation-2026-12-09/README.md",
+    "application_record": "map_engine/reviews/H-vegetation-2026-12-09/application.json",
     "design_quality_acceptance": {
       "status": "candidate-reviewed-awaiting-final-live-review",
-      "candidate_local_score": 9,
       "candidate_whole_stage_score": 9,
       "subjective_visual_score": null,
       "score_scale": 10,
-      "scope": "Entire predeclared G 2D network/readability inventory and affected connections; source unknowns remain explicitly unknown.",
-      "whole_quarter_score": null,
+      "scope": "All existing district greenery/islands and canopy graphic detail, with unchanged vegetation and movement footprints.",
       "limits": [
-        "Finite corridor witnesses are not all-pairs pedestrian dynamics or legal accessible-route widths.",
-        "Exact served A doorway, canopy corner, private courtyard opening, raised entrances and under-building passages are not certified.",
-        "Finite graphical correction is reviewed at useful viewport scales, not arbitrary zero-scale SVG embedding."
+        "46 source silhouettes include canopy groups, not a verified count of individual trees.",
+        "Foliage highlights are schematic graphics; no species, trunks or present-day tree inventory are inferred.",
+        "Original angular silhouettes and a minor pre-existing A south lawn layer seam remain."
       ]
     },
     "publication": {
@@ -87,20 +85,32 @@
     },
     "completed_percent": null,
     "verification": {
-      "status": "local-gates-passed",
-      "date": "2026-12-09",
+      "source_preservation": "passed",
+      "independent_review": "passed",
+      "exact_combined_candidate_match": "passed",
+      "sequential_zone_guards": "passed",
+      "reproducible_package": "passed",
+      "published_review": "pending",
+      "status": "passed",
+      "checked_at": "2026-12-09T21:08:21.564337+00:00",
+      "map_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
       "python_tests": 153,
       "python_tests_result": "passed",
+      "python_log_sha256": "360ce6a3f81dafa0004afb42ee5e6c853637f47ce7cdb8cf75a2ec130b2954b7",
+      "python_log_summary": [
+        "----------------------------------------------------------------------",
+        "Ran 153 tests in 123.964s",
+        "",
+        "OK"
+      ],
       "viewer_acceptance_groups": 15,
       "viewer_tests_result": "passed",
       "svg_validation": "passed",
       "required_zone_checks": "passed",
       "build": "passed",
-      "network_package_files": 15,
-      "network_package_check": "passed",
-      "network_clean_replay": "passed",
-      "canonical_map_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
-      "actual_published_review": "pending"
+      "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+      "review_package_replay": "passed",
+      "replayed_candidate_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d"
     }
   },
   "zone_system": {
@@ -2377,15 +2387,83 @@
         "fresh_live_browser_review": true,
         "original_dense_replay_repeated": false
       }
+    },
+    {
+      "task": "G — pėsčiųjų ir dviračių tinklo peržiūra; dviejų šiaurinio kirtimo sandūrų grafika",
+      "date": "2026-12-09",
+      "status": "completed-published-quality-accepted",
+      "before_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "after_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+      "candidate_map_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+      "draft_ids": [
+        "draft-20261209T201935Z-c5594ff9bd954b8f"
+      ],
+      "event_ids": [
+        "event-20261209T202351Z-3b605139dd1b413f"
+      ],
+      "authorization": "Edgaro 2026-12-09 tesk ir tesiam toliau viska darom 9 balais pavedimas, kartu su anksciau suteikta sio zemelapio autonomisko sutvarkymo ir publikavimo autorizacija. Taikoma tik dviem perziuretoms G siaurinio kirtimo grafinems sanduroms esamu dangu viduje. Root ir dvi nepriklausomos perziuros patikrino kandidata bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98, diff ir check; jokios taisykles ar apsaugos nekeistos. Tai ankstesnio realaus pavedimo apimties taikymas, ne teiginys, kad vartotojas atskirai perziurejo si draft.",
+      "review_document": "map_engine/reviews/G-cycle-seams-2026-12-09/README.md",
+      "network_review": "map_engine/reviews/G-pedestrian-network-2026-12-09/README.md",
+      "preservation_audit": "map_engine/reviews/G-cycle-seams-2026-12-09/independent-quality-review.json",
+      "design_quality_acceptance": {
+        "status": "accepted",
+        "candidate_local_score": 9,
+        "candidate_whole_stage_score": 9,
+        "subjective_visual_score": 9,
+        "score_scale": 10,
+        "scope": "Entire predeclared G 2D network/readability inventory and affected connections; source unknowns remain explicitly unknown.",
+        "whole_quarter_score": null,
+        "limits": [
+          "Finite corridor witnesses are not all-pairs pedestrian dynamics or legal accessible-route widths.",
+          "Exact served A doorway, canopy corner, private courtyard opening, raised entrances and under-building passages are not certified.",
+          "Finite graphical correction is reviewed at useful viewport scales, not arbitrary zero-scale SVG embedding."
+        ],
+        "final_review": "map_engine/reviews/G-live-acceptance-2026-12-09/README.md"
+      },
+      "publication": {
+        "checked_at": "2026-12-09T20:59:33.250033+00:00",
+        "status": "passed",
+        "manifest": {
+          "revision": "1a2031f7b9d0dda4a059c45d3c2e94638b1e2ff0",
+          "map_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+          "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+          "build_time": 1796849751634
+        },
+        "public_svg_bytes": 1218526,
+        "public_svg_sha256": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+        "public_svg_matches_source": true,
+        "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48402853133",
+        "github_actions_conclusion": "success",
+        "browser_views": "live-observations.json"
+      },
+      "completed_percent": 100,
+      "verification": {
+        "status": "local-gates-passed",
+        "date": "2026-12-09",
+        "python_tests": 153,
+        "python_tests_result": "passed",
+        "viewer_acceptance_groups": 15,
+        "viewer_tests_result": "passed",
+        "svg_validation": "passed",
+        "required_zone_checks": "passed",
+        "build": "passed",
+        "network_package_files": 15,
+        "network_package_check": "passed",
+        "network_clean_replay": "passed",
+        "canonical_map_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+        "actual_published_review": "passed",
+        "current_recovery_python_tests": 153,
+        "current_recovery_viewer_acceptance_groups": 15
+      }
     }
   ],
   "quarter_roadmap": {
     "document": "map_engine/KVARTALO-PLANAS.md",
-    "active_stage": 7,
-    "active_label": "G — pėsčiųjų ir dviračių tinklas",
-    "status": "stage-g-applied-awaiting-publication-review",
-    "next_stage": 7,
-    "next_label": "G — pėsčiųjų ir dviračių tinklas",
+    "active_stage": 8,
+    "active_label": "H — visi želdynai ir medžiai",
+    "status": "stage-h-applied-awaiting-publication-review",
+    "next_stage": 8,
+    "next_label": "H — visi želdynai ir medžiai",
     "whole_quarter_percent": null,
     "note": "Stages are not equally weighted; one completed stage does not define the whole-quarter percentage.",
     "completed_stages": [
@@ -2394,21 +2472,21 @@
       3,
       4,
       5,
-      6
+      6,
+      7
     ],
-    "quality_review": "map_engine/reviews/F-transport-audit-2026-12-09.md"
+    "quality_review": "map_engine/reviews/H-vegetation-2026-12-09/README.md"
   },
   "quality_reassessment": {
     "date": "2026-12-09",
     "status": "candidate-reviewed-awaiting-live-review",
-    "map_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+    "map_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
     "subjective_visual_score": null,
     "candidate_subjective_score": 9,
     "score_scale": 10,
     "target_score": 9,
     "completed_percent": null,
-    "review_document": "map_engine/reviews/G-cycle-seams-2026-12-09/README.md",
-    "reason": "Known G exterior drawing network reviewed across original full scope; local northern correction reviewed before/after. Final published Chrome acceptance still required."
+    "review_document": "map_engine/reviews/H-vegetation-2026-12-09/README.md"
   },
   "quality_completion_rule": {
     "required": true,
@@ -2491,6 +2569,37 @@
       "reason": "Whole declared F map and affected connections reviewed in live Chrome and route figures; source-defined entries, 64 full-polygon witnesses and 57 exact joins passed; no essential remaining F defect. Local multi-point/reverse maneuver and model limits remain explicit.",
       "publication_evidence": "map_engine/reviews/F-publication-2026-12-09.json",
       "quality_evidence": "map_engine/reviews/F-final-quality-2026-12-09.json"
+    },
+    {
+      "date": "2026-12-09",
+      "status": "accepted",
+      "stage": "G",
+      "map_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+      "implementation_commit": "1a2031f7b9d0dda4a059c45d3c2e94638b1e2ff0",
+      "subjective_visual_score": 9,
+      "score_scale": 10,
+      "scope": "Entire predeclared G pedestrian/cycle 2D inventory and affected connections; the 17 inventory groups retain their explicit source limits.",
+      "whole_quarter_subjective_score": 8,
+      "basis": [
+        "Actual connected Chrome overview and five close/context views show continuous readable known exterior routes.",
+        "Both northern cycle material joins read as thin seams instead of closed kerbs; original crossing bounds and white markings remain clear.",
+        "Southern crossings, whole east parking/canopy connections, residential/courtyard routes and north building exterior were inspected at the same exact map hash.",
+        "Frozen G network evidence and the exact preservation link to its F base remain valid; no new doorway or under-building route was invented."
+      ],
+      "remaining_nonblocking": [
+        "A small line-weight transition remains at the finite restoration edge at very close scale.",
+        "Exact served A doorway, accessible level transition, private courtyard opening and passages beneath buildings retain the documented unknown status."
+      ],
+      "essential_blockers_observed": [],
+      "verification": {
+        "python_tests": 153,
+        "viewer_acceptance_groups": 15,
+        "local_validation": "passed",
+        "published_ci": "success",
+        "public_source_bytes": "exact",
+        "current_live_views": 6
+      },
+      "review_document": "map_engine/reviews/G-live-acceptance-2026-12-09/README.md"
     }
   ],
   "current_prior_stage_quality_review": {

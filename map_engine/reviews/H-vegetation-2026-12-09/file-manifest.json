@@ -1,0 +1,115 @@
+{
+  "scope": "Immutable H candidate technical payload; README/publication notes tracked separately",
+  "files": [
+    {
+      "path": "after-courtyard.png",
+      "size": 860484,
+      "sha256": "ad3b3c88963ba37d22558bc8e84d919baa2aa9d6322d05f10f6d687752bfb383"
+    },
+    {
+      "path": "after-east.png",
+      "size": 980334,
+      "sha256": "d9cb61b50832ee901c5a2d6142a78a7d92b8582d768d743a4420baac9cd97b3c"
+    },
+    {
+      "path": "after-full.png",
+      "size": 1717536,
+      "sha256": "5e8737234b4e22d9e12aa574831c923723750b05505649abe19170c7aba94c59"
+    },
+    {
+      "path": "after-northwest.png",
+      "size": 1293400,
+      "sha256": "f6b2d2454bc5ccf0413aec0cf62d3a41db442ec49284d2578dc67d96fcccacba"
+    },
+    {
+      "path": "after-southwest.png",
+      "size": 811509,
+      "sha256": "4ebc39b406b4e6858cdf8e4c8d57f4a31a92f2039f9a4a735e8553e73597dcfb"
+    },
+    {
+      "path": "before-courtyard.png",
+      "size": 862621,
+      "sha256": "86d3a3aec8e90e18d21b614c7ba313895f68e2624640f80dcb6c7d711ee8df01"
+    },
+    {
+      "path": "before-east.png",
+      "size": 1001460,
+      "sha256": "010ca8c5d3f7b8976911a9e64e7f95a3e096d092ca18f121fb3908057e334366"
+    },
+    {
+      "path": "before-full.png",
+      "size": 1710884,
+      "sha256": "756ca38ee49a08736fc1fca35252b4f89ed3c768ef74e1f9817488554a288c0f"
+    },
+    {
+      "path": "before-northwest.png",
+      "size": 1316945,
+      "sha256": "0c2e3033100ecbbcc2185f393f236dea96228e4bec07af175af519233661afbf"
+    },
+    {
+      "path": "before-southwest.png",
+      "size": 816806,
+      "sha256": "2b3753efa49dff1c31a28cf8ca27efda92dbb22527fca157c610692ad8ceaac7"
+    },
+    {
+      "path": "draft-a-result.json",
+      "size": 4846,
+      "sha256": "ad1a0fb1f0d8820a7e418edabdd4dd21d4cd302b68be623e61e20e8a25e310e1"
+    },
+    {
+      "path": "draft-outside-result.json",
+      "size": 6007,
+      "sha256": "454060f5b6f344f6bedac381804278eed1acb1cdb420cb2bd411a12d120f5a15"
+    },
+    {
+      "path": "geometry-scope.json",
+      "size": 15543,
+      "sha256": "12dde41b28c012b8712df92a49dfc4b47f2f3aaa250dcd5542626ed7ee2d3432"
+    },
+    {
+      "path": "independent-review.json",
+      "size": 5089,
+      "sha256": "1c9fd28dcb5bef97958bf499b1b3227790341f8310c3cb60620150254e0aacc5"
+    },
+    {
+      "path": "preservation-proof.json",
+      "size": 2157,
+      "sha256": "481741344c6e63771e5f1200898fee9c5e7c3249981bea192fd225b23509f5bf"
+    },
+    {
+      "path": "render-manifest.json",
+      "size": 2188,
+      "sha256": "66e69b4446d28e87ad507bb7a41df9cdcdbb5ca5b1395d4752d3b6ff240d87d5"
+    },
+    {
+      "path": "replay-result.json",
+      "size": 5964,
+      "sha256": "4179cec46ba84cc78de17dabace6826eef4388d996013f3b7eff7e0c4c1b093f"
+    },
+    {
+      "path": "reproduce.py",
+      "size": 10827,
+      "sha256": "7609765faaee7a967d7fd32b9d37f3dcc65199bc6a8e7cf13640e8d2d3354a60"
+    },
+    {
+      "path": "request-outside-required.json",
+      "size": 356200,
+      "sha256": "c4f354830e13a8be2d9985b7e76cc46219658ca25b09fc0131ca6b30c82db553"
+    },
+    {
+      "path": "request-small-courtyard.json",
+      "size": 11275,
+      "sha256": "a719a02ad61936235db2e38a919bdac4f463b4ced6bd57fe7e985940568d09a7"
+    },
+    {
+      "path": "requirements.txt",
+      "size": 43,
+      "sha256": "6aae71fbcf04da2ac08d5d6ea0ad37d3be992226cfcb01b777e49478cf97d969"
+    },
+    {
+      "path": "source-bindings.json",
+      "size": 908,
+      "sha256": "34dc2871fc2b0dc1d78a66ebf7b1b9650df56aa9038337a42fa9f4477cf6ca4c"
+    }
+  ]
+}

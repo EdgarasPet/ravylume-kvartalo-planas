@@ -1,0 +1,145 @@
+{
+  "status": "passed",
+  "base_sha256": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+  "candidate_sha256": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
+  "original_raw_groups_preserved": 913,
+  "original_leaf_signatures_and_order_preserved": 1976,
+  "new_graphic_groups": 13,
+  "new_fill_paths": 310,
+  "new_paint_outside_original_canopy_and_receiver_m2": 0.0,
+  "new_plantings": 0,
+  "canonical_source_unchanged": true,
+  "sequential_checks": [
+    {
+      "request": "request-outside-required.json",
+      "zone_guard": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "checks": {
+          "zone_guards": true
+        },
+        "limits": [
+          "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+          "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+          "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+          "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+          "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+        ],
+        "selected_zone_id": null,
+        "affected_zone_ids": [],
+        "changed_shape_count": 303,
+        "required_zone_count": 2
+      }
+    },
+    {
+      "request": "request-small-courtyard.json",
+      "zone_guard": {
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "checks": {
+          "zone_guards": true
+        },
+        "limits": [
+          "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+          "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+          "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+          "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+          "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+        ],
+        "selected_zone_id": "small-courtyard",
+        "affected_zone_ids": [
+          "small-courtyard"
+        ],
+        "changed_shape_count": 7,
+        "required_zone_count": 2
+      }
+    }
+  ],
+  "source_validation": {
+    "ok": true,
+    "source": "scratch replay candidate.svg (outside canonical source)",
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "xml": true,
+      "ids_and_references": true,
+      "geometry_parsing": true,
+      "semantic_coverage": true,
+      "materials": true,
+      "source_safety": true,
+      "zones": {
+        "zone_metadata_and_references": true
+      }
+    },
+    "map_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
+    "view_box": [
+      -51.12087154,
+      114.07452327,
+      208.0,
+      208.0
+    ],
+    "object_count": 926,
+    "reference_count": 194,
+    "geometry_bounds": [
+      -46.943,
+      118.085,
+      152.878,
+      325.31
+    ],
+    "bounds_note": "World-coordinate geometry bounds; clipping and screen-space strokes can reduce or enlarge painted pixels.",
+    "zone_count": 11,
+    "required_zone_count": 2,
+    "limits": [
+      "This validates drawing integrity, not the current real-world position of every feature.",
+      "Geographic gaps and overlaps need explicit local constraints and a before/after visual review; ordinary roof/paint/surface overlaps are intentional.",
+      "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+      "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+      "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+      "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+      "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+    ]
+  },
+  "pixel_checks": [
+    {
+      "view": "full",
+      "changed_pixels": 143891,
+      "outside_finite_art_plus_1_1px_AA": 0,
+      "changed_outside_original_visible_canopy_mask": 1,
+      "changed_outside_visible_canopy_plus_1px_AA": 0
+    },
+    {
+      "view": "east",
+      "changed_pixels": 305297,
+      "outside_finite_art_plus_1_1px_AA": 0,
+      "changed_outside_original_visible_canopy_mask": 0,
+      "changed_outside_visible_canopy_plus_1px_AA": 0
+    },
+    {
+      "view": "northwest",
+      "changed_pixels": 199422,
+      "outside_finite_art_plus_1_1px_AA": 0,
+      "changed_outside_original_visible_canopy_mask": 0,
+      "changed_outside_visible_canopy_plus_1px_AA": 0
+    },
+    {
+      "view": "courtyard",
+      "changed_pixels": 38624,
+      "outside_finite_art_plus_1_1px_AA": 0,
+      "changed_outside_original_visible_canopy_mask": 0,
+      "changed_outside_visible_canopy_plus_1px_AA": 0
+    },
+    {
+      "view": "southwest",
+      "changed_pixels": 83395,
+      "outside_finite_art_plus_1_1px_AA": 0,
+      "changed_outside_original_visible_canopy_mask": 0,
+      "changed_outside_visible_canopy_plus_1px_AA": 0
+    }
+  ],
+  "limits": [
+    "Source silhouette groups do not define new tree counts or trunk positions.",
+    "Declared native render views and antialiasing bounds only; live review remains separate."
+  ]
+}

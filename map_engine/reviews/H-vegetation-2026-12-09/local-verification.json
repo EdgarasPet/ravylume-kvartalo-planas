@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "checked_at": "2026-12-09T21:08:21.564337+00:00",
+  "map_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
+  "python_tests": 153,
+  "python_tests_result": "passed",
+  "python_log_sha256": "360ce6a3f81dafa0004afb42ee5e6c853637f47ce7cdb8cf75a2ec130b2954b7",
+  "python_log_summary": [
+    "----------------------------------------------------------------------",
+    "Ran 153 tests in 123.964s",
+    "",
+    "OK"
+  ],
+  "viewer_acceptance_groups": 15,
+  "viewer_tests_result": "passed",
+  "svg_validation": "passed",
+  "required_zone_checks": "passed",
+  "build": "passed",
+  "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+  "review_package_replay": "passed",
+  "replayed_candidate_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d"
+}

@@ -1,0 +1,141 @@
+{
+  "draft_id": "draft-20261209T205312Z-ddad712aacaf462d",
+  "status": "validated",
+  "title": "H — esamų lajų vientisa lapijos grafika (outside-required)",
+  "base_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+  "candidate_hash": "b24a853ca20486c1732cb43a9039d23f0333a042af126a3504664402cb1c74a0",
+  "patch_digest": "65904f20d5d1ceb42510d6833b15a8a84c25a2d96b9830135176692f75e1da40",
+  "impact": {
+    "touched_object_ids": [
+      "h-foliage-0444c11d-outer",
+      "h-foliage-11c19a2b-outer",
+      "h-foliage-14f07b01-outer",
+      "h-foliage-15674957-outer",
+      "h-foliage-80d139d8-outer",
+      "h-foliage-83125060-outer",
+      "h-foliage-907d5925-outer",
+      "h-foliage-c4c36de0-outer",
+      "h-foliage-e2f93572-outer",
+      "h-foliage-e433bc4c-outer",
+      "h-foliage-f88132bf-outer"
+    ],
+    "changed_definition_ids": [],
+    "changed_svg_ids": [],
+    "dependent_ids": [],
+    "global_style_change": false,
+    "references_before": [],
+    "references_after": [
+      {
+        "owner": "h-foliage-0444c11d-outer",
+        "definition_id": "district"
+      },
+      {
+        "owner": "h-foliage-11c19a2b-outer",
+        "definition_id": "district"
+      },
+      {
+        "owner": "h-foliage-14f07b01-outer",
+        "definition_id": "district"
+      },
+      {
+        "owner": "h-foliage-15674957-outer",
+        "definition_id": "district"
+      },
+      {
+        "owner": "h-foliage-80d139d8-outer",
+        "definition_id": "district"
+      },
+      {
+        "owner": "h-foliage-83125060-outer",
+        "definition_id": "district"
+      },
+      {
+        "owner": "h-foliage-907d5925-outer",
+        "definition_id": "district"
+      },
+      {
+        "owner": "h-foliage-c4c36de0-outer",
+        "definition_id": "district"
+      },
+      {
+        "owner": "h-foliage-e2f93572-outer",
+        "definition_id": "district"
+      },
+      {
+        "owner": "h-foliage-e433bc4c-outer",
+        "definition_id": "district"
+      },
+      {
+        "owner": "h-foliage-f88132bf-outer",
+        "definition_id": "district"
+      }
+    ],
+    "constraints": [],
+    "limits": [
+      "Reference consumers may change appearance; this does not assert a geometric collision.",
+      "Nearby shapes and shared edges require explicit spatial constraints or visual review; arbitrary overlaps are not certified."
+    ]
+  },
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "local_xml_safety_and_references": true,
+      "shared": {
+        "xml": true,
+        "ids_and_references": true,
+        "geometry_parsing": true,
+        "semantic_coverage": true,
+        "materials": true,
+        "source_safety": true,
+        "zones": {
+          "zone_metadata_and_references": true
+        }
+      },
+      "zones": {
+        "zone_guards": true
+      }
+    },
+    "zone_validation": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "checks": {
+        "zone_guards": true
+      },
+      "limits": [
+        "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+        "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+        "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+        "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+        "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+      ],
+      "selected_zone_id": null,
+      "affected_zone_ids": [],
+      "changed_shape_count": 303,
+      "required_zone_count": 2
+    },
+    "limits": [
+      "This validates drawing integrity, not the current real-world position of every feature.",
+      "Geographic gaps and overlaps need explicit local constraints and a before/after visual review; ordinary roof/paint/surface overlaps are intentional.",
+      "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+      "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+      "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+      "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+      "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+    ],
+    "draft_id": "draft-20261209T205312Z-ddad712aacaf462d",
+    "draft_digest": "3d4c941f63a37e183a2cb0c5cac78d3f0c17d885d95088b93403a1d901048357",
+    "candidate_hash": "b24a853ca20486c1732cb43a9039d23f0333a042af126a3504664402cb1c74a0",
+    "validated_at": "2026-12-09T20:53:33.204Z"
+  },
+  "paths": {
+    "draft": "/workspace/scratch/ed14befda31b/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T205312Z-ddad712aacaf462d/draft.json",
+    "candidate": "/workspace/scratch/ed14befda31b/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T205312Z-ddad712aacaf462d/candidate.svg",
+    "diff": "/workspace/scratch/ed14befda31b/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T205312Z-ddad712aacaf462d/diff.json",
+    "before_preview": "/workspace/scratch/ed14befda31b/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T205312Z-ddad712aacaf462d/before.svg",
+    "after_preview": "/workspace/scratch/ed14befda31b/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T205312Z-ddad712aacaf462d/after.svg",
+    "validation": "/workspace/scratch/ed14befda31b/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T205312Z-ddad712aacaf462d/validation.json"
+  }
+}

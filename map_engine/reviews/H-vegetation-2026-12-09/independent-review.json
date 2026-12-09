@@ -1,0 +1,89 @@
+{
+  "record_type": "independent-h-source-geometry-layering-and-design-review",
+  "reviewer": "recover_stages",
+  "reviewed_at_utc": "2026-12-09T20:57:34.673887+00:00",
+  "base_sha256": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+  "candidate_sha256": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
+  "status": "candidate-reviewed-appropriate-for-ordinary-authorized-apply-and-live-acceptance",
+  "independent_checks": {
+    "unchanged_original_object_raw_fragments": 913,
+    "unchanged_original_leaf_signatures_including_paint_dependencies": 1976,
+    "original_leaf_relative_order_exact": true,
+    "new_graphic_groups": 13,
+    "new_graphic_paths": 310,
+    "new_paths_reparsed_independently": true,
+    "largest_added_paint_area_outside_original_canopy_and_original_turf_m2": 0.0,
+    "original_pattern_tile_intersection_preserved": [
+      -85,
+      90,
+      155,
+      330
+    ],
+    "new_paths_have_no_stroke_or_transform": true,
+    "source_receiver_layer_placement_independently_verified": true,
+    "all_seven_proposed_trees_unchanged": true,
+    "combined_candidate_equals_exact_sequential_request_results": true,
+    "all_ten_preview_image_hashes_match_manifest": true,
+    "guards": [
+      {
+        "transition": "base to outside-required candidate",
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "selected_zone_id": null,
+        "affected_zone_ids": [],
+        "changed_shape_count": 303,
+        "required_zone_count": 2
+      },
+      {
+        "transition": "outside-required candidate to combined candidate",
+        "ok": true,
+        "errors": [],
+        "warnings": [],
+        "selected_zone_id": "small-courtyard",
+        "affected_zone_ids": [
+          "small-courtyard"
+        ],
+        "changed_shape_count": 7,
+        "required_zone_count": 2
+      }
+    ],
+    "compound_receiver_later_elements_reviewed": "Both compound receivers use later filled path details; these are excluded from new artwork. No overlooked same-owner stroke-only barrier was found.",
+    "pixel_evidence_review": "Reviewed designer preservation-proof.json and exact mask-generation source. Five original-visible-canopy masks preserve source draw order and clipping; all report zero changed pixels outside visible canopy plus one antialias pixel. Four closeups have zero outside strict mask; full view has one antialias pixel.",
+    "original_physical_graph_preservation": "All old ground polygons, markings, buildings, kerbs, references and leaf order are unchanged. Additions are explicit interior vegetation-graphic objects with zero new planting; no claim of rerun dynamic routing is made."
+  },
+  "visual_review": {
+    "candidate_subjective_score": 9,
+    "score_scale": 10,
+    "scope": "Entire H existing greenery/canopy graphic consistency and affected interfaces inside original district drawing extent; not whole-quarter final acceptance.",
+    "viewed": [
+      "before-full.png",
+      "after-full.png",
+      "after-east.png",
+      "before-courtyard.png",
+      "after-courtyard.png",
+      "before-northwest.png",
+      "after-northwest.png",
+      "before-southwest.png",
+      "after-southwest.png"
+    ],
+    "basis": [
+      "Previously flat broad vegetation masses now carry a restrained consistent green palette and directional tonal leaf groups matching the existing small courtyard symbols.",
+      "Large existing vegetation groups remain groups; internal tonal masses do not introduce new tree positions or round-tree replacement of irregular footprints.",
+      "All seven existing proposed courtyard trees remain exact and visually coherent with the revised older canopy graphics.",
+      "Overview and closeups retain legible road, parking, footway, building and planted-island boundaries without new obstructions or unexplained green ground expansion.",
+      "The current planted-island composition and edges remain coherent; no material H island-geometry defect was observed in the full and declared closeup views."
+    ],
+    "essential_blockers_observed": [],
+    "nonblocking_limits": [
+      "A minor old lawn-layer seam near the south courtyard canopy remains; it is visible in the before image and is not a new route or footprint gap. Optional later graphic polish.",
+      "Original orthophoto-like angular canopy silhouettes are preserved rather than smoothed by invented geography.",
+      "Internal light and shade shapes are schematic foliage graphics; the 46 original source paths are not 46 individually verified trees.",
+      "This is candidate review using native SVG renders. Final current published browser overview and closeups with the candidate map hash are still required."
+    ]
+  },
+  "canonical_map_modified_by_reviewer": false,
+  "ledger_or_work_modified_by_reviewer": false,
+  "approval_or_apply_performed_by_reviewer": false,
+  "next_action": "Root follows the existing approved workflow; redraft the A request on the post-outside canonical base, then verify both applications, publish and review actual live map before final H acceptance."
+}

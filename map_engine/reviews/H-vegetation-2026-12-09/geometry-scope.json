@@ -1,0 +1,522 @@
+{
+  "base_sha256": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+  "original_canopy_paths": 46,
+  "pattern_definition_unchanged": true,
+  "pattern_tile": [
+    -85,
+    90,
+    240,
+    240
+  ],
+  "all_original_object_fragments_unchanged": true,
+  "seven_proposal_trees_unchanged": true,
+  "new_plantings": 0,
+  "physical_footprint_changes": 0,
+  "families": [
+    {
+      "source_path_index": 1,
+      "family": "large-or-group",
+      "source_area": 1278.0393000000008,
+      "graphic_mass_count": 35
+    },
+    {
+      "source_path_index": 2,
+      "family": "large-or-group",
+      "source_area": 201.83174999999983,
+      "graphic_mass_count": 8
+    },
+    {
+      "source_path_index": 3,
+      "family": "small",
+      "source_area": 8.995400000000032,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 4,
+      "family": "large-or-group",
+      "source_area": 532.3009000000003,
+      "graphic_mass_count": 14
+    },
+    {
+      "source_path_index": 5,
+      "family": "small",
+      "source_area": 10.977900000000119,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 6,
+      "family": "medium",
+      "source_area": 62.0872000000001,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 7,
+      "family": "large-or-group",
+      "source_area": 219.60235000000023,
+      "graphic_mass_count": 10
+    },
+    {
+      "source_path_index": 8,
+      "family": "medium",
+      "source_area": 7.765299999999989,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 9,
+      "family": "large-or-group",
+      "source_area": 47.11970000000006,
+      "graphic_mass_count": 3
+    },
+    {
+      "source_path_index": 11,
+      "family": "medium",
+      "source_area": 23.39575000000014,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 12,
+      "family": "medium",
+      "source_area": 8.947699999999996,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 13,
+      "family": "large-or-group",
+      "source_area": 37.957000000000136,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 14,
+      "family": "large-or-group",
+      "source_area": 528.5896000000004,
+      "graphic_mass_count": 13
+    },
+    {
+      "source_path_index": 15,
+      "family": "medium",
+      "source_area": 15.548000000000057,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 16,
+      "family": "medium",
+      "source_area": 47.9979000000001,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 17,
+      "family": "medium",
+      "source_area": 60.41770000000009,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 18,
+      "family": "large-or-group",
+      "source_area": 690.2582321204129,
+      "graphic_mass_count": 23
+    },
+    {
+      "source_path_index": 19,
+      "family": "medium",
+      "source_area": 40.317900000000044,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 20,
+      "family": "medium",
+      "source_area": 50.62540000000022,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 21,
+      "family": "small",
+      "source_area": 7.987700000000004,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 22,
+      "family": "large-or-group",
+      "source_area": 157.47135000000026,
+      "graphic_mass_count": 4
+    },
+    {
+      "source_path_index": 23,
+      "family": "medium",
+      "source_area": 21.63040000000009,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 24,
+      "family": "large-or-group",
+      "source_area": 96.48265000000009,
+      "graphic_mass_count": 2
+    },
+    {
+      "source_path_index": 25,
+      "family": "large-or-group",
+      "source_area": 74.94910000000029,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 26,
+      "family": "large-or-group",
+      "source_area": 241.5206000000002,
+      "graphic_mass_count": 9
+    },
+    {
+      "source_path_index": 27,
+      "family": "small",
+      "source_area": 9.712700000000105,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 28,
+      "family": "medium",
+      "source_area": 47.89020000000006,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 29,
+      "family": "large-or-group",
+      "source_area": 267.4409500000001,
+      "graphic_mass_count": 8
+    },
+    {
+      "source_path_index": 30,
+      "family": "small",
+      "source_area": 7.015400000000048,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 31,
+      "family": "small",
+      "source_area": 7.865400000000069,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 32,
+      "family": "medium",
+      "source_area": 31.167900000000056,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 33,
+      "family": "large-or-group",
+      "source_area": 592.1500000000001,
+      "graphic_mass_count": 22
+    },
+    {
+      "source_path_index": 34,
+      "family": "small",
+      "source_area": 5.6379000000000365,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 35,
+      "family": "large-or-group",
+      "source_area": 46.61655000000001,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 36,
+      "family": "large-or-group",
+      "source_area": 123.35825000000003,
+      "graphic_mass_count": 2
+    },
+    {
+      "source_path_index": 37,
+      "family": "medium",
+      "source_area": 42.48544999999997,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 38,
+      "family": "large-or-group",
+      "source_area": 469.9528000000002,
+      "graphic_mass_count": 15
+    },
+    {
+      "source_path_index": 39,
+      "family": "small",
+      "source_area": 16.407299999999996,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 40,
+      "family": "large-or-group",
+      "source_area": 120.84479999999995,
+      "graphic_mass_count": 4
+    },
+    {
+      "source_path_index": 41,
+      "family": "small",
+      "source_area": 10.718100000000033,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 42,
+      "family": "small",
+      "source_area": 5.140400000000044,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 43,
+      "family": "small",
+      "source_area": 13.070400000000054,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 44,
+      "family": "small",
+      "source_area": 6.0254000000000465,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 45,
+      "family": "medium",
+      "source_area": 34.5679000000002,
+      "graphic_mass_count": 1
+    },
+    {
+      "source_path_index": 46,
+      "family": "small",
+      "source_area": 10.702900000000053,
+      "graphic_mass_count": 1
+    }
+  ],
+  "operations": [
+    {
+      "object_id": "h-foliage-0444c11d-outer",
+      "scope": "outside-required",
+      "receiver": "0444c11d-dadc-4c94-bf67-02ce830b0176",
+      "receiver_child_index": 0,
+      "before_object_id": "ee215abf-3565-4b44-b501-5cbaaf101402",
+      "layer_position": "immediately after source receiver, before its next original sibling; later occlusion unchanged",
+      "new_paths": 5,
+      "paint_area": 18.77938896088047,
+      "paint_bounds": [
+        21.150000000000002,
+        279.40840310126896,
+        28.197387742001975,
+        283.85
+      ],
+      "outside_source_canopy_and_receiver_area": 0.0
+    },
+    {
+      "object_id": "h-foliage-e433bc4c-outer",
+      "scope": "outside-required",
+      "receiver": "e433bc4c-565a-401f-b545-dc2fc7ca830d",
+      "receiver_child_index": 0,
+      "before_object_id": "53150d28-da7a-407e-a270-829d5d57e570",
+      "layer_position": "immediately after source receiver, before its next original sibling; later occlusion unchanged",
+      "new_paths": 19,
+      "paint_area": 139.3572010844199,
+      "paint_bounds": [
+        60.15,
+        292.41793954491277,
+        72.35949940987537,
+        312.35981644487504
+      ],
+      "outside_source_canopy_and_receiver_area": 0.0
+    },
+    {
+      "object_id": "h-foliage-80d139d8-outer",
+      "scope": "outside-required",
+      "receiver": "80d139d8-306e-4e89-9033-26b230a2fc07",
+      "receiver_child_index": 0,
+      "before_object_id": "76c56ebb-af4d-558c-a63d-93e7c240cc9e",
+      "layer_position": "immediately after source receiver, before its next original sibling; later occlusion unchanged",
+      "new_paths": 8,
+      "paint_area": 81.26205882374676,
+      "paint_bounds": [
+        42.453107416756374,
+        281.1403949483474,
+        49.62355419020974,
+        300.85838073508944
+      ],
+      "outside_source_canopy_and_receiver_area": 0.0
+    },
+    {
+      "object_id": "h-foliage-15674957-outer",
+      "scope": "outside-required",
+      "receiver": "15674957-1c8c-4c62-ab0d-0ff3846ae376",
+      "receiver_child_index": 0,
+      "before_object_id": "06a52294-1323-5d53-80fa-40392e383e62",
+      "layer_position": "immediately after source receiver, before its next original sibling; later occlusion unchanged",
+      "new_paths": 5,
+      "paint_area": 12.859466629398296,
+      "paint_bounds": [
+        26.650000000000002,
+        299.64,
+        30.417020571337304,
+        303.85
+      ],
+      "outside_source_canopy_and_receiver_area": 0.0
+    },
+    {
+      "object_id": "h-foliage-83125060-outer",
+      "scope": "outside-required",
+      "receiver": "83125060-430d-4ddd-a111-6e84d57696d4",
+      "receiver_child_index": 0,
+      "before_object_id": "f6cc2bc0-f9fa-4ab1-880b-4c9cced7e56b",
+      "layer_position": "immediately after source receiver, before its next original sibling; later occlusion unchanged",
+      "new_paths": 9,
+      "paint_area": 15.44066176671365,
+      "paint_bounds": [
+        -6.899972314677534,
+        298.13941644785547,
+        10.35,
+        305.7079064749776
+      ],
+      "outside_source_canopy_and_receiver_area": 0.0
+    },
+    {
+      "object_id": "h-foliage-14f07b01-outer",
+      "scope": "outside-required",
+      "receiver": "14f07b01-d58f-4cd0-b43c-a12a877ce330",
+      "receiver_child_index": 0,
+      "before_object_id": "c4c36de0-c783-49e2-810f-40807e4caf62",
+      "layer_position": "immediately after source receiver, before its next original sibling; later occlusion unchanged",
+      "new_paths": 40,
+      "paint_area": 284.58166140524423,
+      "paint_bounds": [
+        -33.85,
+        256.14026862992444,
+        -16.150000000000002,
+        288.65677755849583
+      ],
+      "outside_source_canopy_and_receiver_area": 0.0
+    },
+    {
+      "object_id": "h-foliage-c4c36de0-outer",
+      "scope": "outside-required",
+      "receiver": "c4c36de0-c783-49e2-810f-40807e4caf62",
+      "receiver_child_index": 0,
+      "before_object_id": "907d5925-bed0-4d61-bb57-ef43aca6769a",
+      "layer_position": "immediately after source receiver, before its next original sibling; later occlusion unchanged",
+      "new_paths": 6,
+      "paint_area": 10.438249536953327,
+      "paint_bounds": [
+        143.64,
+        251.59523258903434,
+        147.00769402308617,
+        257.4534527156798
+      ],
+      "outside_source_canopy_and_receiver_area": 0.0
+    },
+    {
+      "object_id": "h-foliage-907d5925-outer",
+      "scope": "outside-required",
+      "receiver": "907d5925-bed0-4d61-bb57-ef43aca6769a",
+      "receiver_child_index": 0,
+      "before_object_id": "244e257e-daf8-49b7-8120-15ea7936d5b1",
+      "layer_position": "immediately after source receiver, before its next original sibling; later occlusion unchanged",
+      "new_paths": 36,
+      "paint_area": 264.3102332198157,
+      "paint_bounds": [
+        143.3756611815059,
+        206.14999999999998,
+        152.79799973424088,
+        250.30788679062888
+      ],
+      "outside_source_canopy_and_receiver_area": 0.0
+    },
+    {
+      "object_id": "h-foliage-e2f93572-outer",
+      "scope": "outside-required",
+      "receiver": "e2f93572-ba5e-4da4-a70a-457b39881203",
+      "receiver_child_index": 0,
+      "before_object_id": "f88132bf-42ef-4139-8549-a4da8f4cfa48",
+      "layer_position": "immediately after source receiver, before its next original sibling; later occlusion unchanged",
+      "new_paths": 5,
+      "paint_area": 27.855642163576636,
+      "paint_bounds": [
+        134.45145548826105,
+        167.14069381710726,
+        138.36,
+        177.85000000000002
+      ],
+      "outside_source_canopy_and_receiver_area": 0.0
+    },
+    {
+      "object_id": "h-foliage-f88132bf-outer",
+      "scope": "outside-required",
+      "receiver": "f88132bf-42ef-4139-8549-a4da8f4cfa48",
+      "receiver_child_index": 0,
+      "before_object_id": "a0a98a3e-4d49-47e1-9a08-c96a134dfc3e",
+      "layer_position": "immediately after source receiver, before its next original sibling; later occlusion unchanged",
+      "new_paths": 97,
+      "paint_area": 880.5295420468279,
+      "paint_bounds": [
+        -26.849999999999998,
+        118.30689350063973,
+        47.35939988583413,
+        206.35390369078806
+      ],
+      "outside_source_canopy_and_receiver_area": 0.0
+    },
+    {
+      "object_id": "h-foliage-11c19a2b-outer",
+      "scope": "outside-required",
+      "receiver": "11c19a2b-9aed-4d8b-8204-a37c31aa7e5b",
+      "receiver_child_index": 0,
+      "before_object_id": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+      "layer_position": "immediately after source receiver, before its next original sibling; later occlusion unchanged",
+      "new_paths": 73,
+      "paint_area": 632.3051434657713,
+      "paint_bounds": [
+        110.1878623610995,
+        206.14999999999998,
+        142.11634210545824,
+        249.35988442207275
+      ],
+      "outside_source_canopy_and_receiver_area": 0.0
+    },
+    {
+      "object_id": "h-foliage-court-re-a",
+      "scope": "small-courtyard",
+      "receiver": "court-redesign-walk-network",
+      "receiver_child_index": 11,
+      "before_object_id": "court-contour-south-lawn",
+      "layer_position": "immediately after source receiver, before its next original sibling; later occlusion unchanged",
+      "new_paths": 2,
+      "paint_area": 0.7615930458195552,
+      "paint_bounds": [
+        65.87864199382683,
+        291.128880416573,
+        67.17570158070492,
+        292.1994126679813
+      ],
+      "outside_source_canopy_and_receiver_area": 0.0
+    },
+    {
+      "object_id": "h-foliage-court-co-a",
+      "scope": "small-courtyard",
+      "receiver": "court-contour-south-lawn",
+      "receiver_child_index": 0,
+      "before_object_id": "court-concept13-accessible-a",
+      "layer_position": "immediately after source receiver, before its next original sibling; later occlusion unchanged",
+      "new_paths": 5,
+      "paint_area": 3.8124358368978735,
+      "paint_bounds": [
+        67.30281010615415,
+        292.82587457849473,
+        70.85753511326818,
+        295.44049840371014
+      ],
+      "outside_source_canopy_and_receiver_area": 0.0
+    }
+  ],
+  "counts": {
+    "outside-required": 11,
+    "small-courtyard": 2,
+    "maxima-east-parking": 0
+  },
+  "notes": [
+    "Added SVG objects are vegetation-graphic, never extra trees or ground obstacles.",
+    "All finite fills inherit original receiver parent and are inserted before immediate next sibling.",
+    "Lawn contours, source crown silhouettes, source data, protected anchors and routing remain unchanged.",
+    "The source pattern contains grouped canopy masses, not 46 individually certified trees.",
+    "A small same-owner fill exclusion plus interior margin preserves original compound receiver details."
+  ]
+}

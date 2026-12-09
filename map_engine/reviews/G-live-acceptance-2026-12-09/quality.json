@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-09",
+  "status": "accepted",
+  "stage": "G",
+  "map_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+  "implementation_commit": "1a2031f7b9d0dda4a059c45d3c2e94638b1e2ff0",
+  "subjective_visual_score": 9,
+  "score_scale": 10,
+  "scope": "Entire predeclared G pedestrian/cycle 2D inventory and affected connections; the 17 inventory groups retain their explicit source limits.",
+  "whole_quarter_subjective_score": 8,
+  "basis": [
+    "Actual connected Chrome overview and five close/context views show continuous readable known exterior routes.",
+    "Both northern cycle material joins read as thin seams instead of closed kerbs; original crossing bounds and white markings remain clear.",
+    "Southern crossings, whole east parking/canopy connections, residential/courtyard routes and north building exterior were inspected at the same exact map hash.",
+    "Frozen G network evidence and the exact preservation link to its F base remain valid; no new doorway or under-building route was invented."
+  ],
+  "remaining_nonblocking": [
+    "A small line-weight transition remains at the finite restoration edge at very close scale.",
+    "Exact served A doorway, accessible level transition, private courtyard opening and passages beneath buildings retain the documented unknown status."
+  ],
+  "essential_blockers_observed": [],
+  "verification": {
+    "python_tests": 153,
+    "viewer_acceptance_groups": 15,
+    "local_validation": "passed",
+    "published_ci": "success",
+    "public_source_bytes": "exact",
+    "current_live_views": 6
+  },
+  "review_document": "map_engine/reviews/G-live-acceptance-2026-12-09/README.md"
+}

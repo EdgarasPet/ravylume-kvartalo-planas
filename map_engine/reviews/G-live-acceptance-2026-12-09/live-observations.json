@@ -1,0 +1,77 @@
+{
+  "captured_at": "2026-12-09T20:58:33.416928+00:00",
+  "views": [
+    {
+      "name": "full",
+      "observation": {
+        "mapHash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+        "revision": "1a2031f7b9d0dda4a059c45d3c2e94638b1e2ff0",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-140.60924%2C114.07452%2C386.97673%2C208&full=1",
+        "viewBox": "-140.60923504941331,114.07452327299706,386.97672702094115,208"
+      },
+      "screenshot": "full.jpg",
+      "sha256": "2b6ef02e04bacd3b745bf880f57298589dd3379c640f8dd6651f48b57350f21a",
+      "capture": "Actual connected Chrome via Browser screenshot; raw JPEG bytes"
+    },
+    {
+      "name": "north",
+      "observation": {
+        "mapHash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+        "revision": "1a2031f7b9d0dda4a059c45d3c2e94638b1e2ff0",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=5.89535%2C176%2C37.2093%2C20",
+        "viewBox": "5.895349662454752,176,37.209300675090496,20"
+      },
+      "screenshot": "north.jpg",
+      "sha256": "2ef5cc347cc29327ac86f9f5c185566239d25fb161090c13ec298c5199ae0ff7",
+      "capture": "Actual connected Chrome via Browser screenshot; raw JPEG bytes"
+    },
+    {
+      "name": "south",
+      "observation": {
+        "mapHash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+        "revision": "1a2031f7b9d0dda4a059c45d3c2e94638b1e2ff0",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-53.76744%2C226%2C59.53488%2C32",
+        "viewBox": "-53.7674405400724,226,59.53488108014479,32"
+      },
+      "screenshot": "south.jpg",
+      "sha256": "ad6d91caf0154ba5887506fe96b1b3aa4c2d5b9fc159efcf28e42827c89114fd",
+      "capture": "Actual connected Chrome via Browser screenshot; raw JPEG bytes"
+    },
+    {
+      "name": "east",
+      "observation": {
+        "mapHash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+        "revision": "1a2031f7b9d0dda4a059c45d3c2e94638b1e2ff0",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=30.0814%2C183%2C148.8372%2C80",
+        "viewBox": "30.081398649819008,183,148.83720270036198,80"
+      },
+      "screenshot": "east.jpg",
+      "sha256": "44ae80668d45212b802533dd4d0576fc5d45d2f5fa61d676b6114ef6706e675f",
+      "capture": "Actual connected Chrome via Browser screenshot; raw JPEG bytes"
+    },
+    {
+      "name": "courtyards",
+      "observation": {
+        "mapHash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+        "revision": "1a2031f7b9d0dda4a059c45d3c2e94638b1e2ff0",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=6.74419%2C255%2C126.51162%2C68",
+        "viewBox": "6.744188852346156,255,126.51162229530769,68"
+      },
+      "screenshot": "courtyards.jpg",
+      "sha256": "82abe4c1ccd775d7cf0f036bcd49e639b2140133cf7a5ac611ddb90dc416a0b9",
+      "capture": "Actual connected Chrome via Browser screenshot; raw JPEG bytes"
+    },
+    {
+      "name": "northpaths",
+      "observation": {
+        "mapHash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+        "revision": "1a2031f7b9d0dda4a059c45d3c2e94638b1e2ff0",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=39.76744%2C136%2C100.46511%2C54",
+        "viewBox": "39.76744408862783,136,100.46511182274433,54"
+      },
+      "screenshot": "northpaths.jpg",
+      "sha256": "8b52b073ebfcd43cc926c924b1cfe63e99b935833d3ed0d8789cf83a15604279",
+      "capture": "Actual connected Chrome via Browser screenshot; raw JPEG bytes"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-09",
+  "status": "applied-awaiting-publication-and-live-quality-acceptance",
+  "before_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+  "after_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
+  "exact_reviewed_combined_candidate": true,
+  "events": [
+    {
+      "status": "applied",
+      "event_id": "event-20261209T210356Z-ee160af4e3294737",
+      "source": "planas/map.svg",
+      "before_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+      "after_hash": "b24a853ca20486c1732cb43a9039d23f0333a042af126a3504664402cb1c74a0",
+      "touched_object_ids": [
+        "h-foliage-0444c11d-outer",
+        "h-foliage-11c19a2b-outer",
+        "h-foliage-14f07b01-outer",
+        "h-foliage-15674957-outer",
+        "h-foliage-80d139d8-outer",
+        "h-foliage-83125060-outer",
+        "h-foliage-907d5925-outer",
+        "h-foliage-c4c36de0-outer",
+        "h-foliage-e2f93572-outer",
+        "h-foliage-e433bc4c-outer",
+        "h-foliage-f88132bf-outer"
+      ],
+      "approval_reference": "Edgaro 2026-12-09 sio pokalbio pavedimas: tesiam toliau etapus, kartu su ankstesniu sio RAVYLUME zemelapio autonomisko sutvarkymo iki 9/10 ir kelimo i GitHub pavedimu. Taikoma perziuretam H vidines lapijos grafikos sprendiniui esamu laju ir veju viduje. Root perziurejo bendra ir visus keturis artimus vaizdus, tikslu diff, nauja draft ir check; nepriklausoma perziura patvirtino nepakitusius 913 originaliu objektu, 1976 lapus, sluoksnius ir jokios naujos augalijos. Tai tikro esamo pavedimo taikymas jo apimtyje, ne teiginys apie atskira vartotojo sio draft perziura. Apsaugos nekeistos."
+    },
+    {
+      "status": "applied",
+      "event_id": "event-20261209T210522Z-91a44932d66843d6",
+      "source": "planas/map.svg",
+      "before_hash": "b24a853ca20486c1732cb43a9039d23f0333a042af126a3504664402cb1c74a0",
+      "after_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
+      "touched_object_ids": [
+        "h-foliage-court-co-a",
+        "h-foliage-court-re-a"
+      ],
+      "approval_reference": "Edgaro 2026-12-09 sio pokalbio pavedimas: tesiam toliau etapus, kartu su ankstesniu sio RAVYLUME zemelapio autonomisko sutvarkymo iki 9/10 ir kelimo i GitHub pavedimu. Taikoma perziuretam H vidines lapijos grafikos sprendiniui esamu laju ir veju viduje. Root perziurejo bendra ir visus keturis artimus vaizdus, tikslu diff, nauja draft ir check; nepriklausoma perziura patvirtino nepakitusius 913 originaliu objektu, 1976 lapus, sluoksnius ir jokios naujos augalijos. Tai tikro esamo pavedimo taikymas jo apimtyje, ne teiginys apie atskira vartotojo sio draft perziura. Apsaugos nekeistos. Antroji H uzklausa apribota KL-Z001; ji is naujo parengta po pirmo apply. Naujas bendras kandidatas tiksliai sutampa su root ir nepriklausomai perziuretu 69cacd28; saugomos A atramos ir jungtys nepakeistos."
+    }
+  ],
+  "known_stale_draft": "The original outside draft was correctly rejected after G acceptance updated work.json. A fresh draft with the same exact candidate was reviewed under the current checkpoint; no policy bypass or rollback was used.",
+  "candidate_scope_score": 9,
+  "final_live_score": null,
+  "source_geometry_unchanged": true,
+  "new_plantings": 0,
+  "original_object_groups_preserved": 913,
+  "new_graphic_groups": 13,
+  "original_leaf_signatures_and_order_preserved": 1976,
+  "new_graphic_paths": 310
+}

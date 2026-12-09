@@ -1,0 +1,13 @@
+{
+  "base_commit": "1a2031f7b9d0dda4a059c45d3c2e94638b1e2ff0",
+  "base_map_sha256": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+  "candidate_map_sha256": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
+  "engine_and_registry_sha256": {
+    "map_engine/registry.json": "c3cf9b7610d50072ce4cbe9787c6d32a94ae00bcefbdb88fc70d97c637349d75",
+    "map_engine/patches.py": "6b7d6a80e4c069e18bc5b0af79274f275f72bc4544ecb1aa3ccaea82b62ee0eb",
+    "map_engine/zones.py": "b437a7eb0978289ae51c66d99b640a8898449fec9b71dc3c225e9ac54622e63f",
+    "map_engine/geometry.py": "7aa1450f9397c799a4d00b2d814e404ec3568291cd0692cc32c6963cca150d6d",
+    "map_engine/validation.py": "6c7163b9bfd217ab5f0e11e05d1c2de64570208f2e27fc805bb3a55245e5242e"
+  },
+  "provenance": "Existing source canopy and receiving lawn geometry; graphic proposal only. No present-day survey or new planting."
+}

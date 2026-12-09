@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-09T20:59:33.250033+00:00",
+  "status": "passed",
+  "manifest": {
+    "revision": "1a2031f7b9d0dda4a059c45d3c2e94638b1e2ff0",
+    "map_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+    "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+    "build_time": 1796849751634
+  },
+  "public_svg_bytes": 1218526,
+  "public_svg_sha256": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+  "public_svg_matches_source": true,
+  "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48402853133",
+  "github_actions_conclusion": "success",
+  "browser_views": "live-observations.json"
+}

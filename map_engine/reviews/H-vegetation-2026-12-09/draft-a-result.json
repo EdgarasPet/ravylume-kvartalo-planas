@@ -1,0 +1,98 @@
+{
+  "draft_id": "draft-20261209T205334Z-60da3a673cb14e3a",
+  "status": "validated",
+  "title": "H — esamų lajų vientisa lapijos grafika (small-courtyard)",
+  "base_hash": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+  "candidate_hash": "95730806966e5676138f8b9c18d989d33599d76c5a2d21f986c1128f7b9d58d7",
+  "patch_digest": "0664687bd03aa218ee8d770a4cd15a0d39f975b0151328891169d4735f04acea",
+  "impact": {
+    "touched_object_ids": [
+      "h-foliage-court-co-a",
+      "h-foliage-court-re-a"
+    ],
+    "changed_definition_ids": [],
+    "changed_svg_ids": [],
+    "dependent_ids": [],
+    "global_style_change": false,
+    "references_before": [],
+    "references_after": [
+      {
+        "owner": "h-foliage-court-co-a",
+        "definition_id": "district"
+      },
+      {
+        "owner": "h-foliage-court-re-a",
+        "definition_id": "district"
+      }
+    ],
+    "constraints": [],
+    "limits": [
+      "Reference consumers may change appearance; this does not assert a geometric collision.",
+      "Nearby shapes and shared edges require explicit spatial constraints or visual review; arbitrary overlaps are not certified."
+    ]
+  },
+  "validation": {
+    "ok": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "local_xml_safety_and_references": true,
+      "shared": {
+        "xml": true,
+        "ids_and_references": true,
+        "geometry_parsing": true,
+        "semantic_coverage": true,
+        "materials": true,
+        "source_safety": true,
+        "zones": {
+          "zone_metadata_and_references": true
+        }
+      },
+      "zones": {
+        "zone_guards": true
+      }
+    },
+    "zone_validation": {
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "checks": {
+        "zone_guards": true
+      },
+      "limits": [
+        "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+        "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+        "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+        "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+        "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+      ],
+      "selected_zone_id": "small-courtyard",
+      "affected_zone_ids": [
+        "small-courtyard"
+      ],
+      "changed_shape_count": 7,
+      "required_zone_count": 2
+    },
+    "limits": [
+      "This validates drawing integrity, not the current real-world position of every feature.",
+      "Geographic gaps and overlaps need explicit local constraints and a before/after visual review; ordinary roof/paint/surface overlaps are intentional.",
+      "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+      "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+      "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+      "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+      "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+    ],
+    "draft_id": "draft-20261209T205334Z-60da3a673cb14e3a",
+    "draft_digest": "69039e726e76edc04f5c58399f5d2a12e453e407d885ba99eebc18a316b8ff76",
+    "candidate_hash": "95730806966e5676138f8b9c18d989d33599d76c5a2d21f986c1128f7b9d58d7",
+    "validated_at": "2026-12-09T20:53:50.007Z"
+  },
+  "paths": {
+    "draft": "/workspace/scratch/ed14befda31b/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T205334Z-60da3a673cb14e3a/draft.json",
+    "candidate": "/workspace/scratch/ed14befda31b/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T205334Z-60da3a673cb14e3a/candidate.svg",
+    "diff": "/workspace/scratch/ed14befda31b/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T205334Z-60da3a673cb14e3a/diff.json",
+    "before_preview": "/workspace/scratch/ed14befda31b/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T205334Z-60da3a673cb14e3a/before.svg",
+    "after_preview": "/workspace/scratch/ed14befda31b/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T205334Z-60da3a673cb14e3a/after.svg",
+    "validation": "/workspace/scratch/ed14befda31b/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T205334Z-60da3a673cb14e3a/validation.json"
+  }
+}

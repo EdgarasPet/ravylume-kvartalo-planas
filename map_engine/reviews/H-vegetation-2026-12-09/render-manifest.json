@@ -1,0 +1,99 @@
+{
+  "base_sha256": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+  "candidate_sha256": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
+  "views": {
+    "full": [
+      [
+        -51.12087154,
+        114.07452327,
+        208,
+        208
+      ],
+      1600,
+      1600
+    ],
+    "east": [
+      [
+        101,
+        197,
+        47,
+        63
+      ],
+      940,
+      1260
+    ],
+    "northwest": [
+      [
+        -27,
+        112,
+        83,
+        82
+      ],
+      1260,
+      1245
+    ],
+    "courtyard": [
+      [
+        58,
+        260,
+        60,
+        46
+      ],
+      1200,
+      920
+    ],
+    "southwest": [
+      [
+        -41,
+        251,
+        103,
+        71
+      ],
+      1442,
+      994
+    ]
+  },
+  "renderer": "Inkscape 1.4 native non-scaling strokes, viewport-only copy",
+  "renders": [
+    {
+      "path": "before-full.png",
+      "sha256": "756ca38ee49a08736fc1fca35252b4f89ed3c768ef74e1f9817488554a288c0f"
+    },
+    {
+      "path": "after-full.png",
+      "sha256": "5e8737234b4e22d9e12aa574831c923723750b05505649abe19170c7aba94c59"
+    },
+    {
+      "path": "before-east.png",
+      "sha256": "010ca8c5d3f7b8976911a9e64e7f95a3e096d092ca18f121fb3908057e334366"
+    },
+    {
+      "path": "after-east.png",
+      "sha256": "d9cb61b50832ee901c5a2d6142a78a7d92b8582d768d743a4420baac9cd97b3c"
+    },
+    {
+      "path": "before-northwest.png",
+      "sha256": "0c2e3033100ecbbcc2185f393f236dea96228e4bec07af175af519233661afbf"
+    },
+    {
+      "path": "after-northwest.png",
+      "sha256": "f6b2d2454bc5ccf0413aec0cf62d3a41db442ec49284d2578dc67d96fcccacba"
+    },
+    {
+      "path": "before-courtyard.png",
+      "sha256": "86d3a3aec8e90e18d21b614c7ba313895f68e2624640f80dcb6c7d711ee8df01"
+    },
+    {
+      "path": "after-courtyard.png",
+      "sha256": "ad3b3c88963ba37d22558bc8e84d919baa2aa9d6322d05f10f6d687752bfb383"
+    },
+    {
+      "path": "before-southwest.png",
+      "sha256": "2b3753efa49dff1c31a28cf8ca27efda92dbb22527fca157c610692ad8ceaac7"
+    },
+    {
+      "path": "after-southwest.png",
+      "sha256": "4ebc39b406b4e6858cdf8e4c8d57f4a31a92f2039f9a4a735e8553e73597dcfb"
+    }
+  ]
+}

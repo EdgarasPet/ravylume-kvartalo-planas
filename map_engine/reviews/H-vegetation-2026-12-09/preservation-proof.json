@@ -1,0 +1,56 @@
+{
+  "base_sha256": "bb1e90de7ad2718857cf3a7913dfbbee2de194f62f51625b6ec786a714cb1b98",
+  "candidate_sha256": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
+  "original_object_groups_preserved": 913,
+  "added_graphic_groups": 13,
+  "all_original_object_fragments_byte_serialization_unchanged": true,
+  "all_original_order_preserved": true,
+  "all_original_definition_fragments_unchanged": true,
+  "source_receiver_layer_insertion_verified": true,
+  "current_canonical_unchanged": true,
+  "new_plantings": 0,
+  "physical_footprint_changes": 0,
+  "pixel_checks": [
+    {
+      "view": "full",
+      "changed_pixels": 143891,
+      "outside_finite_art_plus_1_1px_AA": 0,
+      "changed_outside_original_visible_canopy_mask": 1,
+      "changed_outside_visible_canopy_plus_1px_AA": 0
+    },
+    {
+      "view": "east",
+      "changed_pixels": 305297,
+      "outside_finite_art_plus_1_1px_AA": 0,
+      "changed_outside_original_visible_canopy_mask": 0,
+      "changed_outside_visible_canopy_plus_1px_AA": 0
+    },
+    {
+      "view": "northwest",
+      "changed_pixels": 199422,
+      "outside_finite_art_plus_1_1px_AA": 0,
+      "changed_outside_original_visible_canopy_mask": 0,
+      "changed_outside_visible_canopy_plus_1px_AA": 0
+    },
+    {
+      "view": "courtyard",
+      "changed_pixels": 38624,
+      "outside_finite_art_plus_1_1px_AA": 0,
+      "changed_outside_original_visible_canopy_mask": 0,
+      "changed_outside_visible_canopy_plus_1px_AA": 0
+    },
+    {
+      "view": "southwest",
+      "changed_pixels": 83395,
+      "outside_finite_art_plus_1_1px_AA": 0,
+      "changed_outside_original_visible_canopy_mask": 0,
+      "changed_outside_visible_canopy_plus_1px_AA": 0
+    }
+  ],
+  "limits": [
+    "Source crown silhouettes include canopy groups and source uncertainty; new internal light marks are graphic masses only.",
+    "Pixel checks cover declared overview and closeup native Inkscape frames, not arbitrary zero-scale SVG embedding.",
+    "Masks preserve source occlusion; 1px allowance covers raster antialiasing only.",
+    "No present-day species, trunk positions, heights or accessibility certification."
+  ]
+}

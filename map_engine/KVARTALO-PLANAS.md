@@ -1,9 +1,8 @@
 # RAVYLUME — kvartalo užbaigimo planas iki vientiso 9/10 vaizdo
 
-Data: 2026-12-09. Būsena: A, B, C, D, E ir F užbaigti sutarta etapų apimtimi; šaltinių pataisos paskelbtos ir patikrintos gyvoje peržiūroje.
-Pirmo D varianto įgyvendinimo ir jo grąžinimo pataisoms įrodymai išlieka kaip istorija. Galutinis visos D dalies subjektyvus grafikos ir šaltinių korekcijos įvertinimas — 9/10.
-Ankstesnis 6,5/10 ir tarpinis 8/10 balai pakelti tik po konkrečių stogo, kiemo, sienelės, želdinio ir architektūrinių projekcijų pataisų. Tai nėra viso kvartalo baigtumo procentas ar matavimo tikslumo garantija.
-E pataisos pagal 3D atlasą, ortofoto ir TOPO paskelbtos; visas E ir paveiktų jungčių priartinimai patikrinti Chrome, vieši SVG baitai bei DOM hash sutampa. E priimtas 9/10. F priimtas 9/10: patikslinti du krovos konteineriai ir atvira vakarinė įvaža;64 transporto trasos bei 57 tikslios jungtys nepriklausomai patikrintos, visas paskelbtas žemėlapis ir manevrai peržiūrėti. Užbaigti 6 iš 12 etapų; toliau G pėsčiųjų ir dviračių tinklas. Etapų skaičius nėra svertinis viso kvartalo baigtumo procentas.
+Data: 2026-12-09. A–G užbaigti ir paskelbti sutarta etapų apimtimi. A/B/C dabartinė atskira peržiūra ir D/E/F/G galutiniai priėmimai — po 9/10 savo apimtyse. Tai nėra viso kvartalo 9/10. Prieš H bendras vaizdas vertintas apie 8/10.
+
+G priimtas pagal tikrą Chrome bendrą vaizdą ir penkias jungčių peržiūras, tikslų viešo SVG baitų sutapimą ir sėkmingą publikavimą. Užbaigti 7 iš 12 etapų; toliau H želdynai. Etapų skaičius nėra svertinis viso kvartalo baigtumo procentas. [G galutinis priėmimas](reviews/G-live-acceptance-2026-12-09/README.md), [A–C dabartinis įvertinimas](reviews/A-C-quality-recheck-2026-12-09/README.md). Ankstesnė D grąžinimo pataisoms istorija ir visi šaltinių ribojimai išsaugomi toliau.
 
 ## Audito pagrindas ir dabartinė būsena
 
@@ -54,8 +53,7 @@ perėjos ir rausvas dviračių takas bendrame vaizde turi tęstinę struktūrą.
 
 Etapai apima dabartinio kvartalo 2D planą. Kiekvienas etapas turi konkrečią
 peržiūrą, o jo pakeitimai pritaikomi per galiojančią Map Engine darbo eigą.
-1, 2, 3, 4, 5 ir 6 etapai **užbaigti, paskelbti ir patikrinti sutarta apimtimi**. D, E ir F galutinis atskirų dalių įvertinimas — **9/10**. 7–12 etapai
-**suplanuoti**. Viso kvartalo pradinis auditas nėra visų pataisų užbaigimas.
+1–7 etapai **užbaigti, paskelbti ir patikrinti sutarta apimtimi**; dabartinis jų atskirų dalių įvertinimas — **9/10**. 8 etapas H pritaikytas ir laukia paskelbto vaizdo priėmimo; 9–12 etapai **suplanuoti**. Viso kvartalo pradinis auditas nėra visų pataisų užbaigimas.
 
 ### 1. Etaloninis kiemas ir visa artimiausia jo aplinka — užbaigta
 
@@ -202,7 +200,9 @@ transporto modelius, nurodant jų gabaritus ir likusias prielaidas.
 **Baigta, kai:** kiekviena projektuojama transporto jungtis turi veikiančią
 trajektoriją ir nepriklauso nuo per užimtą vietą vedančio pravažiavimo.
 
-### 7. Pėsčiųjų ir dviračių tinklas
+### 7. Pėsčiųjų ir dviračių tinklas — paskelbta ir priimta, 9/10
+
+[G galutinis priėmimas](reviews/G-live-acceptance-2026-12-09/README.md): visos 17 inventoriaus grupių peržiūrėtos, 26 teigiami koridoriaus liudijimai ir dvi tiesioginės dviračių dangų briaunos išsaugotos. Dvi šiaurinio kirtimo sandūros sutvarkytos nepakeitus esamų dangų ar ženklinimo. Tikras paskelbtas bendras vaizdas ir paveiktos jungtys patikrinti; nežinomi įėjimai ir aukščiai lieka nežinomi.
 
 Sujungti įėjimus, parkavimą, perėjas ir bendrus takus; suvienodinti dangų
 perėjimus. A rezervą vertinti kartu su keliu iki aptarnaujamo įėjimo.
@@ -217,7 +217,9 @@ nelaiko patvirtintu fiziniu transporto barjeru.
 **Baigta, kai:** maršrutai perskaitomi kaip vientisas tinklas; stovintys
 automobiliai, nauji želdynai ir bortai nepanaikina deklaruojamų jungčių.
 
-### 8. Visi želdynai ir medžiai
+### 8. Visi želdynai ir medžiai — pritaikyta, laukia gyvo priėmimo
+
+[H peržiūros paketas](reviews/H-vegetation-2026-12-09/README.md) apima visus želdynus ir lajų grafiką. Esamų 46 augalijos siluetų vidinis detalumas suderintas su septyniais kiemo medžiais; pridėta 13 grafikos grupių, nepakeitus jokio vejos, lajos ar judėjimo ploto. 46 siluetai nėra atskirų medžių inventorius. Salelių, ovalių vejų ir siaurų juostų geometrijos esminių trūkumų peržiūroje nenustatyta. Kandidato ir nepriklausomas H įvertinimas — 9/10; galutinis priėmimas po tikro paskelbto vaizdo.
 
 Sutvarkyti likutines saleles ir jų kampus, parinkti kelis nuoseklius mažų,
 vidutinių bei didelių lajų variantus. Išsaugoti esamus augalijos plotus ir
