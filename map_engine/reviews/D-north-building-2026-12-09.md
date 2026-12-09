@@ -1,7 +1,7 @@
 # D etapas — šiaurinis pastatas, parkavimas ir dangų užbaigimas
 
 <!-- D_STATUS_BEGIN -->
-**2026-12-09. Būsena: D etapas pritaikytas, paskelbtas ir patikrintas gyvame Chrome. Priėmimas — 5 iš 5 kriterijų, 100 % šio konkretaus etapo.**
+**2026-12-09 pakartotinė peržiūra: D pirmas variantas paskelbtas, bet etapas grąžintas kokybės pataisoms.** Subjektyvus šiaurinės dalies vaizdo ir aiškumo vertinimas — apie 6,5/10. Toliau aprašytas 5/5 techninis priėmimas yra istorinis pakeitimų paketo įgyvendinimo faktas; jis nepatvirtina galutinio D zonos dizaino užbaigtumo. [Kokybės peržiūra ir pataisų eilė](D-quality-reassessment-2026-12-09.md).
 <!-- D_STATUS_END -->
 
 ## Problema ir projektinis sprendinys

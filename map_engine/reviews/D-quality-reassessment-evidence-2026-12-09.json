@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "type": "quality-reassessment",
+  "map_geometry_changed": false,
+  "browser": {
+    "map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+    "revision": "19c0903ca78590a2b9b341a25b4ffb6849654abf",
+    "view_box": "34.44550782051282,126,96.10897435897435,66",
+    "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+    "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=34.44551%2C126%2C96.10897%2C66",
+    "detail_url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=76%2C140%2C56%2C40",
+    "detail_view_box": "74.87606837606837,140,58.24786324786324,40",
+    "checked_at_utc": "2026-12-09T07:02:05.721Z"
+  },
+  "geometry": {
+    "map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+    "scope": "Exact source fill geometry against the same seven adjacent walkway objects used in D QA; not physical pedestrian access or every possible route.",
+    "walkway_comparison": [
+      {
+        "id": "cf44fbd4-fd5a-41d1-acfc-0a056753e987",
+        "distance_m": 36.927084588775536,
+        "intersects": false,
+        "shared_boundary_length_m": 0.0
+      },
+      {
+        "id": "dc3c85e0-f973-4783-b145-e10d2d42c757",
+        "distance_m": 11.958059081640311,
+        "intersects": false,
+        "shared_boundary_length_m": 0.0
+      },
+      {
+        "id": "be351347-ce0f-419a-9a55-614a2d6ddb37",
+        "distance_m": 11.958058089898392,
+        "intersects": false,
+        "shared_boundary_length_m": 0.0
+      },
+      {
+        "id": "facade-paving-00ff59e6-4dee-57b1-8edd-431899384af5",
+        "distance_m": 16.619497134390077,
+        "intersects": false,
+        "shared_boundary_length_m": 0.0
+      },
+      {
+        "id": "facade-paving-8e21d9ee-bfa9-5c34-9ade-a0c940ac74d5",
+        "distance_m": 11.958059081640311,
+        "intersects": false,
+        "shared_boundary_length_m": 0.0
+      },
+      {
+        "id": "b6da09d3-911d-42a4-a7bc-9226d20337d6",
+        "distance_m": 28.736936858336176,
+        "intersects": false,
+        "shared_boundary_length_m": 0.0
+      },
+      {
+        "id": "09816ecd-b9aa-48a5-abdd-250a332635ec",
+        "distance_m": 28.970123662145458,
+        "intersects": false,
+        "shared_boundary_length_m": 0.0
+      }
+    ],
+    "nearest_compared_walkway_m": 11.958058089898392,
+    "curb_elements_identical_to_C": {
+      "fe5b0cc2-29f7-45df-9b29-52661e3d91e4": true,
+      "7c774564-b521-45ca-9dd7-6cd4a6b76409": true
+    }
+  },
+  "screenshot": {
+    "path": "map_engine/reviews/D-quality-reassessment-detail-2026-12-09.jpg",
+    "sha256": "49d9ce6e5ef4e62962b0a7c648fa9bf1f8a435eadad7485c8a7f7d9f0c9415c9",
+    "bytes": 63609,
+    "original_browser_jpeg": true
+  },
+  "assessment": {
+    "visual_score": 6.5,
+    "scale": 10,
+    "subjective": true,
+    "target_score": 9,
+    "status": "reopened",
+    "scope": "North-building area visual coherence and functional clarity; not whole-quarter scoring or real-world certification."
+  }
+}

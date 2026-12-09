@@ -1,9 +1,9 @@
 # RAVYLUME — kvartalo užbaigimo planas iki vientiso 9/10 vaizdo
 
-Data: 2026-12-09. Būsena: A, B, C ir D etapai paskelbti ir patikrinti Chrome.
-D geometrijos, išsaugojimo, vietinių patikrų ir paskelbimo įrodymai užfiksuoti.
-D priėmimas užbaigtas: 5/5, 100 % šio etapo.
-Kitas darbas — 5 etapas (E), Liepojos g. 2, 4 ir 6 aplinka. Viso kvartalo 9/10 priėmimas neatliktas.
+Data: 2026-12-09. Būsena: A, B ir C užbaigti; D pirmas variantas paskelbtas, tačiau grąžintas kokybės pataisoms.
+D techninio pritaikymo ir publikavimo įrodymai išlieka, bet bendros zonos kokybės užbaigimas atšauktas.
+Pakartotinės peržiūros subjektyvus balas — apie 6,5/10; tai nėra darbų procentas.
+Kitas darbas — D pataisos: rytinis kiemo mazgas, pėsčiųjų jungtis, bortų galai ir grafikos aiškumas. E etapas seka po D priėmimo.
 
 ## Audito pagrindas ir dabartinė būsena
 
@@ -54,7 +54,7 @@ perėjos ir rausvas dviračių takas bendrame vaizde turi tęstinę struktūrą.
 
 Etapai apima dabartinio kvartalo 2D planą. Kiekvienas etapas turi konkrečią
 peržiūrą, o jo pakeitimai pritaikomi per galiojančią Map Engine darbo eigą.
-1, 2, 3 ir 4 etapai **užbaigti, paskelbti ir patikrinti**. 5–12 etapai
+1, 2 ir 3 etapai **užbaigti, paskelbti ir patikrinti**. 4 etapas (D) **grąžintas kokybės pataisoms** po pirmo varianto peržiūros. 5–12 etapai
 **suplanuoti**. Viso kvartalo pradinis auditas nėra visų pataisų užbaigimas.
 
 ### 1. Etaloninis kiemas ir visa artimiausia jo aplinka — užbaigta
@@ -117,7 +117,7 @@ C priėmimas — 5/5: vieši SVG baitai ir gyvas Chrome patikrinti;
 **Baigta, kai:** visas komercinis centras turi vientisą parkavimo ir
 pėsčiųjų dangų sistemą; galai, kampai ir įėjimų mazgai nepalieka atsitiktinių lopų.
 
-### 4. Šiaurinis pastatas ir jo aikštelės — užbaigta
+### 4. Šiaurinis pastatas ir jo aikštelės — grąžinta kokybės pataisoms
 
 D etape pritaikytos 17 + 7 projektinės 2,50 × 5,10 m vietos, pilnas
 ženklinimo ritmas ir trys tikslūs 273,5439285 m² dangų užpildai.
@@ -128,12 +128,10 @@ pastatai ir balkonai lieka tikslūs. A/B/C ir bendros medžiagos išsaugotos.
 
 [D peržiūra](reviews/D-north-building-2026-12-09.md) saugo geometrijos,
 išsaugojimo, vaizdo ir pritaikymo įrodymus. Privalomos vietinės patikros
-praėjo. D priėmimas — **5/5, 100 % šio etapo**; vieši SVG baitai ir gyvas Chrome patikrinti.
+praėjo. **5/5, 100 % buvo pirmo techninio pakeitimų paketo atlikimo įrašas.** Pakartotinėje peržiūroje D zonos kokybės užbaigimas atšauktas: trūksta aiškios naujos pėsčiųjų juostos jungties, nebaigta vidinių bortų logika ir bendras grafikos aiškumas. [Kokybės peržiūra](reviews/D-quality-reassessment-2026-12-09.md) nustato pataisų eilę.
 [Publikavimo įrodymai](reviews/D-north-building-publication-2026-12-09.json) išsaugoti.
 
-**Baigta, kai:** nuoseklus paviršių, parkavimo ir architektūros sprendinys
-pritaikytas audituota eiga, o vieši SVG baitai ir gyvas Chrome sutampa
-su patikrintu šaltiniu.
+**Baigta, kai:** aiškiai parodytos pėsčiųjų jungtys, išspręsta vidinių bortų ir dangų ribų logika, o pastato ir kiemo grafika sudaro vientisą vaizdą. Konkretus sprendinys turi pereiti audituotą pritaikymą ir paskelbto vaizdo patikrą. Vien failų ar persidengimų patikros nėra šio kokybės priėmimo pakaitalas.
 
 ### 5. Liepojos g. 2, 4 ir 6 gyvenamųjų namų aplinka
 
@@ -235,7 +233,7 @@ atskirai. Viso kvartalo procentą skaičiuoti tik suskaidžius šiuos nevienodos
 apimties etapus į patikrinamus darbus; vien 1 iš 12 etapų nereiškia 8,3 %
 visos teritorijos darbo. Kokybės balas ir darbų baigtumas yra atskiri rodikliai.
 
-Kitas konkretus darbas: **5 etapas (E), Liepojos g. 2, 4 ir 6 aplinka.**
+Kitas konkretus darbas: **D kokybės pataisos — rytinis kiemo mazgas, naujos pėsčiųjų juostos jungtis ir neaiškių bortų galai; po D priėmimo — E.**
 
 ## Šaltiniai projekte
 

@@ -2,9 +2,9 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "D etapas paskelbtas; šiaurinio pastato dangos, parkavimo eilės ir gyvas Chrome vaizdas patikrinti.",
+  "current_task": "D pirmas variantas paskelbtas; pakartotinė kokybės peržiūra apie 6,5/10. D grąžintas pataisoms prieš E etapą.",
   "current_zone": "whole-district",
-  "next_action": "5 etapas (E): Liepojos g. 2, 4 ir 6 gyvenamųjų namų aplinka — laiptų, aikštelių, takų ir vejos jungtys.",
+  "next_action": "D pataisos: patikslinti rytinio kiemo paskirtį ir vidinius bortus, sujungti naują pėsčiųjų juostą su konkrečia prieiga, peržiūrėti visą mazgą.",
   "checkpoint_map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -1893,16 +1893,32 @@
     "document": "map_engine/KVARTALO-PLANAS.md",
     "active_stage": 4,
     "active_label": "D — šiaurinis pastatas ir jo aikštelės",
-    "status": "stage-d-completed",
-    "next_stage": 5,
-    "next_label": "E — Liepojos g. 2, 4 ir 6 gyvenamųjų namų aplinka",
+    "status": "stage-d-quality-reopened",
+    "next_stage": 4,
+    "next_label": "D — kokybės pataisos prieš E etapą",
     "whole_quarter_percent": null,
     "note": "Stages are not equally weighted; one completed stage does not define the whole-quarter percentage.",
     "completed_stages": [
       1,
       2,
-      3,
-      4
-    ]
+      3
+    ],
+    "next_after_acceptance": {
+      "stage": 5,
+      "label": "E — Liepojos g. 2, 4 ir 6 gyvenamųjų namų aplinka"
+    },
+    "quality_review": "map_engine/reviews/D-quality-reassessment-2026-12-09.md"
+  },
+  "quality_reassessment": {
+    "date": "2026-12-09",
+    "status": "reopened-for-quality",
+    "review_document": "map_engine/reviews/D-quality-reassessment-2026-12-09.md",
+    "subjective_visual_score": 6.5,
+    "score_scale": 10,
+    "target_score": 9,
+    "completed_percent": null,
+    "reason": "First technical change package was published successfully, but the wider D design quality remains incomplete: isolated walkway strip, unresolved internal curbs and unclear architectural/surface hierarchy.",
+    "historical_technical_acceptance_preserved": true,
+    "map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236"
   }
 }
