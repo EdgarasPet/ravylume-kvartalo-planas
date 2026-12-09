@@ -1,0 +1,1516 @@
+{
+  "schema_version": 1,
+  "status": "compiled_review_evidence",
+  "baseline_svg_sha256": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+  "candidate_svg_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+  "request_file_sha256": "8418ed4814a348d242f0df0910ebdc5bd36ee657591a7a9c6a80d04b2a84fc86",
+  "parking_geometry": {
+    "status": "proposal_geometry_passed_not_applied",
+    "source_sha256": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+    "scope": "Only two local proposed parking rows inside the existing asphalt owner. No traffic/legal/real-world certification.",
+    "preserved_shared_surface": "15b4fdd6-9d78-43ba-855b-3f20d017f720",
+    "preserved_shared_definitions": true,
+    "modified_existing_owner_ids": [
+      "paint-f37218a7-51fe-5963-a24e-55c96b2adeef",
+      "paint-1407aed5-a3ed-52a3-b0b9-1aeb2badeb98",
+      "paint-dae27481-7fa7-5fed-98ab-d8fffadcc160",
+      "paint-afb0f57a-d00a-51db-b6fc-f46be013892d",
+      "paint-eb9be5a2-c866-5f5e-8d52-112576c660af",
+      "paint-3a92d42a-e5ad-540c-95fe-b325b7bd5291",
+      "paint-1ee774f4-46af-5bba-9239-a1c2c9c4097e",
+      "paint-8c6bdd9a-d4f7-594d-a0d1-60b4596f1de5",
+      "paint-92aa1146-a9fc-5e86-837a-d1fb3b16a15c",
+      "paint-603b6a20-c867-549a-b986-5f330df91357",
+      "paint-2bcc8a2c-31c4-5218-8987-0e8da9b800a2",
+      "paint-c416181f-f576-5d1f-a830-67a71b97bd51",
+      "paint-65c76f01-8352-561c-aa74-5a8192833265",
+      "paint-7177a69b-8dd2-537c-a55c-c3a423fe243d",
+      "paint-fa23d150-b3dd-5e8c-aad0-825c61f9426f",
+      "paint-90fe7135-7541-5468-9857-957bf7dfdfdb",
+      "paint-c31bdfd8-d0b1-540b-8764-7ef01b768f5d"
+    ],
+    "added_owner_ids": [
+      "proposal-d-west-parking-surface",
+      "proposal-d-north-parking-surface",
+      "proposal-d-west-parking-completion-marks",
+      "proposal-d-north-parking-completion-marks"
+    ],
+    "operation_count": 21,
+    "existing_owner_count": 885,
+    "proposed_owner_count": 889,
+    "original_marking_provenance": [
+      {
+        "object_id": "paint-f37218a7-51fe-5963-a24e-55c96b2adeef",
+        "old_owner_sha256": "11648fd38dc88d9e817139dd4583a89eef4938031c681af58573929fd4af6da7",
+        "old_bbox": [
+          65.084,
+          140.094,
+          67.292,
+          142.363
+        ],
+        "old_source_status": null,
+        "old_notes": "Stovėjimo eilės schema pagal ašį ir galutinę dangą, atskiros linijos vieta nepatvirtinta",
+        "old_paint_area": 0.33505150000000256
+      },
+      {
+        "object_id": "paint-1407aed5-a3ed-52a3-b0b9-1aeb2badeb98",
+        "old_owner_sha256": "adab2a141d853319429d5367fcf82caef53f28d8a7ff5bf4475f79728884020f",
+        "old_bbox": [
+          63.389,
+          141.991,
+          65.468,
+          144.128
+        ],
+        "old_source_status": null,
+        "old_notes": "Stovėjimo eilės schema pagal ašį ir galutinę dangą, atskiros linijos vieta nepatvirtinta",
+        "old_paint_area": 0.31676749999998943
+      },
+      {
+        "object_id": "paint-dae27481-7fa7-5fed-98ab-d8fffadcc160",
+        "old_owner_sha256": "922cc1e3b16bd99e374ccd64a2cd7c4fbc987c499f05ff31abf43d7c47f8d03d",
+        "old_bbox": [
+          61.694,
+          143.888,
+          63.645,
+          145.893
+        ],
+        "old_source_status": null,
+        "old_notes": "Stovėjimo eilės schema pagal ašį ir galutinę dangą, atskiros linijos vieta nepatvirtinta",
+        "old_paint_area": 0.29739599999998284
+      },
+      {
+        "object_id": "paint-afb0f57a-d00a-51db-b6fc-f46be013892d",
+        "old_owner_sha256": "101baa87af1b25a784b6b26010ceced3556b41039d83576dca4da9a05d2afd8d",
+        "old_bbox": [
+          56.992,
+          149.236,
+          60.851,
+          152.668
+        ],
+        "old_source_status": null,
+        "old_notes": "Stovėjimo eilės schema pagal ašį ir galutinę dangą, atskiros linijos vieta nepatvirtinta",
+        "old_paint_area": 0.5533680000000241
+      },
+      {
+        "object_id": "paint-eb9be5a2-c866-5f5e-8d52-112576c660af",
+        "old_owner_sha256": "29414df8b1821306906a7a2f9a149a24e4ae7404f542973b0fd52cae72ca844d",
+        "old_bbox": [
+          52.007,
+          154.878,
+          55.867,
+          158.31
+        ],
+        "old_source_status": null,
+        "old_notes": "Stovėjimo eilės schema pagal ašį ir galutinę dangą, atskiros linijos vieta nepatvirtinta",
+        "old_paint_area": 0.5569410000000403
+      },
+      {
+        "object_id": "paint-3a92d42a-e5ad-540c-95fe-b325b7bd5291",
+        "old_owner_sha256": "7e6acb4693f62d7c8ffb5a646337ebda9f670290a1755ba104f1080e17b7369f",
+        "old_bbox": [
+          50.346,
+          156.758,
+          54.205,
+          160.19
+        ],
+        "old_source_status": null,
+        "old_notes": "Stovėjimo eilės schema pagal ašį ir galutinę dangą, atskiros linijos vieta nepatvirtinta",
+        "old_paint_area": 0.5568584999999856
+      },
+      {
+        "object_id": "paint-1ee774f4-46af-5bba-9239-a1c2c9c4097e",
+        "old_owner_sha256": "0495b3b17775d4002c4a8228f4cc57ce23d7dfdb45eeec9c742cf7070b3d948c",
+        "old_bbox": [
+          48.684,
+          158.639,
+          52.543,
+          162.071
+        ],
+        "old_source_status": null,
+        "old_notes": "Stovėjimo eilės schema pagal ašį ir galutinę dangą, atskiros linijos vieta nepatvirtinta",
+        "old_paint_area": 0.5533679999999804
+      },
+      {
+        "object_id": "paint-8c6bdd9a-d4f7-594d-a0d1-60b4596f1de5",
+        "old_owner_sha256": "d890015f12932cc5f23a3c20bd6e67eb182afec8b358d69fb29ca8a9d574a09c",
+        "old_bbox": [
+          47.022,
+          160.519,
+          50.882,
+          163.951
+        ],
+        "old_source_status": null,
+        "old_notes": "Savivaldybės atlase aptiktos dažų atkarpos, sulygiuotos pagal eilės kryptį ir žingsnį",
+        "old_paint_area": 0.556953999999986
+      },
+      {
+        "object_id": "paint-92aa1146-a9fc-5e86-837a-d1fb3b16a15c",
+        "old_owner_sha256": "050475828349433f777c91c016a7e7842a625cf9ca4231c8f9b63573f1ff6d5a",
+        "old_bbox": [
+          45.361,
+          162.4,
+          49.22,
+          165.832
+        ],
+        "old_source_status": null,
+        "old_notes": "Savivaldybės atlase aptiktos dažų atkarpos, sulygiuotos pagal eilės kryptį ir žingsnį",
+        "old_paint_area": 0.5550084999999765
+      },
+      {
+        "object_id": "paint-603b6a20-c867-549a-b986-5f330df91357",
+        "old_owner_sha256": "962cce0cce15af73db57d37b877237ae20af13ee2471e41c8fa852db4dd43d17",
+        "old_bbox": [
+          43.691,
+          164.274,
+          47.526,
+          167.684
+        ],
+        "old_source_status": null,
+        "old_notes": "Stovėjimo eilės schema pagal ašį ir galutinę dangą, atskiros linijos vieta nepatvirtinta",
+        "old_paint_area": 0.5530509999999742
+      },
+      {
+        "object_id": "paint-2bcc8a2c-31c4-5218-8987-0e8da9b800a2",
+        "old_owner_sha256": "5d76723897f9c0fa57b1473893fe2363336bab9e734ca5c3a7af4c56ecbdea78",
+        "old_bbox": [
+          42.02,
+          166.146,
+          45.857,
+          169.558
+        ],
+        "old_source_status": null,
+        "old_notes": "Savivaldybės atlase aptiktos dažų atkarpos, sulygiuotos pagal eilės kryptį ir žingsnį",
+        "old_paint_area": 0.5535835000000393
+      },
+      {
+        "object_id": "paint-c416181f-f576-5d1f-a830-67a71b97bd51",
+        "old_owner_sha256": "56316f98b16b29f8962af260269b5c2103f31782cfaf570a4877d8b713f49bdb",
+        "old_bbox": [
+          40.348,
+          168.018,
+          44.188,
+          171.432
+        ],
+        "old_source_status": null,
+        "old_notes": "Savivaldybės atlase aptiktos dažų atkarpos, sulygiuotos pagal eilės kryptį ir žingsnį",
+        "old_paint_area": 0.5556014999999821
+      },
+      {
+        "object_id": "paint-65c76f01-8352-561c-aa74-5a8192833265",
+        "old_owner_sha256": "3bc8e788ee942ca414a58e45a86ee9be56ef94d0eac788b09d03f3064a779c2d",
+        "old_bbox": [
+          38.734,
+          169.938,
+          42.518,
+          173.305
+        ],
+        "old_source_status": null,
+        "old_notes": "Stovėjimo eilės schema pagal ašį ir galutinę dangą, atskiros linijos vieta nepatvirtinta",
+        "old_paint_area": 0.542999999999996
+      },
+      {
+        "object_id": "paint-7177a69b-8dd2-537c-a55c-c3a423fe243d",
+        "old_owner_sha256": "753cdfdfb120682d0ecd2da339606511aa501bc195531db9f59b9b38b4533d9c",
+        "old_bbox": [
+          37.161,
+          171.896,
+          40.849,
+          175.179
+        ],
+        "old_source_status": null,
+        "old_notes": "Savivaldybės atlase aptiktos dažų atkarpos, sulygiuotos pagal eilės kryptį ir žingsnį",
+        "old_paint_area": 0.5308019999999933
+      },
+      {
+        "object_id": "paint-fa23d150-b3dd-5e8c-aad0-825c61f9426f",
+        "old_owner_sha256": "0b098a3a46d920f7e2656372090907681f8ffe8aace6e8f58bbc7557385b97eb",
+        "old_bbox": [
+          81.036,
+          140.027,
+          81.465,
+          143.22
+        ],
+        "old_source_status": null,
+        "old_notes": "Savivaldybės atlase aptiktos dažų atkarpos, sulygiuotos pagal eilės kryptį ir žingsnį",
+        "old_paint_area": 0.35194350000001656
+      },
+      {
+        "object_id": "paint-90fe7135-7541-5468-9857-957bf7dfdfdb",
+        "old_owner_sha256": "60d8a72a88fefe033e81d06e15a48d1253ee7d219e13b2c1013248756f215112",
+        "old_bbox": [
+          83.431,
+          140.18,
+          83.86,
+          143.374
+        ],
+        "old_source_status": null,
+        "old_notes": "Savivaldybės atlase aptiktos dažų atkarpos, sulygiuotos pagal eilės kryptį ir žingsnį",
+        "old_paint_area": 0.3520529999999885
+      },
+      {
+        "object_id": "paint-c31bdfd8-d0b1-540b-8764-7ef01b768f5d",
+        "old_owner_sha256": "086d1c359398b7ef7bc33c91944261344e3bdff6521803c24aa3c3e2e6845f5a",
+        "old_bbox": [
+          85.826,
+          140.334,
+          86.255,
+          143.527
+        ],
+        "old_source_status": null,
+        "old_notes": "Savivaldybės atlase aptiktos dažų atkarpos, sulygiuotos pagal eilės kryptį ir žingsnį",
+        "old_paint_area": 0.3519435000000105
+      }
+    ],
+    "west": {
+      "count": 17,
+      "width": 2.5,
+      "depth": 5.1,
+      "frame": {
+        "origin": [
+          66.359,
+          138.746
+        ],
+        "u": [
+          -0.6639879241459464,
+          0.7477432959166915
+        ],
+        "v": [
+          0.7477432959166915,
+          0.6639879241459464
+        ],
+        "length": 54.169659856786986
+      },
+      "station_start": 1.5,
+      "nominal_back_offset": 0.08,
+      "paint_width": 0.12,
+      "surface_area": 219.03340594051951,
+      "nominal_parking_area": 216.74999999999997,
+      "surface_points": [
+        [
+          41.016841610426816,
+          175.08616246741042
+        ],
+        [
+          69.23632838662954,
+          143.30707239095105
+        ],
+        [
+          65.35653714076497,
+          139.86185991023862
+        ],
+        [
+          61.488,
+          144.168
+        ],
+        [
+          61.519,
+          144.195
+        ],
+        [
+          61.509,
+          144.206
+        ],
+        [
+          45.036,
+          162.85
+        ],
+        [
+          37.16450127155094,
+          171.6653260939087
+        ],
+        [
+          41.016841610426816,
+          175.08616246741042
+        ]
+      ],
+      "nominal_rectangles": [
+        [
+          [
+            65.42283757745442,
+            139.92073397780672
+          ],
+          [
+            63.762867767089546,
+            141.79009221759844
+          ],
+          [
+            67.57635857626467,
+            145.17643063074277
+          ],
+          [
+            69.23632838662954,
+            143.30707239095105
+          ],
+          [
+            65.42283757745442,
+            139.92073397780672
+          ]
+        ],
+        [
+          [
+            63.762867767089546,
+            141.79009221759844
+          ],
+          [
+            62.102897956724675,
+            143.65945045739016
+          ],
+          [
+            65.9163887658998,
+            147.0457888705345
+          ],
+          [
+            67.57635857626467,
+            145.17643063074277
+          ],
+          [
+            63.762867767089546,
+            141.79009221759844
+          ]
+        ],
+        [
+          [
+            62.102897956724675,
+            143.65945045739016
+          ],
+          [
+            60.44292814635981,
+            145.5288086971819
+          ],
+          [
+            64.25641895553494,
+            148.91514711032622
+          ],
+          [
+            65.9163887658998,
+            147.0457888705345
+          ],
+          [
+            62.102897956724675,
+            143.65945045739016
+          ]
+        ],
+        [
+          [
+            60.44292814635981,
+            145.5288086971819
+          ],
+          [
+            58.78295833599495,
+            147.39816693697364
+          ],
+          [
+            62.59644914517008,
+            150.78450535011797
+          ],
+          [
+            64.25641895553494,
+            148.91514711032622
+          ],
+          [
+            60.44292814635981,
+            145.5288086971819
+          ]
+        ],
+        [
+          [
+            58.78295833599495,
+            147.39816693697364
+          ],
+          [
+            57.12298852563008,
+            149.26752517676536
+          ],
+          [
+            60.936479334805206,
+            152.6538635899097
+          ],
+          [
+            62.59644914517008,
+            150.78450535011797
+          ],
+          [
+            58.78295833599495,
+            147.39816693697364
+          ]
+        ],
+        [
+          [
+            57.12298852563008,
+            149.26752517676536
+          ],
+          [
+            55.463018715265214,
+            151.13688341655708
+          ],
+          [
+            59.27650952444034,
+            154.5232218297014
+          ],
+          [
+            60.936479334805206,
+            152.6538635899097
+          ],
+          [
+            57.12298852563008,
+            149.26752517676536
+          ]
+        ],
+        [
+          [
+            55.463018715265214,
+            151.13688341655708
+          ],
+          [
+            53.80304890490035,
+            153.0062416563488
+          ],
+          [
+            57.61653971407548,
+            156.39258006949314
+          ],
+          [
+            59.27650952444034,
+            154.5232218297014
+          ],
+          [
+            55.463018715265214,
+            151.13688341655708
+          ]
+        ],
+        [
+          [
+            53.80304890490035,
+            153.0062416563488
+          ],
+          [
+            52.14307909453548,
+            154.87559989614053
+          ],
+          [
+            55.95656990371061,
+            158.26193830928486
+          ],
+          [
+            57.61653971407548,
+            156.39258006949314
+          ],
+          [
+            53.80304890490035,
+            153.0062416563488
+          ]
+        ],
+        [
+          [
+            52.14307909453548,
+            154.87559989614053
+          ],
+          [
+            50.48310928417062,
+            156.74495813593228
+          ],
+          [
+            54.296600093345745,
+            160.1312965490766
+          ],
+          [
+            55.95656990371061,
+            158.26193830928486
+          ],
+          [
+            52.14307909453548,
+            154.87559989614053
+          ]
+        ],
+        [
+          [
+            50.48310928417062,
+            156.74495813593228
+          ],
+          [
+            48.82313947380575,
+            158.614316375724
+          ],
+          [
+            52.63663028298088,
+            162.00065478886833
+          ],
+          [
+            54.296600093345745,
+            160.1312965490766
+          ],
+          [
+            50.48310928417062,
+            156.74495813593228
+          ]
+        ],
+        [
+          [
+            48.82313947380575,
+            158.614316375724
+          ],
+          [
+            47.16316966344088,
+            160.48367461551572
+          ],
+          [
+            50.97666047261601,
+            163.87001302866005
+          ],
+          [
+            52.63663028298088,
+            162.00065478886833
+          ],
+          [
+            48.82313947380575,
+            158.614316375724
+          ]
+        ],
+        [
+          [
+            47.16316966344088,
+            160.48367461551572
+          ],
+          [
+            45.50319985307602,
+            162.35303285530745
+          ],
+          [
+            49.31669066225115,
+            165.73937126845178
+          ],
+          [
+            50.97666047261601,
+            163.87001302866005
+          ],
+          [
+            47.16316966344088,
+            160.48367461551572
+          ]
+        ],
+        [
+          [
+            45.50319985307602,
+            162.35303285530745
+          ],
+          [
+            43.843230042711156,
+            164.2223910950992
+          ],
+          [
+            47.656720851886284,
+            167.60872950824353
+          ],
+          [
+            49.31669066225115,
+            165.73937126845178
+          ],
+          [
+            45.50319985307602,
+            162.35303285530745
+          ]
+        ],
+        [
+          [
+            43.843230042711156,
+            164.2223910950992
+          ],
+          [
+            42.183260232346285,
+            166.09174933489092
+          ],
+          [
+            45.996751041521414,
+            169.47808774803525
+          ],
+          [
+            47.656720851886284,
+            167.60872950824353
+          ],
+          [
+            43.843230042711156,
+            164.2223910950992
+          ]
+        ],
+        [
+          [
+            42.183260232346285,
+            166.09174933489092
+          ],
+          [
+            40.523290421981415,
+            167.96110757468264
+          ],
+          [
+            44.33678123115654,
+            171.34744598782697
+          ],
+          [
+            45.996751041521414,
+            169.47808774803525
+          ],
+          [
+            42.183260232346285,
+            166.09174933489092
+          ]
+        ],
+        [
+          [
+            40.523290421981415,
+            167.96110757468264
+          ],
+          [
+            38.86332061161656,
+            169.83046581447437
+          ],
+          [
+            42.67681142079169,
+            173.2168042276187
+          ],
+          [
+            44.33678123115654,
+            171.34744598782697
+          ],
+          [
+            40.523290421981415,
+            167.96110757468264
+          ]
+        ],
+        [
+          [
+            38.86332061161656,
+            169.83046581447437
+          ],
+          [
+            37.20335080125169,
+            171.6998240542661
+          ],
+          [
+            41.016841610426816,
+            175.08616246741042
+          ],
+          [
+            42.67681142079169,
+            173.2168042276187
+          ],
+          [
+            38.86332061161656,
+            169.83046581447437
+          ]
+        ]
+      ],
+      "existing_marks": 14,
+      "completed_marks": 18,
+      "missing_mark_indices": [
+        3,
+        4,
+        6,
+        7
+      ],
+      "minimum_sampled_clear_aisle": 5.364499169932937,
+      "certified_straight_clear_strip_depth": 5.25,
+      "clear_strip_outside_free_area": 0.0,
+      "curb_shoulder_note": "Surface follows exact unchanged kerb. A 0.08 m local back offset accommodates its 0.06 m bend without a dark seam; no new back paint line or kerb."
+    },
+    "north": {
+      "count": 7,
+      "width": 2.5,
+      "depth": 5.1,
+      "frame": {
+        "origin": [
+          81.151,
+          145.099
+        ],
+        "u": [
+          0.9965240651338071,
+          0.08330538763604538
+        ],
+        "v": [
+          0.08330538763604538,
+          -0.9965240651338071
+        ],
+        "length": 18.786299955020418
+      },
+      "station_start": 0.15,
+      "end_margin": 1.1362999550204194,
+      "paint_width": 0.12,
+      "surface_area": 89.24999999999999,
+      "surface_points": [
+        [
+          81.30047860977007,
+          145.1114958081454
+        ],
+        [
+          98.73964974961169,
+          146.56934009177618
+        ],
+        [
+          99.16450722655551,
+          141.48706735959377
+        ],
+        [
+          81.7253360867139,
+          140.029223075963
+        ],
+        [
+          81.30047860977007,
+          145.1114958081454
+        ]
+      ],
+      "nominal_rectangles": [
+        [
+          [
+            81.30047860977007,
+            145.1114958081454
+          ],
+          [
+            83.79178877260459,
+            145.3197592772355
+          ],
+          [
+            84.21664624954842,
+            140.2374865450531
+          ],
+          [
+            81.7253360867139,
+            140.029223075963
+          ],
+          [
+            81.30047860977007,
+            145.1114958081454
+          ]
+        ],
+        [
+          [
+            83.79178877260459,
+            145.3197592772355
+          ],
+          [
+            86.2830989354391,
+            145.52802274632563
+          ],
+          [
+            86.70795641238293,
+            140.44575001414321
+          ],
+          [
+            84.21664624954842,
+            140.2374865450531
+          ],
+          [
+            83.79178877260459,
+            145.3197592772355
+          ]
+        ],
+        [
+          [
+            86.2830989354391,
+            145.52802274632563
+          ],
+          [
+            88.77440909827362,
+            145.73628621541573
+          ],
+          [
+            89.19926657521745,
+            140.6540134832333
+          ],
+          [
+            86.70795641238293,
+            140.44575001414321
+          ],
+          [
+            86.2830989354391,
+            145.52802274632563
+          ]
+        ],
+        [
+          [
+            88.77440909827362,
+            145.73628621541573
+          ],
+          [
+            91.26571926110813,
+            145.94454968450586
+          ],
+          [
+            91.69057673805196,
+            140.86227695232344
+          ],
+          [
+            89.19926657521745,
+            140.6540134832333
+          ],
+          [
+            88.77440909827362,
+            145.73628621541573
+          ]
+        ],
+        [
+          [
+            91.26571926110813,
+            145.94454968450586
+          ],
+          [
+            93.75702942394265,
+            146.15281315359596
+          ],
+          [
+            94.18188690088648,
+            141.07054042141354
+          ],
+          [
+            91.69057673805196,
+            140.86227695232344
+          ],
+          [
+            91.26571926110813,
+            145.94454968450586
+          ]
+        ],
+        [
+          [
+            93.75702942394265,
+            146.15281315359596
+          ],
+          [
+            96.24833958677718,
+            146.36107662268608
+          ],
+          [
+            96.673197063721,
+            141.27880389050367
+          ],
+          [
+            94.18188690088648,
+            141.07054042141354
+          ],
+          [
+            93.75702942394265,
+            146.15281315359596
+          ]
+        ],
+        [
+          [
+            96.24833958677718,
+            146.36107662268608
+          ],
+          [
+            98.73964974961169,
+            146.56934009177618
+          ],
+          [
+            99.16450722655551,
+            141.48706735959377
+          ],
+          [
+            96.673197063721,
+            141.27880389050367
+          ],
+          [
+            96.24833958677718,
+            146.36107662268608
+          ]
+        ]
+      ],
+      "existing_marks": 3,
+      "completed_marks": 8,
+      "free_aisle_depth": 6.0,
+      "free_aisle_area": 104.99999999999999,
+      "free_aisle_points": [
+        [
+          81.7253360867139,
+          140.029223075963
+        ],
+        [
+          99.16450722655551,
+          141.48706735959377
+        ],
+        [
+          99.66433955237179,
+          135.50792296879092
+        ],
+        [
+          82.22516841253017,
+          134.05007868516014
+        ],
+        [
+          81.7253360867139,
+          140.029223075963
+        ]
+      ],
+      "free_aisle_outside_free_area": 0.0,
+      "placement_note": "West offset 0.15 m (not a centered row) retains a full 6.00 m aisle before the existing northeast green island."
+    },
+    "continuity": {
+      "free_pavement_single_component": true,
+      "free_pavement_area": 1350.6246735000007,
+      "row_surface_min_distance": 12.17253421497786,
+      "route_points": [
+        [
+          42.82638038654521,
+          176.6930132438436
+        ],
+        [
+          50.79423547629656,
+          167.72009369284334
+        ],
+        [
+          58.762090566047924,
+          158.74717414184303
+        ],
+        [
+          65.40196980750738,
+          151.2697411826761
+        ],
+        [
+          71.04586716274794,
+          144.91392316738424
+        ],
+        [
+          76.5,
+          139.5
+        ],
+        [
+          83.22090733103929,
+          137.1437826151066
+        ],
+        [
+          90.69483781954284,
+          137.76857302237696
+        ],
+        [
+          98.1687683080464,
+          138.39336342964728
+        ]
+      ],
+      "route_min_boundary_distance": 1.653231731899946,
+      "route_inside_free_surface": true,
+      "route_type": "Static connected free-space centreline only, not a steering/turning model.",
+      "max_distance_from_clip_center": 94.90047135106018,
+      "district_clip_radius": 100.0
+    },
+    "claim_limits": [
+      "No bays outside existing asphalt or source clip.",
+      "Original below-ground/height/entrance uncertainty preserved.",
+      "Stage 6 remains responsible for complete vehicle trajectories and service access.",
+      "The two old parking line sets were fragments; 24 is a project count, not a claim of 24 measured existing bays."
+    ]
+  },
+  "surface_geometry": {
+    "schema_version": 1,
+    "source_map_sha256": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+    "status": "proposal-not-applied",
+    "interpretation": "Two open legacy Aikštelė polylines are boundary strokes, not roof outlines. Closed infill follows existing yard/building edges. Proposed asphalt court and pedestrian strip do not assert actual site use.",
+    "surfaces": [
+      {
+        "id": "north-recess-court-d-20261209",
+        "name": "Šiaurinio pastato išpjovos kiemo danga",
+        "kind": "parking",
+        "fill": "url(#site-finish-pavement-_234c5c64)",
+        "points": [
+          [
+            99.159,
+            156.23
+          ],
+          [
+            109.523,
+            156.986
+          ],
+          [
+            116.312,
+            157.774
+          ],
+          [
+            122.424,
+            158.483
+          ],
+          [
+            122.083,
+            163.593
+          ],
+          [
+            98.771,
+            161.58
+          ]
+        ],
+        "source": "D etapo projektinis paviršiaus užbaigimas tarp esamų cc59de5d, c9f2abea ir d93c0ae7 briaunų bei išsaugoto pastato išpjovos šonų. Tas pats šiaurinio kiemo raštas; faktinis naudojimas ir parkavimo vietų skaičius nepatvirtinti.",
+        "area_m2": 125.45578200000016,
+        "bbox": [
+          98.771,
+          156.23,
+          122.424,
+          163.593
+        ],
+        "is_valid": true,
+        "building_overlap_m2": {
+          "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc": 0.0,
+          "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0": 0.0
+        },
+        "existing_court_overlap_m2": 0.0,
+        "outside_source_circle_m2": 0.0,
+        "minimum_vertex_source_circle_clearance_m": 8.415946784583738
+      },
+      {
+        "id": "north-recess-walk-d-20261209",
+        "name": "Šiaurinio pastato išpjovos pėsčiųjų prieiga",
+        "kind": "walk",
+        "fill": "url(#walkway-bond)",
+        "points": [
+          [
+            98.771,
+            161.58
+          ],
+          [
+            122.083,
+            163.593
+          ],
+          [
+            121.934,
+            165.832
+          ],
+          [
+            98.546,
+            164.697
+          ]
+        ],
+        "source": "D etapo projektinė pėsčiųjų dangos juosta tarp esamos d93c0ae7 briaunos ir tikslių auto-building-0ce1c1fd išpjovos kraštinių. Naudojamas bendras walkway-bond; naujos durys, aukščiai ar tikras prieinamumas nenustatyti.",
+        "area_m2": 62.82563799999991,
+        "bbox": [
+          98.546,
+          161.58,
+          122.083,
+          165.832
+        ],
+        "is_valid": true,
+        "building_overlap_m2": {
+          "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc": 0.0,
+          "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0": 0.0
+        },
+        "existing_court_overlap_m2": 0.0,
+        "outside_source_circle_m2": 0.0,
+        "minimum_vertex_source_circle_clearance_m": 11.92382720551143
+      },
+      {
+        "id": "north-side-court-d-20261209",
+        "name": "Šiaurinio pastato šoninio kiemo danga",
+        "kind": "parking",
+        "fill": "url(#site-finish-pavement-_234c5c64)",
+        "points": [
+          [
+            117.191,
+            141.69
+          ],
+          [
+            123.845,
+            147.621
+          ],
+          [
+            123.871,
+            147.65
+          ],
+          [
+            122.941,
+            148.358
+          ],
+          [
+            122.424,
+            158.483
+          ],
+          [
+            116.312,
+            157.774
+          ],
+          [
+            116.356,
+            157.402
+          ]
+        ],
+        "source": "D etapo projektinis užpildas tik tarp esamo šiaurinio kiemo, da1baff8 aprėpties fragmento ir tikslaus auto-building-de3e0f58 vakarinio kontūro. Visas poligonas 100 m šaltinio apskritimo viduje; išorinis fonas ir pastatai nepildomi. Faktinė aikštelės paskirtis nepatvirtinta.",
+        "area_m2": 85.26250850000008,
+        "bbox": [
+          116.312,
+          141.69,
+          123.871,
+          158.483
+        ],
+        "is_valid": true,
+        "building_overlap_m2": {
+          "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc": 0.0,
+          "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0": 0.0
+        },
+        "existing_court_overlap_m2": 0.0,
+        "outside_source_circle_m2": 0.0,
+        "minimum_vertex_source_circle_clearance_m": 0.0007306783671623407
+      }
+    ],
+    "total_new_surface_m2": 273.54392850000016,
+    "pairwise_new_surface_overlap_m2": {
+      "north-recess-court-d-20261209__north-recess-walk-d-20261209": 0.0,
+      "north-recess-court-d-20261209__north-side-court-d-20261209": 0.0,
+      "north-recess-walk-d-20261209__north-side-court-d-20261209": 0.0
+    },
+    "walk_width_at_building_endpoints_m": [
+      2.2439523167839415,
+      3.124800608420781
+    ],
+    "walk_boundary_length_m": 23.398750244404077,
+    "insertion_before": "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0",
+    "existing_owner_modifications": 0,
+    "new_owners": 3,
+    "shared_definitions_modified": 0,
+    "source_circle": {
+      "center": [
+        52.879128461057256,
+        218.07452327299706
+      ],
+      "radius": 100.0,
+      "all_infill_inside": true,
+      "external_blank_background_preserved": true
+    },
+    "source_status": "proposal",
+    "actual_use_confirmed": false,
+    "new_parking_spaces_claimed": 0,
+    "limitations": [
+      "No new entrance, level, maneuver or legal-compliance claim.",
+      "Existing line and curb strokes remain exact; these are their source centerline bounds, not asserted physical curb widths.",
+      "Rendering is a local geometric review; publication and live Chrome remain the parent task."
+    ],
+    "draft_id": "draft-20261209T052257Z-939e121481474a0e",
+    "local_review": {
+      "draft_check_passed": true,
+      "visual_review": ".map-work/stage-d/surfaces/visual-review.json",
+      "preservation_report": ".map-work/stage-d/surfaces/preservation.json",
+      "request_file_sha256": "ec3d72a953370c39bf468658b50189a1e54b9aeb57ed4ff8b7f779956746f35b",
+      "candidate_sha256": "41b33bd5028eb528a4ee3c90a0f5258b06fbfeebc121e0f626fcce5ccdce6d28"
+    }
+  },
+  "annotation_evidence": {
+    "schema_version": 1,
+    "status": "candidate-reviewed-structurally; not applied",
+    "source_map_sha256": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+    "candidate_sha256": "4f73b59412ac1842b4b7aa8f6fa4908e65f256e10de49c265e50309cad8a38da",
+    "draft_id": "draft-20261209T051828Z-f09b0ee44d1b493d",
+    "changed_owner": "door-turgus",
+    "changed_part": "owner opening attributes only",
+    "inner_geometry_transform_and_original_title_byte_identical": true,
+    "unchanged_other_native_owners": 884,
+    "all_bytes_outside_owner_opening_tag_identical": true,
+    "balcony_owner_ids": [
+      "f7cdb796-2989-47ad-a448-b97092de4e82",
+      "db16cf28-e411-4cc0-89b0-a821984484ff"
+    ],
+    "balcony_geometry_and_styles_unchanged": true,
+    "existing_marker_center": [
+      84.34,
+      154.191
+    ],
+    "existing_marker_radius_m": 1.04,
+    "existing_marker_geometric_bbox": [
+      83.3,
+      153.151,
+      85.38,
+      155.231
+    ],
+    "final_display": "none",
+    "source_status_retained": "needs-verification",
+    "semantic_kind": "annotation",
+    "render_role": "editor-annotation",
+    "physical_door_claim_made": false,
+    "required_zone_count": 2,
+    "zone_id_omitted_because": "Annotation is outside both required A/B work contours. whole-district is only a view window, never editing permission.",
+    "guard_result": {
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        {
+          "code": "zone_conservative_envelope",
+          "message": "Analytic enclosing rectangles or stroke envelopes were used; passing proves containment of that enclosure.",
+          "object_count": 1
+        }
+      ],
+      "checks": {
+        "local_xml_safety_and_references": true,
+        "shared": {
+          "xml": true,
+          "ids_and_references": true,
+          "geometry_parsing": true,
+          "semantic_coverage": true,
+          "materials": true,
+          "source_safety": true,
+          "zones": {
+            "zone_metadata_and_references": true
+          }
+        },
+        "zones": {
+          "zone_guards": true
+        }
+      },
+      "zone_validation": {
+        "ok": true,
+        "errors": [],
+        "warnings": [
+          {
+            "code": "zone_conservative_envelope",
+            "message": "Analytic enclosing rectangles or stroke envelopes were used; passing proves containment of that enclosure.",
+            "object_count": 1
+          }
+        ],
+        "checks": {
+          "zone_guards": true
+        },
+        "limits": [
+          "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+          "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+          "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+          "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+          "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+        ],
+        "selected_zone_id": null,
+        "affected_zone_ids": [],
+        "changed_shape_count": 2,
+        "required_zone_count": 2
+      },
+      "limits": [
+        "This validates drawing integrity, not the current real-world position of every feature.",
+        "Geographic gaps and overlaps need explicit local constraints and a before/after visual review; ordinary roof/paint/surface overlaps are intentional.",
+        "Work boundaries describe the declared drawing scope, not cadastral ownership or a verified historical boundary.",
+        "Linear contours use polygon containment. Curves and stroke envelopes may conservatively reject an edit that needs a more precise local check.",
+        "Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.",
+        "Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.",
+        "No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here."
+      ],
+      "draft_id": "draft-20261209T051828Z-f09b0ee44d1b493d",
+      "draft_digest": "b4e9e81b6b820d1d339139ac68c71c20f1901b4f5cf50d8ff1c0876d41625a30",
+      "candidate_hash": "4f73b59412ac1842b4b7aa8f6fa4908e65f256e10de49c265e50309cad8a38da",
+      "validated_at": "2026-12-09T05:18:34.441Z"
+    },
+    "publication_verified": false,
+    "limitations": [
+      "Hidden annotation remains queryable with inspect --geometry; no editor visibility toggle is created by this request.",
+      "The original prior 2024 street-view source mention is historical metadata, not newly checked evidence."
+    ],
+    "visual_review": {
+      "before_image": "before.png",
+      "candidate_image": "candidate.png",
+      "result": "PASS: orange editorial circle and door pictogram hidden; exact triangular balcony and building remain visible",
+      "renderer": "CairoSVG with viewport-correct non-scaling-stroke preview conversion",
+      "live_browser_verified": false
+    }
+  },
+  "independent_combined_geometry": {
+    "schema_version": 1,
+    "status": "PASS_NOT_APPLIED_BY_THIS_AUDIT",
+    "baseline_svg_sha256": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+    "candidate_svg_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+    "request_file_sha256": "8418ed4814a348d242f0df0910ebdc5bd36ee657591a7a9c6a80d04b2a84fc86",
+    "new_surface_checks": [
+      {
+        "owner": "proposal-d-west-parking-surface",
+        "area_m2": 219.03340594052054,
+        "valid": true,
+        "existing_physical_overlap_m2": {
+          "walkways": 0.0,
+          "cycleway": 0.0,
+          "lawn": 0.0,
+          "buildings": 0.0
+        },
+        "outside_existing_asphalt_m2": 0.0,
+        "minimum_vertex_clip_clearance_m": 20.798317961948783
+      },
+      {
+        "owner": "proposal-d-north-parking-surface",
+        "area_m2": 89.24999999999534,
+        "valid": true,
+        "existing_physical_overlap_m2": {
+          "walkways": 0.0,
+          "cycleway": 0.0,
+          "lawn": 0.0,
+          "buildings": 0.0
+        },
+        "outside_existing_asphalt_m2": 0.0,
+        "minimum_vertex_clip_clearance_m": 10.512712127625974
+      },
+      {
+        "owner": "north-recess-court-d-20261209",
+        "area_m2": 125.45578200000016,
+        "valid": true,
+        "existing_physical_overlap_m2": {
+          "walkways": 0.0,
+          "cycleway": 0.0,
+          "lawn": 0.0,
+          "buildings": 0.0
+        },
+        "outside_existing_asphalt_m2": null,
+        "minimum_vertex_clip_clearance_m": 8.415946784583738
+      },
+      {
+        "owner": "north-recess-walk-d-20261209",
+        "area_m2": 62.82563799999991,
+        "valid": true,
+        "existing_physical_overlap_m2": {
+          "walkways": 0.0,
+          "cycleway": 0.0,
+          "lawn": 0.0,
+          "buildings": 0.0
+        },
+        "outside_existing_asphalt_m2": null,
+        "minimum_vertex_clip_clearance_m": 11.92382720551143
+      },
+      {
+        "owner": "north-side-court-d-20261209",
+        "area_m2": 85.26250850000008,
+        "valid": true,
+        "existing_physical_overlap_m2": {
+          "walkways": 0.0,
+          "cycleway": 0.0,
+          "lawn": 0.0,
+          "buildings": 0.0
+        },
+        "outside_existing_asphalt_m2": null,
+        "minimum_vertex_clip_clearance_m": 0.0007306783671623407
+      }
+    ],
+    "pairwise_new_surface_overlap_m2": {
+      "proposal-d-west-parking-surface__proposal-d-north-parking-surface": 0.0,
+      "proposal-d-west-parking-surface__north-recess-court-d-20261209": 0.0,
+      "proposal-d-west-parking-surface__north-recess-walk-d-20261209": 0.0,
+      "proposal-d-west-parking-surface__north-side-court-d-20261209": 0.0,
+      "proposal-d-north-parking-surface__north-recess-court-d-20261209": 0.0,
+      "proposal-d-north-parking-surface__north-recess-walk-d-20261209": 0.0,
+      "proposal-d-north-parking-surface__north-side-court-d-20261209": 0.0,
+      "north-recess-court-d-20261209__north-recess-walk-d-20261209": 0.0,
+      "north-recess-court-d-20261209__north-side-court-d-20261209": 0.0,
+      "north-recess-walk-d-20261209__north-side-court-d-20261209": 0.0
+    },
+    "infill_drawn_before_both_preserved_buildings": true,
+    "rows": [
+      {
+        "row": "west",
+        "count": 17,
+        "nominal_dimensions_m": [
+          2.5,
+          5.1
+        ],
+        "all_bays_rectangular_and_fit_actual_candidate_surface": true,
+        "nominal_total_area_m2": 216.75000000000003
+      },
+      {
+        "row": "north",
+        "count": 7,
+        "nominal_dimensions_m": [
+          2.5,
+          5.1
+        ],
+        "all_bays_rectangular_and_fit_actual_candidate_surface": true,
+        "nominal_total_area_m2": 89.24999999999999
+      }
+    ],
+    "total_proposed_bays": 24,
+    "candidate_divider_count": 26,
+    "candidate_divider_size_m": [
+      0.12,
+      4.94
+    ],
+    "row_divider_checks": [
+      {
+        "row": "west",
+        "count": 18,
+        "nominal_station_pitch_m": 2.5,
+        "each_end_inset_m": 0.08,
+        "end_dividers_inside_nominal_boundary": true
+      },
+      {
+        "row": "north",
+        "count": 8,
+        "nominal_station_pitch_m": 2.5,
+        "each_end_inset_m": 0.08,
+        "end_dividers_inside_nominal_boundary": true
+      }
+    ],
+    "all_dividers_inside_actual_parking_surfaces": true,
+    "static_free_pavement": {
+      "single_component_after_entire_candidate_paving_rows_occupied": true,
+      "nominal_union_floating_residual_m2": 2.0344836926255994e-14,
+      "clear_strips": [
+        {
+          "row": "west",
+          "full_strip_depth_m": 5.25,
+          "area_m2": 223.1249999999997,
+          "outside_actual_free_pavement_m2": 0.0,
+          "polygon": [
+            [
+              69.23632838662954,
+              143.30707239095105
+            ],
+            [
+              41.016841610426816,
+              175.08616246741042
+            ],
+            [
+              44.942493913989445,
+              178.57209906917663
+            ],
+            [
+              73.16198069019217,
+              146.79300899271726
+            ],
+            [
+              69.23632838662954,
+              143.30707239095105
+            ]
+          ]
+        },
+        {
+          "row": "north",
+          "full_strip_depth_m": 6.0,
+          "area_m2": 104.99999999999999,
+          "outside_actual_free_pavement_m2": 0.0,
+          "polygon": [
+            [
+              81.7253360867139,
+              140.029223075963
+            ],
+            [
+              99.16450722655551,
+              141.48706735959377
+            ],
+            [
+              99.66433955237179,
+              135.50792296879092
+            ],
+            [
+              82.22516841253017,
+              134.05007868516014
+            ],
+            [
+              81.7253360867139,
+              140.029223075963
+            ]
+          ]
+        }
+      ],
+      "route_entirely_inside_actual_free_pavement": true,
+      "route_min_boundary_distance_m": 1.653231731899946,
+      "free_area_with_nominal_bays_occupied_m2": 1350.6246734999995,
+      "free_area_with_entire_paving_rows_occupied_m2": 1348.3412675594836
+    },
+    "outside_source_clip": false,
+    "publication_verified": false,
+    "limitations": [
+      "Geometric free-space proof only: no steering, swept-path, accessibility, grades or legal claims.",
+      "Bay dimensions are proposed nominal rectangles; markings occupy part of that nominal width.",
+      "Imported screen-space curb strokes remain exact; source centerlines are not claimed as measured physical curb width."
+    ]
+  },
+  "root_application_verification": {
+    "status": "applied",
+    "applied_svg_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+    "reviewed_candidate_svg_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+    "applied_bytes_identical_to_reviewed_candidate": true,
+    "apply_event_id": "event-20261209T052837Z-9bd898f079f24808",
+    "draft_id": "draft-20261209T052508Z-9add85c282694da8",
+    "request_file_sha256": "8418ed4814a348d242f0df0910ebdc5bd36ee657591a7a9c6a80d04b2a84fc86",
+    "publication_verified": false
+  }
+}

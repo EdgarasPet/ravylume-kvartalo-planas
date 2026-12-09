@@ -221,3 +221,17 @@ metaduomenis. Visi kiti SVG baitai, registras bei A/B sutartys identiški.
 Tai konkrečios trijų objektų pataisos apimtis, ne leidimas kitoms
 kvartalo pertvarkoms. Publikavimo priėmimas užbaigtas: vieši SVG baitai
 ir gyvas Chrome sutampa su patikrintu C šaltiniu.
+
+## D etapas — šiauriniai vietiniai pakeitimai
+
+D keičia 18 konkrečių objektų ir prideda 7 vietinius objektus.
+Jų prieš / po apvalkalai nesikerta su KL-Z001 ar KL-Z002; request
+nenaudoja `zone_id`. Abi privalomos zonos, 39 saugomos atramos ir
+7 deklaruotos jungtys lieka patikrintos, registras nepakitęs.
+`whole-district` išlieka paieškos langas ir darbo kontekstas.
+
+[D aprėpties auditas](reviews/D-north-building-scope-2026-12-09.json)
+patvirtina 867 kitų objektų, 1 881 kitos piešimo figūros, visų 30 bendrų
+aprašų bei A/B/C rezultatų išsaugojimą. Paviršių ir parkavimo patikra
+aprašyta [D peržiūroje](reviews/D-north-building-2026-12-09.md).
+D publikavimo priėmimas dar laukiamas.

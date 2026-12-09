@@ -384,3 +384,20 @@ pasaulio koordinatėse veikiantį raštą konkretiems objektams. Įėjimų,
 laiptų ir kitų istorinių detalių tikrumas naujai nepatvirtinamas.
 [C etapo peržiūra](reviews/C-maxima-finishes-2026-12-08.md) saugo pritaikymo
 ir užbaigto publikavimo įrodymus; vieši SVG baitai ir gyvas Chrome patikrinti.
+
+## D etapas — šiaurinis pastatas ir aikštelės
+
+2026-12-09 pritaikytos 17 + 7 projektinės 2,50 × 5,10 m vietos su
+26 skyrikliais, esamomis `court-bond` trinkelėmis ir 0,12 m ženklinimu.
+Priekyje patikrintos 5,25 ir 6,00 m statinės laisvos juostos; atėmus
+visus faktinius eilių dangų poligonus lieka vientisas 1 348,3413 m² plotas.
+Ši geometrijos patikra yra atskira nuo automobilių posūkių modelio.
+
+Trys užpildai užbaigia 273,5439285 m² kiemo ir pėsčiųjų dangų esamose
+briaunose. Naudojami esami raštai; pastatų kontūrai ir šaltinio išorinė
+aprėptis išsaugoti. `door-turgus` lieka `needs-verification` redakcine
+anotacija su išsaugota vidine geometrija, galutiniame vaizde paslėpta.
+
+[D peržiūra](reviews/D-north-building-2026-12-09.md) saugo pritaikymo,
+geometrijos, išsaugojimo ir vietinių patikrų įrodymus.
+D publikavimo priėmimas dar laukiamas.

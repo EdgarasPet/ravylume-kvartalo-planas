@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "status": "pending",
+  "recorded_at_utc": "2026-12-09T05:34:08+00:00",
+  "scope": "D-stage publication acceptance; implementation and local gates are recorded separately.",
+  "expected_map_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+  "expected_viewer_sha256": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+  "publication_verified": false,
+  "live_browser_verified": false,
+  "before_screenshot": {
+    "repository_path": "map_engine/reviews/D-north-building-before-2026-12-09.jpg",
+    "sha256": "c3e04958165725fbbd4d7466eae8ce5c7023f9443db31f7c336ddf02baf7cbae",
+    "bytes": 122255,
+    "size": [
+      1363,
+      936
+    ],
+    "source": "Actual cloud Chrome screenshot; original JPEG bytes unchanged.",
+    "browser": {
+      "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=34.44551%2C126%2C96.10897%2C66",
+      "revision": "e55640e3278bc3f90f54363d9beb967f177f28fa",
+      "map_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+      "view_box": "34.445512820512825,126,96.10897435897435,66"
+    }
+  },
+  "root_application_verification": {
+    "status": "applied",
+    "applied_svg_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+    "reviewed_candidate_svg_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+    "applied_bytes_identical_to_reviewed_candidate": true,
+    "apply_event_id": "event-20261209T052837Z-9bd898f079f24808",
+    "draft_id": "draft-20261209T052508Z-9add85c282694da8",
+    "request_file_sha256": "8418ed4814a348d242f0df0910ebdc5bd36ee657591a7a9c6a80d04b2a84fc86",
+    "publication_verified": false
+  }
+}

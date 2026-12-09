@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "status": "compiled_reviewed_candidate",
+  "candidate_visual_review": {
+    "schema_version": 1,
+    "status": "PASS_CANDIDATE_VISUAL_REVIEW_NOT_APPLIED",
+    "reviewer": "d_parking",
+    "reviewed_at_utc": "2026-12-09T05:27:17+00:00",
+    "candidate_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+    "baseline_sha256": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
+    "request_sha256": "8418ed4814a348d242f0df0910ebdc5bd36ee657591a7a9c6a80d04b2a84fc86",
+    "renderer": "Inkscape CLI; original drawing unchanged; only preview root viewBox/width/height differ",
+    "reviewed_images": [
+      {
+        "path": ".map-work/stage-d/combined-before.png",
+        "sha256": "57dc8e90b46171c3a8e9a8af78c8a868bde4c96d81b81431d961b2c1327f4276",
+        "bbox": [
+          34.445512820512825,
+          126,
+          130.55448717948718,
+          192
+        ],
+        "width": 1600
+      },
+      {
+        "path": ".map-work/stage-d/combined-after.png",
+        "sha256": "f605c7dca02245922c1e04b4834e6a6f41668e7ffe8472e912c2320140ec3b09",
+        "bbox": [
+          34.445512820512825,
+          126,
+          130.55448717948718,
+          192
+        ],
+        "width": 1600
+      },
+      {
+        "path": ".map-work/stage-d/combined-north-detail-after.png",
+        "sha256": "39241fc427713c6971e5912785e74e82de27df8242ac982058a75d4fc579df4a",
+        "bbox": [
+          76,
+          132,
+          126,
+          169
+        ],
+        "width": 1500
+      },
+      {
+        "path": ".map-work/stage-d/combined-west-detail-after.png",
+        "sha256": "03e63565b1a99e09684ed21771872e141882839ca2f3911ba6557ecad6dc8bb7",
+        "bbox": [
+          34,
+          136,
+          75,
+          180
+        ],
+        "width": 1200
+      }
+    ],
+    "observations": [
+      {
+        "area": "west_parking",
+        "result": "pass",
+        "finding": "The former incomplete long and short paint fragments now form one continuous 17-space court-bond row. The same kerb, pedestrian strip and red cycle path remain visible and separate. No dark seam or new duplicate kerb is visible."
+      },
+      {
+        "area": "north_parking",
+        "result": "pass",
+        "finding": "The three isolated short marks now form a complete 7-space row aligned with the actual walkway kerb. Both row ends are defined by the separator paint, with no added rear white outline."
+      },
+      {
+        "area": "circulation",
+        "result": "pass_visual_only",
+        "finding": "The aisle between west parking and building approach remains open; north parking opens into the existing asphalt forecourt. Exact free-strip and connected-space assertions are in parking-geometry.json, not inferred from pixels."
+      },
+      {
+        "area": "courtyard_surfaces",
+        "result": "pass_visual_only",
+        "finding": "Three formerly white interior gaps now show coherent dark courtyard and light walkway materials. Existing outline/kerb strokes remain visible. Filled areas do not visually turn into roof planes."
+      },
+      {
+        "area": "annotation",
+        "result": "pass_visual_only",
+        "finding": "The yellow approximate-door annotation no longer covers the purple triangular balcony. Balcony geometry and the south balcony remain visible."
+      },
+      {
+        "area": "context",
+        "result": "pass",
+        "finding": "Existing EV-row markings, cycle dashes, greenery and the completed C row below remain visually unchanged. White outside the 100 m source clip remains the known source boundary, not a missing ground patch."
+      }
+    ],
+    "blockers": [],
+    "canonical_apply_certified_by_this_review": false,
+    "publication_verified": false,
+    "limits": [
+      "Local candidate rendering, not a Chrome publication screenshot.",
+      "Renderer receives unchanged candidate drawing; only preview root camera and output dimensions differ.",
+      "No whole-quarter score, real-world access certification, or swept-path validation is asserted.",
+      "The exact independent geometric and preservation audit is separate."
+    ]
+  },
+  "independent_visual_review": {
+    "schema_version": 1,
+    "status": "PASS_NOT_APPLIED_BY_THIS_REVIEW",
+    "candidate_svg_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+    "request_file_sha256": "8418ed4814a348d242f0df0910ebdc5bd36ee657591a7a9c6a80d04b2a84fc86",
+    "observed_images": [
+      {
+        "path": ".map-work/stage-d/combined-after.png",
+        "sha256": "f605c7dca02245922c1e04b4834e6a6f41668e7ffe8472e912c2320140ec3b09"
+      },
+      {
+        "path": ".map-work/stage-d/combined-north-detail-after.png",
+        "sha256": "39241fc427713c6971e5912785e74e82de27df8242ac982058a75d4fc579df4a"
+      }
+    ],
+    "findings": [
+      "Western and north rows form complete, aligned material strips with uninterrupted divider rhythm.",
+      "Existing walking/cycle routes and green islands remain visibly intact.",
+      "Three former white internal gaps now carry coherent yard/walk materials and meet source edges.",
+      "The editorial orange door badge is hidden; the original purple triangular balcony remains.",
+      "Source boundary outside the 100 m circle remains blank; no outside terrain is invented."
+    ],
+    "shared_scope": [
+      "Exact independent surface intersections and static free-space evidence are in combined-geometry-qa.json.",
+      "Exact owner/definition/A-B-C preservation is in combined-scope-audit.json."
+    ],
+    "live_browser_verified": false,
+    "publication_verified": false,
+    "limitations": [
+      "Local candidate visual review only. Original curb strokes remain and no new actual doorway or vehicle-turning claim is made."
+    ]
+  },
+  "root_application_verification": {
+    "status": "applied",
+    "applied_svg_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+    "reviewed_candidate_svg_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+    "applied_bytes_identical_to_reviewed_candidate": true,
+    "apply_event_id": "event-20261209T052837Z-9bd898f079f24808",
+    "draft_id": "draft-20261209T052508Z-9add85c282694da8",
+    "request_file_sha256": "8418ed4814a348d242f0df0910ebdc5bd36ee657591a7a9c6a80d04b2a84fc86",
+    "publication_verified": false
+  }
+}
