@@ -1,0 +1,23 @@
+[
+  {
+    "file": "ford-transit-van-25.5my.pdf",
+    "url": "https://www.ford.co.uk/content/dam/guxeu/uk/documents/brochures/cars/BRO-transit_van_25.5MY.pdf",
+    "error": "HTTP Error 503: Service Unavailable",
+    "saved_pdf": false
+  },
+  {
+    "file": "isuzu-n75-box-2024.pdf",
+    "url": "https://www.isuzutruck.co.uk/wp-content/uploads/Isuzu-Spec-Sheet-N75_190E_Box-Drive-Away2024.pdf",
+    "error": "HTTP Error 404: Not Found",
+    "saved_pdf": false
+  },
+  {
+    "file": "isuzu-n75-chassis-2026.pdf",
+    "url": "https://www.isuzutruck.co.uk/media/gsufwc51/ituk-n75190-easy-shift-amt-chassis-spec-sheet_010926.pdf",
+    "status": 200,
+    "content_type": "application/pdf",
+    "bytes": 692910,
+    "sha256": "2d5ef2c8d375ad3daf190d48e2d0f12719676205c9bdb83b0763575d4d9c29ae",
+    "saved_pdf": true
+  }
+]

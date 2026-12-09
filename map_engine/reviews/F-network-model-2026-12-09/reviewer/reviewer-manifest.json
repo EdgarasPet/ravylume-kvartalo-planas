@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "package": "F-network-model-2026-12-09/reviewer",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6444,
+      "sha256": "779144b91597ee23576a673220824a588e2c6af09e3187d95997772c22f823ae"
+    },
+    {
+      "path": "a26-final-map-independent.json",
+      "bytes": 199520,
+      "sha256": "75cefe772cd83f69249a37733174da2d9333184eeb0bb0a2532adbfff7a77ac6"
+    },
+    {
+      "path": "audit_recorded_constraints.py",
+      "bytes": 5777,
+      "sha256": "7a78dfd8e4896725a1b39b9b9e0b91ca4ac9ef349841d381ec75f9de2ac11ad7"
+    },
+    {
+      "path": "complete_final_replay.py",
+      "bytes": 4417,
+      "sha256": "e3aaaef4727497d73ccba1ae2460b750c329da295a8ce81d64a1e4c9aca2255b"
+    },
+    {
+      "path": "copy-provenance.json",
+      "bytes": 11792,
+      "sha256": "c1025fc2da1b20e30d81d516d0837f8ba4807f92414b1ac16e56878bfce27a30"
+    },
+    {
+      "path": "final-summary.json",
+      "bytes": 6002,
+      "sha256": "4c99e62d3d8221e613a92dc35529f996846afef80733a7fc2a9c818f880384ab"
+    },
+    {
+      "path": "final64-first-pass.json",
+      "bytes": 329194,
+      "sha256": "786d666af8cac89981cd176c80201d5e5e9cd184609d350760c8c77037cbcc40"
+    },
+    {
+      "path": "final64-independent-replay.json",
+      "bytes": 427696,
+      "sha256": "cb639846d9f27ef054e25abeb1c670a2352ed9a84a88b3614d7a109d940ee1d1"
+    },
+    {
+      "path": "history/extraction-assumptions-audit.json",
+      "bytes": 2671,
+      "sha256": "404b7f7481c8fe6f26d7f3ed5276233e0dc8b5de08b68293b4fa35ab2ca18f71"
+    },
+    {
+      "path": "history/finite-scope-critical-review.json",
+      "bytes": 3059,
+      "sha256": "bf7282efba104b134f99060099b2b0031376a347809a17fb3e16652110523028"
+    },
+    {
+      "path": "history/initial-model-review.json",
+      "bytes": 7133,
+      "sha256": "7b9a16b498e5cf00ee8ae4320e7d9f9478a42f47e6f3f59ce9ac6294b57aff02"
+    },
+    {
+      "path": "history/solver-review-contract-v1-pre-connectivity-correction.md",
+      "bytes": 10292,
+      "sha256": "e2808e6bba8e339802a3e6bcb90d7e31b115a7220cf7e0222357d01107470403"
+    },
+    {
+      "path": "history/solver-review-contract-v2-restrictive-scope-withdrawn.md",
+      "bytes": 11229,
+      "sha256": "597f26fe3435d8d505a84b7dbbdec8e8c63a3512606087a4b930b1b7c27c68e3"
+    },
+    {
+      "path": "history/source-connectivity-correction-v2-withdrawn.json",
+      "bytes": 2690,
+      "sha256": "efb88c12d319b672570c85323c9eff2a57830cf8f7373a8d85d7366287aa964e"
+    },
+    {
+      "path": "history/vehicle-dimensions-v1-pre-connectivity-correction.json",
+      "bytes": 6227,
+      "sha256": "dde896bf56b5130758036ec81d6c662e46017fb788056b5fd9ce475b73613c1d"
+    },
+    {
+      "path": "history/vehicle-dimensions-v2-restrictive-scope-withdrawn.json",
+      "bytes": 6620,
+      "sha256": "a89fcca710bd1458ffdc5aad6ca541213ea677a7ab498877a39e2b7dad7d643d"
+    },
+    {
+      "path": "history/verify_routes-before-empty-region-fix.py",
+      "bytes": 29636,
+      "sha256": "64882f87e48382c37617ba8ef352b8c33a38122fc6521ab66e90a421a0438564"
+    },
+    {
+      "path": "judgement.md",
+      "bytes": 6465,
+      "sha256": "1e8ff681c128deb893eefd27d52efc46a23d4c51ecd90d2dfa69ea245d4b2735"
+    },
+    {
+      "path": "mainstreet-reversing-defect.json",
+      "bytes": 2688,
+      "sha256": "1775089dfcf1426e669a35e7927b1350f51bd359cb223416961953343bf55e5d"
+    },
+    {
+      "path": "outer-diagonal-positive-connection.json",
+      "bytes": 686,
+      "sha256": "a506b8e95001c6ea5d135bd2624c7d6c402f12cc1726d43186fb946617f32781"
+    },
+    {
+      "path": "portable-binding-audit.json",
+      "bytes": 1801,
+      "sha256": "7696f58a3bb43578246fb6907ae73c2184fb4f6d722ff340b21dc7e6d494f6cd"
+    },
+    {
+      "path": "recorded-constraint-audit.json",
+      "bytes": 55102,
+      "sha256": "944cd84d72224283e5ef119fe51e02613961979f64055f94f3a6c5ebd487eae2"
+    },
+    {
+      "path": "requirements-review.txt",
+      "bytes": 28,
+      "sha256": "7a378423cc628d8a6836e154cbcf02c36870716e3bb437007df007e39a0334cb"
+    },
+    {
+      "path": "solver-review-contract.md",
+      "bytes": 11478,
+      "sha256": "e33fbbd0da5cc877c5e96c9e6e634d2cf6e4eb066de91e3a049fba66343a26ff"
+    },
+    {
+      "path": "source-connectivity-correction.json",
+      "bytes": 2732,
+      "sha256": "dcd8a62c47adbb3ca20ce33d17e1a7ebe2f2a18c76bf55c22acf7521886acde8"
+    },
+    {
+      "path": "sources/isuzu-n75-chassis-2026.pdf",
+      "bytes": 692910,
+      "sha256": "2d5ef2c8d375ad3daf190d48e2d0f12719676205c9bdb83b0763575d4d9c29ae"
+    },
+    {
+      "path": "sources/isuzu-n75-chassis-2026.txt",
+      "bytes": 11284,
+      "sha256": "bc6a27028d8c60ae136f4a7fb143ef393e4e92a1e1ee4952c3f1a34665539a24"
+    },
+    {
+      "path": "sources/retrieval-manifest.json",
+      "bytes": 812,
+      "sha256": "5ffb73d19f4961ce627927e56445dec09bbbefca4c850574ed72f9eec3b4db4c"
+    },
+    {
+      "path": "test_verify_routes.py",
+      "bytes": 14007,
+      "sha256": "2f2ca88f5d9e6408528f816a9dd4fb8871d55120deba4c873163f2747a1e1ab0"
+    },
+    {
+      "path": "vehicle-dimensions.json",
+      "bytes": 6926,
+      "sha256": "158c2f7ae812c87aa4cf529bf2d82b6d1e94fd3d615453c13f38765deae173df"
+    },
+    {
+      "path": "vehicle-primary-sources.json",
+      "bytes": 3671,
+      "sha256": "4be14d7212c524a5ed0d19c73dd1443e804f165ba8142b8bd6239128d1cb4af2"
+    },
+    {
+      "path": "verify_routes.py",
+      "bytes": 29713,
+      "sha256": "bbcebdc7ea51c73d1e8c98f1d3252c048fd4ab2db53a863084ab4dbb04bcfd49"
+    },
+    {
+      "path": "w4-improved-arrival.json",
+      "bytes": 6321,
+      "sha256": "1eb66a12b526b862306d48534885f999a838d00b163ec25730aca99f5c016749"
+    },
+    {
+      "path": "w4-improved-arrival.pdf",
+      "bytes": 31040,
+      "sha256": "c50daa30e9fa266e9615d2644321b3a20cebcffad3aa713a04d32eb84080227c"
+    },
+    {
+      "path": "w4-improved-arrival.png",
+      "bytes": 264575,
+      "sha256": "552488d03f7d8589bc4280458a04749c2dd7e19ac5d592c9712f6e57ee7d68cc"
+    },
+    {
+      "path": "w4-prepose-search.raw.json",
+      "bytes": 4469,
+      "sha256": "e6de427ce8ca8069e395d417796cec0f8744406e69fd2c48f054997c032ddde0"
+    },
+    {
+      "path": "w4-short-terminal-fragment.json",
+      "bytes": 3912,
+      "sha256": "d642b9371dba03139513f8eb89d22d3544c565846c2615401bc1ced5d782a74a"
+    },
+    {
+      "path": "west-restoration-independent-geometry.json",
+      "bytes": 2538,
+      "sha256": "8dbbe3f3478383a7e274119bb2051c53baf5345fe784ceaba3e23bd3093540b0"
+    },
+    {
+      "path": "west-restoration-independent-preservation.json",
+      "bytes": 3203,
+      "sha256": "27f6d9485780d08174f5a41542c4eb3c79dc2a7e8f2d73f7870dfddba8786cf2"
+    }
+  ],
+  "file_count_excluding_manifest": 39,
+  "total_bytes_excluding_manifest": 2226760,
+  "external_dependencies": [
+    "../payload-index.json",
+    "../payload.tar.gz",
+    "../reproduce.py",
+    "../figures/",
+    "../portability-relocation-audit.json"
+  ],
+  "authority": "Independent reviewer evidence; no canonical map, work or ledger edits.",
+  "manifest_integrity": "This manifest excludes its own checksum; the root upload freeze record includes it."
+}

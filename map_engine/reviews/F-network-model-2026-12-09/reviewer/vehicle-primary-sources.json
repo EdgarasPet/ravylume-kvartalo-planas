@@ -1,0 +1,82 @@
+{
+  "retrieved_on": "2026-12-09",
+  "only_primary_manufacturer_sources": true,
+  "sources": [
+    {
+      "id": "ford-transit-van-25.5my",
+      "publisher": "Ford UK",
+      "document": "Transit van25.5MY specifications, page11",
+      "url": "https://www.ford.co.uk/content/dam/guxeu/uk/documents/brochures/cars/BRO-transit_van_25.5MY.pdf",
+      "citation_refs": [
+        "turn746374922search36",
+        "turn606310173search36"
+      ],
+      "data_read": "Official-domain search-index extract of van dimensions. Direct PDF fetch returned HTTP503; no local PDF is claimed.",
+      "dimensions_mm": {
+        "L3_length": 5981,
+        "SRW_body_width": 2059,
+        "mirror_width": 2474,
+        "wheelbase": 3750,
+        "front_overhang": 1023
+      },
+      "source_status": "manufacturer-published model specification; indexed extract"
+    },
+    {
+      "id": "isuzu-box-2024",
+      "publisher": "Isuzu Truck UK",
+      "document": "N75.190(E) Box DriveAway2024 specification, page1",
+      "url": "https://www.isuzutruck.co.uk/wp-content/uploads/Isuzu-Spec-Sheet-N75_190E_Box-Drive-Away2024.pdf",
+      "citation_refs": [
+        "turn336953166search2",
+        "turn595953464search3"
+      ],
+      "data_read": "Official-domain search-index extract. Direct legacy PDF fetch returned404; historical published model reference, not a current downloadable product sheet.",
+      "dimensions_mm": {
+        "length": 8130,
+        "body_width": 2440,
+        "wheelbase": 4475
+      },
+      "source_status": "historical manufacturer-published model specification; indexed extract"
+    },
+    {
+      "id": "isuzu-box-product-historical",
+      "publisher": "Isuzu Truck UK",
+      "url": "https://www.isuzutruck.co.uk/products/n75-190e-box-tuckaway/",
+      "citation_refs": [
+        "turn336953166search0",
+        "turn595953464search0"
+      ],
+      "data_read": "Indexed product page confirms8130mm length and4475mm wheelbase. Live open redirects to generic products; does not establish a current exact2026 body variant.",
+      "dimensions_mm": {
+        "length": 8130,
+        "wheelbase": 4475
+      }
+    },
+    {
+      "id": "isuzu-chassis-2026",
+      "publisher": "Isuzu Truck UK",
+      "document": "N75.190 Easy Shift AMT Chassis specification, published2026-09-01, page1",
+      "url": "https://www.isuzutruck.co.uk/media/gsufwc51/ituk-n75190-easy-shift-amt-chassis-spec-sheet_010926.pdf",
+      "citation_refs": [
+        "turn595953464search4",
+        "turn746374922search37"
+      ],
+      "data_read": "Downloaded original PDF and independently extracted its text.",
+      "local_pdf": "sources/isuzu-n75-chassis-2026.pdf",
+      "sha256": "2d5ef2c8d375ad3daf190d48e2d0f12719676205c9bdb83b0763575d4d9c29ae",
+      "dimensions_mm": {
+        "wheelbase_selected": 4475,
+        "front_overhang": 1100,
+        "chassis_rear_overhang": 2280,
+        "chassis_total_length": 7865
+      },
+      "source_status": "manufacturer-published chassis reference only; not same completed body as2024Box",
+      "relevance": "Provides a plausible cab/front-axle reference for the model. Body rear overhang must be derived from the chosen8130mm model length;2280mm chassis overhang is NOT used as completed-body overhang."
+    }
+  ],
+  "notes": [
+    "These are vehicle-model references, not evidence of vehicles actually operated at RAVYLUME.",
+    "Minimum rear-axle radius is an explicit design assumption. Published kerb-to-kerb turning diameter must not be used directly as rear-axle radius.",
+    "Source versions are retained explicitly. Newer chassis and older completed-box figures are not represented as one certified factory drawing."
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "route": {
+    "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "geometry_sha256": "b55f16873d89aad152f5ab993229ee85307a282dc93d6cbaa9472d357401c47f",
+    "vehicle_model_sha256": "158c2f7ae812c87aa4cf529bf2d82b6d1e94fd3d615453c13f38765deae173df",
+    "id": "independent-W4-improved-arrival",
+    "vehicle_id": "CAR",
+    "scenario_id": "independent-W4-terminal-arc",
+    "acceptance_route": false,
+    "search_result": "composed_witness",
+    "initial_gear": 1,
+    "start_pose_world": [
+      63.666582361641,
+      274.44736906166,
+      0.075049157835756
+    ],
+    "controls": [
+      {
+        "signed_distance_m": 7.916813487046262,
+        "curvature_per_m": 0,
+        "stop_before": true
+      },
+      {
+        "signed_distance_m": 0.43982297150257,
+        "curvature_per_m": -0.11904761904762,
+        "stop_before": true
+      },
+      {
+        "signed_distance_m": 2.19911485751285,
+        "curvature_per_m": 0.23809523809524,
+        "stop_before": true
+      },
+      {
+        "signed_distance_m": 1.75929188601028,
+        "curvature_per_m": 0,
+        "stop_before": true
+      },
+      {
+        "signed_distance_m": 2.19911485751285,
+        "curvature_per_m": -0.23809523809524,
+        "stop_before": true
+      },
+      {
+        "signed_distance_m": -1.31946891450771,
+        "curvature_per_m": 0.23809523809524,
+        "stop_before": true
+      },
+      {
+        "signed_distance_m": 1.75929188601028,
+        "curvature_per_m": -0.23809523809524,
+        "stop_before": true
+      },
+      {
+        "signed_distance_m": 0.43982297150257,
+        "curvature_per_m": -0.11904761904762,
+        "stop_before": true
+      },
+      {
+        "signed_distance_m": -4.2519785369176795,
+        "curvature_per_m": 0.23809523809524,
+        "stop_before": true
+      },
+      {
+        "signed_distance_m": -6.5065781198508,
+        "curvature_per_m": 0,
+        "stop_before": true
+      },
+      {
+        "signed_distance_m": -7.770562308938265,
+        "curvature_per_m": -0.23809523809524,
+        "stop_before": true
+      },
+      {
+        "signed_distance_m": -3.45,
+        "curvature_per_m": 0,
+        "stop_before": true
+      }
+    ],
+    "goal": {
+      "pose_world": [
+        70.47364390741984,
+        291.280135860733,
+        0.07504915783575616
+      ],
+      "position_tolerance_m": 1e-06,
+      "heading_tolerance_rad": 1e-06,
+      "required_final_gear": -1
+    },
+    "composition": [
+      "w4-prepose-search.raw.json",
+      "w4-short-terminal-fragment.json"
+    ],
+    "note": "Exact old W4 parked goal, unchanged vehicle dimensions/clearance. Consecutive same-gear same-curvature controls merged analytically; no path smoothing or geometry change."
+  },
+  "scenario": {
+    "id": "independent-W4-terminal-arc",
+    "vacant_bay_ids": [
+      "court-redesign-row-west/leaf/4"
+    ],
+    "allowed_vehicle_region": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            58.92021691955219,
+            269.55271482564444
+          ],
+          [
+            87.83858579178056,
+            271.72709790360796
+          ],
+          [
+            86.11407507477502,
+            294.6623559746856
+          ],
+          [
+            57.19570620254665,
+            292.4879728967221
+          ],
+          [
+            58.92021691955219,
+            269.55271482564444
+          ]
+        ]
+      ]
+    }
+  },
+  "verification": {
+    "id": "independent-W4-improved-arrival",
+    "vehicle_id": "CAR",
+    "scenario_id": "independent-W4-terminal-arc",
+    "status": "PASS",
+    "errors": [],
+    "poses_checked": 4016,
+    "bad_sample_count": 0,
+    "first_bad_sample": null,
+    "maximum_outside_area_m2": 0.0,
+    "reverse_region_violation_count": 0,
+    "first_reverse_region_violation": null,
+    "allowed_reverse_region_checked": false,
+    "start_pose_world": [
+      63.666582361641,
+      274.44736906166,
+      0.075049157835756
+    ],
+    "end_pose_world": [
+      70.47364390741971,
+      291.28013586073297,
+      0.07504915783576194
+    ],
+    "segment_end_poses_world": [
+      [
+        71.56111107581467,
+        275.0409616574403,
+        0.075049157835756
+      ],
+      [
+        72.00035877914445,
+        275.06244445413995,
+        0.022689280275925816
+      ],
+      [
+        74.0870522480327,
+        275.6726363267375,
+        0.5462880558742276
+      ],
+      [
+        75.59029473481519,
+        276.58662208489443,
+        0.5462880558742276
+      ],
+      [
+        77.67698820370344,
+        277.196813957492,
+        0.02268928027592576
+      ],
+      [
+        76.37478721932898,
+        277.372878438297,
+        -0.2914699850830553
+      ],
+      [
+        77.90668633204783,
+        276.5341881719768,
+        -0.7103490055616968
+      ],
+      [
+        78.23247199291814,
+        276.23878377355686,
+        -0.762708883121527
+      ],
+      [
+        77.02151461906773,
+        280.12730149623275,
+        -1.775084725244792
+      ],
+      [
+        78.34150677112517,
+        286.49857919762263,
+        -1.775084725244792
+      ],
+      [
+        73.91393261808136,
+        291.5388124682838,
+        0.07504915783576194
+      ],
+      [
+        70.47364390741971,
+        291.28013586073297,
+        0.07504915783576194
+      ]
+    ],
+    "position_error_m": 1.399606873320082e-13,
+    "heading_error_rad": 5.773159728050814e-15,
+    "length_m": 40.01186079731212,
+    "reverse_m": 23.298587880214452,
+    "gear_changes": 3,
+    "reverse_runs": 2,
+    "reverse_run_lengths_m": [
+      1.31946891450771,
+      21.979118965706743
+    ],
+    "maximum_reverse_run_m": 21.979118965706743,
+    "max_abs_curvature_per_m": 0.23809523809524,
+    "curvature_limit_per_m": 0.23809523809523808,
+    "curvature_limit_passed": true,
+    "declared_steering_stops": 11,
+    "all_explicit_segment_stops_excluding_start": 11,
+    "maximum_sample_step_m": 0.01,
+    "continuity_bound_m": 0.009558964406429855,
+    "continuity_enclosure_m": 0.011,
+    "geometry_error_allowance_m": 0.001,
+    "clearance_reserve_m": 0.1,
+    "minimum_sample_envelope_boundary_clearance_m": 0.03936093884655554,
+    "final_gear": -1,
+    "scenario_vacant_parking_ids": [
+      "court-redesign-row-west/leaf/4"
+    ],
+    "scenario_geometry_sha256": null,
+    "acceptance_status": "DIAGNOSTIC_ONLY"
+  }
+}

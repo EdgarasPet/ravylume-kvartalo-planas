@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "source_map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "parts": [
+    {
+      "id": "f-west-mouth-source-restoration-20261209/leaf/0",
+      "part": "opaque-asphalt-base",
+      "area_m2": 127.10343252643102,
+      "outside_original_two_asphalts_m2": 0.0,
+      "source_marking": null
+    },
+    {
+      "id": "f-west-mouth-source-restoration-20261209/leaf/1",
+      "part": "original-main-road-pattern",
+      "area_m2": 63.55171626321559,
+      "outside_original_two_asphalts_m2": 0.0,
+      "source_marking": null
+    },
+    {
+      "id": "f-west-mouth-source-restoration-20261209/leaf/2",
+      "part": null,
+      "area_m2": 2.6859127577115958,
+      "outside_original_two_asphalts_m2": 0.0,
+      "source_marking": "paint-d456e712-5e5e-5086-a502-552fd205f482",
+      "outside_original_marking_m2": 8.140459560084859e-17
+    },
+    {
+      "id": "f-west-mouth-source-restoration-20261209/leaf/3",
+      "part": null,
+      "area_m2": 0.2502499999999994,
+      "outside_original_two_asphalts_m2": 0.0,
+      "source_marking": "paint-1af28bb4-cc40-564f-bd41-5de120b17784",
+      "outside_original_marking_m2": 0.0
+    },
+    {
+      "id": "f-west-mouth-source-restoration-20261209/leaf/4",
+      "part": null,
+      "area_m2": 0.3912499999999941,
+      "outside_original_two_asphalts_m2": 0.0,
+      "source_marking": "paint-32513083-00b5-5744-bdc8-6d51da78d6d6",
+      "outside_original_marking_m2": 0.0
+    },
+    {
+      "id": "f-west-mouth-source-restoration-20261209/leaf/5",
+      "part": null,
+      "area_m2": 0.625,
+      "outside_original_two_asphalts_m2": 0.0,
+      "source_marking": "paint-3c86d79c-986d-5dea-ad97-0e9a33215fa2",
+      "outside_original_marking_m2": 0.0
+    }
+  ],
+  "restored_main_pattern_symmetric_difference_to_original_m2": 2.4459939872016938e-14,
+  "network_note": "Current network also includes separately source-reviewed North crossing; do not attribute that analytical change to west paint restoration.",
+  "current_drivable_difference_from_pre_paint_and_pre_north_crossing": {
+    "added_area_m2": 16.773360581391245,
+    "added_bounds": [
+      19.83910375536845,
+      183.05646448991052,
+      26.185659113492246,
+      189.4786347889549
+    ],
+    "removed_area_m2": 1.7734821696855894e-18,
+    "removed_bounds": [
+      21.744341027425357,
+      183.056,
+      26.185670550550572,
+      189.47866396417677
+    ]
+  },
+  "western_restoration_intersection_with_added_or_removed_drive_m2": 0.0,
+  "no_new_road_claim_from_repaint": true
+}

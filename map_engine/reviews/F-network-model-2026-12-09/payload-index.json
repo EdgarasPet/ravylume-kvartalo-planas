@@ -1,0 +1,1935 @@
+{
+  "schema_version": 1,
+  "original_repository_root": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas",
+  "source_map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "requirements_original_sha256": "301c6313700255d92ff5a2205028bef93aebbd978e16b15ebbdbc669e81bc353",
+  "network_model_sha256": "b55f16873d89aad152f5ab993229ee85307a282dc93d6cbaa9472d357401c47f",
+  "vehicle_model_sha256": "158c2f7ae812c87aa4cf529bf2d82b6d1e94fd3d615453c13f38765deae173df",
+  "archive": "payload.tar.gz",
+  "archive_sha256": "1947fa8780116025186801cfe7b54847c7fee85488513c4b1046d33b2883af6a",
+  "raw_byte_preservation": true,
+  "deduplication": "Every identical archived byte sequence is stored once under its SHA-256.",
+  "required_routes": 64,
+  "composition_closure_routes": 109,
+  "required_scenarios": 43,
+  "required_links": 57,
+  "files": [
+    {
+      "logical_path": ".map-work/f-network/assemble_final.py",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/assemble_final.py",
+      "sha256": "e44c9ed6922fcaef434c70593368deb6872e63cbca7923a1e67a61490108ca8b",
+      "size_bytes": 9778,
+      "role": "original-source-code",
+      "storage": "file",
+      "member": "tools/assemble_final.py"
+    },
+    {
+      "logical_path": ".map-work/f-network/build_network.py",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/build_network.py",
+      "sha256": "a0c17ffab327998d882a2c963ad07212e56496db5e4314f041d4c0030a5b069e",
+      "size_bytes": 10553,
+      "role": "original-source-code",
+      "storage": "file",
+      "member": "tools/build_network.py"
+    },
+    {
+      "logical_path": ".map-work/f-network/extract_geometry.py",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/extract_geometry.py",
+      "sha256": "959b6c8fc6cb1c2ba8f39cc73951ef2acbab7f8066a826453f229a0e9ad93841",
+      "size_bytes": 7934,
+      "role": "original-source-code",
+      "storage": "file",
+      "member": "tools/extract_geometry.py"
+    },
+    {
+      "logical_path": ".map-work/f-network/figures/a_w4_arrival.png",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/figures/a_w4_arrival.png",
+      "sha256": "09658f1565da9a4bf3dca6821fd5c233f572be6b461711066f639d99ecfe8e3c",
+      "size_bytes": 300066,
+      "role": "figure",
+      "storage": "file",
+      "member": "figures/a_w4_arrival.png"
+    },
+    {
+      "logical_path": ".map-work/f-network/figures/car_loading_return.png",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/figures/car_loading_return.png",
+      "sha256": "55a2b0b468902a686c52e35ae5d8312673b7b496a9758c29461c387529e4f3ca",
+      "size_bytes": 290581,
+      "role": "figure",
+      "storage": "file",
+      "member": "figures/car_loading_return.png"
+    },
+    {
+      "logical_path": ".map-work/f-network/figures/front_e_return.png",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/figures/front_e_return.png",
+      "sha256": "f99aafae768db3b2c0b5cbcfe05ef89ef380f19aec270ec5ff420cefd4ebc118",
+      "size_bytes": 258712,
+      "role": "figure",
+      "storage": "file",
+      "member": "figures/front_e_return.png"
+    },
+    {
+      "logical_path": ".map-work/f-network/figures/lcv_loading_backin.png",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/figures/lcv_loading_backin.png",
+      "sha256": "75533f4f33daafa572bde113cc1a458321a2beee8eb642c38d7bc0f0396a033e",
+      "size_bytes": 318560,
+      "role": "figure",
+      "storage": "file",
+      "member": "figures/lcv_loading_backin.png"
+    },
+    {
+      "logical_path": ".map-work/f-network/figures/network_overview.png",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/figures/network_overview.png",
+      "sha256": "1cfcf892dda3500150232a89b1bf7758cc8b2141271d21f7077cbcdd4f26de1b",
+      "size_bytes": 2847414,
+      "role": "figure",
+      "storage": "file",
+      "member": "figures/network_overview.png"
+    },
+    {
+      "logical_path": ".map-work/f-network/figures/north_gate_all.png",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/figures/north_gate_all.png",
+      "sha256": "83e085341613043ea693d6137d5e887d45bfd09a3dbc6089dbc6ce8660749d5b",
+      "size_bytes": 307178,
+      "role": "figure",
+      "storage": "file",
+      "member": "figures/north_gate_all.png"
+    },
+    {
+      "logical_path": ".map-work/f-network/figures/render-manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/figures/render-manifest.json",
+      "sha256": "e5fc9bbc0f3a3ad6dd302242a21063faa93b2ead0fbef5091604cfcc592f87fd",
+      "size_bytes": 7340,
+      "role": "figure-binding",
+      "storage": "file",
+      "member": "figures/render-manifest.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/figures/rigid_loading_backin.png",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/figures/rigid_loading_backin.png",
+      "sha256": "a1fe596ef59525adb34f0319937a0d68566720adc9cc93c49cd9e2e0f52e05ae",
+      "size_bytes": 327097,
+      "role": "figure",
+      "storage": "file",
+      "member": "figures/rigid_loading_backin.png"
+    },
+    {
+      "logical_path": ".map-work/f-network/figures/west_inner_return.png",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/figures/west_inner_return.png",
+      "sha256": "81872e2b90ef9d35016f850fda3e31f50a161fb62063ba1680429925d0da028d",
+      "size_bytes": 322585,
+      "role": "figure",
+      "storage": "file",
+      "member": "figures/west_inner_return.png"
+    },
+    {
+      "logical_path": ".map-work/f-network/final-network-delta-proof.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/final-network-delta-proof.json",
+      "sha256": "be34a36b29224e1e44a16aa5025e9512e774722cfd0bf21860788183557d51a5",
+      "size_bytes": 397,
+      "role": "source-delta-proof",
+      "storage": "archive",
+      "member": "objects/be34a36b29224e1e44a16aa5025e9512e774722cfd0bf21860788183557d51a5.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/final-requirements.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/final-requirements.json",
+      "sha256": "301c6313700255d92ff5a2205028bef93aebbd978e16b15ebbdbc669e81bc353",
+      "size_bytes": 78931,
+      "role": "requirements",
+      "storage": "archive",
+      "member": "objects/301c6313700255d92ff5a2205028bef93aebbd978e16b15ebbdbc669e81bc353.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/finite-route-scope.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/finite-route-scope.json",
+      "sha256": "c6964a3437774e05a07cb913fec25ef935614ef4dbcfc2ff636018c511daa5bf",
+      "size_bytes": 11953,
+      "role": "superseded-scope-history",
+      "storage": "archive",
+      "member": "objects/c6964a3437774e05a07cb913fec25ef935614ef4dbcfc2ff636018c511daa5bf.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/network-model.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/network-model.json",
+      "sha256": "b55f16873d89aad152f5ab993229ee85307a282dc93d6cbaa9472d357401c47f",
+      "size_bytes": 4159268,
+      "role": "network-model",
+      "storage": "archive",
+      "member": "objects/b55f16873d89aad152f5ab993229ee85307a282dc93d6cbaa9472d357401c47f.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/network-object-discovery.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/network-object-discovery.json",
+      "sha256": "454c5bff2f5ea8cf050f28ac5d06a1d323e3d387f31f261cf228695ac75aadff",
+      "size_bytes": 362623,
+      "role": "bounded-discovery-input",
+      "storage": "archive",
+      "member": "objects/454c5bff2f5ea8cf050f28ac5d06a1d323e3d387f31f261cf228695ac75aadff.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/network-summary.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/network-summary.json",
+      "sha256": "05e40ea0da0b1e7e1f8e573b2777ab375d6e39637f55c4777db69b4ed06da395",
+      "size_bytes": 1202,
+      "role": "summary",
+      "storage": "archive",
+      "member": "objects/05e40ea0da0b1e7e1f8e573b2777ab375d6e39637f55c4777db69b4ed06da395.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/network_search.cpp",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/network_search.cpp",
+      "sha256": "ff2c2961ac433d6f0f9009bfe845d0acb1f6f5a53df6f875e808f6868f871656",
+      "size_bytes": 9166,
+      "role": "original-source-code",
+      "storage": "file",
+      "member": "tools/network_search.cpp"
+    },
+    {
+      "logical_path": ".map-work/f-network/network_search_v1.cpp",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/network_search_v1.cpp",
+      "sha256": "07e13c6d9a8665a0d2cabed1c254b924a8bb37ba1a6ebe7b8216381024bbc9b7",
+      "size_bytes": 8798,
+      "role": "original-source-code",
+      "storage": "file",
+      "member": "tools/network_search_v1.cpp"
+    },
+    {
+      "logical_path": ".map-work/f-network/route_tools.py",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/route_tools.py",
+      "sha256": "cfa8efe6d2f22a09bda8d39161504f7dc95dad0663bc7e7df1e5bb6db7674ee6",
+      "size_bytes": 5282,
+      "role": "original-source-code",
+      "storage": "file",
+      "member": "tools/route_tools.py"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-A1-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-A1-arrival.json",
+      "sha256": "e3cd2c555b72375f1be07f8f8db95332b9c4ef40545365c22b812a4536de9f88",
+      "size_bytes": 4353,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/e3cd2c555b72375f1be07f8f8db95332b9c4ef40545365c22b812a4536de9f88.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-A1-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-A1-departure.json",
+      "sha256": "17da89b2090f7b5b9c6c0f8c6dc6a0837c45028d0d19fc664648acb6cc00be51",
+      "size_bytes": 3394,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/17da89b2090f7b5b9c6c0f8c6dc6a0837c45028d0d19fc664648acb6cc00be51.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-E1-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-E1-arrival.json",
+      "sha256": "ec90ad14c77b10b4642aaa4d4ee20b4cd73b994cbdfb6cd47134540d8bc8c2f9",
+      "size_bytes": 3602,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/ec90ad14c77b10b4642aaa4d4ee20b4cd73b994cbdfb6cd47134540d8bc8c2f9.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-E1-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-E1-departure.json",
+      "sha256": "fca51cb81dd88b9530252ea7b9791caedc2b63595aaddd984acd765cdfeea28e",
+      "size_bytes": 3342,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/fca51cb81dd88b9530252ea7b9791caedc2b63595aaddd984acd765cdfeea28e.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-E2-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-E2-arrival.json",
+      "sha256": "f6c3622028ecfddd81128ac7f6f49b1723ff810c862bc85f5209c83bf5ec1c74",
+      "size_bytes": 4241,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/f6c3622028ecfddd81128ac7f6f49b1723ff810c862bc85f5209c83bf5ec1c74.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-E2-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-E2-departure.json",
+      "sha256": "677ef2f0bc63e4d3b1f42283f2d463fb72a6003db937ab449a0d84612f79d032",
+      "size_bytes": 3213,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/677ef2f0bc63e4d3b1f42283f2d463fb72a6003db937ab449a0d84612f79d032.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-E3-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-E3-arrival.json",
+      "sha256": "93c9d4cc9c3346ddfbba156da89c1550251a526e018f195d1d9af3a6bbe42909",
+      "size_bytes": 3726,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/93c9d4cc9c3346ddfbba156da89c1550251a526e018f195d1d9af3a6bbe42909.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-E3-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-E3-departure.json",
+      "sha256": "d395e018c5e79a55b9de230aefa6afe3efd7d2c7be150431e728bfd37fc747f8",
+      "size_bytes": 3346,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/d395e018c5e79a55b9de230aefa6afe3efd7d2c7be150431e728bfd37fc747f8.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-E4-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-E4-arrival.json",
+      "sha256": "218c346dd26dd42533c84b1c70103f6521a612eac595663dc3b937ffb2a6e565",
+      "size_bytes": 4707,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/218c346dd26dd42533c84b1c70103f6521a612eac595663dc3b937ffb2a6e565.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-E4-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-E4-departure.json",
+      "sha256": "688e5f8bc97e617e88ea71e404b8b1520f311f212f7c36acf8e446552488271b",
+      "size_bytes": 3721,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/688e5f8bc97e617e88ea71e404b8b1520f311f212f7c36acf8e446552488271b.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-E5-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-E5-arrival.json",
+      "sha256": "e5b729042e2127572a4f761dce8e8e905edb17128bfffcf72dc205cfb002cbe2",
+      "size_bytes": 5334,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/e5b729042e2127572a4f761dce8e8e905edb17128bfffcf72dc205cfb002cbe2.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-E5-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-E5-departure.json",
+      "sha256": "c962646c273db86b4f492518bf757b7ba805fc87c462a5ac674af9e5ef12dd8b",
+      "size_bytes": 5095,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/c962646c273db86b4f492518bf757b7ba805fc87c462a5ac674af9e5ef12dd8b.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-E6-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-E6-arrival.json",
+      "sha256": "5b81216683476d05edb1b19ad4dad0782b0186510d415858d427bd45b4cee03a",
+      "size_bytes": 5938,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/5b81216683476d05edb1b19ad4dad0782b0186510d415858d427bd45b4cee03a.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-E6-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-E6-departure.json",
+      "sha256": "cddbcab27b6b6e30303dfc082b300c3352c7bf5b5745046718a8c0054f032b88",
+      "size_bytes": 3834,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/cddbcab27b6b6e30303dfc082b300c3352c7bf5b5745046718a8c0054f032b88.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-E7-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-E7-arrival.json",
+      "sha256": "b0d7755ce53946f61c964c0038fd11db7bce29be06dc789d2fca3d98b1907476",
+      "size_bytes": 4443,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/b0d7755ce53946f61c964c0038fd11db7bce29be06dc789d2fca3d98b1907476.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-E7-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-E7-departure.json",
+      "sha256": "9c28953725241921662ffb4ccd478606a138e0dc25fd201090a914a3c720f301",
+      "size_bytes": 3412,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/9c28953725241921662ffb4ccd478606a138e0dc25fd201090a914a3c720f301.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-E8-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-E8-arrival.json",
+      "sha256": "0511fd2786fa7a8ce9ccfddb1c6568aedf91b38be95ca27e63861f0b47ff89bc",
+      "size_bytes": 4320,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/0511fd2786fa7a8ce9ccfddb1c6568aedf91b38be95ca27e63861f0b47ff89bc.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-E8-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-E8-departure.json",
+      "sha256": "321421456b8e5c38b530c43872a78a336bc033c1a566a617af97910138c00a10",
+      "size_bytes": 3411,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/321421456b8e5c38b530c43872a78a336bc033c1a566a617af97910138c00a10.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-W1-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-W1-arrival.json",
+      "sha256": "d95e607e5c4db1ebfa5aea03b8defe04ba6f620fb2a23fccc0500b53db6b6bcb",
+      "size_bytes": 4482,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/d95e607e5c4db1ebfa5aea03b8defe04ba6f620fb2a23fccc0500b53db6b6bcb.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-W1-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-W1-departure.json",
+      "sha256": "44a31374b49c77f1e5463e371016fa633cc062f471855ca544e2ff85f026a437",
+      "size_bytes": 2862,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/44a31374b49c77f1e5463e371016fa633cc062f471855ca544e2ff85f026a437.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-W2-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-W2-arrival.json",
+      "sha256": "8b3ffc46efefae69ce0cf55c8dce78139af19784110aaa32f2f578743f24a1a5",
+      "size_bytes": 4722,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/8b3ffc46efefae69ce0cf55c8dce78139af19784110aaa32f2f578743f24a1a5.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-W2-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-W2-departure.json",
+      "sha256": "22b790df84c7819f7ce4883587663f63f78dbb46e008130ed36ab0fc9c92a887",
+      "size_bytes": 4085,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/22b790df84c7819f7ce4883587663f63f78dbb46e008130ed36ab0fc9c92a887.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-W3-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-W3-arrival.json",
+      "sha256": "2969aa138a3f4f2735dfd4bb2220b529cfba842c18c5fdec13e766227e010644",
+      "size_bytes": 3840,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/2969aa138a3f4f2735dfd4bb2220b529cfba842c18c5fdec13e766227e010644.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-W3-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-W3-departure.json",
+      "sha256": "14b3dcf7fc2816977c32c9a3d52a652cc7d631eaac1f15b5ec1a1e32f31036c5",
+      "size_bytes": 3412,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/14b3dcf7fc2816977c32c9a3d52a652cc7d631eaac1f15b5ec1a1e32f31036c5.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-W4-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-W4-arrival.json",
+      "sha256": "b3ee66a03ca9b2c338dbea27f6c51fad6ef43fe5d8150d652f8d8337236793f4",
+      "size_bytes": 3291,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/b3ee66a03ca9b2c338dbea27f6c51fad6ef43fe5d8150d652f8d8337236793f4.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-W4-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-W4-departure.json",
+      "sha256": "38e16ded289a4aa2d23b5440f3e46c223de3fdb7070baebe6e5e3d2cbb62f6e9",
+      "size_bytes": 5063,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/38e16ded289a4aa2d23b5440f3e46c223de3fdb7070baebe6e5e3d2cbb62f6e9.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-A-south-gate-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-A-south-gate-departure.json",
+      "sha256": "b58ab1acb4695292a0664733c9c952c9841172e99396506d597023108fce14df",
+      "size_bytes": 16862,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/b58ab1acb4695292a0664733c9c952c9841172e99396506d597023108fce14df.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-B-south-gate-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-B-south-gate-departure.json",
+      "sha256": "345b035c01a9cc8bc2241a9cf7bd894563fbfa78d827dd7866dbf7b22120f31d",
+      "size_bytes": 27184,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/345b035c01a9cc8bc2241a9cf7bd894563fbfa78d827dd7866dbf7b22120f31d.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-B-terminal.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-B-terminal.json",
+      "sha256": "076f177c642667f543baf26380d39a020a46eab3fb5b67312dd6bb7080ae38c7",
+      "size_bytes": 4112,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/076f177c642667f543baf26380d39a020a46eab3fb5b67312dd6bb7080ae38c7.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-CONTAINERS-to-local-S.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-CONTAINERS-to-local-S.json",
+      "sha256": "d3fd58ff9c594b59104277fc2dc3686207abd4ac24141365509053cc595ea20a",
+      "size_bytes": 2443,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/d3fd58ff9c594b59104277fc2dc3686207abd4ac24141365509053cc595ea20a.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-D_N_E-true-N-out-connector.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-D_N_E-true-N-out-connector.json",
+      "sha256": "95156398be6fe82b2644411f01b8923e697087bd6c79d7b26adc10cf5acb6b89",
+      "size_bytes": 5002,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/95156398be6fe82b2644411f01b8923e697087bd6c79d7b26adc10cf5acb6b89.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-D_W_N-true-N-out-connector.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-D_W_N-true-N-out-connector.json",
+      "sha256": "1ab7351a01a5db71743e006bc6a534513b9ba0a59ac548ec4578ee1c02bfa4f2",
+      "size_bytes": 4202,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/1ab7351a01a5db71743e006bc6a534513b9ba0a59ac548ec4578ee1c02bfa4f2.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-D_W_S-true-N-out-connector.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-D_W_S-true-N-out-connector.json",
+      "sha256": "8216ad75dd2eecc01c8dfbdfd5065f8691d9ad704932a0fa16d7b8f9404723c4",
+      "size_bytes": 2829,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/8216ad75dd2eecc01c8dfbdfd5065f8691d9ad704932a0fa16d7b8f9404723c4.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-FRONT-E-turn-wide.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-FRONT-E-turn-wide.json",
+      "sha256": "2716ec94d3489e00bf0a81f507d959bf2912068fe7d5b5e718b9a31c151e14c0",
+      "size_bytes": 3240,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/2716ec94d3489e00bf0a81f507d959bf2912068fe7d5b5e718b9a31c151e14c0.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-FRONT_E-true-N-out-connector.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-FRONT_E-true-N-out-connector.json",
+      "sha256": "d33b226dfc413636ec58f7842bb2cf3118f796c97da98085de64c2faa1b14df7",
+      "size_bytes": 3086,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/d33b226dfc413636ec58f7842bb2cf3118f796c97da98085de64c2faa1b14df7.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-N-in-stub.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-N-in-stub.json",
+      "sha256": "27d282f917b0eb9059ada5b3b4fb74bd814af3f22c4edf8e9e18740b7c509075",
+      "size_bytes": 2434,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/27d282f917b0eb9059ada5b3b4fb74bd814af3f22c4edf8e9e18740b7c509075.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-N-out-stub.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-N-out-stub.json",
+      "sha256": "60c428ec26f3fcd7b0f7535ffc3cff3419444d4037ee3825a27e101488a66d06",
+      "size_bytes": 4577,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/60c428ec26f3fcd7b0f7535ffc3cff3419444d4037ee3825a27e101488a66d06.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-N-to-D_N_E.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-N-to-D_N_E.json",
+      "sha256": "f7310cb9bde881a554a91e5b7462ac2a429003f2246a4e262c16c2fbb2cc3af2",
+      "size_bytes": 4814,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/f7310cb9bde881a554a91e5b7462ac2a429003f2246a4e262c16c2fbb2cc3af2.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-N-to-D_W_N.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-N-to-D_W_N.json",
+      "sha256": "6d5b4265692b739f1ca7d1fd26d5c6a27d6357f35a09974bdcc963e5c5176e4f",
+      "size_bytes": 5181,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/6d5b4265692b739f1ca7d1fd26d5c6a27d6357f35a09974bdcc963e5c5176e4f.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-N-to-D_W_S.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-N-to-D_W_S.json",
+      "sha256": "556b3914a3eeeeeedb229cd4fe62f816f92c771e96958afc80af82021eedd12c",
+      "size_bytes": 2693,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/556b3914a3eeeeeedb229cd4fe62f816f92c771e96958afc80af82021eedd12c.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-N-to-FRONT_E.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-N-to-FRONT_E.json",
+      "sha256": "aba392bba3453a71099d5e6546d92c64cc070fd1f011b14eef839acd79cd9dac",
+      "size_bytes": 3943,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/aba392bba3453a71099d5e6546d92c64cc070fd1f011b14eef839acd79cd9dac.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-N-to-WEST_INNER.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-N-to-WEST_INNER.json",
+      "sha256": "f41602da9e6505d494ba1c22eb143ca1cc5781201341bea8378a8ad6380a3451",
+      "size_bytes": 3721,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/f41602da9e6505d494ba1c22eb143ca1cc5781201341bea8378a8ad6380a3451.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-S-in-stub.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-S-in-stub.json",
+      "sha256": "c4c5d867907c1505f110a1e396d317ce31b231ccbc7dbe9307403116fd8c9380",
+      "size_bytes": 2729,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/c4c5d867907c1505f110a1e396d317ce31b231ccbc7dbe9307403116fd8c9380.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-S-portal-out-stub.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-S-portal-out-stub.json",
+      "sha256": "575ed65eb088675d55597af24a0b0ee4cc9030df47c670b46742e7d96504fef4",
+      "size_bytes": 5464,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/575ed65eb088675d55597af24a0b0ee4cc9030df47c670b46742e7d96504fef4.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-S-to-CONTAINERS.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-S-to-CONTAINERS.json",
+      "sha256": "d0b1c1eda05d06112c45583a73635b11984eca06fb174ad6484590eecbac5317",
+      "size_bytes": 4340,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/d0b1c1eda05d06112c45583a73635b11984eca06fb174ad6484590eecbac5317.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-S-to-LOADING-final.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-S-to-LOADING-final.json",
+      "sha256": "317053e83c76a21edbf2e489e9dc2bf625c9f485cfb8f66d112c7b1bac7a3989",
+      "size_bytes": 9781,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/317053e83c76a21edbf2e489e9dc2bf625c9f485cfb8f66d112c7b1bac7a3989.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-WEST_INNER-true-N-out-connector.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-WEST_INNER-true-N-out-connector.json",
+      "sha256": "b2a9875dec008d3912bf269db79ad9be52242f6c7c025ea7555689af15a46b1b",
+      "size_bytes": 3616,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/b2a9875dec008d3912bf269db79ad9be52242f6c7c025ea7555689af15a46b1b.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-local-E-inbound.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-local-E-inbound.json",
+      "sha256": "04ee3d6cf879e23b41eef9c4bb9f5961553f3b07c1ce0f9dbde45412bb6826ff",
+      "size_bytes": 19554,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/04ee3d6cf879e23b41eef9c4bb9f5961553f3b07c1ce0f9dbde45412bb6826ff.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-local-E-outbound.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-local-E-outbound.json",
+      "sha256": "e8ae3c0ef4622668ec9aa7fd81dfd46a8e37b38ec7c8a3f04ce113fb82c7fc81",
+      "size_bytes": 16436,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/e8ae3c0ef4622668ec9aa7fd81dfd46a8e37b38ec7c8a3f04ce113fb82c7fc81.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-local-S-inbound.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-local-S-inbound.json",
+      "sha256": "b10699d2e372931a8c6c0e5576999d8dbad7abc5e08505e7dab8974f401dcaac",
+      "size_bytes": 20784,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/b10699d2e372931a8c6c0e5576999d8dbad7abc5e08505e7dab8974f401dcaac.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-local-S-outbound.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-local-S-outbound.json",
+      "sha256": "385fae51dad4405281bdad4ee38e64d81c8d94025b0ac61a2677adb74a34f82e",
+      "size_bytes": 16322,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/385fae51dad4405281bdad4ee38e64d81c8d94025b0ac61a2677adb74a34f82e.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-main-street-continuation.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-main-street-continuation.json",
+      "sha256": "beef1d428be577aae4d06daf457a8fb377ee6b21b2ade67ee85c5d341ea4be30",
+      "size_bytes": 11950,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/beef1d428be577aae4d06daf457a8fb377ee6b21b2ade67ee85c5d341ea4be30.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-north-D_N_E-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-north-D_N_E-arrival.json",
+      "sha256": "97481eff6767a7fde2b0517bca8489861ef94932329aed155718b2cf509f4795",
+      "size_bytes": 7436,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/97481eff6767a7fde2b0517bca8489861ef94932329aed155718b2cf509f4795.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-north-D_N_E-departure-local.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-north-D_N_E-departure-local.json",
+      "sha256": "6c5c7ba76b79885f3225a7a90a629a0292b8710dcaa4baa6d0e5efaa183008bc",
+      "size_bytes": 2620,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/6c5c7ba76b79885f3225a7a90a629a0292b8710dcaa4baa6d0e5efaa183008bc.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-north-D_N_E-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-north-D_N_E-departure.json",
+      "sha256": "ac942e6bd272e060f96db9d1a3707f09c86bc48653ba71031f8bdf7589c3f922",
+      "size_bytes": 11664,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/ac942e6bd272e060f96db9d1a3707f09c86bc48653ba71031f8bdf7589c3f922.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-north-D_W_N-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-north-D_W_N-arrival.json",
+      "sha256": "d7b82ff2b20f45bade1c9d579cf90e1b378b9adc9f642ebbb4e0f6850da2296f",
+      "size_bytes": 7798,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/d7b82ff2b20f45bade1c9d579cf90e1b378b9adc9f642ebbb4e0f6850da2296f.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-north-D_W_N-departure-local.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-north-D_W_N-departure-local.json",
+      "sha256": "547ccf3946d80f422c7a16c4eb9207339fa9be6c442d0051c7c21f4f80f17e05",
+      "size_bytes": 2986,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/547ccf3946d80f422c7a16c4eb9207339fa9be6c442d0051c7c21f4f80f17e05.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-north-D_W_N-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-north-D_W_N-departure.json",
+      "sha256": "7172b84b4eec764b039d5e335f626d1d419f0c50be496fab93e9d76f48f043c7",
+      "size_bytes": 11246,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/7172b84b4eec764b039d5e335f626d1d419f0c50be496fab93e9d76f48f043c7.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-north-D_W_S-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-north-D_W_S-arrival.json",
+      "sha256": "ffbd081d42fbe7772b4fbb2d33cdce8caaf9cf3ac1bf7052a65901a2ae33e062",
+      "size_bytes": 5317,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/ffbd081d42fbe7772b4fbb2d33cdce8caaf9cf3ac1bf7052a65901a2ae33e062.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-north-D_W_S-departure-local.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-north-D_W_S-departure-local.json",
+      "sha256": "21d580c293470986f4e197ee1b35441ba955131a59a6cceeb71472fb1d9632b8",
+      "size_bytes": 2992,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/21d580c293470986f4e197ee1b35441ba955131a59a6cceeb71472fb1d9632b8.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-north-D_W_S-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-north-D_W_S-departure.json",
+      "sha256": "ec6dd1a2d336d6ba55b32fb1af192dd35bfd625aa4bf38c58204604e1fdb3d33",
+      "size_bytes": 9878,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/ec6dd1a2d336d6ba55b32fb1af192dd35bfd625aa4bf38c58204604e1fdb3d33.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-north-FRONT_E-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-north-FRONT_E-arrival.json",
+      "sha256": "6e7522df2705152038c8c94a27c7b4dcb5517fd02578297185e56108efb6be4f",
+      "size_bytes": 6580,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/6e7522df2705152038c8c94a27c7b4dcb5517fd02578297185e56108efb6be4f.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-north-FRONT_E-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-north-FRONT_E-departure.json",
+      "sha256": "0ec5b5c061f46433208c2bf8555ca5772ace488ba9425ef8ad0c8d0bbe835312",
+      "size_bytes": 10373,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/0ec5b5c061f46433208c2bf8555ca5772ace488ba9425ef8ad0c8d0bbe835312.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-north-WEST_INNER-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-north-WEST_INNER-arrival.json",
+      "sha256": "19fcc40d510af1970c406eae171deb9c093904b21824ee15b9bfd3c6a4752bd2",
+      "size_bytes": 6370,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/19fcc40d510af1970c406eae171deb9c093904b21824ee15b9bfd3c6a4752bd2.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-north-WEST_INNER-departure-local.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-north-WEST_INNER-departure-local.json",
+      "sha256": "d195e196955ea27fdae1e89846e75298402fd8c2c03792f9ac298c7285fad21c",
+      "size_bytes": 3268,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/d195e196955ea27fdae1e89846e75298402fd8c2c03792f9ac298c7285fad21c.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-north-WEST_INNER-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-north-WEST_INNER-departure.json",
+      "sha256": "6c43e7bb3fcab05a4de4108760a78797dd7bc2c084a9e02bb905159deb914ef9",
+      "size_bytes": 10948,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/6c43e7bb3fcab05a4de4108760a78797dd7bc2c084a9e02bb905159deb914ef9.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-south-CONTAINERS-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-south-CONTAINERS-arrival.json",
+      "sha256": "c231b6b21b840036a8346b968664700ced9063e753dd48f7f694222c6fbba77c",
+      "size_bytes": 7248,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/c231b6b21b840036a8346b968664700ced9063e753dd48f7f694222c6fbba77c.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-south-CONTAINERS-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-south-CONTAINERS-departure.json",
+      "sha256": "b3bfd6f58ef81bd7e0497f2ef7ed126b5e7740e6b85cb81969832bd23c339e50",
+      "size_bytes": 3430,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/b3bfd6f58ef81bd7e0497f2ef7ed126b5e7740e6b85cb81969832bd23c339e50.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-south-LOADING-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-south-LOADING-arrival.json",
+      "sha256": "2a504b661cd1020ce9597765a6ab5c70c5b5805396a445b0466eb862e84c6ae2",
+      "size_bytes": 12449,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/2a504b661cd1020ce9597765a6ab5c70c5b5805396a445b0466eb862e84c6ae2.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-south-LOADING-departure-gate-connector.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-south-LOADING-departure-gate-connector.json",
+      "sha256": "f5f63b806486a62e7a2a5e1d58ffdb7a6a9c5898caca7bf3186d5bd5b53a9bb4",
+      "size_bytes": 4029,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/f5f63b806486a62e7a2a5e1d58ffdb7a6a9c5898caca7bf3186d5bd5b53a9bb4.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-south-LOADING-departure-local.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-south-LOADING-departure-local.json",
+      "sha256": "261fff31f5bccfe8e3ef6da9f5c01c509ab224383fe9eba27b735baca73a2a78",
+      "size_bytes": 3128,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/261fff31f5bccfe8e3ef6da9f5c01c509ab224383fe9eba27b735baca73a2a78.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-south-LOADING-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-south-LOADING-departure.json",
+      "sha256": "1f4dda60eff5110c906503f4815bf54a4bf2ae49c7318addb123a48fa119b41b",
+      "size_bytes": 12075,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/1f4dda60eff5110c906503f4815bf54a4bf2ae49c7318addb123a48fa119b41b.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-south-gate-A-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-south-gate-A-arrival.json",
+      "sha256": "db877997b51440a1a666c367d33f7092fb73efbab8ba0a65a4f3d4f4aa43109a",
+      "size_bytes": 13468,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/db877997b51440a1a666c367d33f7092fb73efbab8ba0a65a4f3d4f4aa43109a.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-south-gate-B-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-south-gate-B-arrival.json",
+      "sha256": "ab4639421c44410184230792e580818d8b77dcb3b577c415d670f7d995f0f21c",
+      "size_bytes": 16623,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/ab4639421c44410184230792e580818d8b77dcb3b577c415d670f7d995f0f21c.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-west-external-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-west-external-arrival.json",
+      "sha256": "878bcbb0211261c94cce3593df6c9ed8273351c4b688dc7f8efb7846a014589b",
+      "size_bytes": 11821,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/878bcbb0211261c94cce3593df6c9ed8273351c4b688dc7f8efb7846a014589b.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-west-external-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-west-external-departure.json",
+      "sha256": "e02c3c189869bb733fde9b4d2faf3b24c26fbb880d308d3e0b8e024523039f25",
+      "size_bytes": 5324,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/e02c3c189869bb733fde9b4d2faf3b24c26fbb880d308d3e0b8e024523039f25.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-west-external-forward-connector.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-west-external-forward-connector.json",
+      "sha256": "a4cf86eee20fba56b32a11796e83e766c1c94dcc6d95891cf6b33b56b80ae495",
+      "size_bytes": 2464,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/a4cf86eee20fba56b32a11796e83e766c1c94dcc6d95891cf6b33b56b80ae495.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/CAR-west-external-turn-local.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/CAR-west-external-turn-local.json",
+      "sha256": "446d5f7e39926c006ba63ca99479fc546af0ec4333354c2c8e5f46a429b66ced",
+      "size_bytes": 2617,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/446d5f7e39926c006ba63ca99479fc546af0ec4333354c2c8e5f46a429b66ced.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/LCV-CONTAINERS-to-local-S.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/LCV-CONTAINERS-to-local-S.json",
+      "sha256": "e524ecc757477843588e0cd3c3bc43dc8c624d9ff46f989a3ccd29657c16b61b",
+      "size_bytes": 2427,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/e524ecc757477843588e0cd3c3bc43dc8c624d9ff46f989a3ccd29657c16b61b.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/LCV-N-in-stub.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/LCV-N-in-stub.json",
+      "sha256": "59ef72541c28023dc38440c2f58b6e70c38d976ffccd04e74de62ffe2e479fb5",
+      "size_bytes": 5168,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/59ef72541c28023dc38440c2f58b6e70c38d976ffccd04e74de62ffe2e479fb5.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/LCV-N-to-CONTAINERS.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/LCV-N-to-CONTAINERS.json",
+      "sha256": "103f966869b942c069943fd4e32c47b4ba6b8b53ac664891af4ce9f60ac55d09",
+      "size_bytes": 7738,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/103f966869b942c069943fd4e32c47b4ba6b8b53ac664891af4ce9f60ac55d09.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/LCV-N-to-southern-service-approach.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/LCV-N-to-southern-service-approach.json",
+      "sha256": "2ecbf6ad34d2a954defb06ab6e987dbdc48de699fa5f7eed2b60b99f8d9460d5",
+      "size_bytes": 7398,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/2ecbf6ad34d2a954defb06ab6e987dbdc48de699fa5f7eed2b60b99f8d9460d5.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/LCV-S-in-stub.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/LCV-S-in-stub.json",
+      "sha256": "1a7f165c6144a75489653a72d8f4a410af3fbe8b92a7d0c9eb0e41dbf2fa6fd9",
+      "size_bytes": 2490,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/1a7f165c6144a75489653a72d8f4a410af3fbe8b92a7d0c9eb0e41dbf2fa6fd9.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/LCV-S-portal-out-stub.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/LCV-S-portal-out-stub.json",
+      "sha256": "b1c46abcab1cab6bea94e80f66b87c47259e00838b15f8c354a88d355e01f6da",
+      "size_bytes": 7298,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/b1c46abcab1cab6bea94e80f66b87c47259e00838b15f8c354a88d355e01f6da.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/LCV-S-to-CONTAINERS.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/LCV-S-to-CONTAINERS.json",
+      "sha256": "3f39bbc8283b7a27d8c8cd7ff787698bca5b0a020cb8ff3dbeae0083b202c5cd",
+      "size_bytes": 4584,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/3f39bbc8283b7a27d8c8cd7ff787698bca5b0a020cb8ff3dbeae0083b202c5cd.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/LCV-S-to-service-approach.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/LCV-S-to-service-approach.json",
+      "sha256": "c02d7256d9738286cace957c3db79e433b405a6d7330fc47208090024f3deb62",
+      "size_bytes": 3973,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/c02d7256d9738286cace957c3db79e433b405a6d7330fc47208090024f3deb62.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/LCV-loading-back-in-local.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/LCV-loading-back-in-local.json",
+      "sha256": "c1a8db7227ac74ae476f0233fe2985e34f9cdd89c07d8c54e942b5aae3b3e2ec",
+      "size_bytes": 3140,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/c1a8db7227ac74ae476f0233fe2985e34f9cdd89c07d8c54e942b5aae3b3e2ec.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/LCV-loading-forward-to-S-out.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/LCV-loading-forward-to-S-out.json",
+      "sha256": "cfd734ddc27a2aa5e99d376b03b96f3f917e8ce07a3cde25f53ff0aba4c4aa16",
+      "size_bytes": 4775,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/cfd734ddc27a2aa5e99d376b03b96f3f917e8ce07a3cde25f53ff0aba4c4aa16.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/LCV-north-CONTAINERS-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/LCV-north-CONTAINERS-arrival.json",
+      "sha256": "e0e4390b77318d58fd63d53a076ff38500c91607e1e3aad58e497a2e9db44873",
+      "size_bytes": 13116,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/e0e4390b77318d58fd63d53a076ff38500c91607e1e3aad58e497a2e9db44873.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/LCV-north-LOADING-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/LCV-north-LOADING-arrival.json",
+      "sha256": "4cf1969fbf00b8587d3875c0da596fc16c7fb497c6302c78315fb3110dede463",
+      "size_bytes": 15185,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/4cf1969fbf00b8587d3875c0da596fc16c7fb497c6302c78315fb3110dede463.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/LCV-south-CONTAINERS-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/LCV-south-CONTAINERS-arrival.json",
+      "sha256": "464b65eb1af14bf4b1b1e237ed7ada6c6f1e1dead33c53826594be7566ce9125",
+      "size_bytes": 7248,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/464b65eb1af14bf4b1b1e237ed7ada6c6f1e1dead33c53826594be7566ce9125.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/LCV-south-CONTAINERS-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/LCV-south-CONTAINERS-departure.json",
+      "sha256": "67b0a17548a42f1a56b16b891c9a0be938cf8131127cc2719d957f17e60ff0e3",
+      "size_bytes": 3399,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/67b0a17548a42f1a56b16b891c9a0be938cf8131127cc2719d957f17e60ff0e3.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/LCV-south-LOADING-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/LCV-south-LOADING-arrival.json",
+      "sha256": "9a2d8b2dc7f0289db68502bad8cf63b231018ad3c6ea02b3ae56f097adc33c21",
+      "size_bytes": 9041,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/9a2d8b2dc7f0289db68502bad8cf63b231018ad3c6ea02b3ae56f097adc33c21.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/LCV-south-LOADING-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/LCV-south-LOADING-departure.json",
+      "sha256": "592e9e8b324f87a1e396e780267aadd828aa41c6d4b6cf31ea6ac730981908b5",
+      "size_bytes": 12277,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/592e9e8b324f87a1e396e780267aadd828aa41c6d4b6cf31ea6ac730981908b5.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/RIGID-CONTAINERS-to-local-S.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/RIGID-CONTAINERS-to-local-S.json",
+      "sha256": "48f0b94a917a0870189b50dd12181c2bb5ff803c3bb6f40575eb0a7cc72675b4",
+      "size_bytes": 2929,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/48f0b94a917a0870189b50dd12181c2bb5ff803c3bb6f40575eb0a7cc72675b4.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/RIGID-N-in-stub.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/RIGID-N-in-stub.json",
+      "sha256": "0d70a1e5381e5927b8f6bbc15722c6de165d792aa3510ba750b689295ca741a6",
+      "size_bytes": 2564,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/0d70a1e5381e5927b8f6bbc15722c6de165d792aa3510ba750b689295ca741a6.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/RIGID-N-to-CONTAINERS.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/RIGID-N-to-CONTAINERS.json",
+      "sha256": "516869d3c1b9f1982bf4f3af0f3e4cdda2cf12bd5c65dba03a8751fba0a61546",
+      "size_bytes": 6788,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/516869d3c1b9f1982bf4f3af0f3e4cdda2cf12bd5c65dba03a8751fba0a61546.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/RIGID-N-to-southern-service-approach.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/RIGID-N-to-southern-service-approach.json",
+      "sha256": "8a356fb5c14afcc61e621607ce2ed3c9d8763ee1c4063c0f19238d4156dbbc3c",
+      "size_bytes": 6307,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/8a356fb5c14afcc61e621607ce2ed3c9d8763ee1c4063c0f19238d4156dbbc3c.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/RIGID-S-in-stub.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/RIGID-S-in-stub.json",
+      "sha256": "f14022537a0e47024d4b1c09e449241a0159c523c934e4feb394720d2c6c3809",
+      "size_bytes": 2620,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/f14022537a0e47024d4b1c09e449241a0159c523c934e4feb394720d2c6c3809.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/RIGID-S-to-CONTAINERS.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/RIGID-S-to-CONTAINERS.json",
+      "sha256": "f4baadedf7b2edbb2a810a639d1f490f554f5f4aaa06d4f4f28f3761756c8870",
+      "size_bytes": 4080,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/f4baadedf7b2edbb2a810a639d1f490f554f5f4aaa06d4f4f28f3761756c8870.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/RIGID-S-to-service-approach.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/RIGID-S-to-service-approach.json",
+      "sha256": "12408545ef06e4e18da7817fb5037009cae5e983b096914146dbd4384437e617",
+      "size_bytes": 3843,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/12408545ef06e4e18da7817fb5037009cae5e983b096914146dbd4384437e617.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/RIGID-loading-back-in-local.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/RIGID-loading-back-in-local.json",
+      "sha256": "0e5c84c5beb7a14852f1b6bc792a285d6a4af8f7f876cdb2e881818531b52390",
+      "size_bytes": 3265,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/0e5c84c5beb7a14852f1b6bc792a285d6a4af8f7f876cdb2e881818531b52390.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/RIGID-loading-forward-to-local-S.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/RIGID-loading-forward-to-local-S.json",
+      "sha256": "f4b3ed035e5dcf72fa312b2d57b0aaeb617308d038ec4bf56a287663f949d174",
+      "size_bytes": 3604,
+      "role": "composition-part",
+      "storage": "archive",
+      "member": "objects/f4b3ed035e5dcf72fa312b2d57b0aaeb617308d038ec4bf56a287663f949d174.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/RIGID-north-CONTAINERS-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/RIGID-north-CONTAINERS-arrival.json",
+      "sha256": "5c5556f0ad2526b47e811a3bdd80391978c5e427727926533147423708f42bdc",
+      "size_bytes": 9582,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/5c5556f0ad2526b47e811a3bdd80391978c5e427727926533147423708f42bdc.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/RIGID-north-LOADING-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/RIGID-north-LOADING-arrival.json",
+      "sha256": "21301c7118852297cfc47f7668780dcc5a2efbcc67d9be62f637b721a6eeff98",
+      "size_bytes": 11631,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/21301c7118852297cfc47f7668780dcc5a2efbcc67d9be62f637b721a6eeff98.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/RIGID-south-CONTAINERS-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/RIGID-south-CONTAINERS-arrival.json",
+      "sha256": "1a47688153cf51af9cdc39a73ff82e3e7647ac362c701ddabbfe8a1152e5180d",
+      "size_bytes": 6896,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/1a47688153cf51af9cdc39a73ff82e3e7647ac362c701ddabbfe8a1152e5180d.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/RIGID-south-CONTAINERS-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/RIGID-south-CONTAINERS-departure.json",
+      "sha256": "3621ad7e4e0d3e9743961af2f5a07d8240e133dd38a464f3f9eb864a6e612bfd",
+      "size_bytes": 3926,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/3621ad7e4e0d3e9743961af2f5a07d8240e133dd38a464f3f9eb864a6e612bfd.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/RIGID-south-LOADING-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/RIGID-south-LOADING-arrival.json",
+      "sha256": "0e696c355546ef2e07729164156f8b12d11a63c4bbac32a76ba2cb16cf1f532e",
+      "size_bytes": 9181,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/0e696c355546ef2e07729164156f8b12d11a63c4bbac32a76ba2cb16cf1f532e.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/routes/RIGID-south-LOADING-departure.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/routes/RIGID-south-LOADING-departure.json",
+      "sha256": "683f541eabd845268eddafed27f8d0db051bd17425e9fc5719a0c8cc2b26510c",
+      "size_bytes": 4623,
+      "role": "accepted-route",
+      "storage": "archive",
+      "member": "objects/683f541eabd845268eddafed27f8d0db051bd17425e9fc5719a0c8cc2b26510c.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/run_search.py",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/run_search.py",
+      "sha256": "6d3f449ada6b2c4ad9f38276f2181a115b6bb4ccf9555c6bcd5b65a393043eea",
+      "size_bytes": 9855,
+      "role": "original-source-code",
+      "storage": "file",
+      "member": "tools/run_search.py"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-A1/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-A1/free-space.json",
+      "sha256": "1bc6bb75704ea5f22285dbf6f7809f04bf49c29cec581f660f2fa1e7a1751839",
+      "size_bytes": 17562,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/1bc6bb75704ea5f22285dbf6f7809f04bf49c29cec581f660f2fa1e7a1751839.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-A1/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-A1/manifest.json",
+      "sha256": "2752594408782cb6f0ca90c707c39afd3d85033c983c9cb51cdff8af5e331b4f",
+      "size_bytes": 2625,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/2752594408782cb6f0ca90c707c39afd3d85033c983c9cb51cdff8af5e331b4f.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-E1/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-E1/free-space.json",
+      "sha256": "f687085781c0ceb8ba08463c7d8567abdf7ce68a3a35ee0f5a55e3057204d942",
+      "size_bytes": 16879,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/f687085781c0ceb8ba08463c7d8567abdf7ce68a3a35ee0f5a55e3057204d942.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-E1/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-E1/manifest.json",
+      "sha256": "0f78204780f76adfdc9c8f2e8b4fa348d86b342a634c737ccc07272669464005",
+      "size_bytes": 2625,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/0f78204780f76adfdc9c8f2e8b4fa348d86b342a634c737ccc07272669464005.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-E2/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-E2/free-space.json",
+      "sha256": "8f4e59624a434302a279b8a2ca94ac7b855925994b6b016c7c38c0f5ec709cd2",
+      "size_bytes": 18219,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/8f4e59624a434302a279b8a2ca94ac7b855925994b6b016c7c38c0f5ec709cd2.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-E2/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-E2/manifest.json",
+      "sha256": "505ae4707e17e1cf79d722e72963214c2fdbd5160910d3d75135c977fd04c59c",
+      "size_bytes": 2625,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/505ae4707e17e1cf79d722e72963214c2fdbd5160910d3d75135c977fd04c59c.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-E3/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-E3/free-space.json",
+      "sha256": "3b34cf0120c4f87a2ec5f60719edf9a8970ea9cc4f0832db510aceaba198091b",
+      "size_bytes": 18177,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/3b34cf0120c4f87a2ec5f60719edf9a8970ea9cc4f0832db510aceaba198091b.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-E3/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-E3/manifest.json",
+      "sha256": "350b508e2602e1be20c73c37e31bffd5d5f26d562d95e58e0fc806479fa340ac",
+      "size_bytes": 2625,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/350b508e2602e1be20c73c37e31bffd5d5f26d562d95e58e0fc806479fa340ac.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-E4/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-E4/free-space.json",
+      "sha256": "1ca9f3e3c58ec7c2945cc35e3998666363de9d70166479b6c3e487004914107d",
+      "size_bytes": 18169,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/1ca9f3e3c58ec7c2945cc35e3998666363de9d70166479b6c3e487004914107d.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-E4/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-E4/manifest.json",
+      "sha256": "cb860fec10450edaba66da9c5891de9313d2c4e102881e707d14de48b3072487",
+      "size_bytes": 2625,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/cb860fec10450edaba66da9c5891de9313d2c4e102881e707d14de48b3072487.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-E5/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-E5/free-space.json",
+      "sha256": "3a758e38f4d3dd7cc83c8156230ebccfc3579a518b75e6270d2264892e2f1674",
+      "size_bytes": 18218,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/3a758e38f4d3dd7cc83c8156230ebccfc3579a518b75e6270d2264892e2f1674.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-E5/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-E5/manifest.json",
+      "sha256": "7237a5ed74d06a6f76dabe118bac5a3a8335bd6e7818ae9a24567f58a14bae32",
+      "size_bytes": 2625,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/7237a5ed74d06a6f76dabe118bac5a3a8335bd6e7818ae9a24567f58a14bae32.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-E6/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-E6/free-space.json",
+      "sha256": "97e3b4fd2b0ec8ca719d3d225ed28cb8f0ff4b76bac2dbe3b36e9b9342ba9389",
+      "size_bytes": 18216,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/97e3b4fd2b0ec8ca719d3d225ed28cb8f0ff4b76bac2dbe3b36e9b9342ba9389.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-E6/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-E6/manifest.json",
+      "sha256": "3cba155e9088a36198758f65cf19185645852a0903442dd4f3c5dc872c098c17",
+      "size_bytes": 2625,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/3cba155e9088a36198758f65cf19185645852a0903442dd4f3c5dc872c098c17.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-E7/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-E7/free-space.json",
+      "sha256": "bd92c6bf8da0adb1718032a096e3a7ed00da33b1e77e0caa917bfc2d1d5f2fad",
+      "size_bytes": 18168,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/bd92c6bf8da0adb1718032a096e3a7ed00da33b1e77e0caa917bfc2d1d5f2fad.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-E7/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-E7/manifest.json",
+      "sha256": "fc181a4f6050e3af1b3dca622447a07ef217ecc96e7943e19cb5ddce4fc25bb3",
+      "size_bytes": 2625,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/fc181a4f6050e3af1b3dca622447a07ef217ecc96e7943e19cb5ddce4fc25bb3.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-E8/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-E8/free-space.json",
+      "sha256": "d3a8231dc13b6d5e170b986f28564ddbd6eb802f040b131555fce0b6f090f23d",
+      "size_bytes": 17563,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/d3a8231dc13b6d5e170b986f28564ddbd6eb802f040b131555fce0b6f090f23d.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-E8/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-E8/manifest.json",
+      "sha256": "9a6e57c76b44bd0ffcb42adf375b8020e641677862965d5c2511257a06331fa3",
+      "size_bytes": 2625,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/9a6e57c76b44bd0ffcb42adf375b8020e641677862965d5c2511257a06331fa3.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-W1/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-W1/free-space.json",
+      "sha256": "9ee6743ea2f83a6e80f5e5cbde7c8964e1e5e4f733c409ec54e25c00b7d2f8af",
+      "size_bytes": 17486,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/9ee6743ea2f83a6e80f5e5cbde7c8964e1e5e4f733c409ec54e25c00b7d2f8af.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-W1/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-W1/manifest.json",
+      "sha256": "fdec1f8a540140d6d6e0259e32b67510e59a07d86d79b1bc4526e7be11db6013",
+      "size_bytes": 2625,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/fdec1f8a540140d6d6e0259e32b67510e59a07d86d79b1bc4526e7be11db6013.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-W2/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-W2/free-space.json",
+      "sha256": "ca20bf9925d8613624fbb43edbb45517517cab9cb6d902c537c8c87dbc96a732",
+      "size_bytes": 13656,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/ca20bf9925d8613624fbb43edbb45517517cab9cb6d902c537c8c87dbc96a732.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-W2/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-W2/manifest.json",
+      "sha256": "dc4ad00bd43783d24899f92868f7b72f79b84dcda0e987e6d75a75adb822f2ed",
+      "size_bytes": 2625,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/dc4ad00bd43783d24899f92868f7b72f79b84dcda0e987e6d75a75adb822f2ed.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-W3/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-W3/free-space.json",
+      "sha256": "cbc88d1e1d6ec61e5cc88ec87a2c0fb314a8735c1c2d697bb829e3893dd39bd0",
+      "size_bytes": 18169,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/cbc88d1e1d6ec61e5cc88ec87a2c0fb314a8735c1c2d697bb829e3893dd39bd0.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-W3/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-W3/manifest.json",
+      "sha256": "3607b63bf869a96e24e06e35de92d0fabe64fa3d7c1a16dc57a5546adaecb62f",
+      "size_bytes": 2625,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/3607b63bf869a96e24e06e35de92d0fabe64fa3d7c1a16dc57a5546adaecb62f.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-W4/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-W4/free-space.json",
+      "sha256": "be5327fa190d126532f1e44ad9c8acd50a366b8c342971654ceea2d12e718b1d",
+      "size_bytes": 17599,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/be5327fa190d126532f1e44ad9c8acd50a366b8c342971654ceea2d12e718b1d.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/A-W4/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/A-W4/manifest.json",
+      "sha256": "816b89683a507a114c23c2699e2ed01fd8efb8257981fefe444f5b0efa9e283b",
+      "size_bytes": 2625,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/816b89683a507a114c23c2699e2ed01fd8efb8257981fefe444f5b0efa9e283b.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-CAR-north-D_N_E-arrival/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-CAR-north-D_N_E-arrival/manifest.json",
+      "sha256": "d76468d8a7e2924d71d374ce3877feeafcef2d7f192b6a9210c9c556e8395fbd",
+      "size_bytes": 599630,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/d76468d8a7e2924d71d374ce3877feeafcef2d7f192b6a9210c9c556e8395fbd.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-CAR-north-D_N_E-departure/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-CAR-north-D_N_E-departure/manifest.json",
+      "sha256": "a51bf2e2f542116a254cdee362c990976665a111e4671fb0a0ad40519aff83d1",
+      "size_bytes": 653969,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/a51bf2e2f542116a254cdee362c990976665a111e4671fb0a0ad40519aff83d1.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-CAR-north-D_W_N-arrival/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-CAR-north-D_W_N-arrival/manifest.json",
+      "sha256": "d4b05eee1a411447a80da563e21ea47a6919aaf3af77bcaf94b0dd273aa1bc4c",
+      "size_bytes": 599630,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/d4b05eee1a411447a80da563e21ea47a6919aaf3af77bcaf94b0dd273aa1bc4c.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-CAR-north-D_W_N-departure/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-CAR-north-D_W_N-departure/manifest.json",
+      "sha256": "a4acf34fb72723b8363f1f579931ca85a0164680c3281b767a08329ef0d0ac8b",
+      "size_bytes": 653969,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/a4acf34fb72723b8363f1f579931ca85a0164680c3281b767a08329ef0d0ac8b.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-CAR-north-D_W_S-arrival/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-CAR-north-D_W_S-arrival/manifest.json",
+      "sha256": "202f0b7aee9e1bcc6ff3c5e7dcbf1cad9ed534b6d309c149b36c0b7723348ad0",
+      "size_bytes": 599630,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/202f0b7aee9e1bcc6ff3c5e7dcbf1cad9ed534b6d309c149b36c0b7723348ad0.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-CAR-north-D_W_S-departure/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-CAR-north-D_W_S-departure/manifest.json",
+      "sha256": "77d9553eeaa04e0d666630dd08e43e344bd8a5fd5acaa4579678bb899fcc3be1",
+      "size_bytes": 841392,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/77d9553eeaa04e0d666630dd08e43e344bd8a5fd5acaa4579678bb899fcc3be1.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-CAR-north-FRONT_E-arrival/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-CAR-north-FRONT_E-arrival/manifest.json",
+      "sha256": "38b4803bdd1073afb84cb60cae96de6457c2cdc3dc9876157ad2ff8e387105b8",
+      "size_bytes": 599634,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/38b4803bdd1073afb84cb60cae96de6457c2cdc3dc9876157ad2ff8e387105b8.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-CAR-north-FRONT_E-departure/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-CAR-north-FRONT_E-departure/manifest.json",
+      "sha256": "9349bcb36d5cc03ab3a4a9a56fc70e65144c6bae6e2739a8afd656ecf293454d",
+      "size_bytes": 734653,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/9349bcb36d5cc03ab3a4a9a56fc70e65144c6bae6e2739a8afd656ecf293454d.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-CAR-north-WEST_INNER-arrival/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-CAR-north-WEST_INNER-arrival/manifest.json",
+      "sha256": "4f796c305042211ea57db89eb94ae62e0e0856b5417b957cbf2727d4671419ae",
+      "size_bytes": 599640,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/4f796c305042211ea57db89eb94ae62e0e0856b5417b957cbf2727d4671419ae.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-CAR-north-WEST_INNER-departure/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-CAR-north-WEST_INNER-departure/manifest.json",
+      "sha256": "8801485912b57d3317045bc36f34c3376b4c45626b294cf0c1d45cce35af5f33",
+      "size_bytes": 636078,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/8801485912b57d3317045bc36f34c3376b4c45626b294cf0c1d45cce35af5f33.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-CAR-south-CONTAINERS-arrival/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-CAR-south-CONTAINERS-arrival/manifest.json",
+      "sha256": "8d53eb1b6820b20fab8d03dc33bd4b94272ea0d244b8a9670f5ac96c3f3dd4da",
+      "size_bytes": 599644,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/8d53eb1b6820b20fab8d03dc33bd4b94272ea0d244b8a9670f5ac96c3f3dd4da.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-CAR-south-CONTAINERS-departure/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-CAR-south-CONTAINERS-departure/manifest.json",
+      "sha256": "729d3e37e4fb50a30d21030ffa14ee7ad4c6da2260496e3c8689069798b3f6c9",
+      "size_bytes": 599630,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/729d3e37e4fb50a30d21030ffa14ee7ad4c6da2260496e3c8689069798b3f6c9.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-CAR-south-LOADING-arrival/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-CAR-south-LOADING-arrival/manifest.json",
+      "sha256": "faa1ad44426900d730493d7c0935d9420065ec5c4cdf514131bcd693f3e7637f",
+      "size_bytes": 599644,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/faa1ad44426900d730493d7c0935d9420065ec5c4cdf514131bcd693f3e7637f.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-CAR-south-LOADING-departure/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-CAR-south-LOADING-departure/manifest.json",
+      "sha256": "ee611acb58c482e86c7a92fc8c295fc206fd8ff61e796fd83d94aef4272ff17c",
+      "size_bytes": 751674,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/ee611acb58c482e86c7a92fc8c295fc206fd8ff61e796fd83d94aef4272ff17c.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-CAR-west-external-departure/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-CAR-west-external-departure/manifest.json",
+      "sha256": "05ddee8653c4bf6a2d27c0213246553240da3399864f012413e9a4182119437e",
+      "size_bytes": 651685,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/05ddee8653c4bf6a2d27c0213246553240da3399864f012413e9a4182119437e.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-LCV-north-CONTAINERS-arrival/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-LCV-north-CONTAINERS-arrival/manifest.json",
+      "sha256": "3c84eafdc3f87a6cb463c5cb251a35902ee31011a71351c6221f9b37baa1facb",
+      "size_bytes": 599640,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/3c84eafdc3f87a6cb463c5cb251a35902ee31011a71351c6221f9b37baa1facb.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-LCV-north-LOADING-arrival/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-LCV-north-LOADING-arrival/manifest.json",
+      "sha256": "b8274e8a1fecaccc82c8e495438fe2813f686310826a19881b22563878e045a4",
+      "size_bytes": 778603,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/b8274e8a1fecaccc82c8e495438fe2813f686310826a19881b22563878e045a4.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-LCV-south-CONTAINERS-arrival/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-LCV-south-CONTAINERS-arrival/manifest.json",
+      "sha256": "00ab4100c01f6d63b86d027e57608d0637050576df9df08d0cebb2795286dfb4",
+      "size_bytes": 599644,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/00ab4100c01f6d63b86d027e57608d0637050576df9df08d0cebb2795286dfb4.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-LCV-south-CONTAINERS-departure/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-LCV-south-CONTAINERS-departure/manifest.json",
+      "sha256": "4047ece653f412bab55a20b21ae4663dd61cf81ef7209306a2b11ad759419e40",
+      "size_bytes": 599630,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/4047ece653f412bab55a20b21ae4663dd61cf81ef7209306a2b11ad759419e40.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-LCV-south-LOADING-arrival/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-LCV-south-LOADING-arrival/manifest.json",
+      "sha256": "c3a2ac1509c0d2286739af3c55c8ba02c1f4ba8e8b2d4121678e4a9dd7b1912a",
+      "size_bytes": 778598,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/c3a2ac1509c0d2286739af3c55c8ba02c1f4ba8e8b2d4121678e4a9dd7b1912a.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-LCV-south-LOADING-departure/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-LCV-south-LOADING-departure/manifest.json",
+      "sha256": "3c4cfa0803b6060f1f2992fa4365c5035db48cd9b9af438ac911e95ff61a93e2",
+      "size_bytes": 599661,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/3c4cfa0803b6060f1f2992fa4365c5035db48cd9b9af438ac911e95ff61a93e2.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-RIGID-north-CONTAINERS-arrival/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-RIGID-north-CONTAINERS-arrival/manifest.json",
+      "sha256": "3a51d26961b0f0e169b49e80979457427de0748861a94bd6e0bf638c24245579",
+      "size_bytes": 599646,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/3a51d26961b0f0e169b49e80979457427de0748861a94bd6e0bf638c24245579.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-RIGID-north-LOADING-arrival/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-RIGID-north-LOADING-arrival/manifest.json",
+      "sha256": "85e72ff8164909961933378ae97729884cde6d55af5bff7b21c63e2e115adcff",
+      "size_bytes": 778611,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/85e72ff8164909961933378ae97729884cde6d55af5bff7b21c63e2e115adcff.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-RIGID-south-CONTAINERS-arrival/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-RIGID-south-CONTAINERS-arrival/manifest.json",
+      "sha256": "15cde371d49e026d2c984c7cad6499ea73a700c69b78957f13cb7f85bc8bcbaa",
+      "size_bytes": 599652,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/15cde371d49e026d2c984c7cad6499ea73a700c69b78957f13cb7f85bc8bcbaa.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-RIGID-south-CONTAINERS-departure/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-RIGID-south-CONTAINERS-departure/manifest.json",
+      "sha256": "a75e0e1c32457c03b4fd5aa039b9e8327f6ac4c6593f651c98a93af196038e14",
+      "size_bytes": 599634,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/a75e0e1c32457c03b4fd5aa039b9e8327f6ac4c6593f651c98a93af196038e14.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-RIGID-south-LOADING-arrival/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-RIGID-south-LOADING-arrival/manifest.json",
+      "sha256": "e9a7e2cf5f5a6daa354d56ca1299fa2d03157d46785c64119a357df09775cc79",
+      "size_bytes": 778608,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/e9a7e2cf5f5a6daa354d56ca1299fa2d03157d46785c64119a357df09775cc79.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/final-RIGID-south-LOADING-departure/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/final-RIGID-south-LOADING-departure/manifest.json",
+      "sha256": "22d76099e5e6ba8de827db3089350815546d31b37baccbbca6f48fcad362d7ea",
+      "size_bytes": 599636,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/22d76099e5e6ba8de827db3089350815546d31b37baccbbca6f48fcad362d7ea.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/local-final-B-head/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/local-final-B-head/free-space.json",
+      "sha256": "fa008d4b23893c081ab8e49740958da32cb1b446d7cf77aa94d954b71f6c9542",
+      "size_bytes": 6803,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/fa008d4b23893c081ab8e49740958da32cb1b446d7cf77aa94d954b71f6c9542.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/local-final-B-head/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/local-final-B-head/manifest.json",
+      "sha256": "345149033f2ab5b45cd688297a3919231561f9d591f5791adf8fd73a981ab674",
+      "size_bytes": 584282,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/345149033f2ab5b45cd688297a3919231561f9d591f5791adf8fd73a981ab674.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/local-final-LOADING-back-in/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/local-final-LOADING-back-in/free-space.json",
+      "sha256": "7c40049c95dc927200757f7278912a14323581f3401b9b253403838394ca3796",
+      "size_bytes": 79275,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/7c40049c95dc927200757f7278912a14323581f3401b9b253403838394ca3796.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/local-final-LOADING-back-in/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/local-final-LOADING-back-in/manifest.json",
+      "sha256": "ef7300bf25d9f22780a391cd1b3e2654302bc0e7f4430bb3b428159765147f56",
+      "size_bytes": 749537,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/ef7300bf25d9f22780a391cd1b3e2654302bc0e7f4430bb3b428159765147f56.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/local-final-return-D_N_E/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/local-final-return-D_N_E/free-space.json",
+      "sha256": "6177ee3315bdececbeedecb70e497698129469d2c9759100cf7f1f18d7418dbc",
+      "size_bytes": 24129,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/6177ee3315bdececbeedecb70e497698129469d2c9759100cf7f1f18d7418dbc.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/local-final-return-D_N_E/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/local-final-return-D_N_E/manifest.json",
+      "sha256": "471edf8e426d44c04d83fbc99b974b6af698ff21a33e33b6123caa185a27bb3a",
+      "size_bytes": 624969,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/471edf8e426d44c04d83fbc99b974b6af698ff21a33e33b6123caa185a27bb3a.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/local-final-return-D_W_N/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/local-final-return-D_W_N/free-space.json",
+      "sha256": "6177ee3315bdececbeedecb70e497698129469d2c9759100cf7f1f18d7418dbc",
+      "size_bytes": 24129,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/6177ee3315bdececbeedecb70e497698129469d2c9759100cf7f1f18d7418dbc.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/local-final-return-D_W_N/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/local-final-return-D_W_N/manifest.json",
+      "sha256": "f44ddb5b6ca01f8ea29b76aafe52b9edfa92e3b74ca371faa3fb97fcc10894ab",
+      "size_bytes": 624969,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/f44ddb5b6ca01f8ea29b76aafe52b9edfa92e3b74ca371faa3fb97fcc10894ab.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/local-final-return-D_W_S/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/local-final-return-D_W_S/free-space.json",
+      "sha256": "6c112b4434649610118ab507bbbe02f026e3bfbda9c3142054226b0d83a41dd9",
+      "size_bytes": 108062,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/6c112b4434649610118ab507bbbe02f026e3bfbda9c3142054226b0d83a41dd9.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/local-final-return-D_W_S/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/local-final-return-D_W_S/manifest.json",
+      "sha256": "9af400dd91682576c058a8c7241b6d9bb6aedadeea9a4b3c646f86b8024c7472",
+      "size_bytes": 812548,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/9af400dd91682576c058a8c7241b6d9bb6aedadeea9a4b3c646f86b8024c7472.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/local-final-return-FRONT_E/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/local-final-return-FRONT_E/free-space.json",
+      "sha256": "d3bb821e568f3f8711ef446b8d0496fac4ddaa0accbf6d16cd342c5f3e801c3b",
+      "size_bytes": 60275,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/d3bb821e568f3f8711ef446b8d0496fac4ddaa0accbf6d16cd342c5f3e801c3b.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/local-final-return-FRONT_E/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/local-final-return-FRONT_E/manifest.json",
+      "sha256": "b5a9f9e75c35dc4d7aecf4165e7257b6fb361f04e7ff4d63466a381d187f476d",
+      "size_bytes": 705585,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/b5a9f9e75c35dc4d7aecf4165e7257b6fb361f04e7ff4d63466a381d187f476d.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/local-final-return-LOADING-CAR/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/local-final-return-LOADING-CAR/free-space.json",
+      "sha256": "1de9fae2cfd351c98ae348882e078f46e8bc7a54c5e9f0822810b7ac18580c12",
+      "size_bytes": 67291,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/1de9fae2cfd351c98ae348882e078f46e8bc7a54c5e9f0822810b7ac18580c12.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/local-final-return-LOADING-CAR/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/local-final-return-LOADING-CAR/manifest.json",
+      "sha256": "e941df26190bfa49931d39e4099674425df90831c8728000f561fa4352d54e2c",
+      "size_bytes": 722591,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/e941df26190bfa49931d39e4099674425df90831c8728000f561fa4352d54e2c.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/local-final-return-WEST_INNER/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/local-final-return-WEST_INNER/free-space.json",
+      "sha256": "b47b59903c955440ad45218573000a53a11ee90dc0c06ea3d6c13b901bb7071f",
+      "size_bytes": 17961,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/b47b59903c955440ad45218573000a53a11ee90dc0c06ea3d6c13b901bb7071f.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/local-final-return-WEST_INNER/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/local-final-return-WEST_INNER/manifest.json",
+      "sha256": "793fdad4e1a9e0dd29e4da41a6ecd279ca38e5c5d5d8c0bf926bacd8b25c07b8",
+      "size_bytes": 606997,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/793fdad4e1a9e0dd29e4da41a6ecd279ca38e5c5d5d8c0bf926bacd8b25c07b8.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/local-final-west-external-turn/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/local-final-west-external-turn/free-space.json",
+      "sha256": "11533dd317132ecac1b4fdbfb2635c43906005d743d94f3d795e6ce68dc70bdf",
+      "size_bytes": 23653,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/11533dd317132ecac1b4fdbfb2635c43906005d743d94f3d795e6ce68dc70bdf.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/local-final-west-external-turn/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/local-final-west-external-turn/manifest.json",
+      "sha256": "f92335dd16603547956d0b16a611431329a5cc300e46bafb6197945d16d2a978",
+      "size_bytes": 623008,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/f92335dd16603547956d0b16a611431329a5cc300e46bafb6197945d16d2a978.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/network-all-occupied-external-west/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/network-all-occupied-external-west/free-space.json",
+      "sha256": "2eb769ec5ed3bf0a3d4db55260b6560caa5c59d9975b1193ba58a6876b6aeeaa",
+      "size_bytes": 288836,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/2eb769ec5ed3bf0a3d4db55260b6560caa5c59d9975b1193ba58a6876b6aeeaa.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/network-all-occupied-external-west/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/network-all-occupied-external-west/manifest.json",
+      "sha256": "e5c1660a3491e53a9a297122e4462ea17cb9ff6526c0443005966ccec3af5eb3",
+      "size_bytes": 599389,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/e5c1660a3491e53a9a297122e4462ea17cb9ff6526c0443005966ccec3af5eb3.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/network-all-occupied-quarter/free-space.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/network-all-occupied-quarter/free-space.json",
+      "sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "size_bytes": 494169,
+      "role": "scenario-free-space",
+      "storage": "archive",
+      "member": "objects/def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/scenarios/network-all-occupied-quarter/manifest.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/scenarios/network-all-occupied-quarter/manifest.json",
+      "sha256": "11598b064d24a82099a10cb673e7f415a2fd889b4642552ce34ad2a8664b3794",
+      "size_bytes": 599423,
+      "role": "scenario",
+      "storage": "archive",
+      "member": "objects/11598b064d24a82099a10cb673e7f415a2fd889b4642552ce34ad2a8664b3794.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/service-final-stops.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/service-final-stops.json",
+      "sha256": "1936ee1d06aa1be71082ea1a40f17d7079df9fe476a0229207a3c0b5412ea155",
+      "size_bytes": 2066,
+      "role": "service-goal-refinement",
+      "storage": "archive",
+      "member": "objects/1936ee1d06aa1be71082ea1a40f17d7079df9fe476a0229207a3c0b5412ea155.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/svg-geometry.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/svg-geometry.json",
+      "sha256": "7fc0960326ad7f56de23477d975af0f4bd1409ffc2473ff9a5edf7b0cde80944",
+      "size_bytes": 4426659,
+      "role": "svg-geometry",
+      "storage": "archive",
+      "member": "objects/7fc0960326ad7f56de23477d975af0f4bd1409ffc2473ff9a5edf7b0cde80944.json"
+    },
+    {
+      "logical_path": ".map-work/f-network/true-north-portal-scope.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-network/true-north-portal-scope.json",
+      "sha256": "030012b82391457a72035b29483b71393475b2c5425fa243f9e4e71736c9469a",
+      "size_bytes": 993,
+      "role": "portal-history",
+      "storage": "archive",
+      "member": "objects/030012b82391457a72035b29483b71393475b2c5425fa243f9e4e71736c9469a.json"
+    },
+    {
+      "logical_path": ".map-work/f-review/vehicle-dimensions.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-review/vehicle-dimensions.json",
+      "sha256": "158c2f7ae812c87aa4cf529bf2d82b6d1e94fd3d615453c13f38765deae173df",
+      "size_bytes": 6926,
+      "role": "vehicle-model",
+      "storage": "archive",
+      "member": "objects/158c2f7ae812c87aa4cf529bf2d82b6d1e94fd3d615453c13f38765deae173df.json"
+    },
+    {
+      "logical_path": ".map-work/f-review/w4-improved-arrival.json",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-review/w4-improved-arrival.json",
+      "sha256": "1eb66a12b526b862306d48534885f999a838d00b163ec25730aca99f5c016749",
+      "size_bytes": 6321,
+      "role": "selected-w4-source-alternative",
+      "storage": "archive",
+      "member": "objects/1eb66a12b526b862306d48534885f999a838d00b163ec25730aca99f5c016749.json"
+    },
+    {
+      "logical_path": "map_engine/geometry.py",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/map_engine/geometry.py",
+      "sha256": "7aa1450f9397c799a4d00b2d814e404ec3568291cd0692cc32c6963cca150d6d",
+      "size_bytes": 22479,
+      "role": "original-geometry-helper",
+      "storage": "file",
+      "member": "tools/vendor/geometry.py"
+    },
+    {
+      "logical_path": "planas/map.svg",
+      "original_path": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/planas/map.svg",
+      "sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "size_bytes": 1211675,
+      "role": "immutable-source-snapshot",
+      "storage": "archive",
+      "member": "objects/c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0.svg"
+    }
+  ]
+}

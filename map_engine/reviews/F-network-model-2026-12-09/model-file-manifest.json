@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "owner": "north_d_design",
+  "scope": "All model-package files except this manifest itself and the separately frozen reviewer/ folder.",
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 13088,
+      "sha256": "2dc32fc6f604c274c92eded5f852ff21e7bc4f7c5504c60693dc17e8352c0e31"
+    },
+    {
+      "path": "figures/a_w4_arrival.png",
+      "size_bytes": 300066,
+      "sha256": "09658f1565da9a4bf3dca6821fd5c233f572be6b461711066f639d99ecfe8e3c"
+    },
+    {
+      "path": "figures/car_loading_return.png",
+      "size_bytes": 290581,
+      "sha256": "55a2b0b468902a686c52e35ae5d8312673b7b496a9758c29461c387529e4f3ca"
+    },
+    {
+      "path": "figures/front_e_return.png",
+      "size_bytes": 258712,
+      "sha256": "f99aafae768db3b2c0b5cbcfe05ef89ef380f19aec270ec5ff420cefd4ebc118"
+    },
+    {
+      "path": "figures/lcv_loading_backin.png",
+      "size_bytes": 318560,
+      "sha256": "75533f4f33daafa572bde113cc1a458321a2beee8eb642c38d7bc0f0396a033e"
+    },
+    {
+      "path": "figures/network_overview.png",
+      "size_bytes": 2847414,
+      "sha256": "1cfcf892dda3500150232a89b1bf7758cc8b2141271d21f7077cbcdd4f26de1b"
+    },
+    {
+      "path": "figures/north_gate_all.png",
+      "size_bytes": 307178,
+      "sha256": "83e085341613043ea693d6137d5e887d45bfd09a3dbc6089dbc6ce8660749d5b"
+    },
+    {
+      "path": "figures/render-manifest.json",
+      "size_bytes": 7340,
+      "sha256": "e5fc9bbc0f3a3ad6dd302242a21063faa93b2ead0fbef5091604cfcc592f87fd"
+    },
+    {
+      "path": "figures/rigid_loading_backin.png",
+      "size_bytes": 327097,
+      "sha256": "a1fe596ef59525adb34f0319937a0d68566720adc9cc93c49cd9e2e0f52e05ae"
+    },
+    {
+      "path": "figures/west_inner_return.png",
+      "size_bytes": 322585,
+      "sha256": "81872e2b90ef9d35016f850fda3e31f50a161fb62063ba1680429925d0da028d"
+    },
+    {
+      "path": "payload-index.json",
+      "size_bytes": 107158,
+      "sha256": "0bfbc770dc9b97e7e9eb5b5e1583cd5d2367dc6afd614efbddeb2b43afd9b6e0"
+    },
+    {
+      "path": "payload.tar.gz",
+      "size_bytes": 5680566,
+      "sha256": "1947fa8780116025186801cfe7b54847c7fee85488513c4b1046d33b2883af6a"
+    },
+    {
+      "path": "portability-check.json",
+      "size_bytes": 1054,
+      "sha256": "3b77e8de3f3945bb8bd13bb23eb11f4cd13d02766b4d387c5e1d0d84d2e3ccb5"
+    },
+    {
+      "path": "portability-relocation-audit.json",
+      "size_bytes": 49191,
+      "sha256": "c8a87e145ebc73de1b31ecb3ad5b64bf9dbe2c4bfdbc5530cc3fbf781bc76284"
+    },
+    {
+      "path": "reproduce.py",
+      "size_bytes": 14199,
+      "sha256": "2e22f53e5eb618d3a8017e34df89b56e7c6644af64c48fe9ff12035d6812b5e4"
+    },
+    {
+      "path": "requirements-geometry.txt",
+      "size_bytes": 61,
+      "sha256": "014a612146b50c80bfb70e5bc4c761e605418dbcdecd0499394cda46cf31e98b"
+    },
+    {
+      "path": "requirements-replay.txt",
+      "size_bytes": 28,
+      "sha256": "db7bebff20f8f2859ee751f3b8871de9472e7b85f85291b95440f404049c571d"
+    },
+    {
+      "path": "tools/assemble_final.py",
+      "size_bytes": 9778,
+      "sha256": "e44c9ed6922fcaef434c70593368deb6872e63cbca7923a1e67a61490108ca8b"
+    },
+    {
+      "path": "tools/build_network.py",
+      "size_bytes": 10553,
+      "sha256": "a0c17ffab327998d882a2c963ad07212e56496db5e4314f041d4c0030a5b069e"
+    },
+    {
+      "path": "tools/extract_geometry.py",
+      "size_bytes": 7934,
+      "sha256": "959b6c8fc6cb1c2ba8f39cc73951ef2acbab7f8066a826453f229a0e9ad93841"
+    },
+    {
+      "path": "tools/network_search.cpp",
+      "size_bytes": 9166,
+      "sha256": "ff2c2961ac433d6f0f9009bfe845d0acb1f6f5a53df6f875e808f6868f871656"
+    },
+    {
+      "path": "tools/network_search_v1.cpp",
+      "size_bytes": 8798,
+      "sha256": "07e13c6d9a8665a0d2cabed1c254b924a8bb37ba1a6ebe7b8216381024bbc9b7"
+    },
+    {
+      "path": "tools/route_tools.py",
+      "size_bytes": 5282,
+      "sha256": "cfa8efe6d2f22a09bda8d39161504f7dc95dad0663bc7e7df1e5bb6db7674ee6"
+    },
+    {
+      "path": "tools/run_search.py",
+      "size_bytes": 9855,
+      "sha256": "6d3f449ada6b2c4ad9f38276f2181a115b6bb4ccf9555c6bcd5b65a393043eea"
+    },
+    {
+      "path": "tools/vendor/geometry.py",
+      "size_bytes": 22479,
+      "sha256": "7aa1450f9397c799a4d00b2d814e404ec3568291cd0692cc32c6963cca150d6d"
+    }
+  ]
+}

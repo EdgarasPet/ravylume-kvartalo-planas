@@ -1,0 +1,150 @@
+{
+  "physical_curb_non_rigid_transform_leaves": [],
+  "clip_transform_inventory": [
+    {
+      "id": "court72-rim-auto-building-d345e56d-5ba2-5161-99c7-0bfe3e89935a",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "own_transform": null
+    },
+    {
+      "id": "court72-rim-74f21f99-48dd-4845-bbd0-9ed76a4af49f",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "own_transform": null
+    },
+    {
+      "id": "court72-rim-auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "own_transform": null
+    },
+    {
+      "id": "dnaclip-f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "own_transform": null
+    },
+    {
+      "id": "roof-field-live-auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "own_transform": null
+    },
+    {
+      "id": "court-edge-live-east-paver-drive",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "own_transform": null
+    },
+    {
+      "id": "court-edge-live-c4eb90dd-3d60-43e3-8556-c3ca868981d6",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "own_transform": null
+    },
+    {
+      "id": "roof-field-live-auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "own_transform": null
+    },
+    {
+      "id": "service-strip-live-court61-service-strip",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "own_transform": null
+    },
+    {
+      "id": "district",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "own_transform": null
+    },
+    {
+      "id": "clip-auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "own_transform": null
+    },
+    {
+      "id": "planting-756dd478-3356-4d08-9195-f963e975156e",
+      "transform": [
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "own_transform": null
+    }
+  ],
+  "rounded_drive_rectangles": []
+}

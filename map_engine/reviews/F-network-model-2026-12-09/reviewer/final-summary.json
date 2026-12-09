@@ -1,0 +1,153 @@
+{
+  "status": "accepted",
+  "subjective_score": 9,
+  "score_scale": 10,
+  "whole_quarter_score": null,
+  "scope": "Entire predeclared F vehicle network and affected connections within original source extent, conditional named models and occupied parking. Not a driving-comfort or live-traffic rating.",
+  "bindings": {
+    "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "geometry_sha256": "b55f16873d89aad152f5ab993229ee85307a282dc93d6cbaa9472d357401c47f",
+    "vehicle_model_sha256": "158c2f7ae812c87aa4cf529bf2d82b6d1e94fd3d615453c13f38765deae173df",
+    "svg_geometry_sha256": "7fc0960326ad7f56de23477d975af0f4bd1409ffc2473ff9a5edf7b0cde80944"
+  },
+  "routes_passed": 64,
+  "routes_required": 64,
+  "links_passed": 57,
+  "links_required": 57,
+  "poses_checked": 695108,
+  "bad_samples": 0,
+  "reverse_region_violations": 0,
+  "model_counts": {
+    "CAR": 52,
+    "LCV": 6,
+    "RIGID": 6
+  },
+  "coverage_groups": {
+    "A_arrivals_and_departures": 26,
+    "B_terminal": 1,
+    "general_network_and_service": 37
+  },
+  "essential_remaining_F_defects": [],
+  "practical_limits": [
+    "FRONT_E requires 6 gear changes; WEST_INNER requires 4; routes are witnesses, not optimal maneuvers.",
+    "CAR loading exit retains 28.588493m continuous reverse in the local service maneuver area, then forward street travel.",
+    "LCV/RIGID back into the loading approach for25.424117/25.696335m; forward departure is verified.",
+    "Steering changes are performed at declared stops; no steering-rate or smooth NPC controller claim.",
+    "Real movements require the local maneuver envelope to remain free; dynamic traffic and pedestrian conflicts are not simulated."
+  ],
+  "metrics": [
+    {
+      "id": "CAR-north-FRONT_E-departure",
+      "length_m": 144.63470754374745,
+      "reverse_m": 5.71769862953341,
+      "maximum_reverse_run_m": 3.0787608005179896,
+      "gear_changes": 6,
+      "declared_steering_stops": 39,
+      "minimum_sample_envelope_boundary_clearance_m": 0.04456391632392359
+    },
+    {
+      "id": "CAR-north-WEST_INNER-departure",
+      "length_m": 150.66814357947027,
+      "reverse_m": 18.032741831605374,
+      "maximum_reverse_run_m": 10.995574287564253,
+      "gear_changes": 4,
+      "declared_steering_stops": 43,
+      "minimum_sample_envelope_boundary_clearance_m": 0.04456391632391098
+    },
+    {
+      "id": "CAR-south-LOADING-departure",
+      "length_m": 279.3773249721364,
+      "reverse_m": 28.58849314766706,
+      "maximum_reverse_run_m": 28.58849314766706,
+      "gear_changes": 2,
+      "declared_steering_stops": 52,
+      "minimum_sample_envelope_boundary_clearance_m": 0.028934552603101463
+    },
+    {
+      "id": "LCV-south-LOADING-arrival",
+      "length_m": 136.26036985356126,
+      "reverse_m": 25.424117053062094,
+      "maximum_reverse_run_m": 25.424117053062094,
+      "gear_changes": 1,
+      "declared_steering_stops": 27,
+      "minimum_sample_envelope_boundary_clearance_m": 0.07638195081836976
+    },
+    {
+      "id": "RIGID-south-LOADING-arrival",
+      "length_m": 137.07366651679084,
+      "reverse_m": 25.69633523182199,
+      "maximum_reverse_run_m": 25.69633523182199,
+      "gear_changes": 1,
+      "declared_steering_stops": 28,
+      "minimum_sample_envelope_boundary_clearance_m": 0.05754905632947993
+    },
+    {
+      "id": "CAR-A-W4-arrival",
+      "length_m": 40.01186079731212,
+      "reverse_m": 23.298587880214452,
+      "maximum_reverse_run_m": 21.979118965706743,
+      "gear_changes": 3,
+      "declared_steering_stops": 11,
+      "minimum_sample_envelope_boundary_clearance_m": 0.038761144451561175
+    }
+  ],
+  "reviewed_figures": [
+    {
+      "path": "../figures/a_w4_arrival.png",
+      "sha256": "09658f1565da9a4bf3dca6821fd5c233f572be6b461711066f639d99ecfe8e3c",
+      "visual_reviewed": true
+    },
+    {
+      "path": "../figures/car_loading_return.png",
+      "sha256": "55a2b0b468902a686c52e35ae5d8312673b7b496a9758c29461c387529e4f3ca",
+      "visual_reviewed": true
+    },
+    {
+      "path": "../figures/front_e_return.png",
+      "sha256": "f99aafae768db3b2c0b5cbcfe05ef89ef380f19aec270ec5ff420cefd4ebc118",
+      "visual_reviewed": true
+    },
+    {
+      "path": "../figures/lcv_loading_backin.png",
+      "sha256": "75533f4f33daafa572bde113cc1a458321a2beee8eb642c38d7bc0f0396a033e",
+      "visual_reviewed": true
+    },
+    {
+      "path": "../figures/network_overview.png",
+      "sha256": "1cfcf892dda3500150232a89b1bf7758cc8b2141271d21f7077cbcdd4f26de1b",
+      "visual_reviewed": true
+    },
+    {
+      "path": "../figures/north_gate_all.png",
+      "sha256": "83e085341613043ea693d6137d5e887d45bfd09a3dbc6089dbc6ce8660749d5b",
+      "visual_reviewed": true
+    },
+    {
+      "path": "../figures/rigid_loading_backin.png",
+      "sha256": "a1fe596ef59525adb34f0319937a0d68566720adc9cc93c49cd9e2e0f52e05ae",
+      "visual_reviewed": true
+    },
+    {
+      "path": "../figures/west_inner_return.png",
+      "sha256": "81872e2b90ef9d35016f850fda3e31f50a161fb62063ba1680429925d0da028d",
+      "visual_reviewed": true
+    }
+  ],
+  "frozen_inputs_sha256": "301c6313700255d92ff5a2205028bef93aebbd978e16b15ebbdbc669e81bc353",
+  "independent_result": "final64-independent-replay.json",
+  "executed_constraint_audit": "recorded-constraint-audit.json",
+  "portable_proof": "portable-binding-audit.json",
+  "judgement": "judgement.md",
+  "regression_tests": {
+    "test_count": 22,
+    "observed_result": "PASS in the completed review; no unnecessary rerun during packaging",
+    "test_file_sha256": "2f2ca88f5d9e6408528f816a9dd4fb8871d55120deba4c873163f2747a1e1ab0",
+    "verifier_sha256": "bbcebdc7ea51c73d1e8c98f1d3252c048fd4ab2db53a863084ab4dbb04bcfd49",
+    "added_final_regression": "Empty reverse region permits forward; any reverse is rejected."
+  },
+  "completion_reuse": {
+    "unchanged_verified_routes": 48,
+    "completed_after_empty_reverse_semantic_fix": 16,
+    "initial_report_sha256": "786d666af8cac89981cd176c80201d5e5e9cd184609d350760c8c77037cbcc40"
+  }
+}

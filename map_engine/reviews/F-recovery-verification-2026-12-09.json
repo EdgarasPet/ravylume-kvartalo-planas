@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "verified_at_utc": "2026-12-09T19:28:45.572274+00:00",
+  "status": "accepted",
+  "scope": "Recovery and final publication of previously completed F stage; no geometry, route commands, vehicle parameters or verifier changes in this continuation.",
+  "implementation_commit": "de1970dd7dd19997b9aff80fa77262390823f975",
+  "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "svg_unchanged_from_implementation_commit": true,
+  "independent_evidence_review": {
+    "status": "PASS",
+    "purpose": "Read-only F recovery evidence consistency review; no dense replay repeated",
+    "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "checks": {
+      "model-file-manifest.json": true,
+      "reviewer-manifest.json": true,
+      "current_map_hash_matches_all_acceptance_bindings": true,
+      "final_replay_sha": true,
+      "initial_replay_sha": true,
+      "verifier_sha": true,
+      "historical_verifier_sha": true,
+      "completion_driver_sha": true,
+      "all_required_routes_pass": true,
+      "all_bad_samples_zero": true,
+      "reported_695108_poses": true,
+      "48_reused_rows_are_unchanged": true,
+      "16_completed_rows_current_verifier": true,
+      "57_links_independently_recomputed": true,
+      "27_portal_bindings_independently_recomputed": true,
+      "all_departure_final_gears_forward": true,
+      "goal_gears_match_requirements": true,
+      "only_target_A_parking_vacant": true,
+      "both_service_models_north_south_arrivals_present": true,
+      "all_service_arrivals_have_exact_departure_links": true,
+      "six_published_view_evidence_bindings_valid": true,
+      "source_geometry_network_binding": true
+    },
+    "issues": [],
+    "manifest_file_counts": {
+      "model-file-manifest.json": 25,
+      "reviewer-manifest.json": 39
+    },
+    "original_byte_bindings": 213,
+    "normalized_semantics_sha256": "ed3d1874ebce80f93d1971bac1592b432f6d06af5a62494198f144b8874c9ff4",
+    "replay_summary": {
+      "routes": 64,
+      "links": 57,
+      "poses_checked": 695108,
+      "model_counts": {
+        "CAR": 52,
+        "LCV": 6,
+        "RIGID": 6
+      },
+      "required_portal_checks": 27,
+      "max_accepted_reverse_run_m": 28.58849314766706
+    },
+    "publication_frames": [
+      {
+        "name": "full",
+        "hash_bindings_valid": true
+      },
+      {
+        "name": "loading",
+        "hash_bindings_valid": true
+      },
+      {
+        "name": "westmouth",
+        "hash_bindings_valid": true
+      },
+      {
+        "name": "northentry",
+        "hash_bindings_valid": true
+      },
+      {
+        "name": "northcrossing",
+        "hash_bindings_valid": true
+      },
+      {
+        "name": "southentry",
+        "hash_bindings_valid": true
+      }
+    ],
+    "scope_read_from_baseline": "All modeled vehicle connections within the existing clipped district: both Liepojos entries and road extent portals; D and Maxima north parking court, western diagonal aisle and western internal parking, southern road, A street entry joined to existing 13-bay maneuver routes, B southern entry joined to its northern terminal return, loading approach/exit, residential container street-side stop/exit. Occupied parking and physical obstacles remain excluded.",
+    "must_preserve_limits": [
+      "9/10 is the geometric/source stage assessment, not live-traffic or driving-comfort acceptance.",
+      "Local 25–29m reversing and multipoint/steering-stop maneuvers remain declared.",
+      "Named LCV/RIGID dimensions/turning/mirror assumptions; no crane/outrigger service proof.",
+      "Root should independently inspect current live map before publication acceptance."
+    ]
+  },
+  "independent_visual_review": {
+    "schema_version": 1,
+    "reviewer": "visual_review",
+    "reviewed_at_utc": "2026-12-09T19:25:51.081397+00:00",
+    "scope": "Recovered F stage vehicle network and affected joints within original district extent; saved screenshot visual inspection and trajectory-figure review only.",
+    "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "subjective_scope_visual_score": 9,
+    "score_scale": 10,
+    "whole_quarter_score": null,
+    "status": "No essential F visual/topology defect observed; final current-live confirmation remains with parent.",
+    "essential_remaining_defects_observed": [],
+    "observed_improvements": [
+      "Compared with saved before-service image, loading yard now shows two distinct container obstacles in the source-supported eastern positions instead of one undersized depiction.",
+      "Compared with saved west-before-native image, false transverse western boundary no longer visually closes the sourced opening; white markings and true side boundary caps remain legible.",
+      "Both actual vehicle entries and outer southern diagonal connection are readable; inner western stepped pedestrian end remains closed to vehicle routing.",
+      "The selected full-footprint plots show local turning/reversing areas without obvious use of occupied parking, steps, lawns or building interiors. Whole map retains coherent material and edge treatment."
+    ],
+    "nonblocking_visual_followups": [
+      {
+        "item": "North red cycle-strip crossing has dark double surface-boundary strokes at its joints. Source atlas shows an open flush crossing.",
+        "classification": "G-stage source-aware boundary graphic cleanup candidate; not evidence of a physical raised curb or vehicle disconnection."
+      },
+      {
+        "item": "north_gate_all.png explicitly illustrates RIGID right-in; the filename and README should not be described as a plot containing all three vehicles.",
+        "classification": "Presentation precision; quantitative model coverage is separately reviewed."
+      }
+    ],
+    "material_operational_limits": [
+      "CAR loading departure contains a roughly 28.59 m continuous reverse into the local service street.",
+      "LCV/RIGID back-in loading maneuvers contain roughly 25.42/25.70 m reverse, and A W4 up to 21.98 m reverse.",
+      "Front-east and inner-west local returns need 6 and 4 direction changes respectively; source paths are finite witnesses with frequent steering stops, not smooth NPC control paths.",
+      "This visual review does not certify street priority, dynamic traffic/pedestrian interactions, survey precision, slopes, crane/outrigger service operations, or vehicle dimensions beyond stated model assumptions."
+    ],
+    "evidence_limits": [
+      "No new browser session used by this reviewer. Frame metadata has valid byte/hash bindings but is not cryptographic proof of original browser rendering. Parent must confirm live state.",
+      "No dense route replay run by this reviewer; numeric clearance and exact linkage claims remain with independent model verifier.",
+      "Source atlas screenshots inspected are recovered evidence with documented unknown imagery dates."
+    ],
+    "frames": [
+      {
+        "file": "map_engine/reviews/F-after-live-full-2026-12-09.jpg",
+        "sha256": "3a09871c1652936205f1cc398dd877e8b6ac992712ca8bef194fced819f69202",
+        "metadata_sha256": "d1bcccc37a65879103836313b9ba11295f7da1d683815d3cf803db1ec80eff31",
+        "image_binding_matches": true,
+        "map_binding_matches": true,
+        "visually_inspected": true
+      },
+      {
+        "file": "map_engine/reviews/F-after-live-loading-2026-12-09.jpg",
+        "sha256": "f0a3050c87d8efff671d9d387239ee00295041b475492b2d36ae8b54a63a1b72",
+        "metadata_sha256": "e1336badf3c5678faffb3f0afe9e826b9019614b8a39be1f888d5308489f1b0b",
+        "image_binding_matches": true,
+        "map_binding_matches": true,
+        "visually_inspected": true
+      },
+      {
+        "file": "map_engine/reviews/F-after-live-northcrossing-2026-12-09.jpg",
+        "sha256": "270f09818bfc4324eee00f3052c2112bebcdf1e569ea7e5551330bd23a884039",
+        "metadata_sha256": "b1809529df1cf6dc61c19208d13b49195e01daf48ffc9b9d7dcfadb2d1a68800",
+        "image_binding_matches": true,
+        "map_binding_matches": true,
+        "visually_inspected": true
+      },
+      {
+        "file": "map_engine/reviews/F-after-live-northentry-2026-12-09.jpg",
+        "sha256": "f64af12119c71c0e98d5669974128897b35b687b2b791df58b6b639c7005432b",
+        "metadata_sha256": "23605adc6101a689c1af0f8a97d07d14fc4118746a75329281e21ba83d24dc16",
+        "image_binding_matches": true,
+        "map_binding_matches": true,
+        "visually_inspected": true
+      },
+      {
+        "file": "map_engine/reviews/F-after-live-southentry-2026-12-09.jpg",
+        "sha256": "c3246f50494a27cbd506c9630fd9f67d8b3b76930f57d2fd13e2d9b6551a947a",
+        "metadata_sha256": "fb199476561a31b537ce390da490f7afef06856f28e4cee2b325688036e3cf51",
+        "image_binding_matches": true,
+        "map_binding_matches": true,
+        "visually_inspected": true
+      },
+      {
+        "file": "map_engine/reviews/F-after-live-westmouth-2026-12-09.jpg",
+        "sha256": "faa9542c1070424c212002734c005fe1139f368d6c385afb7744c0660951ca6c",
+        "metadata_sha256": "751ea41bf8077a1c0775cf344d532b3999d97434fadaf8f1da36ce6dfe51cec1",
+        "image_binding_matches": true,
+        "map_binding_matches": true,
+        "visually_inspected": true
+      }
+    ],
+    "figures": [
+      {
+        "file": "map_engine/reviews/F-network-model-2026-12-09/figures/a_w4_arrival.png",
+        "sha256": "09658f1565da9a4bf3dca6821fd5c233f572be6b461711066f639d99ecfe8e3c",
+        "prior_record_matches": true,
+        "visually_inspected": true
+      },
+      {
+        "file": "map_engine/reviews/F-network-model-2026-12-09/figures/car_loading_return.png",
+        "sha256": "55a2b0b468902a686c52e35ae5d8312673b7b496a9758c29461c387529e4f3ca",
+        "prior_record_matches": true,
+        "visually_inspected": true
+      },
+      {
+        "file": "map_engine/reviews/F-network-model-2026-12-09/figures/front_e_return.png",
+        "sha256": "f99aafae768db3b2c0b5cbcfe05ef89ef380f19aec270ec5ff420cefd4ebc118",
+        "prior_record_matches": true,
+        "visually_inspected": true
+      },
+      {
+        "file": "map_engine/reviews/F-network-model-2026-12-09/figures/lcv_loading_backin.png",
+        "sha256": "75533f4f33daafa572bde113cc1a458321a2beee8eb642c38d7bc0f0396a033e",
+        "prior_record_matches": true,
+        "visually_inspected": true
+      },
+      {
+        "file": "map_engine/reviews/F-network-model-2026-12-09/figures/network_overview.png",
+        "sha256": "1cfcf892dda3500150232a89b1bf7758cc8b2141271d21f7077cbcdd4f26de1b",
+        "prior_record_matches": true,
+        "visually_inspected": true
+      },
+      {
+        "file": "map_engine/reviews/F-network-model-2026-12-09/figures/north_gate_all.png",
+        "sha256": "83e085341613043ea693d6137d5e887d45bfd09a3dbc6089dbc6ce8660749d5b",
+        "prior_record_matches": true,
+        "visually_inspected": true
+      },
+      {
+        "file": "map_engine/reviews/F-network-model-2026-12-09/figures/rigid_loading_backin.png",
+        "sha256": "a1fe596ef59525adb34f0319937a0d68566720adc9cc93c49cd9e2e0f52e05ae",
+        "prior_record_matches": true,
+        "visually_inspected": true
+      },
+      {
+        "file": "map_engine/reviews/F-network-model-2026-12-09/figures/west_inner_return.png",
+        "sha256": "81872e2b90ef9d35016f850fda3e31f50a161fb62063ba1680429925d0da028d",
+        "prior_record_matches": true,
+        "visually_inspected": true
+      }
+    ],
+    "source_pixels_inspected": [
+      "map_engine/reviews/F-source-2026-12-09/atlas-loading.jpg",
+      "map_engine/reviews/F-source-2026-12-09/atlas-north-entry.jpg",
+      "map_engine/reviews/F-source-2026-12-09/atlas-south-entry.jpg"
+    ],
+    "before_pixels_inspected": [
+      "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f/before-live-service.jpg",
+      "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f/west-before-native-west-mouth.png"
+    ],
+    "all_image_and_source_bindings_match": true,
+    "mutations": "One scratch review JSON only. No project, map, repository, browser or source mutations."
+  },
+  "fresh_live_browser_review": {
+    "checked_at_utc": "2026-12-09 19:28:45 UTC",
+    "browser": "Chrome extension",
+    "reviewer": "root",
+    "source": "Actual published rendered UI inspected in this continuation",
+    "frames": [
+      {
+        "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+        "revision": "de1970dd7dd19997b9aff80fa77262390823f975",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-154.68843%2C114.07452%2C415.13512%2C208&full=1",
+        "view_box": "-154.68842922949497,114.07452327299706,415.13511538110447,208"
+      },
+      {
+        "frame": "loading",
+        "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=26.07277%2C222%2C69.85447%2C35",
+        "view_box": "26.072771734762846,222,69.85446653047431,35"
+      },
+      {
+        "frame": "northcrossing",
+        "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-9.93347%2C174%2C63.86694%2C32",
+        "view_box": "-9.933470413931115,174,63.86694082786223,32"
+      },
+      {
+        "frame": "westmouth",
+        "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-91.80844%2C196.98668%2C101.40474%2C50.808",
+        "view_box": "-91.80843764971914,196.98668,101.40473529943826,50.808"
+      },
+      {
+        "frame": "southentry",
+        "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-55.88149%2C217%2C113.76299%2C57",
+        "view_box": "-55.881489174814796,217,113.7629883496296,57"
+      },
+      {
+        "frame": "northentry",
+        "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-1.87942%2C146%2C115.75883%2C58",
+        "view_box": "-1.8794201252501495,146,115.7588302505003,58"
+      }
+    ],
+    "deliverable": {
+      "frame": "deliverable",
+      "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "revision": "de1970dd7dd19997b9aff80fa77262390823f975",
+      "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-154.68843%2C114.07452%2C415.13512%2C208&full=1",
+      "view_box": "-154.68842922949497,114.07452327299706,415.13511538110447,208"
+    },
+    "observed_map_hash_matches": true,
+    "fresh_screenshots_saved": false,
+    "unchanged_prior_screenshot_assets_retained": true
+  },
+  "post_editorial_manifest_verification": [
+    {
+      "manifest": "map_engine/reviews/F-network-model-2026-12-09/model-file-manifest.json",
+      "checked_files": 25,
+      "status": "PASS"
+    },
+    {
+      "manifest": "map_engine/reviews/F-network-model-2026-12-09/reviewer/reviewer-manifest.json",
+      "checked_files": 39,
+      "status": "PASS"
+    }
+  ],
+  "editorial_corrections": [
+    "Roadmap summary now consistently marks 1-6 complete, 7-12 planned.",
+    "Northern crossing illustration described as RIGID; all three models verified separately.",
+    "A W4 total reverse distance and longest reverse segment distinguished.",
+    "North cycle-crossing double surface contours recorded as G graphic followup."
+  ],
+  "subjective_F_score": 9,
+  "score_scale": 10,
+  "whole_quarter_score": null,
+  "dense_replay_repeated_in_continuation": false,
+  "original_695108_pose_replay_preserved": true,
+  "next_stage": "G — pedestrian and cycle network"
+}

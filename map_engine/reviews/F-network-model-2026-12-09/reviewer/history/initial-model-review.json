@@ -1,0 +1,150 @@
+{
+  "status": "initial-review-complete; final-F-unverified",
+  "baseline_map_sha256": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "repo_baseline_revision": "f35f4915",
+  "current_layout_references": {
+    "A": {
+      "file": "map_engine/reviews/KL-Z001-concept13-maneuver-reference-2026-12-08.json",
+      "layout": "4W+8E+A;13 places;6m aisle",
+      "reviewed_scope": "26 historical concept arrival/departure witnesses, matching current bay/reserve geometry. Adapted current pedestrian connections and actual street turns not independently certified by that reference.",
+      "source_controls_available_in_repo": false,
+      "original_report_library_file_id": "libfile_9e5b88d39b1081918c041963db52e6d8",
+      "superseded_files_not_to_reuse_as_current_layout": [
+        "KL-Z001-clean-edge13-maneuver-2026-12-08.py (5W+6E+2N)",
+        "KL-Z001-user-contour-maneuver-2026-12-08.py (5W+5E+2N)"
+      ]
+    },
+    "B": {
+      "file": "map_engine/reviews/KL-Z002-stage-b-maneuver-2026-12-08.json",
+      "layout": "19+19 places,4.99m aisle,6m clear northern head",
+      "reviewed_scope": "One terminal turn and first W/E bay arrival/departure only; no all38 bays, street turn or LCV/rigid claim."
+    }
+  },
+  "connection_pose_references": {
+    "A_entry": {
+      "uv": [
+        1.1,
+        2.525,
+        0
+      ],
+      "world": [
+        63.666582361641154,
+        274.44736906165986,
+        0.07504915783575616
+      ]
+    },
+    "A_exit": {
+      "uv": [
+        4,
+        2.525,
+        3.141592653589793
+      ],
+      "world": [
+        66.55841924886398,
+        274.66480736945624,
+        3.216641811425549
+      ]
+    },
+    "B_terminal_start": {
+      "local_uv": [
+        7.47095658115,
+        8,
+        4.71238898038
+      ],
+      "world": [
+        104.50416403541158,
+        210.6503829216929,
+        4.775661546506311
+      ]
+    },
+    "B_terminal_reached_end": {
+      "local_uv": [
+        7.54737542847,
+        8.9816852673,
+        1.57079632679
+      ],
+      "world": [
+        104.51835765573624,
+        211.63493578741506,
+        1.6340688929163103
+      ]
+    },
+    "B_raw_coordinate_note": "Stored terminal-head6 poses use raw y shifted by+6m; subtract6 before applying published origin(97.554,202.194). World heading adds frame angle."
+  },
+  "findings": [
+    {
+      "id": "F-R1",
+      "severity": "required-before-acceptance",
+      "finding": "Historic local passes are not end-to-end network proofs. A street entry is explicitly excluded; B covers only terminal and two bays.",
+      "action": "Build finite route matrix and exact pose-continuous street↔zone/service connections under full occupied-bay scenario."
+    },
+    {
+      "id": "F-R2",
+      "severity": "required-before-acceptance",
+      "finding": "B verifier derives a hardcoded rounded head and static obstacle strips; source hash in that script is historical, not a current SVG extraction check. It reconstructs controls but does not assert every control curvature≤1/R.",
+      "action": "Bind actual geometry digest to current SVG, verify maximum curvature and endpoint heading against intended direction."
+    },
+    {
+      "id": "F-R3",
+      "severity": "required-before-acceptance",
+      "finding": "Body centreline or corner-only containment cannot certify an arbitrary concave multi-polygon road network with holes.",
+      "action": "Check complete padded oriented polygon/swept envelope against drivable difference and all obstacle intersections."
+    },
+    {
+      "id": "F-R4",
+      "severity": "required-before-acceptance",
+      "finding": "Continuous-motion pad must depend on each vehicle corner radius and each curvature, not only sample count.",
+      "action": "Use explicit dynamic-bound formula from contract. The confirmed3 models independently satisfy .011m at≤.01m steps with .10m reserve; preserve numeric model values."
+    },
+    {
+      "id": "F-R5",
+      "severity": "source-model-limit",
+      "finding": "NSS stroke width has no invariant metric physical width. Zero-width no-cross barrier is only a declared centreline model. Paint occlusion is not independently proof of physical curb removal.",
+      "action": "Carry boundary provenance and uncertain-width status. Use source-backed per-ID overlay retirement and examine near-clearance witnesses."
+    },
+    {
+      "id": "F-R6",
+      "severity": "required-before-acceptance",
+      "finding": "Preliminary extractor samples deviation at25/50/75percent and then calls all curves bounded to0.0005m. This is not a full-curve mathematical bound and is not transformed by the full matrix scale.",
+      "action": "Use Bézier control-hull subdivision / valid arc bound, or a separately proved conservative larger error added to collision/containment reserves."
+    },
+    {
+      "id": "F-R7",
+      "severity": "operational-limit",
+      "finding": "Mirrors, steering-rate, reversing distance and loaded service operation are distinct assumptions. A found piecewise-curvature witness may need many stopped steering changes.",
+      "action": "Use confirmed LCV/RIGID mirror envelopes, declare stops at curvature jumps, report all reverse runs and gear changes. Do not equate box-truck roadside-stop pass with crane-lifting pass."
+    },
+    {
+      "id": "F-R8",
+      "severity": "scope-limit",
+      "finding": "Full bay rectangles conservatively cover a vehicle only conditional on it staying within the bay; doors and unknown mirror/bumper overhang are not automatically included.",
+      "action": "State the occupied-bay assumption and never route through an occupied rectangle. Only an explicit target bay may be vacant during a bay-specific test."
+    },
+    {
+      "id": "F-R9",
+      "severity": "classification-followup",
+      "finding": "Stroke-only wall/stairs/ramp leaves are missing from physical obstacle collections in preliminary classifier. Current line/free-space intersection is zero for all found owners, so no current crossing failure is asserted.",
+      "action": "Retain those structural barrier records or explicitly document they are contained in excluded non-driving surfaces, so a later material reclassification cannot silently drop them."
+    }
+  ],
+  "preliminary_checks": {
+    "crossing_visible_grass_overlap": "No positive material overlap in3 named crossings;≤1.3e-10m² numerical residue.",
+    "unclassified_stroke_geometry": "9 owners found; all centreline intersections with current occupied-free-space have zero length.",
+    "geometry_acceptance": "Not yet accepted; semantic source review and final trajectory witnesses pending."
+  },
+  "deliverables": [
+    "vehicle-dimensions.json",
+    "vehicle-primary-sources.json",
+    "solver-review-contract.md",
+    "preliminary-crossing-grass-check.json",
+    "preliminary-unclassified-structure-strokes.json"
+  ],
+  "writes_only": ".map-work/f-review/",
+  "not_claimed": [
+    "Statutory compliance",
+    "Current operator fleet model",
+    "All38 B bays accessible",
+    "Local crane operation or underground-bin lifting verified",
+    "Impossible route proved by bounded search failure"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "status": "MATERIAL_OPERATIONAL_DEFECT_IN_CURRENT_WITNESSES",
+  "map_hash": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1",
+  "source_objectid": 472846,
+  "source_name": "Liepojos g.",
+  "source_geometry_file": "map_engine/reviews/F-source-2026-12-09/gis-selected-surfaces.json",
+  "method": "Independent exact arc integration; midpoint classification of <=0.10m signed rear-axle steps in official current-source mainstreet polygon intersected with drawn extent. Diagnostic reverse-length estimate, not dense swept-body proof.",
+  "results": [
+    {
+      "id": "CAR-north-D_N_E-departure",
+      "route_sha256": "31d1412f80816a11183a232d6a366308ce351349d42bb08b11aec0658e3ca228",
+      "reverse_total_m": 308.8124330073859,
+      "sampled_reverse_rear_axle_inside_mainstreet_m": 137.36943871570824,
+      "first_reverse_mainstreet_pose": {
+        "control": 389,
+        "pose_world": [
+          -26.07291456356617,
+          229.64678808917031,
+          1.3849969389957546
+        ]
+      },
+      "last_reverse_mainstreet_pose": {
+        "control": 714,
+        "pose_world": [
+          60.00815276557478,
+          129.99123757252806,
+          -0.8228496709704718
+        ]
+      }
+    },
+    {
+      "id": "LCV-south-LOADING-departure",
+      "route_sha256": "cbb052db5806786340dd0f534ff7f901a2a13b4d9acccdbcac6ef779e01dcbb2",
+      "reverse_total_m": 254.5737246958913,
+      "sampled_reverse_rear_axle_inside_mainstreet_m": 135.25429038329975,
+      "first_reverse_mainstreet_pose": {
+        "control": 207,
+        "pose_world": [
+          -27.700844564338407,
+          231.3987096987504,
+          1.3747932657906268
+        ]
+      },
+      "last_reverse_mainstreet_pose": {
+        "control": 445,
+        "pose_world": [
+          57.50801756417018,
+          136.21476356051014,
+          4.4552993955605995
+        ]
+      }
+    },
+    {
+      "id": "CAR-south-CONTAINERS-departure",
+      "route_sha256": "bf9b7707d02fb8e73e9e1719e53056654657f5a28bed8ea2b8d3332cf7f81d76",
+      "reverse_total_m": 254.2176775284694,
+      "sampled_reverse_rear_axle_inside_mainstreet_m": 138.19237764610776,
+      "first_reverse_mainstreet_pose": {
+        "control": 263,
+        "pose_world": [
+          -28.97701517946997,
+          232.74243694897348,
+          1.2211209795213585
+        ]
+      },
+      "last_reverse_mainstreet_pose": {
+        "control": 581,
+        "pose_world": [
+          58.23204092826776,
+          136.43370003020934,
+          4.090442269800052
+        ]
+      }
+    }
+  ],
+  "action": "Separate local reverse manoeuvre from forward-only public-street connector; do not present these witnesses as practical right-out."
+}

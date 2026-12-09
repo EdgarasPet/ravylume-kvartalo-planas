@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "REQUIRES_REVISION_BEFORE_FINAL_GEOMETRIC_ACCEPTANCE",
+  "reviewed_scope_file": ".map-work/f-network/finite-route-scope.json",
+  "reviewed_scope_sha256": "c6964a3437774e05a07cb913fec25ef935614ef4dbcfc2ff636018c511daa5bf",
+  "expected_route_count_at_review": 60,
+  "map_hash": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1",
+  "material_findings": [
+    {
+      "id": "F-REVERSE-STREET",
+      "status": "confirmed defect in superseded witnesses",
+      "evidence": "mainstreet-reversing-defect.json",
+      "finding": "Actual old departure controls reverse135–138m within official Liepojos street polygon472846. A body orientation at the goal alone does not impose forward travel.",
+      "required_fix": "Hard final forward gear; full-envelope allowed_reverse_region confined to actual local manoeuvre; forward-only street connector."
+    },
+    {
+      "id": "F-NORTH-GATE-NOT-PROVEN",
+      "status": "confirmed model/coverage defect, correction in progress",
+      "finding": "Named north routes used outer diagonal parking and south gate. Designer identified about2.5m artificial missing crossing in base∩window north gate geometry.",
+      "required_fix": "Exact source-supported crossing only, plus mandatory separate north entry/exit poses and links; no acceptance from route names."
+    },
+    {
+      "id": "F-OUTER-LINK-POSITIVE",
+      "status": "confirmed correction of overbroad inference",
+      "evidence": "outer-diagonal-positive-connection.json",
+      "finding": "Outer248595 parking surface and493181 road share4.845481962m edge; actual3D second zebra is open. Specific inner pedestrian-step-wall dead end remains excluded.",
+      "required_fix": "Withdraw broader north/south disconnection and retain history. Set actual required vehicle/gate scope explicitly."
+    },
+    {
+      "id": "F-SERVICE-GOALS",
+      "status": "root-approved goal clarification",
+      "finding": "Containers stop points south along a real continuing local road; requiring return toMainNE creates an extra artificial U-turn. Root approved forward departure toLOCAL_S_OUT as a named different required witness, with oldMainNE attempts retained as rejected diagnostics. Loading rear-to-north/cab-south is source-aligned for LCV/RIGID, subject to unchanged dock/landing obstacles.",
+      "required_fix": "Record new actual goal poses/gear as a distinct scenario decision, not rename failed old goals as passed."
+    },
+    {
+      "id": "F-A-OPERATIONAL-QUALITY",
+      "status": "geometric26/26 pass; unoptimized route quality remains",
+      "evidence": "a26-final-map-independent.json",
+      "finding": "79 088 poses,13 linked pairs pass full envelopes. W4 arrival has one38.265m reverse run and51 steering changes.",
+      "required_fix": "Improve concrete path shape within same source geometry/reserve, record any predeclared goal-pose window and actual reached/departure continuity."
+    }
+  ],
+  "scope_count_not_an_acceptance_score": true,
+  "no_map_or_other_agent_files_modified": true
+}

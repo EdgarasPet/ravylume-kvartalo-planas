@@ -1,0 +1,138 @@
+{
+  "route": {
+    "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "geometry_sha256": "b55f16873d89aad152f5ab993229ee85307a282dc93d6cbaa9472d357401c47f",
+    "vehicle_model_sha256": "158c2f7ae812c87aa4cf529bf2d82b6d1e94fd3d615453c13f38765deae173df",
+    "id": "independent-W4-terminal-arc",
+    "vehicle_id": "CAR",
+    "scenario_id": "independent-W4-terminal-arc",
+    "acceptance_route": false,
+    "search_result": "manual_analytic_terminal_fragment",
+    "initial_gear": -1,
+    "start_pose_world": [
+      78.41702083155755,
+      287.665545560149,
+      -1.4957471689591404
+    ],
+    "controls": [
+      {
+        "signed_distance_m": -6.5973445725385655,
+        "curvature_per_m": -0.23809523809523808,
+        "stop_before": true
+      },
+      {
+        "signed_distance_m": -3.45,
+        "curvature_per_m": 0,
+        "stop_before": true
+      }
+    ],
+    "goal": {
+      "pose_world": [
+        70.47364390741984,
+        291.280135860733,
+        0.07504915783575616
+      ],
+      "position_tolerance_m": 1e-06,
+      "heading_tolerance_rad": 1e-06,
+      "required_final_gear": -1
+    },
+    "scope": "Terminal parking fragment only; reaching its start pose still requires a genuine checked connector."
+  },
+  "scenario": {
+    "id": "independent-W4-terminal-arc",
+    "vacant_bay_ids": [
+      "court-redesign-row-west/leaf/4"
+    ],
+    "allowed_vehicle_region": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            58.92021691955219,
+            269.55271482564444
+          ],
+          [
+            87.83858579178056,
+            271.72709790360796
+          ],
+          [
+            86.11407507477502,
+            294.6623559746856
+          ],
+          [
+            57.19570620254665,
+            292.4879728967221
+          ],
+          [
+            58.92021691955219,
+            269.55271482564444
+          ]
+        ]
+      ]
+    }
+  },
+  "verification": {
+    "id": "independent-W4-terminal-arc",
+    "vehicle_id": "CAR",
+    "scenario_id": "independent-W4-terminal-arc",
+    "status": "PASS",
+    "errors": [],
+    "poses_checked": 1007,
+    "bad_sample_count": 0,
+    "first_bad_sample": null,
+    "maximum_outside_area_m2": 0.0,
+    "reverse_region_violation_count": 0,
+    "first_reverse_region_violation": null,
+    "allowed_reverse_region_checked": false,
+    "start_pose_world": [
+      78.41702083155755,
+      287.665545560149,
+      -1.4957471689591404
+    ],
+    "end_pose_world": [
+      70.47364390741984,
+      291.280135860733,
+      0.07504915783575616
+    ],
+    "segment_end_poses_world": [
+      [
+        73.91393261808149,
+        291.5388124682839,
+        0.07504915783575616
+      ],
+      [
+        70.47364390741984,
+        291.280135860733,
+        0.07504915783575616
+      ]
+    ],
+    "position_error_m": 0.0,
+    "heading_error_rad": 0.0,
+    "length_m": 10.047344572538567,
+    "reverse_m": 10.047344572538567,
+    "gear_changes": 0,
+    "reverse_runs": 1,
+    "reverse_run_lengths_m": [
+      10.047344572538567
+    ],
+    "maximum_reverse_run_m": 10.047344572538567,
+    "max_abs_curvature_per_m": 0.23809523809523808,
+    "curvature_limit_per_m": 0.23809523809523808,
+    "curvature_limit_passed": true,
+    "declared_steering_stops": 1,
+    "all_explicit_segment_stops_excluding_start": 1,
+    "maximum_sample_step_m": 0.01,
+    "continuity_bound_m": 0.00955896440642984,
+    "continuity_enclosure_m": 0.011,
+    "geometry_error_allowance_m": 0.001,
+    "clearance_reserve_m": 0.1,
+    "minimum_sample_envelope_boundary_clearance_m": 0.10125888998120396,
+    "final_gear": -1,
+    "scenario_vacant_parking_ids": [
+      "court-redesign-row-west/leaf/4"
+    ],
+    "scenario_geometry_sha256": null,
+    "acceptance_status": "DIAGNOSTIC_ONLY",
+    "metadata_correction": "Reverse run count includes a run already in progress at initial_gear=-1; no geometry changed."
+  }
+}

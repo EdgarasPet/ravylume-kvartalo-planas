@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "source": ".map-work/f-review/vehicle-dimensions.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/vehicle-dimensions.json",
+      "sha256": "158c2f7ae812c87aa4cf529bf2d82b6d1e94fd3d615453c13f38765deae173df",
+      "bytes": 6926,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/vehicle-primary-sources.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/vehicle-primary-sources.json",
+      "sha256": "4be14d7212c524a5ed0d19c73dd1443e804f165ba8142b8bd6239128d1cb4af2",
+      "bytes": 3671,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/verify_routes.py",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/verify_routes.py",
+      "sha256": "bbcebdc7ea51c73d1e8c98f1d3252c048fd4ab2db53a863084ab4dbb04bcfd49",
+      "bytes": 29713,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/test_verify_routes.py",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/test_verify_routes.py",
+      "sha256": "2f2ca88f5d9e6408528f816a9dd4fb8871d55120deba4c873163f2747a1e1ab0",
+      "bytes": 14007,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/complete_final_replay.py",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/complete_final_replay.py",
+      "sha256": "e3aaaef4727497d73ccba1ae2460b750c329da295a8ce81d64a1e4c9aca2255b",
+      "bytes": 4417,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/final64-independent-replay.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/final64-independent-replay.json",
+      "sha256": "cb639846d9f27ef054e25abeb1c670a2352ed9a84a88b3614d7a109d940ee1d1",
+      "bytes": 427696,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/final64-first-pass.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/final64-first-pass.json",
+      "sha256": "786d666af8cac89981cd176c80201d5e5e9cd184609d350760c8c77037cbcc40",
+      "bytes": 329194,
+      "unchanged_bytes": true,
+      "role": "historical"
+    },
+    {
+      "source": ".map-work/f-review/source-connectivity-correction.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/source-connectivity-correction.json",
+      "sha256": "dcd8a62c47adbb3ca20ce33d17e1a7ebe2f2a18c76bf55c22acf7521886acde8",
+      "bytes": 2732,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/outer-diagonal-positive-connection.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/outer-diagonal-positive-connection.json",
+      "sha256": "a506b8e95001c6ea5d135bd2624c7d6c402f12cc1726d43186fb946617f32781",
+      "bytes": 686,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/solver-review-contract.md",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/solver-review-contract.md",
+      "sha256": "e33fbbd0da5cc877c5e96c9e6e634d2cf6e4eb066de91e3a049fba66343a26ff",
+      "bytes": 11478,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/mainstreet-reversing-defect.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/mainstreet-reversing-defect.json",
+      "sha256": "1775089dfcf1426e669a35e7927b1350f51bd359cb223416961953343bf55e5d",
+      "bytes": 2688,
+      "unchanged_bytes": true,
+      "role": "historical"
+    },
+    {
+      "source": ".map-work/f-review/west-restoration-independent-geometry.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/west-restoration-independent-geometry.json",
+      "sha256": "8dbbe3f3478383a7e274119bb2051c53baf5345fe784ceaba3e23bd3093540b0",
+      "bytes": 2538,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/west-restoration-independent-preservation.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/west-restoration-independent-preservation.json",
+      "sha256": "27f6d9485780d08174f5a41542c4eb3c79dc2a7e8f2d73f7870dfddba8786cf2",
+      "bytes": 3203,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/w4-improved-arrival.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/w4-improved-arrival.json",
+      "sha256": "1eb66a12b526b862306d48534885f999a838d00b163ec25730aca99f5c016749",
+      "bytes": 6321,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/w4-improved-arrival.png",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/w4-improved-arrival.png",
+      "sha256": "552488d03f7d8589bc4280458a04749c2dd7e19ac5d592c9712f6e57ee7d68cc",
+      "bytes": 264575,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/w4-improved-arrival.pdf",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/w4-improved-arrival.pdf",
+      "sha256": "c50daa30e9fa266e9615d2644321b3a20cebcffad3aa713a04d32eb84080227c",
+      "bytes": 31040,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/w4-short-terminal-fragment.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/w4-short-terminal-fragment.json",
+      "sha256": "d642b9371dba03139513f8eb89d22d3544c565846c2615401bc1ced5d782a74a",
+      "bytes": 3912,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/w4-prepose-search.raw.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/w4-prepose-search.raw.json",
+      "sha256": "e6de427ce8ca8069e395d417796cec0f8744406e69fd2c48f054997c032ddde0",
+      "bytes": 4469,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/a26-final-map-independent.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/a26-final-map-independent.json",
+      "sha256": "75cefe772cd83f69249a37733174da2d9333184eeb0bb0a2532adbfff7a77ac6",
+      "bytes": 199520,
+      "unchanged_bytes": true,
+      "role": "historical"
+    },
+    {
+      "source": ".map-work/f-review/sources/retrieval-manifest.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/sources/retrieval-manifest.json",
+      "sha256": "5ffb73d19f4961ce627927e56445dec09bbbefca4c850574ed72f9eec3b4db4c",
+      "bytes": 812,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/sources/isuzu-n75-chassis-2026.txt",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/sources/isuzu-n75-chassis-2026.txt",
+      "sha256": "bc6a27028d8c60ae136f4a7fb143ef393e4e92a1e1ee4952c3f1a34665539a24",
+      "bytes": 11284,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/sources/isuzu-n75-chassis-2026.pdf",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/sources/isuzu-n75-chassis-2026.pdf",
+      "sha256": "2d5ef2c8d375ad3daf190d48e2d0f12719676205c9bdb83b0763575d4d9c29ae",
+      "bytes": 692910,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/history/verify_routes-before-empty-region-fix.py",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/history/verify_routes-before-empty-region-fix.py",
+      "sha256": "64882f87e48382c37617ba8ef352b8c33a38122fc6521ab66e90a421a0438564",
+      "bytes": 29636,
+      "unchanged_bytes": true,
+      "role": "current-or-supporting"
+    },
+    {
+      "source": ".map-work/f-review/solver-review-contract-v1-pre-connectivity-correction.md",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/history/solver-review-contract-v1-pre-connectivity-correction.md",
+      "sha256": "e2808e6bba8e339802a3e6bcb90d7e31b115a7220cf7e0222357d01107470403",
+      "bytes": 10292,
+      "unchanged_bytes": true,
+      "role": "historical"
+    },
+    {
+      "source": ".map-work/f-review/solver-review-contract-v2-restrictive-scope-withdrawn.md",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/history/solver-review-contract-v2-restrictive-scope-withdrawn.md",
+      "sha256": "597f26fe3435d8d505a84b7dbbdec8e8c63a3512606087a4b930b1b7c27c68e3",
+      "bytes": 11229,
+      "unchanged_bytes": true,
+      "role": "historical"
+    },
+    {
+      "source": ".map-work/f-review/vehicle-dimensions-v1-pre-connectivity-correction.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/history/vehicle-dimensions-v1-pre-connectivity-correction.json",
+      "sha256": "dde896bf56b5130758036ec81d6c662e46017fb788056b5fd9ce475b73613c1d",
+      "bytes": 6227,
+      "unchanged_bytes": true,
+      "role": "historical"
+    },
+    {
+      "source": ".map-work/f-review/vehicle-dimensions-v2-restrictive-scope-withdrawn.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/history/vehicle-dimensions-v2-restrictive-scope-withdrawn.json",
+      "sha256": "a89fcca710bd1458ffdc5aad6ca541213ea677a7ab498877a39e2b7dad7d643d",
+      "bytes": 6620,
+      "unchanged_bytes": true,
+      "role": "historical"
+    },
+    {
+      "source": ".map-work/f-review/source-connectivity-correction-v2-withdrawn.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/history/source-connectivity-correction-v2-withdrawn.json",
+      "sha256": "efb88c12d319b672570c85323c9eff2a57830cf8f7373a8d85d7366287aa964e",
+      "bytes": 2690,
+      "unchanged_bytes": true,
+      "role": "historical"
+    },
+    {
+      "source": ".map-work/f-review/initial-model-review.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/history/initial-model-review.json",
+      "sha256": "7b9a16b498e5cf00ee8ae4320e7d9f9478a42f47e6f3f59ce9ac6294b57aff02",
+      "bytes": 7133,
+      "unchanged_bytes": true,
+      "role": "historical"
+    },
+    {
+      "source": ".map-work/f-review/extraction-assumptions-audit.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/history/extraction-assumptions-audit.json",
+      "sha256": "404b7f7481c8fe6f26d7f3ed5276233e0dc8b5de08b68293b4fa35ab2ca18f71",
+      "bytes": 2671,
+      "unchanged_bytes": true,
+      "role": "historical"
+    },
+    {
+      "source": ".map-work/f-review/finite-scope-critical-review.json",
+      "destination": "map_engine/reviews/F-network-model-2026-12-09/reviewer/history/finite-scope-critical-review.json",
+      "sha256": "bf7282efba104b134f99060099b2b0031376a347809a17fb3e16652110523028",
+      "bytes": 3059,
+      "unchanged_bytes": true,
+      "role": "historical"
+    }
+  ],
+  "note": "Historical absolute paths are retained in raw audit evidence, not treated as portable execution dependencies. All executable input mapping belongs to ../payload-index.json and ../reproduce.py."
+}

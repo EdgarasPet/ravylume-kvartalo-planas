@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "reviewed_at_utc": "2026-12-09T18:53:52.847332+00:00",
+  "reviewer": "root",
+  "status": "accepted",
+  "scope": "Entire predeclared F vehicle network and affected connections inside original district extent; conditional named vehicle models, occupied parking, source-defined crossings and local service maneuver areas.",
+  "scope_baseline": "map_engine/reviews/F-scope-and-baseline-2026-12-09.json",
+  "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "subjective_visual_and_network_score": 9,
+  "score_scale": 10,
+  "whole_quarter_score": null,
+  "whole_quarter_percent": null,
+  "score_basis": [
+    "Actual published whole map and five closeups inspected; exact public SVG and DOM hash match tested source.",
+    "False transverse western curb graphic replaced only on existing sourced driving surfaces; original true side curbs and white markings preserved.",
+    "Two separate loading containers match reviewed atlas and registered historical imagery; explicit uncertainty envelopes included in maneuver model.",
+    "Both real entries and outer diagonal connection verified without routing through inner pedestrian steps, lawns, buildings, occupied bays or underground container platform.",
+    "All 64 finite witnesses and 57 exact joins independently passed with full vehicle polygons and conservative continuous motion enclosure.",
+    "Whole network overview and seven tight maneuver plots visually reviewed; restricted multi-point/reverse maneuvers are explicit, not hidden by a geometric average."
+  ],
+  "essential_remaining_defects": [],
+  "route_verification_summary": {
+    "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "route_count": 64,
+    "link_count": 57,
+    "poses_checked": 695108,
+    "bad_samples": 0,
+    "reverse_region_violations": 0,
+    "max_link_position_gap_m": 7.609710348528737e-12,
+    "max_link_heading_gap_rad": 7.949196856316121e-14,
+    "minimum_clearance_reserve_m": 0.1,
+    "maximum_sample_step_m": 0.01,
+    "minimum_extra_sample_envelope_clearance_m": 0.027458037174998548,
+    "note": "This is geometric reproduction evidence; score additionally depends on actual live map and maneuver figure review."
+  },
+  "original_requirements_sha256": "301c6313700255d92ff5a2205028bef93aebbd978e16b15ebbdbc669e81bc353",
+  "verification_bindings": {
+    "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "geometry_sha256": "b55f16873d89aad152f5ab993229ee85307a282dc93d6cbaa9472d357401c47f",
+    "vehicle_model_sha256": "158c2f7ae812c87aa4cf529bf2d82b6d1e94fd3d615453c13f38765deae173df",
+    "svg_geometry_sha256": "7fc0960326ad7f56de23477d975af0f4bd1409ffc2473ff9a5edf7b0cde80944"
+  },
+  "publication_evidence": "map_engine/reviews/F-publication-2026-12-09.json",
+  "permanent_model_package": "map_engine/reviews/F-network-model-2026-12-09/README.md",
+  "actual_live_images": [
+    "map_engine/reviews/F-after-live-full-2026-12-09.jpg",
+    "map_engine/reviews/F-after-live-loading-2026-12-09.jpg",
+    "map_engine/reviews/F-after-live-westmouth-2026-12-09.jpg",
+    "map_engine/reviews/F-after-live-northentry-2026-12-09.jpg",
+    "map_engine/reviews/F-after-live-northcrossing-2026-12-09.jpg",
+    "map_engine/reviews/F-after-live-southentry-2026-12-09.jpg"
+  ],
+  "maneuver_figures_reviewed": [
+    "map_engine/reviews/F-network-model-2026-12-09/figures/network_overview.png",
+    "map_engine/reviews/F-network-model-2026-12-09/figures/front_e_return.png",
+    "map_engine/reviews/F-network-model-2026-12-09/figures/west_inner_return.png",
+    "map_engine/reviews/F-network-model-2026-12-09/figures/car_loading_return.png",
+    "map_engine/reviews/F-network-model-2026-12-09/figures/rigid_loading_backin.png",
+    "map_engine/reviews/F-network-model-2026-12-09/figures/lcv_loading_backin.png",
+    "map_engine/reviews/F-network-model-2026-12-09/figures/north_gate_all.png",
+    "map_engine/reviews/F-network-model-2026-12-09/figures/a_w4_arrival.png"
+  ],
+  "remaining_nonblocking_limits": [
+    "Restricted terminal maneuvering: front-east return 6 direction changes; inner-west 4; CAR loading backward segment 28.59 m; RIGID back-in 25.70 m; LCV 25.42 m; A W4 longest reverse 21.98 m. These are local model maneuvers.",
+    "Piecewise constant-curvature witness paths use explicit steering stops. They are not optimized game driving trajectories or a traffic simulation.",
+    "Three stated low-speed vehicle models with 0.10 m reserve; CAR legacy 1.80 m body has no extra mirror width; LCV/RIGID stated wheelbase/turning/mirror assumptions remain explicit.",
+    "Historical imagery and topology do not establish survey precision, present-day operation, slopes, dock heights, crane/outrigger lifting or exact local service-truck configuration.",
+    "Original source extent limits route conclusions; tiny-screen NSS coverage limit remains documented in the western restoration geometry audit.",
+    "G pedestrian/cycle-network integration is still a separate uncompleted stage."
+  ],
+  "technical_validation": "map_engine/reviews/F-map-validation-2026-12-09.json",
+  "artifact_state": "Complete portable model and independent reviewer package frozen; original bytes and path-only semantic relocation independently verified.",
+  "independent_quality_acceptance": {
+    "score": 9,
+    "scale": 10,
+    "scope": "Entire predeclared F vehicle network and affected connections within original source extent, conditional named models and occupied parking. Not a driving-comfort or live-traffic rating.",
+    "evidence": "map_engine/reviews/F-network-model-2026-12-09/reviewer/judgement.md"
+  },
+  "portable_evidence": {
+    "designer_check": "map_engine/reviews/F-network-model-2026-12-09/portability-check.json",
+    "independent_binding_audit": "map_engine/reviews/F-network-model-2026-12-09/reviewer/portable-binding-audit.json",
+    "original_byte_bindings": 213,
+    "normalized_semantics_sha256": "ed3d1874ebce80f93d1971bac1592b432f6d06af5a62494198f144b8874c9ff4",
+    "dense_replay_repeated_for_packaging": false,
+    "original_independent_result_sha256": "cb639846d9f27ef054e25abeb1c670a2352ed9a84a88b3614d7a109d940ee1d1"
+  },
+  "continuation_recheck": {
+    "verified_at_utc": "2026-12-09T19:28:45.572274+00:00",
+    "evidence": "map_engine/reviews/F-recovery-verification-2026-12-09.json",
+    "subjective_scope_score": 9,
+    "fresh_live_browser_review": "whole district and five closeups, exact c09 hash",
+    "new_geometry_changes": 0,
+    "dense_replay_repeated": false
+  }
+}

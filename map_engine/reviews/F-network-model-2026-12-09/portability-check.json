@@ -1,0 +1,17 @@
+{
+  "original_byte_bindings": 213,
+  "output": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/f-portable-check-final",
+  "required_links": 57,
+  "required_routes": 64,
+  "semantic_relocation": "PASS",
+  "status": "PASS",
+  "reproducer_sha256": "2e22f53e5eb618d3a8017e34df89b56e7c6644af64c48fe9ff12035d6812b5e4",
+  "payload_index_sha256": "0bfbc770dc9b97e7e9eb5b5e1583cd5d2367dc6afd614efbddeb2b43afd9b6e0",
+  "relocation_audit_sha256": "c8a87e145ebc73de1b31ecb3ad5b64bf9dbe2c4bfdbc5530cc3fbf781bc76284",
+  "independent_review_original_byte_binding": "PASS",
+  "independent_review_sha256": "cb639846d9f27ef054e25abeb1c670a2352ed9a84a88b3614d7a109d940ee1d1",
+  "normalized_original_sha256": "ed3d1874ebce80f93d1971bac1592b432f6d06af5a62494198f144b8874c9ff4",
+  "normalized_effective_sha256": "ed3d1874ebce80f93d1971bac1592b432f6d06af5a62494198f144b8874c9ff4",
+  "dense_replay_repeated": false,
+  "scope": "Package integrity and path-only semantic relocation proof. Independent 64/57 replay remains bound to identical original bytes."
+}

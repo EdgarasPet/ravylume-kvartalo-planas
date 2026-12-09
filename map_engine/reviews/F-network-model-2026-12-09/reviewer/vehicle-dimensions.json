@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "baseline_map_sha256": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "root_scope_decision": "Root confirmed three vehicle models on2026-12-09; RIGID mirror envelope2.80m remains an assumption. Root restored both-gate service arrival scope after positive outer-diagonal connection evidence and approved real local-road departure rather than mandatory same-gate/MainNE return. See source-connectivity-correction.json. Numerical vehicle models unchanged.",
+  "units": "m,rad",
+  "rear_axle_pose_convention": "[x,y,heading]; x SVG east, y SVG south, heading0 east; positive heading rotates toward SVG south.",
+  "kinematics": "Ideal low-speed rigid bicycle with reversible signed travel; curvature may change only at declared stops if rate not modelled.",
+  "models": [
+    {
+      "id": "CAR",
+      "label": "Legacy passenger-car comparison model",
+      "body_length_m": 4.5,
+      "body_width_m": 1.8,
+      "wheelbase_m": 2.7,
+      "front_overhang_m": 0.9,
+      "rear_overhang_m": 0.9,
+      "minimum_rear_axle_radius_m": 4.2,
+      "collision_width_m": 1.8,
+      "mirror_envelope_width_m": null,
+      "mirror_model": "not included; explicit preserved legacy scope",
+      "dimension_status": "project assumption inherited from accepted A/B analyses",
+      "source_ids": [],
+      "body_geometry_provenance": "map_engine/reviews/KL-Z001-clean-edge13-maneuver-2026-12-08.py and KL-Z002-stage-b-maneuver-2026-12-08.json",
+      "front_extent_from_rear_axle_m": 3.6,
+      "model_rectangle_from_rear_axle_m": [
+        -0.9,
+        -0.9,
+        3.6,
+        0.9
+      ],
+      "length_sum_check_m": 4.5,
+      "max_abs_curvature_per_m": 0.23809523809523808,
+      "max_bicycle_steer_deg": 32.7352262721076,
+      "proposed_clearance_reserve_m": 0.1,
+      "padded_corner_radius_m": 3.83275357934736,
+      "continuous_motion_check": {
+        "max_rear_axle_step_m": 0.01,
+        "required_extra_enclosure_bound_m": 0.009562811880175428,
+        "proposed_extra_enclosure_m": 0.011,
+        "formula": "(1 + rho_max * abs(curvature)) * ds/2 +1e-8; both segment endpoints sampled; recalculate for every segment/model.",
+        "proof_margin_status": "Project geometric reserve, not a legal clearance requirement."
+      }
+    },
+    {
+      "id": "LCV",
+      "label": "Ford Transit L3 based delivery-van model",
+      "body_length_m": 5.981,
+      "body_width_m": 2.059,
+      "wheelbase_m": 3.75,
+      "front_overhang_m": 1.023,
+      "rear_overhang_m": 1.208,
+      "minimum_rear_axle_radius_m": 5.5,
+      "collision_width_m": 2.474,
+      "mirror_envelope_width_m": 2.474,
+      "mirror_model": "Full-length2.474m rectangle conservatively encloses mirror width; actual mirror longitudinal positions are not surveyed.",
+      "dimension_status": "Body length,width,wheelbase,front overhang and mirror width from manufacturer van table; rear overhang derived as5.981−3.750−1.023=1.208.",
+      "radius_status": "project design assumption; not a manufacturer rear-axle-radius claim",
+      "source_ids": [
+        "ford-transit-van-25.5my"
+      ],
+      "front_extent_from_rear_axle_m": 4.773,
+      "model_rectangle_from_rear_axle_m": [
+        -1.208,
+        -1.237,
+        4.773,
+        1.237
+      ],
+      "length_sum_check_m": 5.981,
+      "max_abs_curvature_per_m": 0.18181818181818182,
+      "max_bicycle_steer_deg": 34.28687697720896,
+      "proposed_clearance_reserve_m": 0.1,
+      "padded_corner_radius_m": 5.0530879667783335,
+      "continuous_motion_check": {
+        "max_rear_axle_step_m": 0.01,
+        "required_extra_enclosure_bound_m": 0.00959372633343485,
+        "proposed_extra_enclosure_m": 0.011,
+        "formula": "(1 + rho_max * abs(curvature)) * ds/2 +1e-8; both segment endpoints sampled; recalculate for every segment/model.",
+        "proof_margin_status": "Project geometric reserve, not a legal clearance requirement."
+      }
+    },
+    {
+      "id": "RIGID",
+      "label": "Isuzu N75.190E Box based rigid delivery/service model",
+      "body_length_m": 8.13,
+      "body_width_m": 2.44,
+      "wheelbase_m": 4.475,
+      "front_overhang_m": 1.1,
+      "rear_overhang_m": 2.555,
+      "minimum_rear_axle_radius_m": 7.0,
+      "collision_width_m": 2.8,
+      "mirror_envelope_width_m": 2.8,
+      "mirror_model": "Full-length2.80m envelope is a project assumption, not a sourced manufacturer mirror width.",
+      "dimension_status": "Length,width,wheelbase follow historical2024completed-box data. Front overhang1.100m is an adopted model parameter informed by the separate2026chassis sheet; specific2024box front offset is not verified. Rear overhang is derived8.130−4.475−1.100=2.555.",
+      "radius_status": "project design assumption; not a manufacturer rear-axle-radius claim",
+      "source_ids": [
+        "isuzu-box-2024",
+        "isuzu-box-product-historical",
+        "isuzu-chassis-2026"
+      ],
+      "not_representative_of": "A particular local waste collection vehicle, crane truck, articulated lorry or emergency appliance.",
+      "front_extent_from_rear_axle_m": 5.575,
+      "model_rectangle_from_rear_axle_m": [
+        -2.555,
+        -1.4,
+        5.575,
+        1.4
+      ],
+      "length_sum_check_m": 8.13,
+      "max_abs_curvature_per_m": 0.14285714285714285,
+      "max_bicycle_steer_deg": 32.590200200853275,
+      "proposed_clearance_reserve_m": 0.1,
+      "padded_corner_radius_m": 5.869891395928889,
+      "continuous_motion_check": {
+        "max_rear_axle_step_m": 0.01,
+        "required_extra_enclosure_bound_m": 0.009192789568520635,
+        "proposed_extra_enclosure_m": 0.011,
+        "formula": "(1 + rho_max * abs(curvature)) * ds/2 +1e-8; both segment endpoints sampled; recalculate for every segment/model.",
+        "proof_margin_status": "Project geometric reserve, not a legal clearance requirement."
+      }
+    }
+  ],
+  "scope_limits": [
+    "CAR retains mirror-omitted legacy comparison; it is not every passenger vehicle.",
+    "Both real gates are independently audited. LCV/RIGID arrival from both actual gates to loading and container stops is required using the source-confirmed outer/front connection and exact north crossing. Departures may use a source-backed South/Main exit or LOCAL_S_OUT; shared departure proof requires identical reached service poses. Same-gate return is not required. The specific inner-west pedestrian/step/wall dead end is not a vehicle passage; it does not disconnect the separate outer aisle. Outside-map itinerary remains unverified.",
+    "Container work scope initially covers driving and roadside stopping only; lifting, outriggers, boom reach and lifting operations remain separate unless source evidence and explicit geometry are included.",
+    "No claim that a failed bounded search proves impossibility."
+  ],
+  "source_manifest": "vehicle-primary-sources.json",
+  "scope_amendment": "source-connectivity-correction.json"
+}

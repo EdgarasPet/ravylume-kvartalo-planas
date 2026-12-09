@@ -2,9 +2,9 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "F — šaltinių pataisos pritaikytos; tęsiama viso tikro automobilių tinklo ir praktiškų aptarnavimo manevrų nepriklausoma patikra.",
+  "current_task": "F užbaigtas: šaltinių pataisos, visas modeliuotas automobilių tinklas ir reali paskelbto žemėlapio peržiūra priimti 9/10.",
   "current_zone": "whole-district",
-  "next_action": "Patikrinti konkretų šiaurinių vartų kirtimą, normalias išvažiavimo pirmyn sekas, abu didesnio transporto privažiavimus, galutinio modelio apvalkalus ir paskelbtą SVG.",
+  "next_action": "G — sujungti pėsčiųjų ir dviračių tinklą: įėjimus, A rezervą, perėjas ir dangų sandūras. Pirmas konkretus radinys — šiaurinio dviračių kirtimo dvigubų kontūrų grafika; atskirti dangos sandūrą nuo tikro borto pagal šaltinį.",
   "checkpoint_map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -27,7 +27,8 @@
     "Kvartalo tikslinimą tęsti po vieną Edgaro parodytą vietą",
     "Istorinis objekto šaltinis savaime nepatvirtina dabartinės realios būklės",
     "D2 šaltinio pataisa: istorinis north-recess-walk ID yra žemojo stogo figūra, ne atviras takas. Nesukurti pėsčiųjų jungties iš tuščios atlasRoof projekcijos vietos; naudoti išsaugotą 3D / ortofoto šaltinių paketą.",
-    "E šaltinių pataisos saugo Nr.2/4/6 prieigų kontūrus; nekurti praėjimų po korpusais iš takų ašių ar stogo projekcijos. Pirminiai šaltiniai ir tikslūs likę klausimai E-source-2026-12-09 pakete."
+    "E šaltinių pataisos saugo Nr.2/4/6 prieigų kontūrus; nekurti praėjimų po korpusais iš takų ašių ar stogo projekcijos. Pirminiai šaltiniai ir tikslūs likę klausimai E-source-2026-12-09 pakete.",
+    "F šaltinių ir judėjimo patikra: vidinės vakarinės aikštelės pietinis galas yra pėsčiųjų / pakopų barjeras; išorinė įstrižoji pravaža jungiasi su pietine gatve. Tikslus šiaurinis kirtimas lieka automobilinis. Krovos kieme du atskiri konteineriai. Žinomi kirtimai ir vietinės manevrų ribos F modelio pakete; nekurti naujų kelių per pėsčiųjų platformas."
   ],
   "verification": {
     "date": "2026-12-07",
@@ -53,7 +54,7 @@
   "last_map_change": {
     "task": "F — du krovos konteineriai ir tikros atviros vakarinės įvažos dangos atkūrimas",
     "date": "2026-12-09",
-    "status": "applied-awaiting-publication-and-complete-F-audit",
+    "status": "published-verified-and-accepted",
     "before_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
     "after_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
     "candidate_map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
@@ -69,12 +70,48 @@
     "review_document": "map_engine/reviews/F-transport-audit-2026-12-09.md",
     "source_evidence": "map_engine/reviews/F-source-2026-12-09/README.md",
     "design_quality_acceptance": {
-      "status": "pending-complete-route-audit-and-live-review",
-      "scope": "Entire declared F network; no current full-stage score assigned",
-      "whole_quarter_score": null
+      "status": "accepted",
+      "subjective_visual_score": 9,
+      "score_scale": 10,
+      "scope": "Entire predeclared F vehicle network and affected connections inside original district extent; conditional named vehicle models, occupied parking, source-defined crossings and local service maneuver areas.",
+      "accepted_at_utc": "2026-12-09T18:53:52.847332+00:00",
+      "essential_remaining_defects": [],
+      "whole_quarter_score": null,
+      "quality_evidence": "map_engine/reviews/F-final-quality-2026-12-09.json",
+      "transport_model": "map_engine/reviews/F-network-model-2026-12-09/README.md",
+      "route_verification_summary": {
+        "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+        "route_count": 64,
+        "link_count": 57,
+        "poses_checked": 695108,
+        "bad_samples": 0,
+        "reverse_region_violations": 0,
+        "max_link_position_gap_m": 7.609710348528737e-12,
+        "max_link_heading_gap_rad": 7.949196856316121e-14,
+        "minimum_clearance_reserve_m": 0.1,
+        "maximum_sample_step_m": 0.01,
+        "minimum_extra_sample_envelope_clearance_m": 0.027458037174998548,
+        "note": "This is geometric reproduction evidence; score additionally depends on actual live map and maneuver figure review."
+      }
     },
     "publication": {
-      "status": "pending"
+      "status": "published-verified",
+      "implementation_commit": "de1970dd7dd19997b9aff80fa77262390823f975",
+      "workflow_run_id": 48374034326,
+      "workflow_conclusion": "success",
+      "manifest_revision": "de1970dd7dd19997b9aff80fa77262390823f975",
+      "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "public_bytes_equal_canonical": true,
+      "live_browser_hash_matches": true,
+      "actual_live_views_reviewed": [
+        "whole district",
+        "loading",
+        "western mouth",
+        "north surroundings",
+        "actual northern crossing",
+        "southern connection"
+      ],
+      "evidence": "map_engine/reviews/F-publication-2026-12-09.json"
     },
     "validation": {
       "date": "2026-12-09",
@@ -150,7 +187,16 @@
       "viewer_acceptance_groups": 15,
       "verified_build_file": "public/planas/map.c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0.svg"
     },
-    "validation_audit": "map_engine/reviews/F-map-validation-2026-12-09.json"
+    "validation_audit": "map_engine/reviews/F-map-validation-2026-12-09.json",
+    "publication_audit": "map_engine/reviews/F-publication-2026-12-09.json",
+    "recovery_verification": {
+      "date": "2026-12-09",
+      "status": "verified-before-final-evidence-commit",
+      "evidence": "map_engine/reviews/F-recovery-verification-2026-12-09.json",
+      "same_map_hash": true,
+      "fresh_live_browser_review": true,
+      "original_dense_replay_repeated": false
+    }
   },
   "zone_system": {
     "stage": "first-exact-zone-and-viewer",
@@ -2283,11 +2329,11 @@
   ],
   "quarter_roadmap": {
     "document": "map_engine/KVARTALO-PLANAS.md",
-    "active_stage": 6,
-    "active_label": "F — bendras automobilių judėjimas ir aptarnavimas",
-    "status": "stage-f-source-corrections-applied-route-audit-open",
-    "next_stage": 6,
-    "next_label": "F — bendro tinklo patikra ir pagal radinius parengtos pataisos",
+    "active_stage": 7,
+    "active_label": "G — pėsčiųjų ir dviračių tinklas",
+    "status": "stage-f-accepted-next-g",
+    "next_stage": 7,
+    "next_label": "G — pėsčiųjų ir dviračių tinklas",
     "whole_quarter_percent": null,
     "note": "Stages are not equally weighted; one completed stage does not define the whole-quarter percentage.",
     "completed_stages": [
@@ -2295,20 +2341,23 @@
       2,
       3,
       4,
-      5
+      5,
+      6
     ],
     "quality_review": "map_engine/reviews/F-transport-audit-2026-12-09.md"
   },
   "quality_reassessment": {
     "date": "2026-12-09",
-    "status": "open",
+    "status": "accepted",
     "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
     "review_document": "map_engine/reviews/F-transport-audit-2026-12-09.md",
-    "subjective_visual_score": null,
+    "subjective_visual_score": 9,
     "score_scale": 10,
     "target_score": 9,
     "completed_percent": null,
-    "reason": "Scoped source corrections reviewed; finite source-correct transport connections and practical forward exits still under independent evaluation. Prior A-E scores remain historical scoped acceptances."
+    "reason": "Whole declared F map and affected connections reviewed in live Chrome and route figures; source-defined entries, 64 full-polygon witnesses and 57 exact joins passed; no essential remaining F defect. Local multi-point/reverse maneuver and model limits remain explicit.",
+    "publication_evidence": "map_engine/reviews/F-publication-2026-12-09.json",
+    "quality_evidence": "map_engine/reviews/F-final-quality-2026-12-09.json"
   },
   "quality_completion_rule": {
     "required": true,

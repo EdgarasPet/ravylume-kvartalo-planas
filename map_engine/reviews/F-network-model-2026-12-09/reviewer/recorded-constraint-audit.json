@@ -1,0 +1,1805 @@
+{
+  "status": "PASS",
+  "method": "Audit of immutable completed replay records; no new dense samples.",
+  "route_count": 64,
+  "link_count": 57,
+  "poses_already_checked": 695108,
+  "model_counts": {
+    "CAR": 52,
+    "LCV": 6,
+    "RIGID": 6
+  },
+  "routes_with_source_lane_barriers": 38,
+  "required_portal_checks": 27,
+  "composed_part_checks": 60,
+  "reverse_constraint_counts": {
+    "no_reverse_controls": 38,
+    "explicit_full_body_reverse_region": 12,
+    "whole_bounded_A_scenario_full_body_containment": 14
+  },
+  "rows": [
+    {
+      "id": "CAR-main-street-continuation",
+      "status": "PASS",
+      "scenario_id": "network-all-occupied-quarter",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-south-gate-A-arrival",
+      "status": "PASS",
+      "scenario_id": "network-all-occupied-quarter",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-south-gate-departure",
+      "status": "PASS",
+      "scenario_id": "network-all-occupied-quarter",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-south-gate-B-arrival",
+      "status": "PASS",
+      "scenario_id": "network-all-occupied-quarter",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-B-south-gate-departure",
+      "status": "PASS",
+      "scenario_id": "network-all-occupied-quarter",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-north-D_W_S-arrival",
+      "status": "PASS",
+      "scenario_id": "final-CAR-north-D_W_S-arrival",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [
+        {
+          "portal": "NORTH_IN",
+          "control_boundary_indices": [
+            4
+          ],
+          "expected_pose_world": [
+            23.6,
+            186.7,
+            0.755
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "CAR-N-in-stub",
+          "control_range": [
+            0,
+            4
+          ],
+          "maximum_pose_error": 0.0
+        },
+        {
+          "id": "CAR-N-to-D_W_S",
+          "control_range": [
+            4,
+            10
+          ],
+          "maximum_pose_error": 1.9057154888831788e-12
+        }
+      ]
+    },
+    {
+      "id": "CAR-north-D_W_S-departure",
+      "status": "PASS",
+      "scenario_id": "final-CAR-north-D_W_S-departure",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "explicit_full_body_reverse_region",
+      "portals": [
+        {
+          "portal": "NORTH_OUT",
+          "control_boundary_indices": [
+            15
+          ],
+          "expected_pose_world": [
+            25.2,
+            188.3,
+            3.896592653589793
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "CAR-north-D_W_S-departure-local",
+          "control_range": [
+            0,
+            8
+          ],
+          "maximum_pose_error": 0.0
+        },
+        {
+          "id": "CAR-D_W_S-true-N-out-connector",
+          "control_range": [
+            8,
+            15
+          ],
+          "maximum_pose_error": 5.859285502108464e-14
+        },
+        {
+          "id": "CAR-N-out-stub",
+          "control_range": [
+            15,
+            36
+          ],
+          "maximum_pose_error": 2.2961087086140034e-13
+        }
+      ]
+    },
+    {
+      "id": "CAR-north-D_W_N-arrival",
+      "status": "PASS",
+      "scenario_id": "final-CAR-north-D_W_N-arrival",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [
+        {
+          "portal": "NORTH_IN",
+          "control_boundary_indices": [
+            4
+          ],
+          "expected_pose_world": [
+            23.6,
+            186.7,
+            0.755
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "CAR-N-in-stub",
+          "control_range": [
+            0,
+            4
+          ],
+          "maximum_pose_error": 0.0
+        },
+        {
+          "id": "CAR-N-to-D_W_N",
+          "control_range": [
+            4,
+            30
+          ],
+          "maximum_pose_error": 1.9057154888831788e-12
+        }
+      ]
+    },
+    {
+      "id": "CAR-north-D_W_N-departure",
+      "status": "PASS",
+      "scenario_id": "final-CAR-north-D_W_N-departure",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "explicit_full_body_reverse_region",
+      "portals": [
+        {
+          "portal": "NORTH_OUT",
+          "control_boundary_indices": [
+            26
+          ],
+          "expected_pose_world": [
+            25.2,
+            188.3,
+            3.896592653589793
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "CAR-north-D_W_N-departure-local",
+          "control_range": [
+            0,
+            8
+          ],
+          "maximum_pose_error": 4.440892098500626e-16
+        },
+        {
+          "id": "CAR-D_W_N-true-N-out-connector",
+          "control_range": [
+            8,
+            26
+          ],
+          "maximum_pose_error": 1.3101760682293512e-13
+        },
+        {
+          "id": "CAR-N-out-stub",
+          "control_range": [
+            26,
+            47
+          ],
+          "maximum_pose_error": 1.4369837526939964e-13
+        }
+      ]
+    },
+    {
+      "id": "CAR-north-D_N_E-arrival",
+      "status": "PASS",
+      "scenario_id": "final-CAR-north-D_N_E-arrival",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [
+        {
+          "portal": "NORTH_IN",
+          "control_boundary_indices": [
+            4
+          ],
+          "expected_pose_world": [
+            23.6,
+            186.7,
+            0.755
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "CAR-N-in-stub",
+          "control_range": [
+            0,
+            4
+          ],
+          "maximum_pose_error": 0.0
+        },
+        {
+          "id": "CAR-N-to-D_N_E",
+          "control_range": [
+            4,
+            27
+          ],
+          "maximum_pose_error": 1.9057154888831788e-12
+        }
+      ]
+    },
+    {
+      "id": "CAR-north-D_N_E-departure",
+      "status": "PASS",
+      "scenario_id": "final-CAR-north-D_N_E-departure",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "explicit_full_body_reverse_region",
+      "portals": [
+        {
+          "portal": "NORTH_OUT",
+          "control_boundary_indices": [
+            29
+          ],
+          "expected_pose_world": [
+            25.2,
+            188.3,
+            3.896592653589793
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "CAR-north-D_N_E-departure-local",
+          "control_range": [
+            0,
+            5
+          ],
+          "maximum_pose_error": 6.432490598706546e-16
+        },
+        {
+          "id": "CAR-D_N_E-true-N-out-connector",
+          "control_range": [
+            5,
+            29
+          ],
+          "maximum_pose_error": 9.532931148469529e-14
+        },
+        {
+          "id": "CAR-N-out-stub",
+          "control_range": [
+            29,
+            50
+          ],
+          "maximum_pose_error": 4.976970205249351e-13
+        }
+      ]
+    },
+    {
+      "id": "CAR-north-FRONT_E-arrival",
+      "status": "PASS",
+      "scenario_id": "final-CAR-north-FRONT_E-arrival",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [
+        {
+          "portal": "NORTH_IN",
+          "control_boundary_indices": [
+            4
+          ],
+          "expected_pose_world": [
+            23.6,
+            186.7,
+            0.755
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "CAR-N-in-stub",
+          "control_range": [
+            0,
+            4
+          ],
+          "maximum_pose_error": 0.0
+        },
+        {
+          "id": "CAR-N-to-FRONT_E",
+          "control_range": [
+            4,
+            20
+          ],
+          "maximum_pose_error": 1.9057154888831788e-12
+        }
+      ]
+    },
+    {
+      "id": "CAR-north-FRONT_E-departure",
+      "status": "PASS",
+      "scenario_id": "final-CAR-north-FRONT_E-departure",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "explicit_full_body_reverse_region",
+      "portals": [
+        {
+          "portal": "NORTH_OUT",
+          "control_boundary_indices": [
+            19
+          ],
+          "expected_pose_world": [
+            25.2,
+            188.3,
+            3.896592653589793
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "CAR-FRONT-E-turn-wide",
+          "control_range": [
+            0,
+            10
+          ],
+          "maximum_pose_error": 2.842170943040401e-14
+        },
+        {
+          "id": "CAR-FRONT_E-true-N-out-connector",
+          "control_range": [
+            10,
+            19
+          ],
+          "maximum_pose_error": 1.449228509952941e-13
+        },
+        {
+          "id": "CAR-N-out-stub",
+          "control_range": [
+            19,
+            40
+          ],
+          "maximum_pose_error": 7.992974158804413e-13
+        }
+      ]
+    },
+    {
+      "id": "CAR-north-WEST_INNER-arrival",
+      "status": "PASS",
+      "scenario_id": "final-CAR-north-WEST_INNER-arrival",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [
+        {
+          "portal": "NORTH_IN",
+          "control_boundary_indices": [
+            4
+          ],
+          "expected_pose_world": [
+            23.6,
+            186.7,
+            0.755
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "CAR-N-in-stub",
+          "control_range": [
+            0,
+            4
+          ],
+          "maximum_pose_error": 0.0
+        },
+        {
+          "id": "CAR-N-to-WEST_INNER",
+          "control_range": [
+            4,
+            18
+          ],
+          "maximum_pose_error": 1.9057154888831788e-12
+        }
+      ]
+    },
+    {
+      "id": "CAR-north-WEST_INNER-departure",
+      "status": "PASS",
+      "scenario_id": "final-CAR-north-WEST_INNER-departure",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "explicit_full_body_reverse_region",
+      "portals": [
+        {
+          "portal": "NORTH_OUT",
+          "control_boundary_indices": [
+            23
+          ],
+          "expected_pose_world": [
+            25.2,
+            188.3,
+            3.896592653589793
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "CAR-north-WEST_INNER-departure-local",
+          "control_range": [
+            0,
+            10
+          ],
+          "maximum_pose_error": 1.7763568394002505e-15
+        },
+        {
+          "id": "CAR-WEST_INNER-true-N-out-connector",
+          "control_range": [
+            10,
+            23
+          ],
+          "maximum_pose_error": 8.689635541710323e-14
+        },
+        {
+          "id": "CAR-N-out-stub",
+          "control_range": [
+            23,
+            44
+          ],
+          "maximum_pose_error": 2.628287878988783e-13
+        }
+      ]
+    },
+    {
+      "id": "CAR-south-LOADING-arrival",
+      "status": "PASS",
+      "scenario_id": "final-CAR-south-LOADING-arrival",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [
+        {
+          "portal": "SOUTH_IN_CAR",
+          "control_boundary_indices": [
+            6
+          ],
+          "expected_pose_world": [
+            -17.341519652787927,
+            239.35253452319688,
+            0.7507963267949052
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "CAR-S-in-stub",
+          "control_range": [
+            0,
+            6
+          ],
+          "maximum_pose_error": 0.0
+        },
+        {
+          "id": "CAR-S-to-LOADING-final",
+          "control_range": [
+            6,
+            70
+          ],
+          "maximum_pose_error": 1.1506624801925828e-13
+        }
+      ]
+    },
+    {
+      "id": "CAR-south-LOADING-departure",
+      "status": "PASS",
+      "scenario_id": "final-CAR-south-LOADING-departure",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "explicit_full_body_reverse_region",
+      "portals": [
+        {
+          "portal": "SOUTH_OUT_CAR",
+          "control_boundary_indices": [
+            25
+          ],
+          "expected_pose_world": [
+            -15.367425912525324,
+            241.19453178287344,
+            3.8923889803846983
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "CAR-south-LOADING-departure-local",
+          "control_range": [
+            0,
+            9
+          ],
+          "maximum_pose_error": 1.4210854715202004e-14
+        },
+        {
+          "id": "CAR-south-LOADING-departure-gate-connector",
+          "control_range": [
+            9,
+            25
+          ],
+          "maximum_pose_error": 2.278173318171838e-13
+        },
+        {
+          "id": "CAR-S-portal-out-stub",
+          "control_range": [
+            25,
+            53
+          ],
+          "maximum_pose_error": 3.410983049131909e-12
+        }
+      ]
+    },
+    {
+      "id": "CAR-south-CONTAINERS-arrival",
+      "status": "PASS",
+      "scenario_id": "final-CAR-south-CONTAINERS-arrival",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [
+        {
+          "portal": "SOUTH_IN_CAR",
+          "control_boundary_indices": [
+            6
+          ],
+          "expected_pose_world": [
+            -17.341519652787927,
+            239.35253452319688,
+            0.7507963267949052
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "CAR-S-in-stub",
+          "control_range": [
+            0,
+            6
+          ],
+          "maximum_pose_error": 0.0
+        },
+        {
+          "id": "CAR-S-to-CONTAINERS",
+          "control_range": [
+            6,
+            25
+          ],
+          "maximum_pose_error": 3.0132374105729857e-12
+        }
+      ]
+    },
+    {
+      "id": "CAR-south-CONTAINERS-departure",
+      "status": "PASS",
+      "scenario_id": "final-CAR-south-CONTAINERS-departure",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [
+        {
+          "portal": "LOCAL_S_OUT",
+          "control_boundary_indices": [
+            4
+          ],
+          "expected_pose_world": [
+            54,
+            312,
+            1.64
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "CAR-CONTAINERS-to-local-S",
+          "control_range": [
+            0,
+            4
+          ],
+          "maximum_pose_error": 0.0
+        }
+      ]
+    },
+    {
+      "id": "LCV-south-LOADING-arrival",
+      "status": "PASS",
+      "scenario_id": "final-LCV-south-LOADING-arrival",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "explicit_full_body_reverse_region",
+      "portals": [
+        {
+          "portal": "SOUTH_IN_LCV",
+          "control_boundary_indices": [
+            4
+          ],
+          "expected_pose_world": [
+            -17.886914506316355,
+            239.93651339704095,
+            0.8031562043547132
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "LCV-S-in-stub",
+          "control_range": [
+            0,
+            4
+          ],
+          "maximum_pose_error": 0.0
+        },
+        {
+          "id": "LCV-S-to-service-approach",
+          "control_range": [
+            4,
+            20
+          ],
+          "maximum_pose_error": 9.457494640631799e-13
+        },
+        {
+          "id": "LCV-loading-back-in-local",
+          "control_range": [
+            20,
+            29
+          ],
+          "maximum_pose_error": 1.0092708694494776e-12
+        }
+      ]
+    },
+    {
+      "id": "LCV-south-LOADING-departure",
+      "status": "PASS",
+      "scenario_id": "final-LCV-south-LOADING-departure",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [
+        {
+          "portal": "SOUTH_OUT_LCV",
+          "control_boundary_indices": [
+            22
+          ],
+          "expected_pose_world": [
+            -15.411239041643611,
+            242.5017143625829,
+            3.9447488579445062
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "LCV-loading-forward-to-S-out",
+          "control_range": [
+            0,
+            22
+          ],
+          "maximum_pose_error": 0.0
+        },
+        {
+          "id": "LCV-S-portal-out-stub",
+          "control_range": [
+            22,
+            65
+          ],
+          "maximum_pose_error": 4.922210118780065e-12
+        }
+      ]
+    },
+    {
+      "id": "LCV-south-CONTAINERS-arrival",
+      "status": "PASS",
+      "scenario_id": "final-LCV-south-CONTAINERS-arrival",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [
+        {
+          "portal": "SOUTH_IN_LCV",
+          "control_boundary_indices": [
+            4
+          ],
+          "expected_pose_world": [
+            -17.886914506316355,
+            239.93651339704095,
+            0.8031562043547132
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "LCV-S-in-stub",
+          "control_range": [
+            0,
+            4
+          ],
+          "maximum_pose_error": 0.0
+        },
+        {
+          "id": "LCV-S-to-CONTAINERS",
+          "control_range": [
+            4,
+            25
+          ],
+          "maximum_pose_error": 9.457494640631799e-13
+        }
+      ]
+    },
+    {
+      "id": "LCV-south-CONTAINERS-departure",
+      "status": "PASS",
+      "scenario_id": "final-LCV-south-CONTAINERS-departure",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [
+        {
+          "portal": "LOCAL_S_OUT",
+          "control_boundary_indices": [
+            4
+          ],
+          "expected_pose_world": [
+            54,
+            312,
+            1.64
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "LCV-CONTAINERS-to-local-S",
+          "control_range": [
+            0,
+            4
+          ],
+          "maximum_pose_error": 0.0
+        }
+      ]
+    },
+    {
+      "id": "RIGID-south-LOADING-arrival",
+      "status": "PASS",
+      "scenario_id": "final-RIGID-south-LOADING-arrival",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "explicit_full_body_reverse_region",
+      "portals": [
+        {
+          "portal": "SOUTH_IN_RIGID",
+          "control_boundary_indices": [
+            5
+          ],
+          "expected_pose_world": [
+            -17.520472426342398,
+            239.63743044603584,
+            0.9209659288643134
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "RIGID-S-in-stub",
+          "control_range": [
+            0,
+            5
+          ],
+          "maximum_pose_error": 0.0
+        },
+        {
+          "id": "RIGID-S-to-service-approach",
+          "control_range": [
+            5,
+            20
+          ],
+          "maximum_pose_error": 4.497511011683814e-12
+        },
+        {
+          "id": "RIGID-loading-back-in-local",
+          "control_range": [
+            20,
+            30
+          ],
+          "maximum_pose_error": 1.9606988734110734e-12
+        }
+      ]
+    },
+    {
+      "id": "RIGID-south-LOADING-departure",
+      "status": "PASS",
+      "scenario_id": "final-RIGID-south-LOADING-departure",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [
+        {
+          "portal": "LOCAL_S_OUT",
+          "control_boundary_indices": [
+            13
+          ],
+          "expected_pose_world": [
+            54,
+            312,
+            1.64
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "RIGID-loading-forward-to-local-S",
+          "control_range": [
+            0,
+            13
+          ],
+          "maximum_pose_error": 7.105427357601002e-15
+        }
+      ]
+    },
+    {
+      "id": "RIGID-south-CONTAINERS-arrival",
+      "status": "PASS",
+      "scenario_id": "final-RIGID-south-CONTAINERS-arrival",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [
+        {
+          "portal": "SOUTH_IN_RIGID",
+          "control_boundary_indices": [
+            5
+          ],
+          "expected_pose_world": [
+            -17.520472426342398,
+            239.63743044603584,
+            0.9209659288643134
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "RIGID-S-in-stub",
+          "control_range": [
+            0,
+            5
+          ],
+          "maximum_pose_error": 0.0
+        },
+        {
+          "id": "RIGID-S-to-CONTAINERS",
+          "control_range": [
+            5,
+            22
+          ],
+          "maximum_pose_error": 4.497511011683814e-12
+        }
+      ]
+    },
+    {
+      "id": "RIGID-south-CONTAINERS-departure",
+      "status": "PASS",
+      "scenario_id": "final-RIGID-south-CONTAINERS-departure",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [
+        {
+          "portal": "LOCAL_S_OUT",
+          "control_boundary_indices": [
+            8
+          ],
+          "expected_pose_world": [
+            54,
+            312,
+            1.64
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "RIGID-CONTAINERS-to-local-S",
+          "control_range": [
+            0,
+            8
+          ],
+          "maximum_pose_error": 7.105427357601002e-15
+        }
+      ]
+    },
+    {
+      "id": "CAR-west-external-arrival",
+      "status": "PASS",
+      "scenario_id": "network-all-occupied-external-west",
+      "scenario_geometry_sha256": "2eb769ec5ed3bf0a3d4db55260b6560caa5c59d9975b1193ba58a6876b6aeeaa",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-west-external-departure",
+      "status": "PASS",
+      "scenario_id": "final-CAR-west-external-departure",
+      "scenario_geometry_sha256": "2eb769ec5ed3bf0a3d4db55260b6560caa5c59d9975b1193ba58a6876b6aeeaa",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "explicit_full_body_reverse_region",
+      "portals": [
+        {
+          "portal": "WEST_EXTERNAL_MOUTH",
+          "control_boundary_indices": [
+            9
+          ],
+          "expected_pose_world": [
+            -40,
+            229,
+            2.32
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "CAR-west-external-turn-local",
+          "control_range": [
+            0,
+            5
+          ],
+          "maximum_pose_error": 2.842170943040401e-14
+        },
+        {
+          "id": "CAR-west-external-forward-connector",
+          "control_range": [
+            5,
+            9
+          ],
+          "maximum_pose_error": 7.105427357601002e-14
+        }
+      ]
+    },
+    {
+      "id": "CAR-local-S-outbound",
+      "status": "PASS",
+      "scenario_id": "network-all-occupied-quarter",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-local-S-inbound",
+      "status": "PASS",
+      "scenario_id": "network-all-occupied-quarter",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-local-E-outbound",
+      "status": "PASS",
+      "scenario_id": "network-all-occupied-quarter",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-local-E-inbound",
+      "status": "PASS",
+      "scenario_id": "network-all-occupied-quarter",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-B-terminal",
+      "status": "PASS",
+      "scenario_id": "local-final-B-head",
+      "scenario_geometry_sha256": "fa008d4b23893c081ab8e49740958da32cb1b446d7cf77aa94d954b71f6c9542",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "explicit_full_body_reverse_region",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-W1-arrival",
+      "status": "PASS",
+      "scenario_id": "A-W1",
+      "scenario_geometry_sha256": "9ee6743ea2f83a6e80f5e5cbde7c8964e1e5e4f733c409ec54e25c00b7d2f8af",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "whole_bounded_A_scenario_full_body_containment",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-W1-departure",
+      "status": "PASS",
+      "scenario_id": "A-W1",
+      "scenario_geometry_sha256": "9ee6743ea2f83a6e80f5e5cbde7c8964e1e5e4f733c409ec54e25c00b7d2f8af",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-W2-arrival",
+      "status": "PASS",
+      "scenario_id": "A-W2",
+      "scenario_geometry_sha256": "ca20bf9925d8613624fbb43edbb45517517cab9cb6d902c537c8c87dbc96a732",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "whole_bounded_A_scenario_full_body_containment",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-W2-departure",
+      "status": "PASS",
+      "scenario_id": "A-W2",
+      "scenario_geometry_sha256": "ca20bf9925d8613624fbb43edbb45517517cab9cb6d902c537c8c87dbc96a732",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-W3-arrival",
+      "status": "PASS",
+      "scenario_id": "A-W3",
+      "scenario_geometry_sha256": "cbc88d1e1d6ec61e5cc88ec87a2c0fb314a8735c1c2d697bb829e3893dd39bd0",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "whole_bounded_A_scenario_full_body_containment",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-W3-departure",
+      "status": "PASS",
+      "scenario_id": "A-W3",
+      "scenario_geometry_sha256": "cbc88d1e1d6ec61e5cc88ec87a2c0fb314a8735c1c2d697bb829e3893dd39bd0",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-W4-arrival",
+      "status": "PASS",
+      "scenario_id": "A-W4",
+      "scenario_geometry_sha256": "be5327fa190d126532f1e44ad9c8acd50a366b8c342971654ceea2d12e718b1d",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "whole_bounded_A_scenario_full_body_containment",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-W4-departure",
+      "status": "PASS",
+      "scenario_id": "A-W4",
+      "scenario_geometry_sha256": "be5327fa190d126532f1e44ad9c8acd50a366b8c342971654ceea2d12e718b1d",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-E1-arrival",
+      "status": "PASS",
+      "scenario_id": "A-E1",
+      "scenario_geometry_sha256": "f687085781c0ceb8ba08463c7d8567abdf7ce68a3a35ee0f5a55e3057204d942",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "whole_bounded_A_scenario_full_body_containment",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-E1-departure",
+      "status": "PASS",
+      "scenario_id": "A-E1",
+      "scenario_geometry_sha256": "f687085781c0ceb8ba08463c7d8567abdf7ce68a3a35ee0f5a55e3057204d942",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-E2-arrival",
+      "status": "PASS",
+      "scenario_id": "A-E2",
+      "scenario_geometry_sha256": "8f4e59624a434302a279b8a2ca94ac7b855925994b6b016c7c38c0f5ec709cd2",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "whole_bounded_A_scenario_full_body_containment",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-E2-departure",
+      "status": "PASS",
+      "scenario_id": "A-E2",
+      "scenario_geometry_sha256": "8f4e59624a434302a279b8a2ca94ac7b855925994b6b016c7c38c0f5ec709cd2",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-E3-arrival",
+      "status": "PASS",
+      "scenario_id": "A-E3",
+      "scenario_geometry_sha256": "3b34cf0120c4f87a2ec5f60719edf9a8970ea9cc4f0832db510aceaba198091b",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "whole_bounded_A_scenario_full_body_containment",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-E3-departure",
+      "status": "PASS",
+      "scenario_id": "A-E3",
+      "scenario_geometry_sha256": "3b34cf0120c4f87a2ec5f60719edf9a8970ea9cc4f0832db510aceaba198091b",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-E4-arrival",
+      "status": "PASS",
+      "scenario_id": "A-E4",
+      "scenario_geometry_sha256": "1ca9f3e3c58ec7c2945cc35e3998666363de9d70166479b6c3e487004914107d",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "whole_bounded_A_scenario_full_body_containment",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-E4-departure",
+      "status": "PASS",
+      "scenario_id": "A-E4",
+      "scenario_geometry_sha256": "1ca9f3e3c58ec7c2945cc35e3998666363de9d70166479b6c3e487004914107d",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-E5-arrival",
+      "status": "PASS",
+      "scenario_id": "A-E5",
+      "scenario_geometry_sha256": "3a758e38f4d3dd7cc83c8156230ebccfc3579a518b75e6270d2264892e2f1674",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "whole_bounded_A_scenario_full_body_containment",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-E5-departure",
+      "status": "PASS",
+      "scenario_id": "A-E5",
+      "scenario_geometry_sha256": "3a758e38f4d3dd7cc83c8156230ebccfc3579a518b75e6270d2264892e2f1674",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-E6-arrival",
+      "status": "PASS",
+      "scenario_id": "A-E6",
+      "scenario_geometry_sha256": "97e3b4fd2b0ec8ca719d3d225ed28cb8f0ff4b76bac2dbe3b36e9b9342ba9389",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "whole_bounded_A_scenario_full_body_containment",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-E6-departure",
+      "status": "PASS",
+      "scenario_id": "A-E6",
+      "scenario_geometry_sha256": "97e3b4fd2b0ec8ca719d3d225ed28cb8f0ff4b76bac2dbe3b36e9b9342ba9389",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-E7-arrival",
+      "status": "PASS",
+      "scenario_id": "A-E7",
+      "scenario_geometry_sha256": "bd92c6bf8da0adb1718032a096e3a7ed00da33b1e77e0caa917bfc2d1d5f2fad",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "whole_bounded_A_scenario_full_body_containment",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-E7-departure",
+      "status": "PASS",
+      "scenario_id": "A-E7",
+      "scenario_geometry_sha256": "bd92c6bf8da0adb1718032a096e3a7ed00da33b1e77e0caa917bfc2d1d5f2fad",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-E8-arrival",
+      "status": "PASS",
+      "scenario_id": "A-E8",
+      "scenario_geometry_sha256": "d3a8231dc13b6d5e170b986f28564ddbd6eb802f040b131555fce0b6f090f23d",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "whole_bounded_A_scenario_full_body_containment",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-E8-departure",
+      "status": "PASS",
+      "scenario_id": "A-E8",
+      "scenario_geometry_sha256": "d3a8231dc13b6d5e170b986f28564ddbd6eb802f040b131555fce0b6f090f23d",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-A1-arrival",
+      "status": "PASS",
+      "scenario_id": "A-A1",
+      "scenario_geometry_sha256": "1bc6bb75704ea5f22285dbf6f7809f04bf49c29cec581f660f2fa1e7a1751839",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "whole_bounded_A_scenario_full_body_containment",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "CAR-A-A1-departure",
+      "status": "PASS",
+      "scenario_id": "A-A1",
+      "scenario_geometry_sha256": "1bc6bb75704ea5f22285dbf6f7809f04bf49c29cec581f660f2fa1e7a1751839",
+      "lane_barrier_ids": [],
+      "reverse_constraint": "whole_bounded_A_scenario_full_body_containment",
+      "portals": [],
+      "composed_parts": []
+    },
+    {
+      "id": "LCV-north-LOADING-arrival",
+      "status": "PASS",
+      "scenario_id": "final-LCV-north-LOADING-arrival",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "explicit_full_body_reverse_region",
+      "portals": [
+        {
+          "portal": "NORTH_IN",
+          "control_boundary_indices": [
+            26
+          ],
+          "expected_pose_world": [
+            23.6,
+            186.7,
+            0.755
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "LCV-N-in-stub",
+          "control_range": [
+            0,
+            26
+          ],
+          "maximum_pose_error": 4.5496934130773415e-14
+        },
+        {
+          "id": "LCV-N-to-southern-service-approach",
+          "control_range": [
+            26,
+            70
+          ],
+          "maximum_pose_error": 1.0845964142784046e-13
+        },
+        {
+          "id": "LCV-loading-back-in-local",
+          "control_range": [
+            70,
+            79
+          ],
+          "maximum_pose_error": 2.5883366153897384e-12
+        }
+      ]
+    },
+    {
+      "id": "LCV-north-CONTAINERS-arrival",
+      "status": "PASS",
+      "scenario_id": "final-LCV-north-CONTAINERS-arrival",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [
+        {
+          "portal": "NORTH_IN",
+          "control_boundary_indices": [
+            26
+          ],
+          "expected_pose_world": [
+            23.6,
+            186.7,
+            0.755
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "LCV-N-in-stub",
+          "control_range": [
+            0,
+            26
+          ],
+          "maximum_pose_error": 4.5496934130773415e-14
+        },
+        {
+          "id": "LCV-N-to-CONTAINERS",
+          "control_range": [
+            26,
+            73
+          ],
+          "maximum_pose_error": 1.5967462057804647e-13
+        }
+      ]
+    },
+    {
+      "id": "RIGID-north-LOADING-arrival",
+      "status": "PASS",
+      "scenario_id": "final-RIGID-north-LOADING-arrival",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "explicit_full_body_reverse_region",
+      "portals": [
+        {
+          "portal": "NORTH_IN",
+          "control_boundary_indices": [
+            5
+          ],
+          "expected_pose_world": [
+            23.6,
+            186.7,
+            0.755
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "RIGID-N-in-stub",
+          "control_range": [
+            0,
+            5
+          ],
+          "maximum_pose_error": 7.105427357601002e-15
+        },
+        {
+          "id": "RIGID-N-to-southern-service-approach",
+          "control_range": [
+            5,
+            40
+          ],
+          "maximum_pose_error": 4.815073992038712e-13
+        },
+        {
+          "id": "RIGID-loading-back-in-local",
+          "control_range": [
+            40,
+            50
+          ],
+          "maximum_pose_error": 4.0256870827808675e-12
+        }
+      ]
+    },
+    {
+      "id": "RIGID-north-CONTAINERS-arrival",
+      "status": "PASS",
+      "scenario_id": "final-RIGID-north-CONTAINERS-arrival",
+      "scenario_geometry_sha256": "def2328dff370b4e6c2e261a4f8b7022f9d8b6725ead4730a278a102d3ab4c63",
+      "lane_barrier_ids": [
+        "paint-13c80d53-7f9f-51ae-bb65-13ab95b6814b/leaf/0",
+        "paint-619e27da-95e7-5e67-9c5e-9ca34f6af8b9/leaf/0",
+        "paint-149aabfb-0b3e-5dcc-89b1-1efff01bd909/leaf/0",
+        "paint-f7157283-f06d-5ab1-9139-91d8dd7ec03d/leaf/0"
+      ],
+      "reverse_constraint": "no_reverse_controls",
+      "portals": [
+        {
+          "portal": "NORTH_IN",
+          "control_boundary_indices": [
+            5
+          ],
+          "expected_pose_world": [
+            23.6,
+            186.7,
+            0.755
+          ]
+        }
+      ],
+      "composed_parts": [
+        {
+          "id": "RIGID-N-in-stub",
+          "control_range": [
+            0,
+            5
+          ],
+          "maximum_pose_error": 7.105427357601002e-15
+        },
+        {
+          "id": "RIGID-N-to-CONTAINERS",
+          "control_range": [
+            5,
+            44
+          ],
+          "maximum_pose_error": 4.815073992038712e-13
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "The frozen verifier intersects allowed_vehicle_region and subtracts actual lane obstacles before checking every expanded vehicle polygon.",
+    "Explicit reverse masks apply to the entire vehicle polygon. A internal routes use their whole bounded A-only scenario for the same body containment.",
+    "The stale south_portals.CAR-N historical record is not used: NORTH_IN/NORTH_OUT resolve exclusively from north_portals.",
+    "LOCAL_S and external-west terminals prove only the source extent, not travel outside it."
+  ],
+  "bindings": {
+    "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "geometry_sha256": "b55f16873d89aad152f5ab993229ee85307a282dc93d6cbaa9472d357401c47f",
+    "vehicle_model_sha256": "158c2f7ae812c87aa4cf529bf2d82b6d1e94fd3d615453c13f38765deae173df",
+    "svg_geometry_sha256": "7fc0960326ad7f56de23477d975af0f4bd1409ffc2473ff9a5edf7b0cde80944"
+  },
+  "requirements_sha256": "301c6313700255d92ff5a2205028bef93aebbd978e16b15ebbdbc669e81bc353",
+  "independent_replay_sha256": "cb639846d9f27ef054e25abeb1c670a2352ed9a84a88b3614d7a109d940ee1d1",
+  "audit_program_sha256": "7a78dfd8e4896725a1b39b9b9e0b91ca4ac9ef349841d381ec75f9de2ac11ad7",
+  "verifier_sha256": "bbcebdc7ea51c73d1e8c98f1d3252c048fd4ab2db53a863084ab4dbb04bcfd49",
+  "A_final_parking_surface_checks": [
+    {
+      "route_id": "CAR-A-W1-arrival",
+      "bay": "W1",
+      "source_leaf_id": "court-redesign-row-west/leaf/1",
+      "parking_body_reserve_m": 0.1,
+      "outside_area_m2": 0.0,
+      "status": "PASS"
+    },
+    {
+      "route_id": "CAR-A-W2-arrival",
+      "bay": "W2",
+      "source_leaf_id": "court-redesign-row-west/leaf/2",
+      "parking_body_reserve_m": 0.1,
+      "outside_area_m2": 0.0,
+      "status": "PASS"
+    },
+    {
+      "route_id": "CAR-A-W3-arrival",
+      "bay": "W3",
+      "source_leaf_id": "court-redesign-row-west/leaf/3",
+      "parking_body_reserve_m": 0.1,
+      "outside_area_m2": 0.0,
+      "status": "PASS"
+    },
+    {
+      "route_id": "CAR-A-W4-arrival",
+      "bay": "W4",
+      "source_leaf_id": "court-redesign-row-west/leaf/4",
+      "parking_body_reserve_m": 0.1,
+      "outside_area_m2": 0.0,
+      "status": "PASS"
+    },
+    {
+      "route_id": "CAR-A-E1-arrival",
+      "bay": "E1",
+      "source_leaf_id": "court-redesign-row-east/leaf/1",
+      "parking_body_reserve_m": 0.1,
+      "outside_area_m2": 0.0,
+      "status": "PASS"
+    },
+    {
+      "route_id": "CAR-A-E2-arrival",
+      "bay": "E2",
+      "source_leaf_id": "court-redesign-row-east/leaf/2",
+      "parking_body_reserve_m": 0.1,
+      "outside_area_m2": 0.0,
+      "status": "PASS"
+    },
+    {
+      "route_id": "CAR-A-E3-arrival",
+      "bay": "E3",
+      "source_leaf_id": "court-redesign-row-east/leaf/3",
+      "parking_body_reserve_m": 0.1,
+      "outside_area_m2": 0.0,
+      "status": "PASS"
+    },
+    {
+      "route_id": "CAR-A-E4-arrival",
+      "bay": "E4",
+      "source_leaf_id": "court-redesign-row-east/leaf/4",
+      "parking_body_reserve_m": 0.1,
+      "outside_area_m2": 0.0,
+      "status": "PASS"
+    },
+    {
+      "route_id": "CAR-A-E5-arrival",
+      "bay": "E5",
+      "source_leaf_id": "court-redesign-row-east/leaf/5",
+      "parking_body_reserve_m": 0.1,
+      "outside_area_m2": 0.0,
+      "status": "PASS"
+    },
+    {
+      "route_id": "CAR-A-E6-arrival",
+      "bay": "E6",
+      "source_leaf_id": "court-redesign-row-east/leaf/6",
+      "parking_body_reserve_m": 0.1,
+      "outside_area_m2": 0.0,
+      "status": "PASS"
+    },
+    {
+      "route_id": "CAR-A-E7-arrival",
+      "bay": "E7",
+      "source_leaf_id": "court-redesign-row-east/leaf/7",
+      "parking_body_reserve_m": 0.1,
+      "outside_area_m2": 0.0,
+      "status": "PASS"
+    },
+    {
+      "route_id": "CAR-A-E8-arrival",
+      "bay": "E8",
+      "source_leaf_id": "court-redesign-row-east/leaf/8",
+      "parking_body_reserve_m": 0.1,
+      "outside_area_m2": 0.0,
+      "status": "PASS"
+    },
+    {
+      "route_id": "CAR-A-A1-arrival",
+      "bay": "A1",
+      "source_leaf_id": "court-concept13-accessible-a/leaf/1",
+      "parking_body_reserve_m": 0.1,
+      "outside_area_m2": 0.0,
+      "status": "PASS"
+    }
+  ]
+}

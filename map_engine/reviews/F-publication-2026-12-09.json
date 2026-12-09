@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-09",
+  "verified_utc": "2026-12-09T18:40:30.121399+00:00",
+  "status": "publication-and-live-evidence-verified",
+  "implementation_commit": "de1970dd7dd19997b9aff80fa77262390823f975",
+  "map_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "api_verification": {
+    "schema_version": 1,
+    "verified_utc": "2026-12-09T18:31:07.197852+00:00",
+    "status": "passed",
+    "repository": "EdgarasPet/ravylume-kvartalo-planas",
+    "implementation_commit": "de1970dd7dd19997b9aff80fa77262390823f975",
+    "implementation_tree": "f692e5358ea005bc68bda363aa6a3369d8968cc6",
+    "ci": {
+      "id": 48374034326,
+      "html_url": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48374034326",
+      "head_sha": "de1970dd7dd19997b9aff80fa77262390823f975",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "created_at": "2026-12-09T18:27:29Z",
+      "run_started_at": "2026-12-09T18:27:29Z",
+      "updated_at": "2026-12-09T18:30:14Z"
+    },
+    "jobs": [
+      {
+        "id": 148553775412,
+        "name": "publish",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-12-09T18:27:34Z",
+        "completed_at": "2026-12-09T18:30:13Z",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Validate the Map Engine and draft workflow",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Validate the viewer and live updates",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Validate the authoritative drawing",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python scripts/build_pages.py",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/upload-pages-artifact@v3",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Allow the Pages artifact to become discoverable",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/deploy-pages@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ],
+    "public_manifest": {
+      "revision": "de1970dd7dd19997b9aff80fa77262390823f975",
+      "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+      "build_time": 1796840979542
+    },
+    "manifest_http": {
+      "requested_url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/version.json?check=de1970dd&verify=1796841048510089833",
+      "final_url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/version.json?check=de1970dd&verify=1796841048510089833",
+      "status": 200,
+      "bytes": 242,
+      "sha256": "820a4fdd63b6ac31964a38f9bbb0a54d546bdbe244aefd2ddd27dc9f10dfe302",
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "last-modified": "Wed, 09 Dec 2026 18:30:08 GMT",
+        "etag": "\"6b199e30-f2\"",
+        "cache-control": "max-age=600",
+        "date": "Wed, 09 Dec 2026 18:30:58 GMT",
+        "age": "0",
+        "content-length": "242"
+      }
+    },
+    "public_svg_http": {
+      "requested_url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/map.c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0.svg?check=de1970dd&verify=1796841048510089833",
+      "final_url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/map.c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0.svg?check=de1970dd&verify=1796841048510089833",
+      "status": 200,
+      "bytes": 1211675,
+      "sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "headers": {
+        "content-type": "image/svg+xml",
+        "last-modified": "Wed, 09 Dec 2026 18:30:08 GMT",
+        "etag": "\"6b199e30-127d1b\"",
+        "cache-control": "max-age=600",
+        "age": "0",
+        "date": "Wed, 09 Dec 2026 18:31:02 GMT",
+        "content-length": "1211675"
+      }
+    },
+    "public_index_http": {
+      "requested_url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/index.html?check=de1970dd&verify=1796841048510089833",
+      "final_url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/index.html?check=de1970dd&verify=1796841048510089833",
+      "status": 200,
+      "bytes": 1303776,
+      "sha256": "2951f44c0587e7f2dfc98be091c38b4c8e1318628f66b6c91d48464764e8df29",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "last-modified": "Wed, 09 Dec 2026 18:30:07 GMT",
+        "etag": "\"6b199e2f-13e4e0\"",
+        "cache-control": "max-age=600",
+        "age": "0",
+        "date": "Wed, 09 Dec 2026 18:31:07 GMT",
+        "content-length": "1303776"
+      }
+    },
+    "public_index_metadata": {
+      "data-revision": "de1970dd7dd19997b9aff80fa77262390823f975",
+      "data-map-hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "data-viewer-hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+      "data-build-time": "1796840979542"
+    },
+    "canonical_source": "planas/map.svg",
+    "canonical_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "expected_map_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "published_map_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+    "published_svg_bytes_identical_to_canonical": true,
+    "canonical_unchanged_during_check": true,
+    "public_manifest_index_revision_and_hash_match": true,
+    "browser_review": "Separate parent task; this verification used GET/API responses and exact file bytes, not browser rendering.",
+    "quality_acceptance_claimed": false,
+    "mutations": "Scratch evidence only. No GitHub tree, commit, ref or permanent review edits."
+  },
+  "current_public_manifest_recheck": {
+    "checked_utc": "2026-12-09T18:39:48.647654+00:00",
+    "requested_url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/version.json?check=de1970dd-live-evidence&verify=1796841583864385265",
+    "http_status": 200,
+    "manifest": {
+      "revision": "de1970dd7dd19997b9aff80fa77262390823f975",
+      "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+      "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+      "build_time": 1796840979542
+    },
+    "headers": {
+      "last-modified": "Wed, 09 Dec 2026 18:30:08 GMT",
+      "etag": "\"6b199e30-f2\"",
+      "cache-control": "max-age=600",
+      "date": "Wed, 09 Dec 2026 18:39:48 GMT",
+      "age": "0"
+    }
+  },
+  "live_browser_review": {
+    "reviewer": "root",
+    "reported_status": "Actual published Chrome c09 map verified in full view and five closeups",
+    "evidence_origin": "Six actual Chrome JPEG captures and six accompanying DOM/hash metadata files supplied by root. Capture-kind statements are attributed to root.",
+    "independent_reviewer": "project_locator",
+    "independent_scope": "Local JPEG signatures/full decode, exact image SHA256 bindings, URL/view-box consistency, frame map hashes, canonical SHA256 and fresh public manifest consistency.",
+    "independent_pixel_visual_review_performed": false,
+    "new_browser_session_used": false,
+    "visual_quality_score_assigned_by_this_audit": null
+  },
+  "frames": [
+    {
+      "name": "full",
+      "image": {
+        "path": "map_engine/reviews/F-after-live-full-2026-12-09.jpg",
+        "size": 79960,
+        "sha": "22de46d7094539f3f234179e796b8c9dd57c5211",
+        "sha256": "3a09871c1652936205f1cc398dd877e8b6ac992712ca8bef194fced819f69202"
+      },
+      "metadata_file": {
+        "path": "map_engine/reviews/F-after-live-full-2026-12-09.json",
+        "size": 560,
+        "sha": "b1b1ba584acc7a973b5e4273daecd354f1c413c4",
+        "sha256": "d1bcccc37a65879103836313b9ba11295f7da1d683815d3cf803db1ec80eff31"
+      },
+      "jpeg_format": "JPEG",
+      "pixel_size": [
+        1536,
+        770
+      ],
+      "mode": "RGB",
+      "signature_and_full_decode_valid": true,
+      "image_sha256_matches_frame_metadata": true,
+      "frame_map_hash_matches_published_manifest": true,
+      "view_box_matches_shared_url_with_rounding_tolerance_m": 5.1e-06,
+      "maximum_view_box_rounding_delta_m": 4.618895502517262e-06,
+      "metadata": {
+        "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-154.68843%2C114.07452%2C415.13512%2C208&full=1",
+        "view_box": "-154.68842922949497,114.07452327299706,415.13511538110447,208",
+        "image_file": "F-after-live-full-2026-12-09.jpg",
+        "image_sha256": "3a09871c1652936205f1cc398dd877e8b6ac992712ca8bef194fced819f69202",
+        "capture_kind": "Actual published Chrome screenshot; no synthetic edit",
+        "reviewed_by": "root",
+        "review_date": "2026-12-09"
+      }
+    },
+    {
+      "name": "loading",
+      "image": {
+        "path": "map_engine/reviews/F-after-live-loading-2026-12-09.jpg",
+        "size": 80211,
+        "sha": "8a8be861ef3205836f1c8bed4079be237d913662",
+        "sha256": "f0a3050c87d8efff671d9d387239ee00295041b475492b2d36ae8b54a63a1b72"
+      },
+      "metadata_file": {
+        "path": "map_engine/reviews/F-after-live-loading-2026-12-09.json",
+        "size": 528,
+        "sha": "44b51f9491cca1b1aaf71e9dc6b2ee5cd5702851",
+        "sha256": "e1336badf3c5678faffb3f0afe9e826b9019614b8a39be1f888d5308489f1b0b"
+      },
+      "jpeg_format": "JPEG",
+      "pixel_size": [
+        1536,
+        770
+      ],
+      "mode": "RGB",
+      "signature_and_full_decode_valid": true,
+      "image_sha256_matches_frame_metadata": true,
+      "frame_map_hash_matches_published_manifest": true,
+      "view_box_matches_shared_url_with_rounding_tolerance_m": 5.1e-06,
+      "maximum_view_box_rounding_delta_m": 3.469525694299591e-06,
+      "metadata": {
+        "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=26.07277%2C222%2C69.85447%2C35",
+        "view_box": "26.072766734762844,222,69.85446653047431,35",
+        "image_file": "F-after-live-loading-2026-12-09.jpg",
+        "image_sha256": "f0a3050c87d8efff671d9d387239ee00295041b475492b2d36ae8b54a63a1b72",
+        "capture_kind": "Actual published Chrome screenshot; no synthetic edit",
+        "reviewed_by": "root",
+        "review_date": "2026-12-09"
+      }
+    },
+    {
+      "name": "westmouth",
+      "image": {
+        "path": "map_engine/reviews/F-after-live-westmouth-2026-12-09.jpg",
+        "size": 102361,
+        "sha": "295823c11023ff3787397b7e51ea3aca7782c6ff",
+        "sha256": "faa9542c1070424c212002734c005fe1139f368d6c385afb7744c0660951ca6c"
+      },
+      "metadata_file": {
+        "path": "map_engine/reviews/F-after-live-westmouth-2026-12-09.json",
+        "size": 572,
+        "sha": "585645b0171e6e37f85aa3ac913a941556ed2cf4",
+        "sha256": "751ea41bf8077a1c0775cf344d532b3999d97434fadaf8f1da36ce6dfe51cec1"
+      },
+      "jpeg_format": "JPEG",
+      "pixel_size": [
+        1536,
+        770
+      ],
+      "mode": "RGB",
+      "signature_and_full_decode_valid": true,
+      "image_sha256_matches_frame_metadata": true,
+      "frame_map_hash_matches_published_manifest": true,
+      "view_box_matches_shared_url_with_rounding_tolerance_m": 5.1e-06,
+      "maximum_view_box_rounding_delta_m": 4.482799567995244e-06,
+      "metadata": {
+        "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-91.80844%2C196.98668%2C101.40474%2C50.808",
+        "view_box": "-91.8084385012113,196.98668448279957,101.40473609518878,50.80800039870419",
+        "image_file": "F-after-live-westmouth-2026-12-09.jpg",
+        "image_sha256": "faa9542c1070424c212002734c005fe1139f368d6c385afb7744c0660951ca6c",
+        "capture_kind": "Actual published Chrome screenshot; no synthetic edit",
+        "reviewed_by": "root",
+        "review_date": "2026-12-09"
+      }
+    },
+    {
+      "name": "northentry",
+      "image": {
+        "path": "map_engine/reviews/F-after-live-northentry-2026-12-09.jpg",
+        "size": 98710,
+        "sha": "1ec6aedca10e349f09f2c886278f626337fef86f",
+        "sha256": "f64af12119c71c0e98d5669974128897b35b687b2b791df58b6b639c7005432b"
+      },
+      "metadata_file": {
+        "path": "map_engine/reviews/F-after-live-northentry-2026-12-09.json",
+        "size": 533,
+        "sha": "d34e95b4300039389efb3d7e0d3a99212fc21adc",
+        "sha256": "23605adc6101a689c1af0f8a97d07d14fc4118746a75329281e21ba83d24dc16"
+      },
+      "jpeg_format": "JPEG",
+      "pixel_size": [
+        1536,
+        770
+      ],
+      "mode": "RGB",
+      "signature_and_full_decode_valid": true,
+      "image_sha256_matches_frame_metadata": true,
+      "frame_map_hash_matches_published_manifest": true,
+      "view_box_matches_shared_url_with_rounding_tolerance_m": 5.1e-06,
+      "maximum_view_box_rounding_delta_m": 4.874749852223914e-06,
+      "metadata": {
+        "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-1.87942%2C146%2C115.75883%2C58",
+        "view_box": "-1.8794151252501479,146,115.7588302505003,58",
+        "image_file": "F-after-live-northentry-2026-12-09.jpg",
+        "image_sha256": "f64af12119c71c0e98d5669974128897b35b687b2b791df58b6b639c7005432b",
+        "capture_kind": "Actual published Chrome screenshot; no synthetic edit",
+        "reviewed_by": "root",
+        "review_date": "2026-12-09"
+      }
+    },
+    {
+      "name": "northcrossing",
+      "image": {
+        "path": "map_engine/reviews/F-after-live-northcrossing-2026-12-09.jpg",
+        "size": 146245,
+        "sha": "fdf09fdf41781aac5330ca1ebf95d0b6ad252a0e",
+        "sha256": "270f09818bfc4324eee00f3052c2112bebcdf1e569ea7e5551330bd23a884039"
+      },
+      "metadata_file": {
+        "path": "map_engine/reviews/F-after-live-northcrossing-2026-12-09.json",
+        "size": 534,
+        "sha": "d06f90506f7821d6c4fbe881899ad1709fec6137",
+        "sha256": "b1809529df1cf6dc61c19208d13b49195e01daf48ffc9b9d7dcfadb2d1a68800"
+      },
+      "jpeg_format": "JPEG",
+      "pixel_size": [
+        1536,
+        770
+      ],
+      "mode": "RGB",
+      "signature_and_full_decode_valid": true,
+      "image_sha256_matches_frame_metadata": true,
+      "frame_map_hash_matches_published_manifest": true,
+      "view_box_matches_shared_url_with_rounding_tolerance_m": 5.1e-06,
+      "maximum_view_box_rounding_delta_m": 8.278622303237171e-07,
+      "metadata": {
+        "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-9.93347%2C174%2C63.86694%2C32",
+        "view_box": "-9.933470413931115,174,63.86694082786223,32",
+        "image_file": "F-after-live-northcrossing-2026-12-09.jpg",
+        "image_sha256": "270f09818bfc4324eee00f3052c2112bebcdf1e569ea7e5551330bd23a884039",
+        "capture_kind": "Actual published Chrome screenshot; no synthetic edit",
+        "reviewed_by": "root",
+        "review_date": "2026-12-09"
+      }
+    },
+    {
+      "name": "southentry",
+      "image": {
+        "path": "map_engine/reviews/F-after-live-southentry-2026-12-09.jpg",
+        "size": 103780,
+        "sha": "07a1811adff76ec6557df51189f16c81aabf5ce8",
+        "sha256": "c3246f50494a27cbd506c9630fd9f67d8b3b76930f57d2fd13e2d9b6551a947a"
+      },
+      "metadata_file": {
+        "path": "map_engine/reviews/F-after-live-southentry-2026-12-09.json",
+        "size": 532,
+        "sha": "530cde7dd3910effe68ce50fb1a636f12a16ff8a",
+        "sha256": "fb199476561a31b537ce390da490f7afef06856f28e4cee2b325688036e3cf51"
+      },
+      "jpeg_format": "JPEG",
+      "pixel_size": [
+        1536,
+        770
+      ],
+      "mode": "RGB",
+      "signature_and_full_decode_valid": true,
+      "image_sha256_matches_frame_metadata": true,
+      "frame_map_hash_matches_published_manifest": true,
+      "view_box_matches_shared_url_with_rounding_tolerance_m": 5.1e-06,
+      "maximum_view_box_rounding_delta_m": 4.174814797863746e-06,
+      "metadata": {
+        "map_hash": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-55.88149%2C217%2C113.76299%2C57",
+        "view_box": "-55.8814941748148,217,113.7629883496296,57",
+        "image_file": "F-after-live-southentry-2026-12-09.jpg",
+        "image_sha256": "c3246f50494a27cbd506c9630fd9f67d8b3b76930f57d2fd13e2d9b6551a947a",
+        "capture_kind": "Actual published Chrome screenshot; no synthetic edit",
+        "reviewed_by": "root",
+        "review_date": "2026-12-09"
+      }
+    }
+  ],
+  "checks": {
+    "all_six_jpegs_valid_and_fully_decoded": true,
+    "all_six_image_metadata_bindings_match": true,
+    "all_six_frames_bind_expected_published_map": true,
+    "six_distinct_image_payloads": true,
+    "all_shared_view_urls_consistent_with_recorded_view_boxes": true,
+    "fresh_public_manifest_matches_previously_verified_release": true,
+    "current_canonical_svg_matches_release": true,
+    "prior_served_versioned_svg_exact_bytes_match_canonical": true,
+    "ci_for_exact_implementation_commit_succeeded": true
+  },
+  "scope_limits": [
+    "Screenshot metadata is operator-recorded evidence, not cryptographic proof that a browser rendered the declared SVG.",
+    "Actual visual review is attributed to root; this independent audit does not claim to have visually inspected screenshot pixels.",
+    "API and file integrity success does not establish a whole-quarter or vehicle-route quality score.",
+    "No source, model, work checkpoint, roadmap, main transport report or SVG is changed by this audit."
+  ]
+}

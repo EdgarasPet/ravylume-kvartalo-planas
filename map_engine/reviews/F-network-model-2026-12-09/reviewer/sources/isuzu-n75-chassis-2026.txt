@@ -1,0 +1,117 @@
+Chassis Cab
+N75.190
+7.5 TONNE GVW / 4X2 RIGID TWIN REAR WHEELS
+AUTOMATED (EASY SHIFT) GEARBOX
+
+
+
+
+ Axle Weights (kg)                                                                         Dimensions* (mm)
+
+                                       GVW        7500     7500      7500      7500        Wheelbase                                    WB        2765    3365     3815    4475
+ UK maximum Vehicle Weights (kg)
+                                                                                           Overall Length to Chassis End                OAL       5435    6035     6680    7865
+                                       GTW*      11000 11000        11000    11000
+                                                                                           Overhang - Front                             FOH       1100    1100     1100    1100
+                                       Front      3100     3100     3100      3100
+ UK Axle design weights (kg)                                                               Overhang - Rear                              ROH       1560    1560     1755    2280
+                                       Rear       5800    5800      5800      5800
+                                                                                           Cab Gap                                      CB         160      160     160     160
+                                                                                           C/L Front Axle to Rear of Cab                CA          573     573     573     573
+ Weights* (kg)
+                                                                                           Recommended Body Length                      BL        3542    4142     4792    5972
+ Cab type                                         day      day      day       day
+                                                                                           Maximum Body Length                                    3947    4547     5197    6377
+ Wheelbase                             WB         2765     3365     3815      4475         Chassis Frame Width                                      850     850     850     850
+
+ Vehicle Mass Unladen                  Front      2002     2011     2041      2080         Recommended Body Width (Standard Mirrors)              2345    2345     2500    2500
+
+                                       Rear       1012    1023      1013      1009         Recommended Maximum Body Width                         2500    2500     2500    2500
+                                                                                           Cab Width (Excludes Mirrors)                 OW        2040    2040     2040    2040
+ Total                                            3014     3034     3054      3089
+                                                                                           Overall Height (Unladen)                     OH        2265    2265     2265    2265
+ GVW                                              7500     7500     7500      7500
+                                                                                           Chassis Height Rear of Frame (Unladen)       EH         844      836     836     841
+ Body & Payload Allowance                         4486     4466     4446      4411         Minimum Road Clearance                       HH         185      185     185     185
+ Max. Permissible Trailer Weight*                 3500     3500     3500      3500         Track - Front                                AW        1680    1680     1680    1680
+                                                                                           Track - Rear                                 CW        1650    1650     1650    1650
+                                                                                           Rear Axle Width                              BW        2115    2115     2115    2115
+* NOTES
+1. Unladen weights based on Mass in Running Order (MIRO) and includes 75kg for driver. (Tolerance +/- 5%). 2. Body lengths are given as a guide only. Bodybuilders are
+responsible for ensuring all legal requirements are met. 3. Recommended and Maximum Body Lengths are calculated in accordance with the Isuzu’s Bodybuilder Guidelines.
+4. Isuzu Truck (UK) Ltd. shall have no liability whatsoever should the information supplied have incorrect data, descriptions or illustrations. Pictures shown are for illustrative
+purposes only. 5. Published 01/09/2026.
+ISUZU N75.190 - 7.5 TONNE TWIN REAR WHEELS / AUTOMATED (EASY SHIFT) GEARBOX
+
+ POWER, TORQUE & CHASSIS DETAILS                                                     FEATURES
+ Engine                                                                                              Hexapod, all-steel.
+                        Isuzu turbo intercooled OHC 4-cylinder diesel engine
+                                                                                                     Manual tilt to 45 deg.
+ Bore × Stroke          115 x 125mm                                                                  Tinted windscreen and windows.
+                                                                                                     Chrome grille.
+ Capacity               5193CC. Max Power: 190PS / 140 kW (at 2600rpm)                               Plastic resin non-slip entry steps.
+                                                                                     Cab Exterior    Steel reinforced 3-part front bumper.
+ Transmission           Isuzu 6-speed fully automated (Easy Shift)
+                                                                                                     LED - Headlamps, Daytime running lamps, Fog lamps and Rear
+ Clutch                 Fluid coupling with lock up clutch                                           lamps.
+                                                                                                     Headlamp washers.
+ Electrical             24V system, 2x 115E41L battery 110Ah, 820CCA                                 Front mudguards with spray suppression.
+                                                                                                     Keyless entry.
+ Tyres                  215/75 R17.5 radial.
+                                                                                                     Flame-resistant interior trim.
+ Spare Wheel            1 x wheel and tyre.                                                          Vinyl floor matting.
+                                                                                                     Pillar mounted entrance grab handles both sides.
+ Frame Type             Parallel ladder type.                                                        Driver and passenger SRS airbags.
+                                                                                     Cab Interior
+                                                                                                     Electronic park brake.
+ Rear Axle Ratio        4.100:1                                                                      Air-conditioning.
+                                                                                                     Auto Start/Stop.
+                            Front: Rigid beam.
+ Axles                                                                                               Engine Immobiliser.
+                            Rear: Rigid with hypoid final drive.
+                                                                                                     Driver’s fully adjustable suspension seat with head restraint.
+                        Front: Rigid axle parabolic spring.                                          Dual passenger seat with head restraint.
+ Suspension                                                                          Seats (cloth)
+                        Rear: Rigid axle multileaf spring.                                           Red driver and passenger 3-point seatbelts with pre-tensioner.
+                                                                                                     Red centre seat lap belt.
+                        System: Vacuum servo assisted hydraulic.
+                        Front: Ventilated disc.                                                      Large foldable mirrors.
+ Brakes
+                        Rear: Ventilated disc.                                                       Interior rear-view mirror on collapsible mounting with camera
+                        Park: Mechanical drum brake rear of transmission.                            feed when in reverse mode.
+                                                                                     Vision          Driver and passenger sun visors.
+ Fuel Tank Capacity     100 Litres                                                                   Deep cut side windows to reduce blind spots.
+ AdBlue® Capacity       16 Litres                                                                    Electric windows with driver control and lock.
+                                                                                                     Heated and electrically adjustable rear-view mirrors.
+ DRIVER & SAFETY FEATURES                                                                            Multi-function infotainment system with 9-inch touchscreen
+                                                                                     Infotainment    with Apple CarPlay® , Android Auto® and connects via
+ MAM                                                                                                 Bluetooth®.
+                                               Intersection AEBS
+ Miss Acceleration Mitigation
+                                                                                     Instrument      7-inch Multi-Information Display (MID).
+ DWS                                          FACC
+                                              Full Adaptive Cruise Control           Tool Kit        Jack with a small selection of hand tools.
+ Distance Warning System
+
+ FVSN                                          ISA
+ Forward Vehicle Start Notification            Intelligent Speed Assist              WARRANTY
+ DDAW                                                                                All chassis cabs come with a 3-Year Unlimited Mileage Warranty and
+                                              ISS                                    roadside assistance, as standard. Terms & Conditions apply.
+ Driver Drowsiness and Attention              Idle Stop System
+ Warning
+ MOIS                                         LDWS                                   Isuzu-backed Repair and Maintenance contracts available upon request.
+ Moving Off Information System                Lane Departure Warning System
+
+                                              EVSC
+ Intersection Warning                         Electronic Vehicle Stability Control   OTHER
+
+ TSR                                                                                 Rear Bumper            Aluminium rear under run bar.
+ Traffic Sign Recognition
+ TPMS
+ Tyre Pressure Monitoring System
+
+
+
+
+01707 282 930 / WWW.ISUZUTRUCK.CO.UK
+

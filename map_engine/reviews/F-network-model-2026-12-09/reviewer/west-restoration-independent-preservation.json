@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "base_sha256": "29d46bdc88358827a74718141dced2aa693b4d61988ecd938bd87a5df382e0f1",
+  "candidate_sha256": "c09b89fc0936883cd48c62d8c4406e6578318a7657a00b633edab66769f4dcd0",
+  "original_owner_count": 911,
+  "candidate_owner_count": 912,
+  "added_owner_ids": [
+    "f-west-mouth-source-restoration-20261209"
+  ],
+  "removed_owner_ids": [],
+  "changed_original_owner_ids": [
+    "88505005-c9f4-41b7-b78e-a8957768da12"
+  ],
+  "changed_owner_attribute_diff": {
+    "data-kind": {
+      "before": null,
+      "after": "reference-line"
+    },
+    "data-source": {
+      "before": null,
+      "after": "2024 m. registruotas ortofoto ir oficialus gatvės 472846 plotas rodo atvirą asfaltuotą vakarinės įvažos burną. Šaltiniai nepatvirtina seno skersinio borto. Atkuriami tik esami du asfalto paviršiai ir tikslus senas baltas ženklinimas baigtinėje 4 m puspločio juostoje. Kelio kontūras neplatinamas. Senų NSS takų geometrija, dažai ir visibility išlieka; jų duomenų klasė patikslinama į istorinę nefizinę nuorodą. Naujas baigtinis užpildas tikrinamas originaliu zonų guard be išimčių. Tiesioginis display:none draft buvo atmestas; originalūs NSS takai išsaugoti be paint pakeitimų."
+    },
+    "data-physical-role": {
+      "before": null,
+      "after": "nonphysical-historical-line"
+    },
+    "data-source-status": {
+      "before": null,
+      "after": "needs-verification"
+    },
+    "data-name": {
+      "before": null,
+      "after": "Ankstesnė klaidinga įvažos borto linija · istorinė nuoroda"
+    }
+  },
+  "old_changed_owner_paint_leaves_byte_identical": true,
+  "all_other_original_owners_byte_identical": true,
+  "changed_preexisting_definition_ids": [],
+  "new_definition_ids": [
+    "f-west-mouth-restoration-clip-20261209"
+  ],
+  "native_exports": {
+    "west-mouth": {
+      "svg_sha256": "114bea46a4a30389f9a9862b2311a0321d4295f31a3d9329933da23b9ac5b818",
+      "all_candidate_owners_identical": true,
+      "png_sha256": "a58799865aa5629ce3c7fea0eee5f9887cc3f198168eb0d832b41a9ee7c51728"
+    },
+    "west-ne-cap": {
+      "svg_sha256": "3d19b5f238b13ac4bac2491330e6526a842e52e0679ad340e43d4f6e24c79b30",
+      "all_candidate_owners_identical": true,
+      "png_sha256": "7dc37eef69d9edfee5de814316ec2dd761e15483dc1a060d1b934f5924c3564a"
+    },
+    "west-sw-cap": {
+      "svg_sha256": "0e4dfbcfdbb4e3612ffad0722ba9d0b0a289afbea2e918d8c971f3f5b161f90b",
+      "all_candidate_owners_identical": true,
+      "png_sha256": "0e477d4e175ebbe032fcef7914283dc612c6d85fb10a2915446e7157381263a3"
+    },
+    "full": {
+      "svg_sha256": "df09777dcdb84b689b13566e22d00171d2885633de7402dda668e73a5f854372",
+      "all_candidate_owners_identical": true,
+      "png_sha256": "358b1448fe176dc02f545690214e0d8ed8f47d803239d50ad1d6371ceca57b77"
+    }
+  },
+  "no_guard_or_policy_changes_reviewed_as_part_of_this_patch": true,
+  "visual_reviewed": [
+    "west mouth",
+    "northeast flat cap",
+    "southwest flat cap"
+  ],
+  "visual_finding": "False cross-mouth kerb is covered by bounded source-backed ground restoration; retained actual curb ends remain crisp; existing white road markings restored. Exact original paint leaves remain unchanged."
+}

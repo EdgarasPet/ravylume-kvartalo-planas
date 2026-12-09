@@ -1,0 +1,29 @@
+{
+  "source_objects": [
+    248595,
+    493181
+  ],
+  "shared_boundary_length_m": 4.845481962220373,
+  "shared_boundary_geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        -14.316501310560852,
+        233.51899114158005
+      ],
+      [
+        -10.861301310826093,
+        236.91609114129096
+      ]
+    ]
+  },
+  "shared_boundary_bounds": [
+    -14.316501310560852,
+    233.51899114158005,
+    -10.861301310826093,
+    236.91609114129096
+  ],
+  "overlap_area_m2": 0.0,
+  "method": "Independent conversion of official LKS94 rings to local x,z; exact boundary intersection.",
+  "source_file": "map_engine/reviews/F-source-2026-12-09/gis-selected-surfaces.json"
+}

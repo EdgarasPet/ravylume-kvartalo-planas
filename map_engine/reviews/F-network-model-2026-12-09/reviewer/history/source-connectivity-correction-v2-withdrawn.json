@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "status": "root-confirmed-source-led-topology-correction-before-final-search",
+  "prior_vehicle_model_sha256": "dde896bf56b5130758036ec81d6c662e46017fb788056b5fd9ce475b73613c1d",
+  "current_vehicle_model_sha256": "a89fcca710bd1458ffdc5aad6ca541213ea677a7ab498877a39e2b7dad7d643d",
+  "vehicle_numeric_geometry_unchanged": true,
+  "prior_contract_sha256": "e2808e6bba8e339802a3e6bcb90d7e31b115a7220cf7e0222357d01107470403",
+  "current_contract_sha256": "597f26fe3435d8d505a84b7dbbdec8e8c63a3512606087a4b930b1b7c27c68e3",
+  "prior_criterion_3": "3. Root nustatytai LCV/RIGID apimčiai: iš abiejų tikrų įvažų pasiekiamas sutartas krovos prieigos / gatvės pusės aptarnavimo sustojimo taškas ir rastas išvažiavimas. Transportui nereikia pravažiuoti per užimtą parkavimo vietą. Sunkvežimio siuntimas į kiekvieną lengvųjų stovėjimo eilę savaime nereikalaujamas.",
+  "current_criterion_3": "3. Abi tikros įvažos lieka F audito apimtyje su jų realiais tinklo ryšiais. LCV/RIGID krovos prieigos ir konteinerių gatvės pusės sustojimo bei išvykimo liudijimai turi būti tikro pietinio aptarnavimo privažiavimo komponente ir rodomo žemėlapio ribose. Šiaurinės / vakarinės Maxima aikštelės pietinis pėsčiųjų, sienelių ir pakopų mazgas nelaikomas automobiline jungtimi į šį komponentą. Išorinė kelionė už žemėlapio ribos lieka nepatikrinta; neleidžiama apeiti dvigubos ištisinės galų ties modelio clipping riba. Visos netikslinės stovėjimo vietos užimtos. Sunkvežimio siuntimas į kiekvieną lengvųjų stovėjimo eilę savaime nereikalaujamas.",
+  "source_review_path": "map_engine/reviews/F-source-2026-12-09/README.md",
+  "source_review_sha256": "347f1f8c3e7392d33a3bdfd2e346524669d8a55413bbc91773bc3c7aa66b072c",
+  "positive_source_evidence": {
+    "surfaces": [
+      "404156 pedestrian tiles",
+      "336058 tactile surface"
+    ],
+    "steps": [
+      "319294",
+      "319295",
+      "319296"
+    ],
+    "wall_foundation_contours": [
+      "392484",
+      "392485"
+    ]
+  },
+  "unchanged_scope": [
+    "Both real gates audited with actual source-backed connectivity.",
+    "Full occupied-parking geometry, all three declared vehicle models and exact actual service access still required.",
+    "No invented beige passage, no traversal of solid central markings, no route around clipped marking ends.",
+    "No lifting/crane-operation or outside-map itinerary PASS from a route witness."
+  ],
+  "not_a_solver_failure_reclassification": true,
+  "remaining_visual_blocker": "Root separately reports old NSS falsely classified curb correction is still blocked by guard; no F9/10 claim."
+}

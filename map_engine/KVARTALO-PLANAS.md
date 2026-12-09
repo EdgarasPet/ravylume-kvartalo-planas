@@ -1,9 +1,9 @@
 # RAVYLUME — kvartalo užbaigimo planas iki vientiso 9/10 vaizdo
 
-Data: 2026-12-09. Būsena: A, B, C, D ir E užbaigti sutarta etapų apimtimi; šaltinių pataisos paskelbtos ir patikrintos gyvoje peržiūroje.
+Data: 2026-12-09. Būsena: A, B, C, D, E ir F užbaigti sutarta etapų apimtimi; šaltinių pataisos paskelbtos ir patikrintos gyvoje peržiūroje.
 Pirmo D varianto įgyvendinimo ir jo grąžinimo pataisoms įrodymai išlieka kaip istorija. Galutinis visos D dalies subjektyvus grafikos ir šaltinių korekcijos įvertinimas — 9/10.
 Ankstesnis 6,5/10 ir tarpinis 8/10 balai pakelti tik po konkrečių stogo, kiemo, sienelės, želdinio ir architektūrinių projekcijų pataisų. Tai nėra viso kvartalo baigtumo procentas ar matavimo tikslumo garantija.
-E pataisos pagal 3D atlasą, ortofoto ir TOPO paskelbtos; visas E ir paveiktų jungčių priartinimai patikrinti Chrome, vieši SVG baitai bei DOM hash sutampa. E priimtas 9/10. F vyksta: pagal šaltinius patikslinti du krovos konteineriai ir atvira vakarinė įvaža; viso transporto tinklo priėmimas dar nebaigtas.
+E pataisos pagal 3D atlasą, ortofoto ir TOPO paskelbtos; visas E ir paveiktų jungčių priartinimai patikrinti Chrome, vieši SVG baitai bei DOM hash sutampa. E priimtas 9/10. F priimtas 9/10: patikslinti du krovos konteineriai ir atvira vakarinė įvaža;64 transporto trasos bei 57 tikslios jungtys nepriklausomai patikrintos, visas paskelbtas žemėlapis ir manevrai peržiūrėti. Užbaigti 6 iš 12 etapų; toliau G pėsčiųjų ir dviračių tinklas. Etapų skaičius nėra svertinis viso kvartalo baigtumo procentas.
 
 ## Audito pagrindas ir dabartinė būsena
 
@@ -54,7 +54,7 @@ perėjos ir rausvas dviračių takas bendrame vaizde turi tęstinę struktūrą.
 
 Etapai apima dabartinio kvartalo 2D planą. Kiekvienas etapas turi konkrečią
 peržiūrą, o jo pakeitimai pritaikomi per galiojančią Map Engine darbo eigą.
-1, 2, 3, 4 ir 5 etapai **užbaigti, paskelbti ir patikrinti sutarta apimtimi**. D ir E galutinis atskirų dalių gyvo vaizdo įvertinimas — **9/10**. 6–12 etapai
+1, 2, 3, 4, 5 ir 6 etapai **užbaigti, paskelbti ir patikrinti sutarta apimtimi**. D, E ir F galutinis atskirų dalių įvertinimas — **9/10**. 7–12 etapai
 **suplanuoti**. Viso kvartalo pradinis auditas nėra visų pataisų užbaigimas.
 
 ### 1. Etaloninis kiemas ir visa artimiausia jo aplinka — užbaigta
@@ -192,7 +192,7 @@ užbaigtos, o kiekvienas likęs neaiškus mazgas turi tiksliai įvardytą klausi
 
 ### 6. Bendras automobilių judėjimas ir aptarnavimas
 
-**Dabartinė būsena — vyksta.** [F auditas](reviews/F-transport-audit-2026-12-09.md) atskiria pritaikytas šaltinių pataisas nuo dar tikrinamų praktiškų manevrų. A–E priėmimas neperkeliamas naujam F etapui.
+**Dabartinė būsena — užbaigta, 9/10 sutarta apimtimi.** [F auditas](reviews/F-transport-audit-2026-12-09.md) ir [atkuriamas modelis](reviews/F-network-model-2026-12-09/README.md) saugo 64 trasų, 57 tikslių jungčių ir 695 108 transporto padėčių patikrą bei faktinę gyvo žemėlapio peržiūrą. Tai trijų nurodytų transporto modelių geometrija su užimtomis parkavimo vietomis ir aiškiais vietinio manevravimo apribojimais; kėlimo darbai ir sklandžios NPC vairavimo kreivės nepatvirtinamos.
 
 Sujungti zonų manevrų patikras į bendrą kelių sistemą: posūkiai iš pagrindinės
 gatvės, įvažiavimai, aklini galai, krovos maršrutas ir konteinerių aptarnavimas.
@@ -207,6 +207,12 @@ trajektoriją ir nepriklauso nuo per užimtą vietą vedančio pravažiavimo.
 Sujungti įėjimus, parkavimą, perėjas ir bendrus takus; suvienodinti dangų
 perėjimus. A rezervą vertinti kartu su keliu iki aptarnaujamo įėjimo.
 Rausvą dviračių taką peržiūrėti abiejose pagrindinėse įvažose ir sankirtose.
+
+F baigiamojoje peržiūroje užfiksuotas konkretus G kandidatas: šiaurinio
+raudono dviračių tako kirtimo sandūrų dvigubi kontūrai vizualiai primena
+bortus. Pagal šaltinius tai atvira įvaža; prieš linijų pataisą atskirti
+dangos sandūros grafiką nuo tikro pakelto borto. F modelis šių kontūrų
+nelaiko patvirtintu fiziniu transporto barjeru.
 
 **Baigta, kai:** maršrutai perskaitomi kaip vientisas tinklas; stovintys
 automobiliai, nauji želdynai ir bortai nepanaikina deklaruojamų jungčių.
@@ -282,7 +288,7 @@ atskirai. Viso kvartalo procentą skaičiuoti tik suskaidžius šiuos nevienodos
 apimties etapus į patikrinamus darbus; vien 1 iš 12 etapų nereiškia 8,3 %
 visos teritorijos darbo. Kokybės balas ir darbų baigtumas yra atskiri rodikliai.
 
-Kitas konkretus darbas: **F — bendras automobilių judėjimas ir aptarnavimas: posūkiai iš pagrindinės gatvės, įvažos, aklini galai, krovos ir konteinerių aptarnavimo maršrutai.**
+Kitas konkretus darbas: **G — pėsčiųjų ir dviračių tinklas: įėjimų, A rezervacijos, parkavimo, perėjų ir bendrų takų jungtys bei dangų perėjimai abiejose pagrindinėse įvažose.**
 
 ## Šaltiniai projekte
 
@@ -294,6 +300,8 @@ Kitas konkretus darbas: **F — bendras automobilių judėjimas ir aptarnavimas:
 - [B etapo manevrų santrauka](reviews/KL-Z002-stage-b-maneuver-2026-12-08.json)
 - [D2 šaltinių pataisos peržiūra](reviews/D2-source-correction-2026-12-09.md)
 - [D2 šaltinių ir įrodymų paketas](reviews/D2-source-2026-12-09/README.md)
+- [F transporto tinklo ir šaltinių auditas](reviews/F-transport-audit-2026-12-09.md)
+- [F atkuriamas transporto modelis](reviews/F-network-model-2026-12-09/README.md)
 - [Zonų sistema](ZONES.md)
 - [Darbo eiga](WORKFLOW.md)
 - [Istorinis vietos duomenų ir pataisų žurnalas](../MAP-WORK-QUEUE.md)

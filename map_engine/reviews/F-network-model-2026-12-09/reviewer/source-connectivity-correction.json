@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "date": "2026-12-09",
+  "status": "FINAL_ROOT_CONFIRMED_BOTH_GATES_RESTORED",
+  "prior_restrictive_scope_status": "withdrawn; confused inner parking dead end with distinct outer diagonal source connection",
+  "prior_vehicle_model_sha256": "a89fcca710bd1458ffdc5aad6ca541213ea677a7ab498877a39e2b7dad7d643d",
+  "current_vehicle_model_sha256": "158c2f7ae812c87aa4cf529bf2d82b6d1e94fd3d615453c13f38765deae173df",
+  "vehicle_numeric_geometry_unchanged": true,
+  "current_contract_sha256": "e33fbbd0da5cc877c5e96c9e6e634d2cf6e4eb066de91e3a049fba66343a26ff",
+  "current_criterion_3": "3. LCV/RIGID turi atvykimo liudijimus iš abiejų tikrų įvažų į sutartas krovos prieigos ir konteinerių sustojimo pozas, naudojant tikslų šiaurinį kirtimą ir šaltiniais patvirtintą išorinės įstrižinės aikštelės ryšį su pietine gatve. Išvykimas gali būti bendras iš tos pačios faktiškai pasiektos aptarnavimo pozos į tikrą South/Main arba LOCAL_S_OUT portalą; grįžimas per tuos pačius vartus ar būtinai į MainNE nereikalaujamas. Visos netikslinės stovėjimo vietos užimtos. Konkretus vidinės vakarinės aikštelės pėsčiųjų, pakopų ir sienelių mazgas nėra automobilinis pravažiavimas; atskira išorinė juosta su juo nesutapatinama. Už žemėlapio ribos kelionė nepatikrinta, centrinės ištisinės galų ties clipping apvažiuoti negalima.",
+  "positive_connection_evidence": "outer-diagonal-positive-connection.json",
+  "outer_source_objects": [
+    248595,
+    493181
+  ],
+  "outer_shared_edge_length_m": 4.845481962220373,
+  "north_crossing_source_objects": [
+    248595,
+    184172
+  ],
+  "north_crossing_source_boundary_code": 2434,
+  "root_required_route_composition_count": 64,
+  "additional_required_arrivals": [
+    "LCV north gate to loading",
+    "LCV north gate to containers",
+    "RIGID north gate to loading",
+    "RIGID north gate to containers"
+  ],
+  "allowed_exit_clarification": "Source-backed South/Main orLOCAL_S_OUT; shared departure only from exactly equal reached service poses; not forced same-gate return.",
+  "retained_limits": [
+    "Specific inner-west pedestrian/step/wall terminus excluded.",
+    "No reverse on mainstreet; full-body reverse confined to bounded actual manoeuvre region.",
+    "No double-solid crossing or clipping-end bypass.",
+    "No lifting/crane, docking-height or outside-map itinerary PASS."
+  ],
+  "history": [
+    "vehicle-dimensions-v1-pre-connectivity-correction.json",
+    "vehicle-dimensions-v2-restrictive-scope-withdrawn.json",
+    "solver-review-contract-v1-pre-connectivity-correction.md",
+    "solver-review-contract-v2-restrictive-scope-withdrawn.md",
+    "source-connectivity-correction-v2-withdrawn.json"
+  ]
+}
