@@ -1,7 +1,7 @@
 # D etapas — šiaurinis pastatas, parkavimas ir dangų užbaigimas
 
 <!-- D_STATUS_BEGIN -->
-**2026-12-09. Būsena: `applied_local_validated`.** D kandidatas pritaikytas pagrindiniam SVG; vietinės privalomos patikros praėjo. Viešo paskelbimo priėmimas dar laukiamas; `publication_verified: false`.
+**2026-12-09. Būsena: D etapas pritaikytas, paskelbtas ir patikrintas gyvame Chrome. Priėmimas — 5 iš 5 kriterijų, 100 % šio konkretaus etapo.**
 <!-- D_STATUS_END -->
 
 ## Problema ir projektinis sprendinys
@@ -70,7 +70,11 @@ Numatytas išsaugojimas apima A/B/C rezultatus, pastatų, gatvės, takų, želdy
 <!-- D_VALIDATION_END -->
 
 <!-- D_PUBLICATION_BEGIN -->
-**Publikavimo priėmimas dar laukiamas** (`publication_verified: false`). D priėmimas šioje redakcijoje — **4/5, 80 % tik šio etapo**. GitHub leidinys, vieši SVG baitai ir gyvas Chrome bus patvirtinti atskirai. [Publikavimo įrašas](D-north-building-publication-2026-12-09.json).
+D įgyvendinimo leidinys `39646e338badf339d9869ea2ae6db437b69fc175` paskelbtas; [GitHub Actions #63](https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48237363466) baigėsi sėkmingai. Visi 1,171,973 paskelbto SVG baitai sutampa su patikrintu šaltiniu. Gyvame Chrome sutapo leidinio, žemėlapio ir peržiūros tapatybės, 892 objektų skaičius, 17 + 7 parkavimo vietų metaduomenys, trys užpildų faktūros ir paslėptas redakcinis įėjimo žymeklis. Jo faktinė vieta lieka tikslintina.
+
+[Publikavimo įrodymai](D-north-building-publication-2026-12-09.json) apima [bendrą vaizdą](D-north-building-live-overview-2026-12-09.jpg) ir [detalų vaizdą](D-north-building-live-detail-2026-12-09.jpg). Tai originalios paskelbto puslapio JPEG ekrano nuotraukos.
+
+D priėmimas užbaigtas: **5/5, 100 % šio etapo**. Kitas darbas — **5 etapas (E), Liepojos g. 2, 4 ir 6 gyvenamųjų namų aplinka**. Viso kvartalo procentas ir 9/10 priėmimas nenustatyti.
 <!-- D_PUBLICATION_END -->
 
 ## Šaltiniai ir peržiūros įrodymai

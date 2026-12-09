@@ -40,6 +40,10 @@
     "apply_event_id": "event-20261209T052837Z-9bd898f079f24808",
     "draft_id": "draft-20261209T052508Z-9add85c282694da8",
     "request_file_sha256": "8418ed4814a348d242f0df0910ebdc5bd36ee657591a7a9c6a80d04b2a84fc86",
-    "publication_verified": false
+    "publication_verified": true,
+    "live_browser_verified": true,
+    "published_bytes_identical_to_tested_source": true,
+    "publication_audit": "map_engine/reviews/D-north-building-publication-2026-12-09.json",
+    "verified_implementation_revision": "39646e338badf339d9869ea2ae6db437b69fc175"
   }
 }

@@ -234,4 +234,4 @@ nenaudoja `zone_id`. Abi privalomos zonos, 39 saugomos atramos ir
 patvirtina 867 kitų objektų, 1 881 kitos piešimo figūros, visų 30 bendrų
 aprašų bei A/B/C rezultatų išsaugojimą. Paviršių ir parkavimo patikra
 aprašyta [D peržiūroje](reviews/D-north-building-2026-12-09.md).
-D publikavimo priėmimas dar laukiamas.
+D publikavimo priėmimas užbaigtas: vieši SVG baitai ir gyvas Chrome sutampa su patikrintu D šaltiniu.

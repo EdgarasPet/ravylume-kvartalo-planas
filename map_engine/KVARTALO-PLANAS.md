@@ -1,9 +1,9 @@
 # RAVYLUME — kvartalo užbaigimo planas iki vientiso 9/10 vaizdo
 
-Data: 2026-12-09. Būsena: A, B ir C etapai paskelbti ir patikrinti Chrome.
-D etapas pritaikytas; geometrijos, išsaugojimo ir vietinės privalomos patikros praėjo.
-D priėmimas — 4/5, 80 % tik šio etapo; publikavimo priėmimas dar laukiamas.
-Po D paskelbimo — 5 etapas (E), Liepojos g. 2, 4 ir 6 aplinka. Viso kvartalo 9/10 priėmimas neatliktas.
+Data: 2026-12-09. Būsena: A, B, C ir D etapai paskelbti ir patikrinti Chrome.
+D geometrijos, išsaugojimo, vietinių patikrų ir paskelbimo įrodymai užfiksuoti.
+D priėmimas užbaigtas: 5/5, 100 % šio etapo.
+Kitas darbas — 5 etapas (E), Liepojos g. 2, 4 ir 6 aplinka. Viso kvartalo 9/10 priėmimas neatliktas.
 
 ## Audito pagrindas ir dabartinė būsena
 
@@ -41,9 +41,9 @@ inventorizacija.
 | Pradiniame audite rytinės aikštelės šiaurinis galas baigėsi prie vejos, be jungties į esamą taką | `east-paver-west`, `east-paver-drive`, `east-paver-east`; peržiūros bbox `[91,194,116,210]` | B etapas užbaigtas: 6 m galva ir 1,80 m jungtis; galiniai manevrai ribotai patikrinti. Pritaikyto SVG ir viešo vaizdo sutapimas patvirtintas. |
 | Šiaurinės ilgos eilės galuose lieka tamsūs intarpai tarp trinkelių ir šoninių ribų | `row33-0`; `[37.2,185.8,84.2,194.4]` | C etape abu galai užbaigti iki esamų bortų; vietų ženklinimas išsaugotas. Paskelbtas vaizdas patikrintas. |
 | Pietinėje gatvelėje didelis vientisos tamsios spalvos lopas nesutampa su aplinkine faktūra | `1e35016f-1918-45bb-9f9d-36ba749f9208`; `[1.1,258.2,46.2,265.9]` | C etape pritaikytas gretimos gatvės raštas; pradinis kontūras išsaugotas. Paskelbtas vaizdas patikrintas. |
-| Šiauriau centro parkavimo linijų ritmas neužbaigtas; atskirai palikti trumpi brūkšniai | `[35,136,88,178]` | D etape pritaikytos dvi nuoseklios 17 + 7 vietų eilės ir statinės 5,25 / 6,00 m laisvos juostos. Laukia paskelbto vaizdo priėmimo. |
-| Šiaurinio pastato išpjovoje matomi balti paviršiaus tarpai | Apytikriai `[99,156,122,166]`; atviros „Aikštelė“ polilinijos `cc59de5d…`, `d93c0ae7…` | D etape pritaikyti trys tikslūs kiemo ir pėsčiųjų užpildai, iš viso 273,5439285 m²; pastatai ir išorinis fonas išsaugoti. Laukia paskelbto vaizdo priėmimo. |
-| Apytikslio įėjimo anotacija vizualiai maišosi su architektūriniu elementu | `door-turgus`; violetinis `f7cdb796…` registre yra balkonas | D etape redakcinis door-turgus paslėptas, jo vidinė geometrija ir tikrintinas statusas išsaugoti; abu balkonai lieka. Laukia paskelbto vaizdo priėmimo. |
+| Šiauriau centro parkavimo linijų ritmas neužbaigtas; atskirai palikti trumpi brūkšniai | `[35,136,88,178]` | D etape pritaikytos dvi nuoseklios 17 + 7 vietų eilės ir statinės 5,25 / 6,00 m laisvos juostos. Paskelbtas vaizdas patikrintas. |
+| Šiaurinio pastato išpjovoje matomi balti paviršiaus tarpai | Apytikriai `[99,156,122,166]`; atviros „Aikštelė“ polilinijos `cc59de5d…`, `d93c0ae7…` | D etape pritaikyti trys tikslūs kiemo ir pėsčiųjų užpildai, iš viso 273,5439285 m²; pastatai ir išorinis fonas išsaugoti. Paskelbtas vaizdas patikrintas. |
+| Apytikslio įėjimo anotacija vizualiai maišosi su architektūriniu elementu | `door-turgus`; violetinis `f7cdb796…` registre yra balkonas | D etape redakcinis door-turgus paslėptas, jo vidinė geometrija ir tikrintinas statusas išsaugoti; abu balkonai lieka. Paskelbtas vaizdas patikrintas. |
 | Stogų ir medžių vaizdavimo detalumas skiriasi | Šiaurinis pastatas, Liepojos g. 2/4/6, senos lajos ir naujas kiemas | Suvienodinti bendrą detalumo lygį, išsaugant prasmingus pastatų ir augalijos skirtumus. |
 
 Artimame vaizde patikrinta, kad rytinio „Maximos“ fasado laiptai jungiasi su
@@ -54,7 +54,7 @@ perėjos ir rausvas dviračių takas bendrame vaizde turi tęstinę struktūrą.
 
 Etapai apima dabartinio kvartalo 2D planą. Kiekvienas etapas turi konkrečią
 peržiūrą, o jo pakeitimai pritaikomi per galiojančią Map Engine darbo eigą.
-1, 2 ir 3 etapai **užbaigti, paskelbti ir patikrinti**. D etapas **pritaikytas, vietinės patikros praėjo; laukia publikavimo priėmimo**. 5–12 etapai
+1, 2, 3 ir 4 etapai **užbaigti, paskelbti ir patikrinti**. 5–12 etapai
 **suplanuoti**. Viso kvartalo pradinis auditas nėra visų pataisų užbaigimas.
 
 ### 1. Etaloninis kiemas ir visa artimiausia jo aplinka — užbaigta
@@ -117,7 +117,7 @@ C priėmimas — 5/5: vieši SVG baitai ir gyvas Chrome patikrinti;
 **Baigta, kai:** visas komercinis centras turi vientisą parkavimo ir
 pėsčiųjų dangų sistemą; galai, kampai ir įėjimų mazgai nepalieka atsitiktinių lopų.
 
-### 4. Šiaurinis pastatas ir jo aikštelės — pritaikyta, laukiama paskelbimo
+### 4. Šiaurinis pastatas ir jo aikštelės — užbaigta
 
 D etape pritaikytos 17 + 7 projektinės 2,50 × 5,10 m vietos, pilnas
 ženklinimo ritmas ir trys tikslūs 273,5439285 m² dangų užpildai.
@@ -128,7 +128,8 @@ pastatai ir balkonai lieka tikslūs. A/B/C ir bendros medžiagos išsaugotos.
 
 [D peržiūra](reviews/D-north-building-2026-12-09.md) saugo geometrijos,
 išsaugojimo, vaizdo ir pritaikymo įrodymus. Privalomos vietinės patikros
-praėjo. D priėmimas — **4/5, 80 % tik šio etapo**; publikavimo priėmimas laukiamas.
+praėjo. D priėmimas — **5/5, 100 % šio etapo**; vieši SVG baitai ir gyvas Chrome patikrinti.
+[Publikavimo įrodymai](reviews/D-north-building-publication-2026-12-09.json) išsaugoti.
 
 **Baigta, kai:** nuoseklus paviršių, parkavimo ir architektūros sprendinys
 pritaikytas audituota eiga, o vieši SVG baitai ir gyvas Chrome sutampa
@@ -234,8 +235,7 @@ atskirai. Viso kvartalo procentą skaičiuoti tik suskaidžius šiuos nevienodos
 apimties etapus į patikrinamus darbus; vien 1 iš 12 etapų nereiškia 8,3 %
 visos teritorijos darbo. Kokybės balas ir darbų baigtumas yra atskiri rodikliai.
 
-Kitas konkretus darbas: **užbaigti D publikavimo priėmimą; po jo —
-5 etapas (E), Liepojos g. 2, 4 ir 6 aplinka.**
+Kitas konkretus darbas: **5 etapas (E), Liepojos g. 2, 4 ir 6 aplinka.**
 
 ## Šaltiniai projekte
 

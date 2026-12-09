@@ -1,12 +1,100 @@
 {
   "schema_version": 1,
-  "status": "pending",
-  "recorded_at_utc": "2026-12-09T05:34:08+00:00",
-  "scope": "D-stage publication acceptance; implementation and local gates are recorded separately.",
-  "expected_map_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
-  "expected_viewer_sha256": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
-  "publication_verified": false,
-  "live_browser_verified": false,
+  "status": "passed",
+  "publication_verified": true,
+  "live_browser_verified": true,
+  "recorded_at_utc": "2026-12-09T05:41:03+00:00",
+  "scope": "D-stage north-building drawing finishes and their observed publication; no whole-quarter quality, actual-entrance or vehicle-turning certification.",
+  "verified_implementation_revision": "39646e338badf339d9869ea2ae6db437b69fc175",
+  "github_actions": {
+    "commit": "39646e338badf339d9869ea2ae6db437b69fc175",
+    "workflow_runs": [
+      {
+        "id": 48237363466,
+        "name": "Publish map",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 63,
+        "jobs_url": "https://api.github.com/repos/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48237363466/jobs",
+        "logs_url": "https://api.github.com/repos/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48237363466/logs",
+        "workflow_id": 443401092
+      }
+    ]
+  },
+  "verified_publish_workflow": {
+    "id": 48237363466,
+    "run_number": 63,
+    "url": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48237363466",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "public_bytes": {
+    "status": "passed",
+    "checked_at_utc": "2026-12-09T05:40:10Z",
+    "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/",
+    "manifest": {
+      "revision": "39646e338badf339d9869ea2ae6db437b69fc175",
+      "map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+      "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+      "build_time": 1796794750354
+    },
+    "published_svg_bytes": 1171973,
+    "published_svg_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+    "published_bytes_identical_to_tested_source": true
+  },
+  "live_browser": {
+    "browser": "Chrome (cloud)",
+    "door_turgus_display": "none",
+    "map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+    "native_object_count": 892,
+    "north_parking_count": "7",
+    "recess_court_fill": "url(#site-finish-pavement-_234c5c64)",
+    "recess_walk_fill": "url(#walkway-bond)",
+    "revision": "39646e338badf339d9869ea2ae6db437b69fc175",
+    "side_court_fill": "url(#site-finish-pavement-_234c5c64)",
+    "view_box": "34.445512820512825,126,96.10897435897435,66",
+    "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+    "west_parking_count": "17",
+    "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=34.44551%2C126%2C96.10897%2C66",
+    "detail_url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=76%2C140%2C56%2C40",
+    "detail_view_box": "74.87606837606837,140,58.24786324786324,40",
+    "status": "passed",
+    "checked_at_utc": "2026-12-09T05:41:01.219Z",
+    "screenshots": [
+      {
+        "view": "overview",
+        "repository_path": "map_engine/reviews/D-north-building-live-overview-2026-12-09.jpg",
+        "sha256": "3fc66884ecb86efe4580b9fd9570ebbe776086e79f48c7e1276f2d023eed8b36",
+        "bytes": 124688,
+        "width": 1363,
+        "height": 936,
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=34.44551%2C126%2C96.10897%2C66",
+        "view_box": [
+          34.445512820512825,
+          126.0,
+          96.10897435897435,
+          66.0
+        ],
+        "source": "Actual published page screenshot from Chrome; original JPEG bytes unchanged."
+      },
+      {
+        "view": "detail",
+        "repository_path": "map_engine/reviews/D-north-building-live-detail-2026-12-09.jpg",
+        "sha256": "49d9ce6e5ef4e62962b0a7c648fa9bf1f8a435eadad7485c8a7f7d9f0c9415c9",
+        "bytes": 63609,
+        "width": 1363,
+        "height": 936,
+        "url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=76%2C140%2C56%2C40",
+        "view_box": [
+          74.87606837606837,
+          140.0,
+          58.24786324786324,
+          40.0
+        ],
+        "source": "Actual published page screenshot from Chrome; original JPEG bytes unchanged."
+      }
+    ]
+  },
   "before_screenshot": {
     "repository_path": "map_engine/reviews/D-north-building-before-2026-12-09.jpg",
     "sha256": "c3e04958165725fbbd4d7466eae8ce5c7023f9443db31f7c336ddf02baf7cbae",
@@ -23,6 +111,19 @@
       "view_box": "34.445512820512825,126,96.10897435897435,66"
     }
   },
+  "verified_map_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+  "verified_viewer_sha256": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+  "dom_source_verification": {
+    "native_object_count": 892,
+    "parking_counts": [
+      17,
+      7
+    ],
+    "parking_counts_match_source": true,
+    "all_three_infill_fills_match_source": true,
+    "editorial_annotation_hidden": true,
+    "entrance_status_remains_needs_verification": true
+  },
   "root_application_verification": {
     "status": "applied",
     "applied_svg_sha256": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
@@ -31,6 +132,11 @@
     "apply_event_id": "event-20261209T052837Z-9bd898f079f24808",
     "draft_id": "draft-20261209T052508Z-9add85c282694da8",
     "request_file_sha256": "8418ed4814a348d242f0df0910ebdc5bd36ee657591a7a9c6a80d04b2a84fc86",
-    "publication_verified": false
-  }
+    "publication_verified": true,
+    "live_browser_verified": true,
+    "published_bytes_identical_to_tested_source": true,
+    "publication_audit": "map_engine/reviews/D-north-building-publication-2026-12-09.json",
+    "verified_implementation_revision": "39646e338badf339d9869ea2ae6db437b69fc175"
+  },
+  "note": "Records the observed first D implementation release. A later metadata-only commit may carry identical map and viewer bytes."
 }

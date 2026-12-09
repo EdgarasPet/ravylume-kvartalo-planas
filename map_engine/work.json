@@ -2,9 +2,9 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "D etapas pritaikytas; privalomos vietinės patikros praėjo, vyksta paskelbimas.",
+  "current_task": "D etapas paskelbtas; šiaurinio pastato dangos, parkavimo eilės ir gyvas Chrome vaizdas patikrinti.",
   "current_zone": "whole-district",
-  "next_action": "Patvirtinti D publikavimą ir gyvą Chrome; po jo 5 etapas (E) — Liepojos g. 2, 4 ir 6 aplinka.",
+  "next_action": "5 etapas (E): Liepojos g. 2, 4 ir 6 gyvenamųjų namų aplinka — laiptų, aikštelių, takų ir vejos jungtys.",
   "checkpoint_map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -51,7 +51,7 @@
   "last_map_change": {
     "task": "D — šiaurinis pastatas, 17 + 7 parkavimo vietos, dangos ir anotacija",
     "date": "2026-12-09",
-    "status": "applied-validated-awaiting-publication",
+    "status": "completed-project-proposal",
     "source_status": "proposal",
     "baseline_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
     "before_hash": "61051f659a7d9f1881d284ed330c91dde2967ed9a7fe1cf47bd02ab66c883bf7",
@@ -114,12 +114,12 @@
       {
         "id": "publication",
         "description": "GitHub leidinys, viešo SVG baitai ir gyvas Chrome sutampa.",
-        "passed": false
+        "passed": true
       }
     ],
-    "acceptance_passed": 4,
+    "acceptance_passed": 5,
     "acceptance_total": 5,
-    "completed_percent": 80,
+    "completed_percent": 100,
     "completion_scope": "Only D-stage project changes and their explicit acceptance criteria; not whole-quarter completion.",
     "validation": {
       "status": "passed",
@@ -158,8 +158,11 @@
       "independent_scope_and_geometry_review_passed": true,
       "independent_visual_review_passed": true,
       "applied_bytes_identical_to_reviewed_candidate": true,
-      "publication_verified": false,
-      "live_browser_verified": false
+      "publication_verified": true,
+      "live_browser_verified": true,
+      "published_bytes_identical_to_tested_source": true,
+      "verified_implementation_commit": "39646e338badf339d9869ea2ae6db437b69fc175",
+      "publication_audit": "map_engine/reviews/D-north-building-publication-2026-12-09.json"
     },
     "object_changes": {
       "operations": 25,
@@ -1890,15 +1893,16 @@
     "document": "map_engine/KVARTALO-PLANAS.md",
     "active_stage": 4,
     "active_label": "D — šiaurinis pastatas ir jo aikštelės",
-    "status": "stage-d-applied-publication-pending",
+    "status": "stage-d-completed",
     "next_stage": 5,
-    "next_label": "E — Liepojos g. 2, 4 ir 6 aplinka",
+    "next_label": "E — Liepojos g. 2, 4 ir 6 gyvenamųjų namų aplinka",
     "whole_quarter_percent": null,
     "note": "Stages are not equally weighted; one completed stage does not define the whole-quarter percentage.",
     "completed_stages": [
       1,
       2,
-      3
+      3,
+      4
     ]
   }
 }

@@ -400,4 +400,4 @@ anotacija su išsaugota vidine geometrija, galutiniame vaizde paslėpta.
 
 [D peržiūra](reviews/D-north-building-2026-12-09.md) saugo pritaikymo,
 geometrijos, išsaugojimo ir vietinių patikrų įrodymus.
-D publikavimo priėmimas dar laukiamas.
+D publikavimo priėmimas užbaigtas: vieši SVG baitai ir gyvas Chrome sutampa su patikrintu D šaltiniu.
