@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "D2 šaltinio klaida pataisyta ir paskelbta; visas D bei kiemo priartinimas patikrinti gyvoje peržiūroje. D priimtas 9/10 sutarta apimtimi.",
+  "current_task": "E šaltinių pataisos pritaikytos; 12 vietinių objektų, visas E vietinėje peržiūroje 9/10. Privalomos patikros praėjo; laukiama paskelbimo ir gyvos peržiūros.",
   "current_zone": "whole-district",
-  "next_action": "E — Liepojos g. 2, 4 ir 6 namų aplinka. Pirmiausia tikrinti 3D / ortofoto šaltinius, tikras prieigas ir stogo / žemės paviršiaus lygius, tada rengti draft.",
-  "checkpoint_map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+  "next_action": "Paskelbti patikrintą E SVG ir sutikrinti gyvos peržiūros hash, bendrą vaizdą bei priartintas jungtis. Tik po priėmimo pereiti prie F.",
+  "checkpoint_map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,
@@ -26,7 +26,8 @@
   "known_map_work": [
     "Kvartalo tikslinimą tęsti po vieną Edgaro parodytą vietą",
     "Istorinis objekto šaltinis savaime nepatvirtina dabartinės realios būklės",
-    "D2 šaltinio pataisa: istorinis north-recess-walk ID yra žemojo stogo figūra, ne atviras takas. Nesukurti pėsčiųjų jungties iš tuščios atlasRoof projekcijos vietos; naudoti išsaugotą 3D / ortofoto šaltinių paketą."
+    "D2 šaltinio pataisa: istorinis north-recess-walk ID yra žemojo stogo figūra, ne atviras takas. Nesukurti pėsčiųjų jungties iš tuščios atlasRoof projekcijos vietos; naudoti išsaugotą 3D / ortofoto šaltinių paketą.",
+    "E šaltinių pataisos saugo Nr.2/4/6 prieigų kontūrus; nekurti praėjimų po korpusais iš takų ašių ar stogo projekcijos. Pirminiai šaltiniai ir tikslūs likę klausimai E-source-2026-12-09 pakete."
   ],
   "verification": {
     "date": "2026-12-07",
@@ -50,34 +51,26 @@
     "scope": "Istorinis Engine 1.0 priėmimas prieš pirmą žemėlapio pakeitimą"
   },
   "last_map_change": {
-    "task": "D2 — Liepojos g. 12 žemo stogo, tikro kiemo, L sienelės ir architektūrinių projekcijų pataisa pagal 3D atlasą ir ortofoto",
+    "task": "E — Liepojos g. 2, 4 ir 6 šaltiniais pagrįstos prieigos, dangų intarpai ir grafinė sandūra",
     "date": "2026-12-09",
-    "status": "published-and-quality-accepted",
-    "source_status": "historical-source-with-explicit-uncertainties",
-    "before_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
-    "after_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
-    "candidate_map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
-    "draft_ids": [
-      "draft-20261209T154435Z-70197d8c409e4074",
-      "draft-20261209T155204Z-693afa350ad0441c"
-    ],
-    "event_ids": [
-      "event-20261209T154827Z-ec8f8924d3ad4019",
-      "event-20261209T155429Z-dc55322591b54c3d"
-    ],
-    "authorization": "Edgaras 2026-12-09 šiame pokalbyje pavedė tęsti RAVYLUME 2D mapą ir patikrinti per 3D atlasą klaidingą takelį virš namo („o tu isvis paziurek per 3d atlasa ar dar kur nes ten nesamone jau vbyksta taakelis kazkoks virsui namo nors ten isvis ne taip realiai yra“). Tai ankstesnio map tvarkymo, paskelbimo ir peržiūros pavedimo tąsa; work.json išsaugota ankstesnė tiesioginė autorizacija „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“. Autorizacija taikoma šiai konkrečiai peržiūrėtai D2 šaltinio korekcijai: tikro žemo denginio, kiemo dangų, istorinio žolės ploto ir L sienelės vaizdavimui. Operatorius prieš pritaikymą pats perskaitė request, diff ir sėkmingą check, patikrino 3D / ortofoto ir visos D dalies bei kiemo prieš / po vaizdus, geometrijos išsaugojimo auditą. Tai esamo vartotojo pavedimo taikymas jo apimtyje, ne išgalvotas naujas draft pritarimas. D bendras 9/10 priėmimas šiuo techniniu veiksmu neskelbiamas.",
-    "review_document": "map_engine/reviews/D2-source-correction-2026-12-09.md",
-    "source_evidence": "map_engine/reviews/D2-source-2026-12-09/README.md",
-    "geometry_audit": "map_engine/reviews/D2-source-correction-geometry-2026-12-09.json",
-    "independent_review": "map_engine/reviews/D2-source-correction-independent-2026-12-09.json",
-    "final_qa": "map_engine/reviews/D2-source-correction-final-qa-2026-12-09.json",
-    "validation_audit": "map_engine/reviews/D2-source-correction-validation-2026-12-09.json",
+    "status": "applied-validated-awaiting-publication",
+    "before_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+    "after_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+    "candidate_map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+    "draft_id": "draft-20261209T165909Z-8f4dc90d47cc4895",
+    "event_id": "event-20261209T170217Z-84b3dfcc70b24860",
+    "authorization": "Edgaras 2026-12-09 šiame pokalbyje po D2 rezultato ir įvardyto kito E etapo parašė „tesk“. Tai tiesioginis pavedimas tęsti Liepojos g. 2, 4 ir 6 aplinkos tvarkymą, taikant ankstesnį nurodymą tikrinti 3D atlasą ir realius šaltinius. Esamame work.json išsaugota ankstesnė platesnė map tvarkymo, publikavimo ir naršyklės patikros autorizacija: „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“.\n\nŠi autorizacija taikoma konkrečiam peržiūrėtam E draft-20261209T165909Z-8f4dc90d47cc4895, kandidato hash ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779: 12 ribotų paviršių / grafinių objektų, išsaugant visus senus pastatus, prieigų kontūrus, bendras definitions ir A/B/C/D. Operatorius perskaitė request, diff, sėkmingą check, patikrino realius 3D atlaso vaizdus, registruotą ortofoto, viso E prieš / po vaizdą, namų priartinimus ir Nr.4–6 siūlės pataisą. Tai esamo vartotojo pavedimo taikymas jo apimtyje, ne išgalvotas naujas vartotojo pritarimas. Galutinis priėmimas priklauso nuo paskelbto rezultato patikros.",
+    "review_document": "map_engine/reviews/E-residential-source-correction-2026-12-09.md",
+    "source_evidence": "map_engine/reviews/E-source-2026-12-09/README.md",
+    "geometry_audit": "map_engine/reviews/E-source-correction-geometry-2026-12-09.json",
+    "independent_review": "map_engine/reviews/E-source-correction-independent-2026-12-09.json",
+    "validation_audit": "map_engine/reviews/E-source-correction-validation-2026-12-09.json",
     "validation": {
       "date": "2026-12-09",
-      "map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+      "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
       "source_unchanged_during_gates": true,
       "python_tests": 153,
-      "python_reported_seconds": 129.173,
+      "python_reported_seconds": 120.135,
       "command_results": {
         "validate": {
           "command": [
@@ -85,12 +78,12 @@
             "-m",
             "map_engine.cli",
             "--output-json",
-            ".map-work/d2/gates/validate.json",
+            ".map-work/e/gates/validate.json",
             "validate"
           ],
           "exit_code": 0,
-          "seconds": 1.993,
-          "log": ".map-work/d2/gates/validate.log"
+          "seconds": 1.967,
+          "log": ".map-work/e/gates/validate.log"
         },
         "viewer_tests": {
           "command": [
@@ -98,8 +91,8 @@
             "tests/map-viewer.test.cjs"
           ],
           "exit_code": 0,
-          "seconds": 2.754,
-          "log": ".map-work/d2/gates/viewer_tests.log"
+          "seconds": 2.562,
+          "log": ".map-work/e/gates/viewer_tests.log"
         },
         "zones": {
           "command": [
@@ -107,13 +100,13 @@
             "-m",
             "map_engine.cli",
             "--output-json",
-            ".map-work/d2/gates/zones.json",
+            ".map-work/e/gates/zones.json",
             "zones",
             "--check"
           ],
           "exit_code": 0,
-          "seconds": 5.035,
-          "log": ".map-work/d2/gates/zones.log"
+          "seconds": 3.849,
+          "log": ".map-work/e/gates/zones.log"
         },
         "python_tests": {
           "command": [
@@ -128,8 +121,8 @@
             "-v"
           ],
           "exit_code": 0,
-          "seconds": 129.473,
-          "log": ".map-work/d2/gates/python_tests.log"
+          "seconds": 120.377,
+          "log": ".map-work/e/gates/python_tests.log"
         },
         "build": {
           "command": [
@@ -137,71 +130,47 @@
             "scripts/build_pages.py"
           ],
           "exit_code": 0,
-          "seconds": 4.059,
-          "log": ".map-work/d2/gates/build.log"
+          "seconds": 3.475,
+          "log": ".map-work/e/gates/build.log"
         }
       },
       "all_passed": true,
       "build_source_bytes_identical": true,
-      "verified_build_file": "public/planas/map.80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313.svg",
-      "verification_note": "Verified the actual versioned SVG named in the Pages build. An initial auxiliary comparison looked for non-existent public/planas/map.svg; all five required commands had already passed. Corrected the auxiliary filename and compared exact bytes without rerunning successful tests.",
       "viewer_acceptance_groups": 15,
-      "build": {
-        "status": "ready",
-        "source": "planas/map.svg",
-        "objects": 898,
-        "map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
-        "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
-        "output": "public/planas/"
-      }
+      "verified_build_file": "public/planas/map.ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779.svg",
+      "independent_review": "passed; whole E candidate 9/10, pending live review"
     },
     "design": {
-      "false_walkway_reclassified_as_lower_roof": true,
-      "lower_roof_area_m2": 62.825638,
-      "slab_courtyard_area_m2": 552.086314,
-      "grass_area_m2": 38.502979,
-      "east_pavers_area_m2": 24.371736,
-      "real_L_wall_preserved": true,
-      "neutral_projection_overlays": 2,
-      "existing_building_geometry_preserved": true,
-      "A_B_C_preserved": true,
-      "previous_24_bay_proposal_preserved": true,
-      "new_route_claimed": false,
-      "original_screen_space_leaves_preserved": 424
+      "whole_stage_bbox": [
+        -12,
+        252,
+        62,
+        333
+      ],
+      "original_district_clip_preserved": true,
+      "existing_objects_preserved": 898,
+      "new_objects": 12,
+      "original_non_scaling_stroke_leaves_preserved": 424,
+      "named_approach_anchors_preserved": 5,
+      "false_grass_repairs_m2": [
+        13.732270142780635,
+        14.727635204724757,
+        5.733786563369904
+      ],
+      "white_seam_fill_m2": 0.17270075,
+      "new_under_building_route": false
     },
     "publication": {
-      "status": "passed",
-      "implementation_commit": "e444b8c3c211d0d20734deb6c108dda6f75daf2e",
-      "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48343538213",
-      "github_actions_conclusion": "success",
-      "published_map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
-      "published_bytes_identical_to_tested_source": true,
-      "live_browser_verified": true,
-      "audit": "map_engine/reviews/D2-source-correction-publication-2026-12-09.json"
+      "status": "pending"
     },
     "design_quality_acceptance": {
-      "status": "accepted",
-      "subjective_score": 9,
+      "status": "local-review-passed-live-review-pending",
+      "candidate_subjective_score": 9,
+      "before_score": 7.5,
       "scale": 10,
-      "scope": "D — north building, its parking areas and affected connections; not whole-quarter or survey accuracy",
-      "basis": [
-        "False walkway corrected to source-visible lower roof.",
-        "Continuous slab courtyard with real L wall and limited source-backed grass.",
-        "Both preserved projections now fit neutral architectural palette.",
-        "Whole D and closeup show no essential graphic gap or interrupted existing connection.",
-        "Source boundaries and unresolved material/function details explicitly retained."
-      ],
-      "remaining_nonblocking_limits": [
-        "Exact projection purpose and roof material remain unverified.",
-        "Some material edges and graphic seam widths are schematic.",
-        "Historical grass geometry is not a new field survey.",
-        "Roof equipment detail belongs to a later separate stage."
-      ],
-      "essential_remaining_defects": [],
-      "before_review_score": 6.5,
-      "intermediate_score": 8
-    },
-    "publication_audit": "map_engine/reviews/D2-source-correction-publication-2026-12-09.json"
+      "scope": "Whole visible E surroundings and affected connections within original district clip",
+      "essential_remaining_defects": []
+    }
   },
   "zone_system": {
     "stage": "first-exact-zone-and-viewer",
@@ -2042,15 +2011,169 @@
         "unchanged_other_paint_records": 1881,
         "unchanged_root_definitions": 30
       }
+    },
+    {
+      "task": "D2 — Liepojos g. 12 žemo stogo, tikro kiemo, L sienelės ir architektūrinių projekcijų pataisa pagal 3D atlasą ir ortofoto",
+      "date": "2026-12-09",
+      "status": "published-and-quality-accepted",
+      "source_status": "historical-source-with-explicit-uncertainties",
+      "before_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236",
+      "after_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+      "candidate_map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+      "draft_ids": [
+        "draft-20261209T154435Z-70197d8c409e4074",
+        "draft-20261209T155204Z-693afa350ad0441c"
+      ],
+      "event_ids": [
+        "event-20261209T154827Z-ec8f8924d3ad4019",
+        "event-20261209T155429Z-dc55322591b54c3d"
+      ],
+      "authorization": "Edgaras 2026-12-09 šiame pokalbyje pavedė tęsti RAVYLUME 2D mapą ir patikrinti per 3D atlasą klaidingą takelį virš namo („o tu isvis paziurek per 3d atlasa ar dar kur nes ten nesamone jau vbyksta taakelis kazkoks virsui namo nors ten isvis ne taip realiai yra“). Tai ankstesnio map tvarkymo, paskelbimo ir peržiūros pavedimo tąsa; work.json išsaugota ankstesnė tiesioginė autorizacija „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“. Autorizacija taikoma šiai konkrečiai peržiūrėtai D2 šaltinio korekcijai: tikro žemo denginio, kiemo dangų, istorinio žolės ploto ir L sienelės vaizdavimui. Operatorius prieš pritaikymą pats perskaitė request, diff ir sėkmingą check, patikrino 3D / ortofoto ir visos D dalies bei kiemo prieš / po vaizdus, geometrijos išsaugojimo auditą. Tai esamo vartotojo pavedimo taikymas jo apimtyje, ne išgalvotas naujas draft pritarimas. D bendras 9/10 priėmimas šiuo techniniu veiksmu neskelbiamas.",
+      "review_document": "map_engine/reviews/D2-source-correction-2026-12-09.md",
+      "source_evidence": "map_engine/reviews/D2-source-2026-12-09/README.md",
+      "geometry_audit": "map_engine/reviews/D2-source-correction-geometry-2026-12-09.json",
+      "independent_review": "map_engine/reviews/D2-source-correction-independent-2026-12-09.json",
+      "final_qa": "map_engine/reviews/D2-source-correction-final-qa-2026-12-09.json",
+      "validation_audit": "map_engine/reviews/D2-source-correction-validation-2026-12-09.json",
+      "validation": {
+        "date": "2026-12-09",
+        "map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+        "source_unchanged_during_gates": true,
+        "python_tests": 153,
+        "python_reported_seconds": 129.173,
+        "command_results": {
+          "validate": {
+            "command": [
+              "python",
+              "-m",
+              "map_engine.cli",
+              "--output-json",
+              ".map-work/d2/gates/validate.json",
+              "validate"
+            ],
+            "exit_code": 0,
+            "seconds": 1.993,
+            "log": ".map-work/d2/gates/validate.log"
+          },
+          "viewer_tests": {
+            "command": [
+              "node",
+              "tests/map-viewer.test.cjs"
+            ],
+            "exit_code": 0,
+            "seconds": 2.754,
+            "log": ".map-work/d2/gates/viewer_tests.log"
+          },
+          "zones": {
+            "command": [
+              "python",
+              "-m",
+              "map_engine.cli",
+              "--output-json",
+              ".map-work/d2/gates/zones.json",
+              "zones",
+              "--check"
+            ],
+            "exit_code": 0,
+            "seconds": 5.035,
+            "log": ".map-work/d2/gates/zones.log"
+          },
+          "python_tests": {
+            "command": [
+              "python",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tests",
+              "-p",
+              "test_map_*.py",
+              "-v"
+            ],
+            "exit_code": 0,
+            "seconds": 129.473,
+            "log": ".map-work/d2/gates/python_tests.log"
+          },
+          "build": {
+            "command": [
+              "python",
+              "scripts/build_pages.py"
+            ],
+            "exit_code": 0,
+            "seconds": 4.059,
+            "log": ".map-work/d2/gates/build.log"
+          }
+        },
+        "all_passed": true,
+        "build_source_bytes_identical": true,
+        "verified_build_file": "public/planas/map.80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313.svg",
+        "verification_note": "Verified the actual versioned SVG named in the Pages build. An initial auxiliary comparison looked for non-existent public/planas/map.svg; all five required commands had already passed. Corrected the auxiliary filename and compared exact bytes without rerunning successful tests.",
+        "viewer_acceptance_groups": 15,
+        "build": {
+          "status": "ready",
+          "source": "planas/map.svg",
+          "objects": 898,
+          "map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+          "viewer_hash": "25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed",
+          "output": "public/planas/"
+        }
+      },
+      "design": {
+        "false_walkway_reclassified_as_lower_roof": true,
+        "lower_roof_area_m2": 62.825638,
+        "slab_courtyard_area_m2": 552.086314,
+        "grass_area_m2": 38.502979,
+        "east_pavers_area_m2": 24.371736,
+        "real_L_wall_preserved": true,
+        "neutral_projection_overlays": 2,
+        "existing_building_geometry_preserved": true,
+        "A_B_C_preserved": true,
+        "previous_24_bay_proposal_preserved": true,
+        "new_route_claimed": false,
+        "original_screen_space_leaves_preserved": 424
+      },
+      "publication": {
+        "status": "passed",
+        "implementation_commit": "e444b8c3c211d0d20734deb6c108dda6f75daf2e",
+        "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48343538213",
+        "github_actions_conclusion": "success",
+        "published_map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+        "published_bytes_identical_to_tested_source": true,
+        "live_browser_verified": true,
+        "audit": "map_engine/reviews/D2-source-correction-publication-2026-12-09.json"
+      },
+      "design_quality_acceptance": {
+        "status": "accepted",
+        "subjective_score": 9,
+        "scale": 10,
+        "scope": "D — north building, its parking areas and affected connections; not whole-quarter or survey accuracy",
+        "basis": [
+          "False walkway corrected to source-visible lower roof.",
+          "Continuous slab courtyard with real L wall and limited source-backed grass.",
+          "Both preserved projections now fit neutral architectural palette.",
+          "Whole D and closeup show no essential graphic gap or interrupted existing connection.",
+          "Source boundaries and unresolved material/function details explicitly retained."
+        ],
+        "remaining_nonblocking_limits": [
+          "Exact projection purpose and roof material remain unverified.",
+          "Some material edges and graphic seam widths are schematic.",
+          "Historical grass geometry is not a new field survey.",
+          "Roof equipment detail belongs to a later separate stage."
+        ],
+        "essential_remaining_defects": [],
+        "before_review_score": 6.5,
+        "intermediate_score": 8
+      },
+      "publication_audit": "map_engine/reviews/D2-source-correction-publication-2026-12-09.json"
     }
   ],
   "quarter_roadmap": {
     "document": "map_engine/KVARTALO-PLANAS.md",
     "active_stage": 5,
     "active_label": "E — Liepojos g. 2, 4 ir 6 gyvenamųjų namų aplinka",
-    "status": "stage-d-accepted-ready-for-e",
+    "status": "stage-e-applied-awaiting-published-review",
     "next_stage": 5,
-    "next_label": "E — šaltinių peržiūra ir namų aplinkos pataisos",
+    "next_label": "E — paskelbto rezultato kokybės priėmimas",
     "whole_quarter_percent": null,
     "note": "Stages are not equally weighted; one completed stage does not define the whole-quarter percentage.",
     "completed_stages": [
@@ -2063,27 +2186,20 @@
       "stage": 6,
       "label": "F — bendras automobilių judėjimas ir aptarnavimas"
     },
-    "quality_review": "map_engine/reviews/D2-source-correction-2026-12-09.md"
+    "quality_review": "map_engine/reviews/E-residential-source-correction-2026-12-09.md"
   },
   "quality_reassessment": {
     "date": "2026-12-09",
-    "status": "accepted-after-published-review",
-    "review_document": "map_engine/reviews/D2-source-correction-2026-12-09.md",
-    "subjective_visual_score": 9,
+    "status": "pending-published-review",
+    "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+    "review_document": "map_engine/reviews/E-residential-source-correction-2026-12-09.md",
+    "subjective_visual_score": null,
     "candidate_subjective_score": 9,
-    "previous_accepted_review_score": 6.5,
+    "previous_review_score": 7.5,
     "score_scale": 10,
     "target_score": 9,
     "completed_percent": null,
-    "map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
-    "reason": "Whole D and courtyard closeup reviewed in live Chrome; exact published SVG bytes and DOM hash match tested source. The mistaken walkway is a lower roof, slab courtyard/L wall/grass are source-backed, neutral projection graphics remove the palette defect, and no essential gap or interrupted connection remains.",
-    "publication_audit": "map_engine/reviews/D2-source-correction-publication-2026-12-09.json",
-    "remaining_nonblocking_limits": [
-      "Exact projection purpose and roof material remain unverified.",
-      "Some material edges and graphic seam widths are schematic.",
-      "Historical grass geometry is not a new field survey.",
-      "Roof equipment detail belongs to a later separate stage."
-    ]
+    "reason": "Whole E, three house details and seam before/after reviewed locally; independent source and geometry review accepted. Published viewer still requires verification."
   },
   "quality_completion_rule": {
     "required": true,
@@ -2119,6 +2235,26 @@
       "reason": "First technical change package was published successfully, but the wider D design quality remains incomplete: isolated walkway strip, unresolved internal curbs and unclear architectural/surface hierarchy.",
       "historical_technical_acceptance_preserved": true,
       "map_hash": "d36db0d8695713007baf3faaaa38fef329c8a13284c33f3a455717b8d2726236"
+    },
+    {
+      "date": "2026-12-09",
+      "status": "accepted-after-published-review",
+      "review_document": "map_engine/reviews/D2-source-correction-2026-12-09.md",
+      "subjective_visual_score": 9,
+      "candidate_subjective_score": 9,
+      "previous_accepted_review_score": 6.5,
+      "score_scale": 10,
+      "target_score": 9,
+      "completed_percent": null,
+      "map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+      "reason": "Whole D and courtyard closeup reviewed in live Chrome; exact published SVG bytes and DOM hash match tested source. The mistaken walkway is a lower roof, slab courtyard/L wall/grass are source-backed, neutral projection graphics remove the palette defect, and no essential gap or interrupted connection remains.",
+      "publication_audit": "map_engine/reviews/D2-source-correction-publication-2026-12-09.json",
+      "remaining_nonblocking_limits": [
+        "Exact projection purpose and roof material remain unverified.",
+        "Some material edges and graphic seam widths are schematic.",
+        "Historical grass geometry is not a new field survey.",
+        "Roof equipment detail belongs to a later separate stage."
+      ]
     }
   ]
 }

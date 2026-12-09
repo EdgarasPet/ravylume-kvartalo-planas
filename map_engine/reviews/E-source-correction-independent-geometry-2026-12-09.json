@@ -1,0 +1,310 @@
+{
+  "reviewer": "independent source_review",
+  "base_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+  "candidate_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "preservation": {
+    "objects_before": 898,
+    "objects_after": 910,
+    "modified_or_removed_original_objects": [],
+    "added_ids": [
+      "e-house2-neutral-projection-edges-20261209",
+      "e-house4-nw-neutral-projection-edges-20261209",
+      "e-house4-south-neutral-projection-edges-20261209",
+      "e-liepojos2-east-concrete-20261209",
+      "e-liepojos2-north-block-pavers-20261209",
+      "e-liepojos2-north-slab-pavers-20261209",
+      "e-liepojos2-south-metal-20261209",
+      "e-liepojos4-6-paving-seam-fill-20261209",
+      "e-liepojos4-north-concrete-20261209",
+      "e-liepojos4-north-foundations-20261209",
+      "e-liepojos4-nw-slab-pavers-20261209",
+      "e-liepojos6-east-concrete-20261209"
+    ],
+    "paint_leaves_before": 1923,
+    "paint_leaves_after": 1958,
+    "original_leaf_signature_changes": [],
+    "original_leaf_relative_order_preserved": true,
+    "all_original_defs_byte_identical": true,
+    "original_non_scaling_stroke_leaves": 424,
+    "original_non_scaling_stroke_leaf_signatures_identical": true,
+    "original_anchor_byte_identity": {
+      "liepojos2-survey-landing": true,
+      "liepojos2-south-approach": true,
+      "liepojos4-survey-landing": true,
+      "liepojos6-survey-landing": true,
+      "liepojos6-survey-seam": true
+    },
+    "new_metric_paint_envelope_bbox": [
+      0.068,
+      260.11,
+      45.773499,
+      317.799347
+    ],
+    "new_paint_inside_review_bbox": true
+  },
+  "source_geometry_independent_recalculation": [
+    {
+      "id": "e-liepojos2-east-concrete-20261209",
+      "area_m2": 10.49736329615439,
+      "outside_source_m2": 1.8409316453471547e-06,
+      "overlap_preserved_roof_m2": 2.054243850579951e-07,
+      "outside_district_m2": 0,
+      "symmetric_difference_expected_m2": 2.836156681951252e-06,
+      "overlap_protected_surfaces_m2": [
+        {
+          "id": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+          "area": 0
+        },
+        {
+          "id": "1e35016f-1918-45bb-9f9d-36ba749f9208",
+          "area": 0
+        }
+      ]
+    },
+    {
+      "id": "e-liepojos2-south-metal-20261209",
+      "area_m2": 16.427619005107175,
+      "outside_source_m2": 1.9416884242673405e-06,
+      "overlap_preserved_roof_m2": 2.204039333264518e-07,
+      "outside_district_m2": 0,
+      "symmetric_difference_expected_m2": 4.651444982073372e-06,
+      "overlap_protected_surfaces_m2": [
+        {
+          "id": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+          "area": 0
+        },
+        {
+          "id": "1e35016f-1918-45bb-9f9d-36ba749f9208",
+          "area": 0
+        }
+      ]
+    },
+    {
+      "id": "e-liepojos4-north-concrete-20261209",
+      "area_m2": 10.625239624196183,
+      "outside_source_m2": 2.397026037215255e-06,
+      "overlap_preserved_roof_m2": 1.7351430869894102e-07,
+      "outside_district_m2": 0,
+      "symmetric_difference_expected_m2": 4.614646059053484e-06,
+      "overlap_protected_surfaces_m2": [
+        {
+          "id": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+          "area": 0
+        },
+        {
+          "id": "1e35016f-1918-45bb-9f9d-36ba749f9208",
+          "area": 0
+        }
+      ]
+    },
+    {
+      "id": "e-liepojos4-north-foundations-20261209",
+      "area_m2": 2.575355650667916,
+      "outside_source_m2": 2.114010385412257e-06,
+      "overlap_preserved_roof_m2": 1.3566022971644998e-08,
+      "outside_district_m2": 0,
+      "symmetric_difference_expected_m2": 4.3591062421910465e-06,
+      "overlap_protected_surfaces_m2": [
+        {
+          "id": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+          "area": 0
+        },
+        {
+          "id": "1e35016f-1918-45bb-9f9d-36ba749f9208",
+          "area": 0
+        }
+      ]
+    },
+    {
+      "id": "e-liepojos6-east-concrete-20261209",
+      "area_m2": 7.462334110072334,
+      "outside_source_m2": 9.41257894737646e-07,
+      "overlap_preserved_roof_m2": 8.416009222855791e-07,
+      "outside_district_m2": 7.73070496506989e-08,
+      "symmetric_difference_expected_m2": 2.2615840862272307e-06,
+      "overlap_protected_surfaces_m2": [
+        {
+          "id": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+          "area": 0
+        },
+        {
+          "id": "1e35016f-1918-45bb-9f9d-36ba749f9208",
+          "area": 0
+        }
+      ]
+    },
+    {
+      "id": "e-liepojos2-north-block-pavers-20261209",
+      "area_m2": 13.732270142780635,
+      "outside_source_m2": 5.2435211728152353e-08,
+      "overlap_preserved_roof_m2": 0,
+      "outside_district_m2": 0,
+      "symmetric_difference_expected_m2": 2.381518598326693e-06,
+      "overlap_protected_surfaces_m2": [
+        {
+          "id": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+          "area": 0
+        },
+        {
+          "id": "1e35016f-1918-45bb-9f9d-36ba749f9208",
+          "area": 0
+        }
+      ]
+    },
+    {
+      "id": "e-liepojos2-north-slab-pavers-20261209",
+      "area_m2": 14.727635204724757,
+      "outside_source_m2": 1.2889654499304015e-06,
+      "overlap_preserved_roof_m2": 0,
+      "outside_district_m2": 0,
+      "symmetric_difference_expected_m2": 8.138266052171161e-06,
+      "overlap_protected_surfaces_m2": [
+        {
+          "id": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+          "area": 0
+        },
+        {
+          "id": "1e35016f-1918-45bb-9f9d-36ba749f9208",
+          "area": 0
+        }
+      ]
+    },
+    {
+      "id": "e-liepojos4-nw-slab-pavers-20261209",
+      "area_m2": 5.733786563369904,
+      "outside_source_m2": 2.128614141838625e-06,
+      "overlap_preserved_roof_m2": 4.897833605355117e-07,
+      "outside_district_m2": 0,
+      "symmetric_difference_expected_m2": 4.014058959000977e-06,
+      "overlap_protected_surfaces_m2": [
+        {
+          "id": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+          "area": 0
+        },
+        {
+          "id": "1e35016f-1918-45bb-9f9d-36ba749f9208",
+          "area": 0
+        }
+      ]
+    },
+    {
+      "id": "e-liepojos4-6-paving-seam-fill-20261209",
+      "area_m2": 0.17270075000215002,
+      "outside_source_m2": 0,
+      "overlap_preserved_roof_m2": 1.1737938621081412e-08,
+      "outside_district_m2": 0,
+      "symmetric_difference_expected_m2": null,
+      "overlap_protected_surfaces_m2": [
+        {
+          "id": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+          "area": 0
+        },
+        {
+          "id": "1e35016f-1918-45bb-9f9d-36ba749f9208",
+          "area": 0
+        }
+      ]
+    }
+  ],
+  "material_pixel_samples": [
+    {
+      "case": "nr2-north",
+      "source_id": 493220,
+      "sample_count": 1374,
+      "green_before": 1328,
+      "green_after": 0,
+      "green_fraction_before": 0.9665211062590975,
+      "green_fraction_after": 0.0
+    },
+    {
+      "case": "nr2-north",
+      "source_id": 493299,
+      "sample_count": 1461,
+      "green_before": 1383,
+      "green_after": 31,
+      "green_fraction_before": 0.946611909650924,
+      "green_fraction_after": 0.021218343600273786
+    },
+    {
+      "case": "nr4-northwest",
+      "source_id": 493296,
+      "sample_count": 574,
+      "green_before": 571,
+      "green_after": 68,
+      "green_fraction_before": 0.9947735191637631,
+      "green_fraction_after": 0.11846689895470383
+    }
+  ],
+  "render_manifest_hash_checks": [
+    {
+      "file": ".map-work/e/candidate-v2-full-e.png",
+      "matches_manifest": true
+    },
+    {
+      "file": ".map-work/e/candidate-v2-full-e.svg",
+      "matches_manifest": true
+    },
+    {
+      "file": ".map-work/e/candidate-v2-house2.png",
+      "matches_manifest": true
+    },
+    {
+      "file": ".map-work/e/candidate-v2-house2.svg",
+      "matches_manifest": true
+    },
+    {
+      "file": ".map-work/e/candidate-v2-house4.png",
+      "matches_manifest": true
+    },
+    {
+      "file": ".map-work/e/candidate-v2-house4.svg",
+      "matches_manifest": true
+    },
+    {
+      "file": ".map-work/e/candidate-v2-house6.png",
+      "matches_manifest": true
+    },
+    {
+      "file": ".map-work/e/candidate-v2-house6.svg",
+      "matches_manifest": true
+    },
+    {
+      "file": ".map-work/e/candidate-v2-junction.png",
+      "matches_manifest": true
+    },
+    {
+      "file": ".map-work/e/candidate-v2-junction.svg",
+      "matches_manifest": true
+    }
+  ],
+  "method_limits": [
+    "Exact polygon geometry and pixel sampling answer different questions; pixel samples are not exact paint area.",
+    "New paint envelopes use metric stroke widths. Original non-scaling strokes remain byte- and context-identical.",
+    "Source material does not prove access rights, present-day use, measured elevation, door location or under-building connection."
+  ],
+  "passed": true,
+  "material_pixel_sample_interpretation": {
+    "nr2_493299": "31 remaining green-classified pixels are within0.03146m of the exact source boundary: raster transition samples, not an interior grass patch.",
+    "nr4_493296": "68 remaining green-classified samples coincide with the neutral dark projection edge, including exact RGB(81,91,85). The simple G>R+5 threshold also classifies this gray-green line; inspected diagnostic shows paved fill throughout the strip.",
+    "diagnostic": "nr4-pixel-boundary-diagnostic.png"
+  },
+  "v1_to_v2_review_binding": {
+    "v1_hash": "7bfb78acbf807fc71aa04276a0f7b2a16ad86d7660913e76555ac2dd4e9bb352",
+    "modified_v1_objects": [],
+    "added_ids": [
+      "e-liepojos4-6-paving-seam-fill-20261209"
+    ],
+    "full_view_pixel_difference_bbox": [
+      864,
+      1114,
+      871,
+      1142
+    ],
+    "full_view_difference_local_bbox": [
+      31.73187414500684,
+      308.39625,
+      32.08618331053352,
+      309.81375
+    ]
+  }
+}

@@ -1,0 +1,471 @@
+{
+  "map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+  "stage": "E — Liepojos g. 2, 4, 6 surroundings",
+  "review_bbox": [
+    -12,
+    252,
+    62,
+    333
+  ],
+  "source_ortho_bbox": [
+    -8,
+    260,
+    58,
+    338
+  ],
+  "editable_geometry_boundary_defined": false,
+  "scope_note": "Review/search windows only; preserve district clip. Whole visible E surroundings plus affected shared road/walk connections. House 6 continues beyond the original map boundary.",
+  "buildings": [
+    {
+      "address": "Liepojos g. 2",
+      "svg_id": "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
+      "svg_bbox": [
+        -1.173,
+        266.056,
+        15.605,
+        295.879
+      ],
+      "source_role": "atlasRoof",
+      "source_note": "BU_GRPK_PASTAT_82423cf0-881a-4f4a-82a7-ba64ff584922 · registro kontūras ir 2022 m. LiDAR stogo patikra",
+      "official_topo_features": [
+        477773
+      ],
+      "ground_footprint_asserted": false
+    },
+    {
+      "address": "Liepojos g. 4",
+      "svg_id": "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee",
+      "svg_bbox": [
+        14.639,
+        280.521,
+        45.391,
+        310.492
+      ],
+      "source_role": "atlasRoof",
+      "source_note": "BU_GRPK_PASTAT_BBEFB290-A090-4BDB-9C89-B41089F692E2 · registro kontūras ir 2022 m. LiDAR stogo patikra",
+      "official_topo_features": [
+        493089,
+        493087
+      ],
+      "ground_footprint_asserted": false
+    },
+    {
+      "address": "Liepojos g. 6",
+      "svg_id": "auto-building-37b9c739-532c-556a-8230-0181429f0756",
+      "svg_bbox": [
+        31.416,
+        309.707,
+        43.711,
+        317.644
+      ],
+      "source_role": "atlasRoof",
+      "source_note": "BU_GRPK_PASTAT_fd9de885-ffc9-4bf8-8b4c-4b64090f0927 · registro kontūras ir 2022 m. LiDAR stogo patikra",
+      "official_topo_features": [
+        493090
+      ],
+      "ground_footprint_asserted": false
+    }
+  ],
+  "five_preserved_anchor_objects": {
+    "svg:liepojos2-survey-landing": {
+      "bbox": [
+        12.581,
+        276.576,
+        14.163,
+        282.715
+      ],
+      "source": {
+        "type": "svg-annotation",
+        "element_id": "liepojos2-survey-landing",
+        "label_source": "aria-label",
+        "source_object_ids": [
+          "531809"
+        ]
+      },
+      "current_geometry_sha256": "148b221ac990b09347d4142acfa9b7f36359e94bb2d026100f35f9994734498d",
+      "source_line_checks": [
+        {
+          "source_objectid": "531809",
+          "vertex_max_distance_to_source_polyline_m": 0.0005406604084547738
+        }
+      ],
+      "interpretation_limit": "Source lines can extend under roof projections; current visible endpoints are intentionally trimmed. Neither line nor roof projection proves open passage."
+    },
+    "svg:liepojos2-south-approach": {
+      "bbox": [
+        1.452,
+        295.325,
+        12.71,
+        297.576
+      ],
+      "source": {
+        "type": "svg-annotation",
+        "element_id": "liepojos2-south-approach",
+        "label_source": "aria-label",
+        "source_object_ids": [
+          "517342"
+        ]
+      },
+      "current_geometry_sha256": "48fd38e601051c299050d8abe87092b6d49163293b2bfaf661dd7f45b8da039e",
+      "source_line_checks": [
+        {
+          "source_objectid": "517342",
+          "vertex_max_distance_to_source_polyline_m": 0.00039878837757267247
+        }
+      ],
+      "interpretation_limit": "Source lines can extend under roof projections; current visible endpoints are intentionally trimmed. Neither line nor roof projection proves open passage."
+    },
+    "svg:liepojos4-survey-landing": {
+      "bbox": [
+        31.936,
+        278.402,
+        34.904,
+        280.401
+      ],
+      "source": {
+        "type": "svg-annotation",
+        "element_id": "liepojos4-survey-landing",
+        "label_source": "aria-label",
+        "source_object_ids": [
+          "411640",
+          "411641",
+          "411642",
+          "411643",
+          "531655",
+          "532074"
+        ]
+      },
+      "current_geometry_sha256": "3bf70e3912c613b1b9353079a07a73deb460a18960c70a986359c5d38d0056b0",
+      "source_line_checks": [
+        {
+          "source_objectid": "531655",
+          "vertex_max_distance_to_source_polyline_m": 0.0005133258244246235
+        },
+        {
+          "source_objectid": "532074",
+          "vertex_max_distance_to_source_polyline_m": 0.0005865883217988957
+        },
+        {
+          "source_objectid": "411640",
+          "vertex_max_distance_to_source_polyline_m": 0.0001457093851269695
+        },
+        {
+          "source_objectid": "411642",
+          "vertex_max_distance_to_source_polyline_m": 0.0003073791937420048
+        },
+        {
+          "source_objectid": "411641",
+          "vertex_max_distance_to_source_polyline_m": 0.0004937406653200623
+        },
+        {
+          "source_objectid": "411643",
+          "vertex_max_distance_to_source_polyline_m": 0.0004891071453580833
+        }
+      ],
+      "interpretation_limit": "Source lines can extend under roof projections; current visible endpoints are intentionally trimmed. Neither line nor roof projection proves open passage."
+    },
+    "svg:liepojos6-survey-landing": {
+      "bbox": [
+        43.877,
+        313.861,
+        45.773,
+        325.31
+      ],
+      "source": {
+        "type": "svg-annotation",
+        "element_id": "liepojos6-survey-landing",
+        "label_source": "aria-label",
+        "source_object_ids": [
+          "531822"
+        ]
+      },
+      "current_geometry_sha256": "6e6710423f5b58356fbe6bc831ebc87f0a24d304137231b49319786d01a25517",
+      "source_line_checks": [
+        {
+          "source_objectid": "531822",
+          "vertex_max_distance_to_source_polyline_m": 0.0005064023740127852
+        }
+      ],
+      "interpretation_limit": "Source lines can extend under roof projections; current visible endpoints are intentionally trimmed. Neither line nor roof projection proves open passage."
+    },
+    "svg:liepojos6-survey-seam": {
+      "bbox": [
+        31.476,
+        309.832,
+        31.924,
+        311.119
+      ],
+      "source": {
+        "type": "svg-annotation",
+        "element_id": "liepojos6-survey-seam",
+        "label_source": "aria-label",
+        "source_object_ids": [
+          "493314"
+        ]
+      },
+      "current_geometry_sha256": "eb1209a2411afbd194ed78e957b6dfba73cd42c78e8643a80f9d04a1c925b088",
+      "source_line_checks": [],
+      "interpretation_limit": "Source lines can extend under roof projections; current visible endpoints are intentionally trimmed. Neither line nor roof projection proves open passage."
+    }
+  },
+  "affected_walk_road_context": [
+    {
+      "id": "facade-paving-1235eea9-86eb-5702-b710-cf374df6208f",
+      "kind": "walk",
+      "bbox": [
+        23.489,
+        283.988,
+        23.792,
+        285.925
+      ]
+    },
+    {
+      "id": "facade-paving-3893b855-3dd4-57e9-b3e7-534c9942542e",
+      "kind": "walk",
+      "bbox": [
+        -1.702,
+        265.517,
+        32.618,
+        306.906
+      ]
+    },
+    {
+      "id": "facade-paving-c1ec2097-5900-514b-8447-c86b4fca54a8",
+      "kind": "walk",
+      "bbox": [
+        28.079,
+        279.981,
+        32.592,
+        283.268
+      ]
+    },
+    {
+      "id": "facade-paving-79703357-5dda-5c32-8c59-3aa8cc7030cc",
+      "kind": "walk",
+      "bbox": [
+        34.711,
+        280.518,
+        37.651,
+        281.263
+      ]
+    },
+    {
+      "id": "facade-paving-3b837ded-0e6e-588e-92fb-9cc6c111d69d",
+      "kind": "walk",
+      "bbox": [
+        30.526,
+        307.08,
+        32.141,
+        309.113
+      ]
+    },
+    {
+      "id": "facade-paving-a2428f9f-8a2e-5fd3-9480-1e097bfdc907",
+      "kind": "walk",
+      "bbox": [
+        41.584,
+        281.414,
+        45.931,
+        306.485
+      ]
+    },
+    {
+      "id": "60887bca-f47c-4a6a-a0de-451a0daabefc",
+      "kind": "walk",
+      "bbox": [
+        -36.042,
+        240.958,
+        52.073,
+        317.976
+      ]
+    },
+    {
+      "id": "facade-paving-33af4304-be3c-5995-b27e-c8f7209353e8",
+      "kind": "walk",
+      "bbox": [
+        30.922,
+        310.591,
+        31.606,
+        315.742
+      ]
+    },
+    {
+      "id": "facade-paving-2019a50f-d44c-54b3-a82d-920495e4b5fa",
+      "kind": "walk",
+      "bbox": [
+        40.928,
+        309.297,
+        44.224,
+        317.687
+      ]
+    },
+    {
+      "id": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf-edge48-0",
+      "kind": "road",
+      "bbox": [
+        45.782,
+        261.426,
+        46.077,
+        265.852
+      ]
+    },
+    {
+      "id": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf-edge48-1",
+      "kind": "road",
+      "bbox": [
+        7.983,
+        260.37,
+        8.027,
+        260.393
+      ]
+    },
+    {
+      "id": "court-redesign-west-road-edge",
+      "kind": "road",
+      "bbox": [
+        60.92,
+        271.847,
+        62.791058,
+        291.992
+      ]
+    },
+    {
+      "id": "court61-service-strip",
+      "kind": "walk",
+      "bbox": [
+        60.92,
+        278.657042864,
+        66.786337015,
+        292.375436342
+      ]
+    },
+    {
+      "id": "facade-paving-south-walk-0",
+      "kind": "walk",
+      "bbox": [
+        20.874,
+        247.326,
+        60.31,
+        256.373
+      ]
+    },
+    {
+      "id": "walk-south-outside-0",
+      "kind": "walk",
+      "bbox": [
+        -10.857,
+        237.656,
+        21.152,
+        252.87
+      ]
+    },
+    {
+      "id": "a851f9a6-cf2a-449a-8802-b460b4f1b665",
+      "kind": "walk",
+      "bbox": [
+        58.902,
+        258.535,
+        129.295,
+        308.271
+      ]
+    },
+    {
+      "id": "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf",
+      "kind": "road",
+      "bbox": [
+        -46.943,
+        118.085,
+        139.462,
+        318.074
+      ]
+    },
+    {
+      "id": "be351347-ce0f-419a-9a55-614a2d6ddb37",
+      "kind": "walk",
+      "bbox": [
+        19.812,
+        145.099,
+        151.176,
+        268.108
+      ]
+    }
+  ],
+  "selected_catalog_count": 174,
+  "selected_catalog_truncated": false,
+  "source_questions": [
+    {
+      "id": "E-Q1",
+      "bbox": [
+        11.5,
+        275.5,
+        15,
+        283.5
+      ],
+      "location": "House 2 east",
+      "question": "3D: distinguish actual exposed landing/stairs from a canopy projection in deep shadow before adding fill.",
+      "anchors": [
+        "svg:liepojos2-survey-landing"
+      ]
+    },
+    {
+      "id": "E-Q2",
+      "bbox": [
+        0.5,
+        294,
+        13.5,
+        298.5
+      ],
+      "location": "House 2 south",
+      "question": "3D: long framed strip may be a covered approach; the topo ground edge does not certify an open path.",
+      "anchors": [
+        "svg:liepojos2-south-approach"
+      ]
+    },
+    {
+      "id": "E-Q3",
+      "bbox": [
+        30.5,
+        277.5,
+        36,
+        281.5
+      ],
+      "location": "House 4 north",
+      "question": "3D: four exact source step lines near a dark front strip; distinguish uncovered steps from canopy/roof above.",
+      "anchors": [
+        "svg:liepojos4-survey-landing"
+      ]
+    },
+    {
+      "id": "E-Q4",
+      "bbox": [
+        18,
+        277,
+        29,
+        287
+      ],
+      "location": "House 4 NW recess",
+      "question": "Retain grass: historical GIS493131 code2403 identifies natural meadow; dark shadow alone is not evidence to reclassify it. Current 3D condition still useful.",
+      "anchors": [
+        "0444c11d-dadc-4c94-bf67-02ce830b0176"
+      ]
+    },
+    {
+      "id": "E-Q5",
+      "bbox": [
+        29,
+        307,
+        47,
+        326
+      ],
+      "location": "House 4–6 and visible House 6",
+      "question": "Do not infer a passage from a roof gap or expand the district clip to show the rest of House 6. Preserve seam and east edge.",
+      "anchors": [
+        "svg:liepojos6-survey-seam",
+        "svg:liepojos6-survey-landing"
+      ]
+    }
+  ],
+  "confirmed_geometry_defects": [],
+  "draft_prepared": false,
+  "tracked_files_modified": false
+}

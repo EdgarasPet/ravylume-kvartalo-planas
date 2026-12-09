@@ -1,0 +1,70 @@
+{
+  "draft_id": "draft-20261209T165909Z-8f4dc90d47cc4895",
+  "base_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+  "candidate_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "candidate": "/workspace/scratch/14f5821d6b6e/ravylume-kvartalo-planas/.map-work/drafts/draft-20261209T165909Z-8f4dc90d47cc4895/candidate.svg",
+  "renderer": "Inkscape 1.4",
+  "candidate_modified": false,
+  "exports": [
+    {
+      "name": "candidate-v2-full-e",
+      "bbox": [
+        -12,
+        252,
+        62,
+        333
+      ],
+      "size": 1600,
+      "svg_sha256": "c3f7bcac7649e3a6ff145be3377a8c42d76711f21435a524f26872ca2a932cf9",
+      "png_sha256": "ad79e1c40151a04a50a1d85282dc28d0a2756ed2efd9dadfcef2298380abb05b"
+    },
+    {
+      "name": "candidate-v2-house2",
+      "bbox": [
+        -5,
+        264,
+        19,
+        300
+      ],
+      "size": 1200,
+      "svg_sha256": "c7f27f3c59d09ab6296bf1e6535feebd920684abf0007d81fbd501412cbc249c",
+      "png_sha256": "1e87f171f292ee1c2c8839fd8816472a52b081836ab4252dd8bf908492d21fbd"
+    },
+    {
+      "name": "candidate-v2-house4",
+      "bbox": [
+        12,
+        275,
+        50,
+        312
+      ],
+      "size": 1400,
+      "svg_sha256": "a824e57163300cfff16b0c951d272d90ffec640775897d60b234de7435dcb55a",
+      "png_sha256": "b1669211e5950f8de492d411e3c32f1b50b4d3d6d4d9aa05209f84d31c6bb0ee"
+    },
+    {
+      "name": "candidate-v2-house6",
+      "bbox": [
+        25,
+        304,
+        51,
+        331
+      ],
+      "size": 1100,
+      "svg_sha256": "69ed97ef4fefdd86eaa176f27fd219d7f71be66dd837c20c1e15c89e4f763ff7",
+      "png_sha256": "5d5c60323094d90cd2e0df94713490952391095c5ebc145c00c3af24b045f8c5"
+    },
+    {
+      "name": "candidate-v2-junction",
+      "bbox": [
+        30.5,
+        307.5,
+        32.5,
+        310
+      ],
+      "size": 1000,
+      "svg_sha256": "fd9dde719f818b4963992fabb4061fab9d068ca0d3191162b8d0811bed4507d1",
+      "png_sha256": "9bf999f6b8140011bfe5c897dd37b1a769558b5956a3b7d6d1c38cfe08ff0b42"
+    }
+  ]
+}

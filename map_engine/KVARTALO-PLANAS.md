@@ -3,7 +3,7 @@
 Data: 2026-12-09. Būsena: A, B, C ir D užbaigti sutarta etapų apimtimi; D2 šaltinių pataisos paskelbtos ir patikrintos gyvoje peržiūroje.
 Pirmo D varianto įgyvendinimo ir jo grąžinimo pataisoms įrodymai išlieka kaip istorija. Galutinis visos D dalies subjektyvus grafikos ir šaltinių korekcijos įvertinimas — 9/10.
 Ankstesnis 6,5/10 ir tarpinis 8/10 balai pakelti tik po konkrečių stogo, kiemo, sienelės, želdinio ir architektūrinių projekcijų pataisų. Tai nėra viso kvartalo baigtumo procentas ar matavimo tikslumo garantija.
-Kitas darbas — E: Liepojos g. 2, 4 ir 6 namų aplinka, prieigas ir aukščių lygius pirmiausia tikrinant pagal 3D atlasą ir ortofoto.
+E pataisos pagal 3D atlasą, ortofoto ir TOPO jau pritaikytos; vietinė viso E peržiūra 9/10, privalomos patikros praėjo. Paskelbto rezultato priėmimas dar laukiamas.
 
 ## Audito pagrindas ir dabartinė būsena
 
@@ -180,6 +180,8 @@ persidengimų patikros nėra šio kokybės priėmimo pakaitalas.
 
 ### 5. Liepojos g. 2, 4 ir 6 gyvenamųjų namų aplinka
 
+2026-12-09: pritaikytos šaltiniais pagrįstos betoninių / metalinių prieigų, trijų klaidingos vejos intarpų, architektūrinių briaunų ir Nr.4–6 baltos siūlės pataisos. Visų senų kontūrų išsaugojimas, geometrijos patikros ir vietinė 9/10 peržiūra patvirtinti; viešos peržiūros priėmimas laukiamas. [E peržiūra](reviews/E-residential-source-correction-2026-12-09.md).
+
 Sutvarkyti laiptų, aikštelių, takų ir vejos mazgus kaip bendrą grandinę.
 Išsaugoti jau išmatuotas briaunas. Numanomus praėjimus po korpusais tikrinti
 pagal papildomą šaltinį; planuojama jungtis ir patvirtintas esamas praėjimas
@@ -278,7 +280,7 @@ atskirai. Viso kvartalo procentą skaičiuoti tik suskaidžius šiuos nevienodos
 apimties etapus į patikrinamus darbus; vien 1 iš 12 etapų nereiškia 8,3 %
 visos teritorijos darbo. Kokybės balas ir darbų baigtumas yra atskiri rodikliai.
 
-Kitas konkretus darbas: **E — Liepojos g. 2, 4 ir 6 namų aplinka. Pirmiausia patikrinti realias prieigas, laiptus ir stogo / žemės paviršiaus lygius pagal šaltinius, tada rengti vietos pataisas.**
+Kitas konkretus darbas: **E — paskelbti pritaikytas pataisas ir patikrinti gyvą rezultatą. Po E priėmimo tęsti F — bendrą automobilių judėjimą ir aptarnavimą.**
 
 ## Šaltiniai projekte
 

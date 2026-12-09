@@ -1,0 +1,67 @@
+{
+ "displayFieldName": "NAMO_NR",
+ "fieldAliases": {
+  "OBJECTID": "OBJECTID",
+  "ADRESAS": "Adresas",
+  "DATA_R": "Data r."
+ },
+ "geometryType": "esriGeometryPoint",
+ "spatialReference": {
+  "wkid": 4326,
+  "latestWkid": 4326
+ },
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID",
+   "alias": "OBJECTID"
+  },
+  {
+   "name": "ADRESAS",
+   "type": "esriFieldTypeString",
+   "alias": "Adresas",
+   "length": 30
+  },
+  {
+   "name": "DATA_R",
+   "type": "esriFieldTypeDate",
+   "alias": "Data r.",
+   "length": 8
+  }
+ ],
+ "features": [
+  {
+   "attributes": {
+    "OBJECTID": 60171,
+    "ADRESAS": "Liepojos g. 6",
+    "DATA_R": 1073512800000
+   },
+   "geometry": {
+    "x": 21.126906672516629,
+    "y": 55.730859181474699
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 60173,
+    "ADRESAS": "Liepojos g. 4",
+    "DATA_R": 1073512800000
+   },
+   "geometry": {
+    "x": 21.126827287169892,
+    "y": 55.731164191587439
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 60174,
+    "ADRESAS": "Liepojos g. 2",
+    "DATA_R": 1073512800000
+   },
+   "geometry": {
+    "x": 21.126373953464551,
+    "y": 55.731241210751087
+   }
+  }
+ ]
+}

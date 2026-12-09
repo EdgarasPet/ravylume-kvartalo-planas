@@ -1,0 +1,71 @@
+{
+  "map_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "copied_artifacts": [
+    {
+      "path": "map_engine/reviews/E-source-correction-request-2026-12-09.json",
+      "sha256": "135f732ca38e266f95e740df49eaf28e91732461f8af6b866510e62e5da5f4f7",
+      "bytes": 18906,
+      "origin": ".map-work/e/request-source-correction-v2.json"
+    },
+    {
+      "path": "map_engine/reviews/E-source-correction-geometry-2026-12-09.json",
+      "sha256": "696ec68bc1d090dba4f90f01b444c8920626831b4d13ac5fe8e7ff8a0b4c45c0",
+      "bytes": 4766,
+      "origin": ".map-work/e/final-geometry-audit-v2.json"
+    },
+    {
+      "path": "map_engine/reviews/E-source-correction-check-2026-12-09.json",
+      "sha256": "76556351417a914e434ebadc4422cf2ec3420826f627d6a44a29264ecfca2158",
+      "bytes": 3043,
+      "origin": ".map-work/e/root-check-v2.json"
+    },
+    {
+      "path": "map_engine/reviews/E-source-correction-native-renders-2026-12-09.json",
+      "sha256": "2f7e55d1504e4fb3f10b9e75bb6b0fbc214c04c228dffa2a5187adc462b5d661",
+      "bytes": 2061,
+      "origin": ".map-work/e/candidate-render-manifest-v2.json"
+    },
+    {
+      "path": "map_engine/reviews/E-source-correction-apply-2026-12-09.json",
+      "sha256": "baab768929e255f1af6d1c7418b8989e0d60dbf1281cf638575c25babe527b4e",
+      "bytes": 1997,
+      "origin": ".map-work/e/apply.json"
+    },
+    {
+      "path": "map_engine/reviews/E-after-native-full-2026-12-09.png",
+      "sha256": "ad79e1c40151a04a50a1d85282dc28d0a2756ed2efd9dadfcef2298380abb05b",
+      "bytes": 1070397,
+      "origin": ".map-work/e/candidate-v2-full-e.png"
+    },
+    {
+      "path": "map_engine/reviews/E-after-native-house2-2026-12-09.png",
+      "sha256": "1e87f171f292ee1c2c8839fd8816472a52b081836ab4252dd8bf908492d21fbd",
+      "bytes": 416748,
+      "origin": ".map-work/e/candidate-v2-house2.png"
+    },
+    {
+      "path": "map_engine/reviews/E-after-native-house4-2026-12-09.png",
+      "sha256": "b1669211e5950f8de492d411e3c32f1b50b4d3d6d4d9aa05209f84d31c6bb0ee",
+      "bytes": 703696,
+      "origin": ".map-work/e/candidate-v2-house4.png"
+    },
+    {
+      "path": "map_engine/reviews/E-after-native-house6-2026-12-09.png",
+      "sha256": "5d5c60323094d90cd2e0df94713490952391095c5ebc145c00c3af24b045f8c5",
+      "bytes": 245723,
+      "origin": ".map-work/e/candidate-v2-house6.png"
+    },
+    {
+      "path": "map_engine/reviews/E-after-native-junction-2026-12-09.png",
+      "sha256": "9bf999f6b8140011bfe5c897dd37b1a769558b5956a3b7d6d1c38cfe08ff0b42",
+      "bytes": 102633,
+      "origin": ".map-work/e/candidate-v2-junction.png"
+    },
+    {
+      "path": "map_engine/reviews/E-before-native-junction-2026-12-09.png",
+      "sha256": "fec21854d918efbcf5fe5f7fa16bb78ecc32c3bacb796616da42de1e4502cbf0",
+      "bytes": 97022,
+      "origin": ".map-work/e/junction-white.png"
+    }
+  ]
+}

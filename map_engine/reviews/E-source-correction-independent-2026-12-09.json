@@ -1,0 +1,135 @@
+{
+  "reviewer": "/root/source_review",
+  "review_kind": "Independent source, geometry and native visual review; no apply or publish by reviewer",
+  "stage": "E — Liepojos g.2,4,6 surroundings and affected visible connections within existing district clip",
+  "draft_id": "draft-20261209T165909Z-8f4dc90d47cc4895",
+  "base_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+  "candidate_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "baseline_source": ".map-work/drafts/draft-20261209T155204Z-693afa350ad0441c/candidate.svg",
+  "decision": "accept_for_E_stage",
+  "subjective_score_out_of_10": 9,
+  "score_scope": "Whole visible E surroundings, including broad courtyard, all three addresses, street-side connections and visible Nr.4–6 seam. This is not a whole-quarter score or a survey-accuracy certificate.",
+  "essential_remaining_defects": [],
+  "mechanical_audit_passed": true,
+  "improvements_and_evidence": [
+    {
+      "issue": "Grass painted over recorded paving north of Nr.2",
+      "result": "Two exact source intersections now show their respective block/slab materials:13.732270m² and14.727635m². No asphalt or bay markings were invented.",
+      "source_ids": [
+        493220,
+        493299
+      ],
+      "caveat": "493220 has purpose park, not pėsč. Source DATA is null."
+    },
+    {
+      "issue": "Nr.4 NW garden edge incorrectly green",
+      "result": "Only5.733787m² of the supported paved margin is corrected. The central source-supported meadow493131 remains green; its shadow is not treated as a roof.",
+      "source_ids": [
+        493296,
+        493131
+      ]
+    },
+    {
+      "issue": "Nr.2 east and Nr.6 east landings lacked material distinction",
+      "result": "Concrete is confined to source polygons and visible portions outside preserved roof paint. Nr.6 remains clipped by the original district circle, without extending the map boundary.",
+      "source_ids": [
+        493193,
+        493192
+      ]
+    },
+    {
+      "issue": "Nr.2 south approach lacked material/structure distinction",
+      "result": "A16.427619m² visible metal surface follows478907 and existing517342 contour. South3D view supports a low open railed approach. No new canopy, entry location, height or through-route is asserted.",
+      "source_ids": [
+        478907,
+        517342
+      ]
+    },
+    {
+      "issue": "Nr.4 north platform and wall/foundation details could merge semantically",
+      "result": "493184/493186/493189 concrete surfaces stay distinct from493185/493187/493188 wall/foundation pieces linked to2707 boundaries. Existing four tread lines and landing anchor are unchanged. The central concrete landing reaches the preserved roof/apron projection; no blank visual gap remains.",
+      "source_ids": [
+        493184,
+        493185,
+        493186,
+        493187,
+        493188,
+        493189,
+        531676,
+        532072,
+        532073
+      ]
+    },
+    {
+      "issue": "White unpainted wedge at visible Nr.4–6 west junction",
+      "result": "v2 adds0.17270075m² within source493314 and existing edges. Native before/after confirms the white slit is filled with matching paving. The old curb and named seam anchor stay unchanged.",
+      "source_ids": [
+        493314
+      ]
+    },
+    {
+      "issue": "Purple architectural strokes conflicted with material hierarchy",
+      "result": "Three groups now have neutral metric strokes on exact original centerlines. All original screen-space leaves remain unchanged. Graphic stroke width is not claimed to be physical measured width."
+    }
+  ],
+  "broad_courtyard_review": {
+    "finding": "Existing slab material around both oval lawns is source-supported. Eight separated open-courtyard points fall within official493299 (plyt/pėsč), and2024ortho shows slab joints. Parked vehicles do not justify inventing new asphalt or parking bays.",
+    "evidence_file": ".map-work/e-review/courtyard-material-review.json",
+    "limits": "Historical pedestrian classification does not establish current vehicle permission or exclusive present-day use."
+  },
+  "preservation_summary": {
+    "all898_original_objects_byte_identical": true,
+    "all1923_original_paint_leaves_and_relative_order_unchanged": true,
+    "all424_original_non_scaling_stroke_leaves_unchanged": true,
+    "defs_and_five_named_approach_anchors_unchanged": true,
+    "new_objects": 12,
+    "new_paint_leaves": 35,
+    "new_metric_paint_envelope_bbox": [
+      0.068,
+      260.11,
+      45.773499,
+      317.799347
+    ],
+    "existing_road_and_C_court_fill_overlap_m2": 0,
+    "A_B_D_and_previous24bay_work": "Original objects, inherited paint contexts and resources remain identical; new bounded paint is confined to E and does not reach A/B/D. Ground fill has zero overlap with checked existing road and C court shapes."
+  },
+  "native_visual_evidence": [
+    ".map-work/e/candidate-v2-full-e.png",
+    ".map-work/e/candidate-house2.png (byte-identical PNG to candidate-v2-house2.png)",
+    ".map-work/e/candidate-house4.png (all v1 objects unchanged in v2; only seam change visible in final full-E/house6/junction)",
+    ".map-work/e/candidate-v2-house6.png",
+    ".map-work/e/junction-white.png",
+    ".map-work/e/candidate-v2-junction.png",
+    ".map-work/e-review/nr4-stairs-candidate-detail.png",
+    ".map-work/e-review/nr4-pixel-boundary-diagnostic.png"
+  ],
+  "remaining_minor_limits": [
+    "Exact door positions, accessibility, slopes and elevation changes are not measured; no new under-building passage was drawn.",
+    "Neutral projection centerlines retain uncertain architectural function; exact existing contours are preserved rather than renamed as confirmed balconies or routes.",
+    "Northeast grass/soil island is left unchanged because2024ortho appearance conflicts with older paving classification; no unsupported new interpretation is forced.",
+    "Roof equipment and detailed roof architecture belong to the separate later stage. Current E score concerns surroundings and approaches.",
+    "Source imagery and TOPO records have different dates. A2026 screenshot date does not establish2026 survey accuracy."
+  ],
+  "why_9_not_10": "The observed material errors and exposed continuity defect are fixed across the full E view. Source-backed surfaces and connections are readable and consistent. Remaining limits concern unmeasured architectural/access details; the drawing does not falsely resolve them.",
+  "mechanical_evidence_file": ".map-work/e-review/final-independent-mechanical-audit.json",
+  "v1_to_v2_only_local_seam_change": {
+    "v1_hash": "7bfb78acbf807fc71aa04276a0f7b2a16ad86d7660913e76555ac2dd4e9bb352",
+    "modified_v1_objects": [],
+    "added_ids": [
+      "e-liepojos4-6-paving-seam-fill-20261209"
+    ],
+    "full_view_pixel_difference_bbox": [
+      864,
+      1114,
+      871,
+      1142
+    ],
+    "full_view_difference_local_bbox": [
+      31.73187414500684,
+      308.39625,
+      32.08618331053352,
+      309.81375
+    ]
+  },
+  "reviewer_actions": "Read-only map review; wrote only scratch review evidence. No approval, apply, publishing, work, ledger or policy mutations."
+}

@@ -1,0 +1,55 @@
+{
+  "reviewed_utc": "2026-12-09T16:36:31.568985+00:00",
+  "modern_source": "https://www.e-tar.lt/rs/legalact/5ae454f0578e11ee81b8b446907f594f/",
+  "legacy_source": "https://www.e-tar.lt/portal/en/legalActPrint?actualEditionId=YyQQPaJTbZ&documentId=TAR.C22485A39821",
+  "codes": [
+    {
+      "code": 2653,
+      "modern_label": "Rampos, terasos kontūras",
+      "modern_meaning": "Prie pastato įrengtos rampos, terasos arba panduso išorinė riba.",
+      "legacy_label": "Antžeminės detalės išorinis kontūras (terasa ir pan.)",
+      "site_features": [
+        "TOPO_sedr/1/517342"
+      ],
+      "limits": "Klasė nepasirenka vienos tikslios funkcijos ir nenustato aukščio, nuolydžio ar viršutinės matomos plokštumos santykio."
+    },
+    {
+      "code": 2654,
+      "modern_label": "Laiptų, laiptų aikštelės kontūras",
+      "site_features": [
+        "TOPO_sedr/1/531809",
+        "TOPO_sedr/1/531655",
+        "TOPO_sedr/1/532074",
+        "TOPO_sedr/1/531822"
+      ],
+      "limits": "Išorinė briauna neįrodo pakopų skaičiaus, durų ar nuolydžio."
+    },
+    {
+      "code": 2683,
+      "modern_label": "Laiptų pakopų, nuovažos kontūras",
+      "site_features": [
+        "TOPO_sedr/0/411640",
+        "TOPO_sedr/0/411641",
+        "TOPO_sedr/0/411642",
+        "TOPO_sedr/0/411643"
+      ],
+      "local_renderer_label": "Pakop 2683",
+      "limits": "Keturi matuoti brūkšniai nėra visų prieigos aukščių ar tikslaus durų slenksčio inventorizacija."
+    },
+    {
+      "code": 2656,
+      "modern_label": "Balkono, kabančios pastato detalės, stogo krašto kontūras",
+      "site_features": [],
+      "purpose": "Paaiškina, kad stogo ar kabančios detalės klasė atskira nuo 2653; šis paketas nepatvirtina kiekvienos violetinės projekcijos."
+    }
+  ],
+  "related_material_feature": {
+    "service": "TOPO_sedr",
+    "layer": 3,
+    "OBJECTID": 478907,
+    "Medziaga": "met",
+    "official_domain_label": "Metalas",
+    "DATA": null
+  },
+  "finding": "Nr2 pietinė517342/478907 gali būti žymima kaip išmatuota rampos/terasos tipo antžeminė konstrukcija su metaline danga; tiksli funkcija ir aukščio lygiai reikalauja papildomo vaizdo."
+}

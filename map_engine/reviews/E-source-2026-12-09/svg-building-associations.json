@@ -1,0 +1,123 @@
+{
+  "baseline_commit": "94982144400fb4c882ed0291b4c4409f922ca2f0",
+  "baseline_map_sha256": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+  "local_origin_lks94": [
+    319522.4235013104,
+    6181425.058791141
+  ],
+  "associations": [
+    {
+      "address": "Liepojos g. 6",
+      "address_object_id": 60171,
+      "address_lks94": {
+        "x": 319559.7257969916,
+        "y": 6181101.315599412
+      },
+      "address_wgs84": {
+        "x": 21.12690667251663,
+        "y": 55.7308591814747
+      },
+      "address_local": [
+        37.30229568120558,
+        323.7431917292997
+      ],
+      "svg_id": "auto-building-37b9c739-532c-556a-8230-0181429f0756",
+      "svg_bbox": [
+        31.416,
+        309.707,
+        43.711,
+        317.644
+      ],
+      "svg_source": {
+        "type": "legacy-personal-seed",
+        "record_source": "planas",
+        "role": "atlasRoof"
+      },
+      "svg_source_notes": "BU_GRPK_PASTAT_fd9de885-ffc9-4bf8-8b4c-4b64090f0927 · registro kontūras ir 2022 m. LiDAR stogo patikra",
+      "svg_bounds_limit": [
+        "clip-path: geometric bounds are before this visual effect",
+        "stroke: bbox excludes painted stroke width, joins and caps"
+      ],
+      "official_topo_polygon_ids": [
+        493090
+      ],
+      "association_basis": "Official address point plus registered contour alignment and current SVG inspection; roof footprint is not identical to ground footprint."
+    },
+    {
+      "address": "Liepojos g. 4",
+      "address_object_id": 60173,
+      "address_lks94": {
+        "x": 319556.14919698826,
+        "y": 6181135.458799443
+      },
+      "address_wgs84": {
+        "x": 21.126827287169892,
+        "y": 55.73116419158744
+      },
+      "address_local": [
+        33.72569567785831,
+        289.59999169781804
+      ],
+      "svg_id": "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee",
+      "svg_bbox": [
+        14.639,
+        280.521,
+        45.391,
+        310.492
+      ],
+      "svg_source": {
+        "type": "legacy-personal-seed",
+        "record_source": "planas",
+        "role": "atlasRoof"
+      },
+      "svg_source_notes": "BU_GRPK_PASTAT_BBEFB290-A090-4BDB-9C89-B41089F692E2 · registro kontūras ir 2022 m. LiDAR stogo patikra",
+      "svg_bounds_limit": [
+        "clip-path: geometric bounds are before this visual effect",
+        "stroke: bbox excludes painted stroke width, joins and caps"
+      ],
+      "official_topo_polygon_ids": [
+        493089,
+        493087
+      ],
+      "association_basis": "Official address point plus registered contour alignment and current SVG inspection; roof footprint is not identical to ground footprint."
+    },
+    {
+      "address": "Liepojos g. 2",
+      "address_object_id": 60174,
+      "address_lks94": {
+        "x": 319528.0427009621,
+        "y": 6181145.2087994525
+      },
+      "address_wgs84": {
+        "x": 21.12637395346455,
+        "y": 55.73124121075109
+      },
+      "address_local": [
+        5.61919965170091,
+        279.8499916885048
+      ],
+      "svg_id": "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
+      "svg_bbox": [
+        -1.173,
+        266.056,
+        15.605,
+        295.879
+      ],
+      "svg_source": {
+        "type": "legacy-personal-seed",
+        "record_source": "planas",
+        "role": "atlasRoof"
+      },
+      "svg_source_notes": "BU_GRPK_PASTAT_82423cf0-881a-4f4a-82a7-ba64ff584922 · registro kontūras ir 2022 m. LiDAR stogo patikra",
+      "svg_bounds_limit": [
+        "clip-path: geometric bounds are before this visual effect",
+        "stroke: bbox excludes painted stroke width, joins and caps"
+      ],
+      "official_topo_polygon_ids": [
+        477773
+      ],
+      "association_basis": "Official address point plus registered contour alignment and current SVG inspection; roof footprint is not identical to ground footprint."
+    }
+  ],
+  "source": "Current map_engine.cli inspect plus official address coordinates and registered contours; SVG atlasRoof is not a ground footprint."
+}

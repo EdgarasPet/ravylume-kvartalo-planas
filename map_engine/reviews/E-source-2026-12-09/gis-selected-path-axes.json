@@ -1,0 +1,298 @@
+{
+  "displayFieldName": "gkodas",
+  "fieldAliases": {
+    "gkodas": "GKODAS",
+    "papkodas": "PAPKODAS",
+    "vardas": "VARDAS",
+    "tipas": "TIPAS",
+    "gyv_pavad": "GYV_PAVAD",
+    "kategor": "KATEGOR",
+    "gyv_rej_kd": "GYV_REJ_KD",
+    "numeris": "NUMERIS",
+    "euromarsruto_nr": "EUROMARSRUTO_NR",
+    "gyv_pavad_v": "GYV_PAVAD_V",
+    "gyv_pavad_v2": "GYV_PAVAD_V2",
+    "gyv_pavad2": "GYV_PAVAD2",
+    "gyv_rej_kd2": "GYV_REJ_KD2",
+    "sav_pavad": "SAV_PAVAD",
+    "sav_pavad2": "SAV_PAVAD2",
+    "statusas": "STATUSAS",
+    "danga": "DANGA",
+    "eismo_tipas": "EISMO_TIPAS",
+    "gat_kodas": "GAT_KODAS",
+    "gat_kodas2": "GAT_KODAS2",
+    "Shape.STLength()": "Shape.STLength()",
+    "OBJECTID": "OBJECTID"
+  },
+  "geometryType": "esriGeometryPolyline",
+  "spatialReference": {
+    "wkid": 2600,
+    "latestWkid": 3346
+  },
+  "fields": [
+    {
+      "name": "gkodas",
+      "type": "esriFieldTypeString",
+      "alias": "GKODAS",
+      "length": 16
+    },
+    {
+      "name": "papkodas",
+      "type": "esriFieldTypeDouble",
+      "alias": "PAPKODAS"
+    },
+    {
+      "name": "vardas",
+      "type": "esriFieldTypeString",
+      "alias": "VARDAS",
+      "length": 40
+    },
+    {
+      "name": "tipas",
+      "type": "esriFieldTypeDouble",
+      "alias": "TIPAS"
+    },
+    {
+      "name": "gyv_pavad",
+      "type": "esriFieldTypeString",
+      "alias": "GYV_PAVAD",
+      "length": 50
+    },
+    {
+      "name": "kategor",
+      "type": "esriFieldTypeDouble",
+      "alias": "KATEGOR"
+    },
+    {
+      "name": "gyv_rej_kd",
+      "type": "esriFieldTypeDouble",
+      "alias": "GYV_REJ_KD"
+    },
+    {
+      "name": "numeris",
+      "type": "esriFieldTypeString",
+      "alias": "NUMERIS",
+      "length": 20
+    },
+    {
+      "name": "euromarsruto_nr",
+      "type": "esriFieldTypeString",
+      "alias": "EUROMARSRUTO_NR",
+      "length": 20
+    },
+    {
+      "name": "gyv_pavad_v",
+      "type": "esriFieldTypeString",
+      "alias": "GYV_PAVAD_V",
+      "length": 50
+    },
+    {
+      "name": "gyv_pavad_v2",
+      "type": "esriFieldTypeString",
+      "alias": "GYV_PAVAD_V2",
+      "length": 50
+    },
+    {
+      "name": "gyv_pavad2",
+      "type": "esriFieldTypeString",
+      "alias": "GYV_PAVAD2",
+      "length": 50
+    },
+    {
+      "name": "gyv_rej_kd2",
+      "type": "esriFieldTypeDouble",
+      "alias": "GYV_REJ_KD2"
+    },
+    {
+      "name": "sav_pavad",
+      "type": "esriFieldTypeString",
+      "alias": "SAV_PAVAD",
+      "length": 100
+    },
+    {
+      "name": "sav_pavad2",
+      "type": "esriFieldTypeString",
+      "alias": "SAV_PAVAD2",
+      "length": 100
+    },
+    {
+      "name": "statusas",
+      "type": "esriFieldTypeInteger",
+      "alias": "STATUSAS"
+    },
+    {
+      "name": "danga",
+      "type": "esriFieldTypeString",
+      "alias": "DANGA",
+      "length": 2
+    },
+    {
+      "name": "eismo_tipas",
+      "type": "esriFieldTypeSmallInteger",
+      "alias": "EISMO_TIPAS"
+    },
+    {
+      "name": "gat_kodas",
+      "type": "esriFieldTypeInteger",
+      "alias": "GAT_KODAS"
+    },
+    {
+      "name": "gat_kodas2",
+      "type": "esriFieldTypeInteger",
+      "alias": "GAT_KODAS2"
+    },
+    {
+      "name": "Shape.STLength()",
+      "type": "esriFieldTypeDouble",
+      "alias": "Shape.STLength()"
+    },
+    {
+      "name": "OBJECTID",
+      "type": "esriFieldTypeOID",
+      "alias": "OBJECTID"
+    }
+  ],
+  "features": [
+    {
+      "attributes": {
+        "gkodas": "gc0",
+        "papkodas": 0.0,
+        "vardas": "",
+        "tipas": 13.0,
+        "gyv_pavad": "Klaipėdos m.",
+        "kategor": 12.0,
+        "gyv_rej_kd": 18067.0,
+        "numeris": "",
+        "euromarsruto_nr": "",
+        "gyv_pavad_v": "Klaipėda",
+        "gyv_pavad_v2": "Klaipėda",
+        "gyv_pavad2": "",
+        "gyv_rej_kd2": 0.0,
+        "sav_pavad": "Klaipėdos m. sav.",
+        "sav_pavad2": "Klaipėdos m. sav.",
+        "statusas": 1,
+        "danga": "C",
+        "eismo_tipas": 5,
+        "gat_kodas": null,
+        "gat_kodas2": null,
+        "Shape.STLength()": 22.115492466820626,
+        "OBJECTID": 33050
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319538.20579999965,
+              6181127.4616
+            ],
+            [
+              319540.6509999996,
+              6181149.441500001
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "gkodas": "gc0",
+        "papkodas": 0.0,
+        "vardas": "",
+        "tipas": 13.0,
+        "gyv_pavad": "Klaipėdos m.",
+        "kategor": 12.0,
+        "gyv_rej_kd": 18067.0,
+        "numeris": "",
+        "euromarsruto_nr": "",
+        "gyv_pavad_v": "Klaipėda",
+        "gyv_pavad_v2": "Klaipėda",
+        "gyv_pavad2": "",
+        "gyv_rej_kd2": 0.0,
+        "sav_pavad": "Klaipėdos m. sav.",
+        "sav_pavad2": "Klaipėdos m. sav.",
+        "statusas": 1,
+        "danga": "C",
+        "eismo_tipas": 5,
+        "gat_kodas": null,
+        "gat_kodas2": null,
+        "Shape.STLength()": 31.394771372749506,
+        "OBJECTID": 12361
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319546.63910000026,
+              6181114.7072
+            ],
+            [
+              319552.3345999997,
+              6181114.2853
+            ],
+            [
+              319577.9165000003,
+              6181112.0012
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "gkodas": "gc0",
+        "papkodas": 0.0,
+        "vardas": "",
+        "tipas": 8.0,
+        "gyv_pavad": "Klaipėdos m.",
+        "kategor": 10.0,
+        "gyv_rej_kd": 18067.0,
+        "numeris": "",
+        "euromarsruto_nr": "",
+        "gyv_pavad_v": "Klaipėda",
+        "gyv_pavad_v2": "Klaipėda",
+        "gyv_pavad2": "",
+        "gyv_rej_kd2": 0.0,
+        "sav_pavad": "Klaipėdos m. sav.",
+        "sav_pavad2": "Klaipėdos m. sav.",
+        "statusas": 1,
+        "danga": "A",
+        "eismo_tipas": 0,
+        "gat_kodas": null,
+        "gat_kodas2": null,
+        "Shape.STLength()": 43.37105159382743,
+        "OBJECTID": 12388
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319515.45160000026,
+              6181173.769099999
+            ],
+            [
+              319513.75829999987,
+              6181155.7192
+            ],
+            [
+              319513.59949999955,
+              6181130.4778
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "selection_provenance": {
+    "source_service": "Ivaz_takai_line",
+    "layer": 0,
+    "source_request_url": "https://maps.klaipeda.lt/arcgis/rest/services/Ivaz_takai_line/MapServer/0/query?f=pjson&where=1%3D1&geometry=319514.4235013104%2C6181087.058791141%2C319580.4235013104%2C6181165.058791141&geometryType=esriGeometryEnvelope&inSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=3346",
+    "source_response_sha256": "7321d9228bc2bc697c14b8e34b7efcc095d3bddc5516e8c884208a23e50307d6",
+    "source_retrieved_utc": "2026-12-09T16:26:50.577443+00:00",
+    "selected_object_ids": [
+      33050,
+      12361,
+      12388
+    ],
+    "original_attributes_and_lks94_geometry_unchanged": true
+  }
+}

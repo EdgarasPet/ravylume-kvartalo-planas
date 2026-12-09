@@ -1,0 +1,46 @@
+- banner "Header":
+  - link:
+    - /url: /portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A183.69189402442115%2C%22scale%22%3A199.02716345579694%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351811.206823162%2C%22y%22%3A7505092.9582883585%2C%22z%22%3A20.848696460016072%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351804.893701868%2C%22y%22%3A7505190.79878831%2C%22z%22%3A83.58981335535645%7D%2C%22heading%22%3A176.30810597557885%2C%22tilt%22%3A41.34450011917549%7D%7D
+  - button "Klaipėda 360°, Open in a new window":
+    - generic: Klaipėda 360°
+  - button "3D urbanistinis planavimas":
+    - generic: 3D urbanistinis planavimas
+  - button "Realistinis miestas":
+    - generic: Realistinis miestas
+- application "Map"
+- button "Paieška":
+- button "Bendrinti":
+- button "Matymo linija"
+- button "Skiltis":
+- button "Aukščių profilis":
+- button "Orai"
+- button "Skrydžio valdiklis":
+- button "3D objektų peržiūrą akių lygyje"
+- button "Tūrio matavimas"
+- button "Pastatų tyrinėjimo įrankis (BIM)":
+- button "BIM modelių peržiūra"
+- button "Fullscreen":
+- generic "Find my location":
+  - button "Find my location":
+- toolbar:
+  - generic "Activate panning mode":
+    - button "Activate panning mode":
+      - generic: Activate panning mode
+    - region "Activate panning mode"
+  - generic "Activate rotation mode":
+    - button "Activate rotation mode":
+      - generic: Activate rotation mode
+    - region "Activate rotation mode"
+- generic "Zoom in":
+  - button "Zoom in":
+- generic "Zoom out":
+  - button "Zoom out":
+- generic "Default map view":
+  - button "Home":
+- generic: SEŽP_0,5LT © Nacionalinė žemės tarnyba prie ŽŪM, 2007; SEOP © Nacionalinė žemės tarnyba prie ŽŪM, 2007; Vandens telkinių dugno reljefo modelio ir nuotolinio skenavimo (LIDAR) duomenys © Aplinkos apsaugos agentūra, 2012. | .
+- text: Powered by
+- link "Esri":
+  - /url: https://www.esri.com/
+- button "Expand":
+- contentinfo "Footer":
+  - paragraph: 2026 © Klaipėdos miesto savivaldybės administracija.

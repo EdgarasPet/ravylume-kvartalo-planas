@@ -1,0 +1,470 @@
+{
+  "reviewed_date": "2026-12-09",
+  "query_local_bbox": [
+    18,
+    276,
+    45,
+    284
+  ],
+  "primary_files": [
+    "gis-selected-surfaces.json",
+    "gis-selected-lines.json",
+    "gis-selected-step-lines.json"
+  ],
+  "images": [
+    "atlas-north.jpg",
+    "atlas-northeast.jpg"
+  ],
+  "concrete_surface_ids": [
+    493184,
+    493185,
+    493186,
+    493187,
+    493188,
+    493189
+  ],
+  "combined_concrete_bbox": [
+    31.20849869,
+    278.103791141,
+    37.26049869,
+    282.977291142
+  ],
+  "combined_bbox_dimensions_m": [
+    6.052,
+    4.8735
+  ],
+  "concrete_semantics": {
+    "Kodas": 2422,
+    "Medziaga": "bet",
+    "Paskirtis": "pėsč"
+  },
+  "wall_or_foundation_pairs": [
+    {
+      "line_id": 531676,
+      "surface_id": 493185
+    },
+    {
+      "line_id": 532072,
+      "surface_id": 493187
+    },
+    {
+      "line_id": 532073,
+      "surface_id": 493188
+    }
+  ],
+  "wall_code": 2707,
+  "code_sources": [
+    {
+      "url": "https://www.e-tar.lt/rs/legalact/b37f95d0da3f11eb9f09e7df20500045/",
+      "meaning": "2707 – sienos, kolonos, pamato ar kito pakankamo pločio statinio riba."
+    },
+    {
+      "url": "https://www.e-tar.lt/portal/en/legalActPrint?actualEditionId=YyQQPaJTbZ&documentId=TAR.C22485A39821",
+      "meaning": "Senasis 2707 – betoninio fundamento, mūrinės sienos kontūras."
+    }
+  ],
+  "additional_surface_boundaries": [
+    {
+      "id": 531674,
+      "code": 2434
+    },
+    {
+      "id": 531675,
+      "code": 2434
+    }
+  ],
+  "known_stair_boundaries": [
+    531655,
+    532074
+  ],
+  "known_step_lines": [
+    411640,
+    411641,
+    411642,
+    411643
+  ],
+  "findings": [
+    "493189 yra tik viena betoninio mazgo dalis.",
+    "493185,493187,493188 turi atitinkamas sienų/pamatų ribas; visų šešių poligonų negalima laikyti viena laisvai vaikščiojama aikštele.",
+    "Papildomos ilgos 2653/2654 ribos per visą tikrintą fasado ruožą iš turimos GIS užklausos negauta.",
+    "3D rodo pakeltą prieigos mazgą; perspektyva pati nesuteikia tikslaus ilgesnės platformos kontūro.",
+    "Šaltinių nebuvimas neįrodo, kad fiziškai nėra papildomos konstrukcijos; esami duomenys jos tiksliam braižymui nepakankami."
+  ],
+  "local_feature_records": [
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "object_id": 493184,
+      "source_file": "gis-selected-surfaces.json",
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2422,
+        "Skersmuo": null,
+        "Atstumas": null,
+        "Aukstis": null,
+        "Pavad": " ",
+        "Medziaga": "bet",
+        "Aukstai": null,
+        "GKODAS": "dc4",
+        "Shape.STArea()": 0.05649803,
+        "Shape.STLength()": 1.2583548239054045,
+        "OBJECTID": 493184,
+        "Numeris": null,
+        "DATA": null,
+        "LICENCIJA": null,
+        "META_DUOME": null,
+        "TEKSTAS": null,
+        "ORIG_FID": null,
+        "Paskirtis": "pėsč"
+      },
+      "local_bbox": [
+        34.801398689,
+        278.103791141,
+        34.95249869,
+        278.63159114
+      ],
+      "vertex_count": 5
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "object_id": 493185,
+      "source_file": "gis-selected-surfaces.json",
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2422,
+        "Skersmuo": null,
+        "Atstumas": null,
+        "Aukstis": null,
+        "Pavad": " ",
+        "Medziaga": "bet",
+        "Aukstai": null,
+        "GKODAS": "dc4",
+        "Shape.STArea()": 1.452705055,
+        "Shape.STLength()": 5.405130323558663,
+        "OBJECTID": 493185,
+        "Numeris": null,
+        "DATA": null,
+        "LICENCIJA": null,
+        "META_DUOME": null,
+        "TEKSTAS": null,
+        "ORIG_FID": null,
+        "Paskirtis": "pėsč"
+      },
+      "local_bbox": [
+        31.20849869,
+        278.341191142,
+        32.11269869,
+        280.360491141
+      ],
+      "vertex_count": 6
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "object_id": 493186,
+      "source_file": "gis-selected-surfaces.json",
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2422,
+        "Skersmuo": null,
+        "Atstumas": null,
+        "Aukstis": null,
+        "Pavad": " ",
+        "Medziaga": "bet",
+        "Aukstai": null,
+        "GKODAS": "dc4",
+        "Shape.STArea()": 4.59586614,
+        "Shape.STLength()": 8.687567078499185,
+        "OBJECTID": 493186,
+        "Numeris": null,
+        "DATA": null,
+        "LICENCIJA": null,
+        "META_DUOME": null,
+        "TEKSTAS": null,
+        "ORIG_FID": null,
+        "Paskirtis": "pėsč"
+      },
+      "local_bbox": [
+        34.942798689,
+        278.131091141,
+        36.987898689,
+        280.796291142
+      ],
+      "vertex_count": 6
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "object_id": 493187,
+      "source_file": "gis-selected-surfaces.json",
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2422,
+        "Skersmuo": null,
+        "Atstumas": null,
+        "Aukstis": null,
+        "Pavad": " ",
+        "Medziaga": "bet",
+        "Aukstai": null,
+        "GKODAS": "dc4",
+        "Shape.STArea()": 1.099445905,
+        "Shape.STLength()": 10.18226086129911,
+        "OBJECTID": 493187,
+        "Numeris": null,
+        "DATA": null,
+        "LICENCIJA": null,
+        "META_DUOME": null,
+        "TEKSTAS": null,
+        "ORIG_FID": null,
+        "Paskirtis": "pėsč"
+      },
+      "local_bbox": [
+        34.49699869,
+        278.113191142,
+        35.16909869,
+        282.977291142
+      ],
+      "vertex_count": 7
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "object_id": 493188,
+      "source_file": "gis-selected-surfaces.json",
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2422,
+        "Skersmuo": null,
+        "Atstumas": null,
+        "Aukstis": null,
+        "Pavad": " ",
+        "Medziaga": "bet",
+        "Aukstai": null,
+        "GKODAS": "dc4",
+        "Shape.STArea()": 0.533862635,
+        "Shape.STLength()": 4.39522234745273,
+        "OBJECTID": 493188,
+        "Numeris": null,
+        "DATA": null,
+        "LICENCIJA": null,
+        "META_DUOME": null,
+        "TEKSTAS": null,
+        "ORIG_FID": null,
+        "Paskirtis": "pėsč"
+      },
+      "local_bbox": [
+        36.814698689,
+        278.281291141,
+        37.26049869,
+        280.216691141
+      ],
+      "vertex_count": 5
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 3,
+      "object_id": 493189,
+      "source_file": "gis-selected-surfaces.json",
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2422,
+        "Skersmuo": null,
+        "Atstumas": null,
+        "Aukstis": null,
+        "Pavad": " ",
+        "Medziaga": "bet",
+        "Aukstai": null,
+        "GKODAS": "dc4",
+        "Shape.STArea()": 12.10014729,
+        "Shape.STLength()": 14.249372622084778,
+        "OBJECTID": 493189,
+        "Numeris": null,
+        "DATA": null,
+        "LICENCIJA": null,
+        "META_DUOME": null,
+        "TEKSTAS": null,
+        "ORIG_FID": null,
+        "Paskirtis": "pėsč"
+      },
+      "local_bbox": [
+        31.72339869,
+        278.40249114,
+        34.90369869,
+        282.95619114
+      ],
+      "vertex_count": 9
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "object_id": 531674,
+      "source_file": "gis-selected-lines.json",
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2434,
+        "Medziaga": " ",
+        "created_user": "GEO",
+        "created_date": 1785912144000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912144000,
+        "GlobalID": "{89E321B5-5512-44E0-8ECE-5BE0C7D9A987}",
+        "META_DUOME": null,
+        "Shape.STLength()": 1.8249913643631301,
+        "OBJECTID": 531674,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "local_bbox": [
+        35.16909869,
+        278.131091141,
+        36.987898689,
+        278.281291141
+      ],
+      "vertex_count": 2
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "object_id": 531675,
+      "source_file": "gis-selected-lines.json",
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2434,
+        "Medziaga": " ",
+        "created_user": "GEO",
+        "created_date": 1785912144000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912144000,
+        "GlobalID": "{8F825296-F5B4-433D-BD60-946BF5E5DBCA}",
+        "META_DUOME": null,
+        "Shape.STLength()": 0.6350104557857991,
+        "OBJECTID": 531675,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "local_bbox": [
+        34.801398689,
+        278.103791141,
+        34.95249869,
+        278.623091142
+      ],
+      "vertex_count": 3
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "object_id": 531676,
+      "source_file": "gis-selected-lines.json",
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2707,
+        "Medziaga": " ",
+        "created_user": "GEO",
+        "created_date": 1785912144000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912144000,
+        "GlobalID": "{D169E62B-D9A8-4507-BD90-884A627921DF}",
+        "META_DUOME": null,
+        "Shape.STLength()": 4.675040322257455,
+        "OBJECTID": 531676,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "local_bbox": [
+        31.20849869,
+        278.341191142,
+        32.11269869,
+        280.360491141
+      ],
+      "vertex_count": 5
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "object_id": 532072,
+      "source_file": "gis-selected-lines.json",
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2707,
+        "Medziaga": " ",
+        "created_user": "GEO",
+        "created_date": 1785912144000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912144000,
+        "GlobalID": "{4206A14A-CB5A-46D7-B397-5634A1409CEC}",
+        "META_DUOME": null,
+        "Shape.STLength()": 7.59342718627257,
+        "OBJECTID": 532072,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "local_bbox": [
+        34.49699869,
+        278.113191142,
+        35.16909869,
+        282.95619114
+      ],
+      "vertex_count": 5
+    },
+    {
+      "service": "TOPO_sedr",
+      "layer": 1,
+      "object_id": 532073,
+      "source_file": "gis-selected-lines.json",
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2707,
+        "Medziaga": " ",
+        "created_user": "GEO",
+        "created_date": 1785912144000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912144000,
+        "GlobalID": "{329EEE4D-86D4-481F-AD63-966660AB8D2F}",
+        "META_DUOME": null,
+        "Shape.STLength()": 4.112484783623656,
+        "OBJECTID": 532073,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "local_bbox": [
+        36.814698689,
+        278.281291141,
+        37.26049869,
+        280.216691141
+      ],
+      "vertex_count": 4
+    }
+  ]
+}

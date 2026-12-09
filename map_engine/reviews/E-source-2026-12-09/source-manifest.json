@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "package": "E-source-2026-12-09",
+  "created_utc": "2026-12-09T16:50:42.611935+00:00",
+  "purpose": "Atrinkti pirminiai E etapo šaltinių įrodymai; nėra naujas geometrijos originalas ar kokybės priėmimas.",
+  "baseline_commit": "94982144400fb4c882ed0291b4c4409f922ca2f0",
+  "baseline_map_sha256": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+  "local_origin_lks94": [
+    319522.4235013104,
+    6181425.058791141
+  ],
+  "coordinate_transform": {
+    "x": "E - E0",
+    "z": "N0 - N"
+  },
+  "orthophoto": {
+    "service": "https://maps.klaipeda.lt/arcgis/rest/services/Ortofoto_2024_WM/MapServer",
+    "service_label_year": 2024,
+    "capture_date": null,
+    "local_bbox": [
+      -8,
+      260,
+      58,
+      338
+    ],
+    "returned_lks94_extent": {
+      "xmin": 319514.4235013104,
+      "ymin": 6181087.058791142,
+      "xmax": 319580.4235013104,
+      "ymax": 6181165.058791142,
+      "spatialReference": {
+        "wkid": 2600,
+        "latestWkid": 3346
+      }
+    },
+    "output_size_px": [
+      1320,
+      1560
+    ],
+    "output_pixels_per_metre": 20,
+    "native_resolution_verified": false,
+    "pixel_transform": {
+      "px": "(x + 8) * 20",
+      "py": "(z - 260) * 20"
+    },
+    "file": "ortho2024-e.png",
+    "registration_response": "ortho2024-e-export.json"
+  },
+  "address_and_svg_associations": "svg-building-associations.json",
+  "atlas_views": "atlas-camera-views.json",
+  "atlas_screenshot_count": 4,
+  "source_selection": "source-selection.json",
+  "classification": [
+    "gis-classification.json",
+    "approach-codes-classification-review.json",
+    "grass-493131-classification-review.json"
+  ],
+  "selected_primary_counts": {
+    "surfaces_and_buildings": 22,
+    "site_lines": 14,
+    "step_lines": 4,
+    "path_axes": 3
+  },
+  "local_index": "gis-selected-local-index.json",
+  "primary_feature_integrity": "Selected original attributes and original LKS94 coordinates are unchanged; full-response hashes and request URLs retained in each selected file.",
+  "date_limits": {
+    "municipal_orthophoto_service_label_year": 2024,
+    "municipal_orthophoto_capture_date": null,
+    "atlas_screenshot_recorded_date": "2026-12-09",
+    "atlas_mesh_capture_date": null,
+    "GIS_DATA": "Preserved exactly, including null.",
+    "created_date": "GIS record creation, not verified survey or construction date."
+  },
+  "national_newer_imagery": {
+    "catalog_url": "https://www.geoportal.lt/arcgis/rest/services/NZT/ORT_recent/MapServer",
+    "public_endpoint_url": "https://www.geoportal.lt/mapproxy/nzt_ort10lt_recent_public/MapServer",
+    "official_catalog_contains_2026_layer": true,
+    "local_raster_downloaded": false,
+    "fresh_site_capture_date_verified": false,
+    "historic_project_claim": "2026-04-20; retained as historical claim only, not reverified here",
+    "blocker": "HTTP 403 on direct service, public metadata, flight-date query and export; web feature open unavailable."
+  },
+  "attribution": "Klaipėdos miesto savivaldybės GIS ir 3D atlasas. Screenshot provider credits preserved. Ortofoto_2024_WM copyrightText empty; no general redistribution licence inferred. No national ortho raster included.",
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 8838,
+      "sha256": "ce38e6a7aeb6087d4c3a6415132c1aee90ba877aa6a89738997f9a555a374f2b"
+    },
+    {
+      "file": "approach-codes-classification-review.json",
+      "bytes": 2195,
+      "sha256": "f90b058e288a5b3c6eebfa158e72747c5ba837aea0748db749f328ec89be0853"
+    },
+    {
+      "file": "atlas-camera-views.json",
+      "bytes": 10625,
+      "sha256": "0d82ac808c2553eaf012f34d01aec0fef64d63e42026619873160f7f930ff348"
+    },
+    {
+      "file": "atlas-north-dom.txt",
+      "bytes": 2312,
+      "sha256": "b57cfca4f04eafd9ba49f462a6638b8ceb4d18360c6321cf0e169ce1427b87ad"
+    },
+    {
+      "file": "atlas-north.jpg",
+      "bytes": 133707,
+      "sha256": "e9e8b197b67a5f0b3340056fff97ecddbe4b232f174506ba40167b2138c650a4"
+    },
+    {
+      "file": "atlas-northeast-dom.txt",
+      "bytes": 2324,
+      "sha256": "c597052eb7a0533b3641954ace89c4c112a52dbb14d9834b44900a8991f0ea8e"
+    },
+    {
+      "file": "atlas-northeast.jpg",
+      "bytes": 151623,
+      "sha256": "3b1ee2434f7a47410e7d3ab0030fc5808b309ab57113d4cf50982e2062700757"
+    },
+    {
+      "file": "atlas-six-dom.txt",
+      "bytes": 2312,
+      "sha256": "876a42bc99bcb6a98a29c0719409cf003637b895792e336e2ae1058848425e0c"
+    },
+    {
+      "file": "atlas-six.jpg",
+      "bytes": 150983,
+      "sha256": "63d5e90b8c3c7d666663d98770c00f4c52ca4b29ba07166cd421450ca188ebc2"
+    },
+    {
+      "file": "atlas-south-dom.txt",
+      "bytes": 2325,
+      "sha256": "18555afd4740abc55d08288a95d71cc8ad07c469b1f47d70689c899cbfa90009"
+    },
+    {
+      "file": "atlas-south.jpg",
+      "bytes": 180962,
+      "sha256": "d14a67fea9bfcc64d5d8bdcda29a97ba7eb65efe75edd7e06f20a4d7c1c4307f"
+    },
+    {
+      "file": "gis-addresses-lks94.json",
+      "bytes": 3145,
+      "sha256": "c4d1b5c3f6f0fc26a8cbab4f72849dff7a317275feced9de9d415d4fce518267"
+    },
+    {
+      "file": "gis-addresses-wgs84.json",
+      "bytes": 1143,
+      "sha256": "122bc0d3ab257580ca2e6c372333ff8478a9a4346b6cf5aff5657f691e730b8d"
+    },
+    {
+      "file": "gis-classification.json",
+      "bytes": 12268,
+      "sha256": "5ea725f41a641a6781344191f93909e3f899e8ab5596b934c1eb4873fc432d60"
+    },
+    {
+      "file": "gis-ortho2024-metadata.json",
+      "bytes": 5311,
+      "sha256": "05d0b30046c2c7f0d1c7b0ae5f9ab51779b59898387760ac8b6fcd9eef120926"
+    },
+    {
+      "file": "gis-selected-lines.json",
+      "bytes": 19250,
+      "sha256": "4f42a07161d7b8f80030d3fabbfc689ccb0cc64bae9b72cd625f068e86982d55"
+    },
+    {
+      "file": "gis-selected-local-index.json",
+      "bytes": 38155,
+      "sha256": "d50f960d2ad3741267035a410c6d2307e390f7a3feeb38c2209055715c905aa7"
+    },
+    {
+      "file": "gis-selected-path-axes.json",
+      "bytes": 7200,
+      "sha256": "2064488b9f4e084a11e35552cc81edbc0ed1531f88c740ff423dd26299146ac3"
+    },
+    {
+      "file": "gis-selected-step-lines.json",
+      "bytes": 7115,
+      "sha256": "802749aeb09e9067ee375c26de5137b771a587fa105175b44c6861ce33de2cb1"
+    },
+    {
+      "file": "gis-selected-surfaces.json",
+      "bytes": 135116,
+      "sha256": "c142b164d50182239c9d8706291e8f0d4a65110a47d5b45d16cd83f5ad433952"
+    },
+    {
+      "file": "grass-493131-classification-review.json",
+      "bytes": 1068,
+      "sha256": "c6eda09639d15ae626a7981dadfa63e0bdadc15e01d0c95dbf1aaa7d84f03170"
+    },
+    {
+      "file": "liepojos4-north-platform-review.json",
+      "bytes": 11839,
+      "sha256": "60563769af69de4be28579ba8dbcf55b034af3ef305cdbca0914f31d48b52fbb"
+    },
+    {
+      "file": "ortho2024-e-export.json",
+      "bytes": 411,
+      "sha256": "067f3d13527198260cefebd2c46e151f93ec6864fb74cfbed8c25598a722fb21"
+    },
+    {
+      "file": "ortho2024-e.png",
+      "bytes": 2504853,
+      "sha256": "c9fbc12163c5f9728d701deb9ad1b327ba0520f5b7e890cab1eed32f6fc59871"
+    },
+    {
+      "file": "source-selection.json",
+      "bytes": 6246,
+      "sha256": "de5f64890c36173b6645e8c1b6de7d1a0e317efd8377efb536a014f8e7f9ae88"
+    },
+    {
+      "file": "svg-building-associations.json",
+      "bytes": 4016,
+      "sha256": "e3b6bd51153f73b47c3a270f3964a759366babb052fb55aad7c68db4a3c00d80"
+    }
+  ]
+}

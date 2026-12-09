@@ -1,0 +1,22 @@
+{
+  "status": "applied",
+  "event_id": "event-20261209T170217Z-84b3dfcc70b24860",
+  "source": "planas/map.svg",
+  "before_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+  "after_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "touched_object_ids": [
+    "e-house2-neutral-projection-edges-20261209",
+    "e-house4-nw-neutral-projection-edges-20261209",
+    "e-house4-south-neutral-projection-edges-20261209",
+    "e-liepojos2-east-concrete-20261209",
+    "e-liepojos2-north-block-pavers-20261209",
+    "e-liepojos2-north-slab-pavers-20261209",
+    "e-liepojos2-south-metal-20261209",
+    "e-liepojos4-6-paving-seam-fill-20261209",
+    "e-liepojos4-north-concrete-20261209",
+    "e-liepojos4-north-foundations-20261209",
+    "e-liepojos4-nw-slab-pavers-20261209",
+    "e-liepojos6-east-concrete-20261209"
+  ],
+  "approval_reference": "Edgaras 2026-12-09 šiame pokalbyje po D2 rezultato ir įvardyto kito E etapo parašė „tesk“. Tai tiesioginis pavedimas tęsti Liepojos g. 2, 4 ir 6 aplinkos tvarkymą, taikant ankstesnį nurodymą tikrinti 3D atlasą ir realius šaltinius. Esamame work.json išsaugota ankstesnė platesnė map tvarkymo, publikavimo ir naršyklės patikros autorizacija: „taip neklausk daryk visada viska iki galo duodu pilnai tau visus leidimus“.\n\nŠi autorizacija taikoma konkrečiam peržiūrėtam E draft-20261209T165909Z-8f4dc90d47cc4895, kandidato hash ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779: 12 ribotų paviršių / grafinių objektų, išsaugant visus senus pastatus, prieigų kontūrus, bendras definitions ir A/B/C/D. Operatorius perskaitė request, diff, sėkmingą check, patikrino realius 3D atlaso vaizdus, registruotą ortofoto, viso E prieš / po vaizdą, namų priartinimus ir Nr.4–6 siūlės pataisą. Tai esamo vartotojo pavedimo taikymas jo apimtyje, ne išgalvotas naujas vartotojo pritarimas. Galutinis priėmimas priklauso nuo paskelbto rezultato patikros."
+}

@@ -1,0 +1,291 @@
+{
+  "displayFieldName": "Medziaga",
+  "fieldAliases": {
+    "Tikslumas": "Tikslumas, m",
+    "Kodas": "EO kodas",
+    "Plotis": "Plotis, m",
+    "Skersmuo": "Skersmuo, mm",
+    "Kval_nr": "Kvalif. paž. nr.",
+    "created_user": "created_user",
+    "created_date": "created_date",
+    "last_edited_user": "last_edited_user",
+    "last_edited_date": "last_edited_date",
+    "GlobalID": "GlobalID",
+    "Shape.STLength()": "Shape.STLength()",
+    "OBJECTID": "OBJECTID",
+    "Medziaga": "Medziaga",
+    "Pavadinimas": "Pavadinimas",
+    "GKODAS": "GKODAS",
+    "TEKSTAS": "TEKSTAS",
+    "LICENCIJA": "LICENCIJA",
+    "META_DUOMENYS": "META_DUOMENYS"
+  },
+  "geometryType": "esriGeometryPolyline",
+  "spatialReference": {
+    "wkid": 2600,
+    "latestWkid": 3346
+  },
+  "fields": [
+    {
+      "name": "Tikslumas",
+      "type": "esriFieldTypeDouble",
+      "alias": "Tikslumas, m"
+    },
+    {
+      "name": "Kodas",
+      "type": "esriFieldTypeSmallInteger",
+      "alias": "EO kodas"
+    },
+    {
+      "name": "Plotis",
+      "type": "esriFieldTypeSmallInteger",
+      "alias": "Plotis, m"
+    },
+    {
+      "name": "Skersmuo",
+      "type": "esriFieldTypeSmallInteger",
+      "alias": "Skersmuo, mm"
+    },
+    {
+      "name": "Kval_nr",
+      "type": "esriFieldTypeString",
+      "alias": "Kvalif. paž. nr.",
+      "length": 20
+    },
+    {
+      "name": "created_user",
+      "type": "esriFieldTypeString",
+      "alias": "created_user",
+      "length": 255
+    },
+    {
+      "name": "created_date",
+      "type": "esriFieldTypeDate",
+      "alias": "created_date",
+      "length": 8
+    },
+    {
+      "name": "last_edited_user",
+      "type": "esriFieldTypeString",
+      "alias": "last_edited_user",
+      "length": 255
+    },
+    {
+      "name": "last_edited_date",
+      "type": "esriFieldTypeDate",
+      "alias": "last_edited_date",
+      "length": 8
+    },
+    {
+      "name": "GlobalID",
+      "type": "esriFieldTypeGlobalID",
+      "alias": "GlobalID",
+      "length": 38
+    },
+    {
+      "name": "Shape.STLength()",
+      "type": "esriFieldTypeDouble",
+      "alias": "Shape.STLength()"
+    },
+    {
+      "name": "OBJECTID",
+      "type": "esriFieldTypeOID",
+      "alias": "OBJECTID"
+    },
+    {
+      "name": "Medziaga",
+      "type": "esriFieldTypeString",
+      "alias": "Medziaga",
+      "length": 6
+    },
+    {
+      "name": "Pavadinimas",
+      "type": "esriFieldTypeString",
+      "alias": "Pavadinimas",
+      "length": 50
+    },
+    {
+      "name": "GKODAS",
+      "type": "esriFieldTypeString",
+      "alias": "GKODAS",
+      "length": 6
+    },
+    {
+      "name": "TEKSTAS",
+      "type": "esriFieldTypeString",
+      "alias": "TEKSTAS",
+      "length": 30
+    },
+    {
+      "name": "LICENCIJA",
+      "type": "esriFieldTypeSmallInteger",
+      "alias": "LICENCIJA"
+    },
+    {
+      "name": "META_DUOMENYS",
+      "type": "esriFieldTypeString",
+      "alias": "META_DUOMENYS",
+      "length": 10
+    }
+  ],
+  "features": [
+    {
+      "attributes": {
+        "Tikslumas": null,
+        "Kodas": 2683,
+        "Plotis": null,
+        "Skersmuo": null,
+        "Kval_nr": "1GKV-148",
+        "created_user": "GEO",
+        "created_date": 1785912075000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912075000,
+        "GlobalID": "{343B0240-BFED-419A-AD7B-94A46ED85133}",
+        "Shape.STLength()": 2.221558741064481,
+        "OBJECTID": 411640,
+        "Medziaga": " ",
+        "Pavadinimas": null,
+        "GKODAS": null,
+        "TEKSTAS": null,
+        "LICENCIJA": null,
+        "META_DUOMENYS": null
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319554.9650999997,
+              6181145.036900001
+            ],
+            [
+              319557.1769000003,
+              6181144.8289
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "Tikslumas": null,
+        "Kodas": 2683,
+        "Plotis": null,
+        "Skersmuo": null,
+        "Kval_nr": "1GKV-148",
+        "created_user": "GEO",
+        "created_date": 1785912075000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912075000,
+        "GlobalID": "{B920376F-6187-48BE-AFAB-736F50B09F59}",
+        "Shape.STLength()": 2.2245830171068013,
+        "OBJECTID": 411641,
+        "Medziaga": " ",
+        "Pavadinimas": null,
+        "GKODAS": null,
+        "TEKSTAS": null,
+        "LICENCIJA": null,
+        "META_DUOMENYS": null
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319555.0423999997,
+              6181145.890799999
+            ],
+            [
+              319557.2571999999,
+              6181145.682399999
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "Tikslumas": null,
+        "Kodas": 2683,
+        "Plotis": null,
+        "Skersmuo": null,
+        "Kval_nr": "1GKV-148",
+        "created_user": "GEO",
+        "created_date": 1785912075000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912075000,
+        "GlobalID": "{14B7C027-2499-428C-A3D6-4215EDEB1627}",
+        "Shape.STLength()": 2.2228623934018046,
+        "OBJECTID": 411642,
+        "Medziaga": " ",
+        "Pavadinimas": null,
+        "GKODAS": null,
+        "TEKSTAS": null,
+        "LICENCIJA": null,
+        "META_DUOMENYS": null
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319554.9974999996,
+              6181145.395099999
+            ],
+            [
+              319557.2105999999,
+              6181145.187000001
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "Tikslumas": null,
+        "Kodas": 2683,
+        "Plotis": null,
+        "Skersmuo": null,
+        "Kval_nr": "1GKV-148",
+        "created_user": "GEO",
+        "created_date": 1785912075000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912075000,
+        "GlobalID": "{0A62003E-9653-4FD5-A87F-322EC574074F}",
+        "Shape.STLength()": 2.225976864210408,
+        "OBJECTID": 411643,
+        "Medziaga": " ",
+        "Pavadinimas": null,
+        "GKODAS": null,
+        "TEKSTAS": null,
+        "LICENCIJA": null,
+        "META_DUOMENYS": null
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319555.07830000017,
+              6181146.287699999
+            ],
+            [
+              319557.29449999984,
+              6181146.079299999
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "selection_provenance": {
+    "source_service": "TOPO_sedr",
+    "layer": 0,
+    "source_request_url": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/0/query?f=pjson&objectIds=411640%2C411641%2C411642%2C411643&outFields=%2A&returnGeometry=true&outSR=3346",
+    "source_response_sha256": "7f222aa3442f7eb679c9c5fe47efa44431ed45abf8c289ade793adb43ccc6392",
+    "source_retrieved_utc": "2026-12-09T16:26:36.288583+00:00",
+    "selected_object_ids": [
+      411640,
+      411641,
+      411642,
+      411643
+    ],
+    "original_attributes_and_lks94_geometry_unchanged": true
+  }
+}

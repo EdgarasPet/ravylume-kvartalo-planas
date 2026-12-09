@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "reviewed_utc": "2026-12-09T16:50:42.611935+00:00",
+  "scope": "Liepojos g. 2, 4, 6 prieigų ir dangų šaltinių patikra",
+  "baseline_map_sha256": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+  "registration_file": "source-manifest.json",
+  "findings": [
+    {
+      "id": "roof-ground-separation",
+      "finding": "SVG atlasRoof contours, official building polygons, ground surfaces and entrances are distinct evidence levels.",
+      "evidence": [
+        "svg-building-associations.json",
+        "gis-selected-surfaces.json",
+        "atlas-north.jpg",
+        "atlas-northeast.jpg"
+      ],
+      "limits": "Building floor count and roof footprint do not prove ground passage."
+    },
+    {
+      "id": "liepojos2-south-metal-approach",
+      "finding": "517342 is a 2653 ramp/terrace-type contour; 478907 has official metal material. South 3D view shows an open raised approach structure with longitudinal edge/railing.",
+      "evidence": [
+        "gis-selected-lines.json",
+        "gis-selected-surfaces.json",
+        "approach-codes-classification-review.json",
+        "atlas-south.jpg"
+      ],
+      "limits": "No measured height, slope, exact door purpose or accessibility conclusion."
+    },
+    {
+      "id": "liepojos4-north-complex",
+      "finding": "493189 is one of six concrete components. 493185, 493187 and 493188 match wall/foundation boundary lines 531676, 532072 and 532073 with code 2707.",
+      "evidence": [
+        "liepojos4-north-platform-review.json",
+        "gis-selected-surfaces.json",
+        "gis-selected-lines.json",
+        "atlas-north.jpg",
+        "atlas-northeast.jpg"
+      ],
+      "limits": "Do not merge all concrete into one walkable platform. No full-facade 2653/2654 contour found in existing query; no inference of physical absence."
+    },
+    {
+      "id": "liepojos6-east-platform",
+      "finding": "531822 and concrete surface 493192 align with the eastern approach. The additional Nr. 6 3D view shows a narrow raised platform along the facade.",
+      "evidence": [
+        "gis-selected-lines.json",
+        "gis-selected-surfaces.json",
+        "atlas-six.jpg"
+      ],
+      "limits": "Shadow limits small details; no height, step count or exact door claim. Part of source geometry exceeds present SVG coverage."
+    },
+    {
+      "id": "liepojos4-nw-grass",
+      "finding": "493131 code 2403 identifies natural meadow; adjacent 493296 and 493297 are separate tile surfaces.",
+      "evidence": [
+        "gis-selected-surfaces.json",
+        "grass-493131-classification-review.json",
+        "ortho2024-e.png"
+      ],
+      "limits": "DATA null and shadow limit precise current edge and condition verification."
+    },
+    {
+      "id": "liepojos2-north-materials",
+      "finding": "493220 is trink/park; 493299 is plyt/pėsč. Positive paving geometry is more specific than inferring asphalt from lack of grass.",
+      "evidence": [
+        "gis-selected-surfaces.json",
+        "gis-classification.json",
+        "ortho2024-e.png"
+      ],
+      "limits": "493220 is not classified as an independent pedestrian path."
+    },
+    {
+      "id": "connectors-unverified",
+      "finding": "Path axes 33050 and 12361 and external paving do not establish open routes under Nr. 2–4 / Nr. 4–6 building connectors.",
+      "evidence": [
+        "gis-selected-path-axes.json",
+        "gis-selected-surfaces.json",
+        "atlas-northeast.jpg"
+      ],
+      "limits": "Current passage openings and free height remain unverified."
+    }
+  ],
+  "evidence_files": [
+    {
+      "file": "README.md",
+      "bytes": 8838,
+      "sha256": "ce38e6a7aeb6087d4c3a6415132c1aee90ba877aa6a89738997f9a555a374f2b"
+    },
+    {
+      "file": "approach-codes-classification-review.json",
+      "bytes": 2195,
+      "sha256": "f90b058e288a5b3c6eebfa158e72747c5ba837aea0748db749f328ec89be0853"
+    },
+    {
+      "file": "atlas-camera-views.json",
+      "bytes": 10625,
+      "sha256": "0d82ac808c2553eaf012f34d01aec0fef64d63e42026619873160f7f930ff348"
+    },
+    {
+      "file": "atlas-north-dom.txt",
+      "bytes": 2312,
+      "sha256": "b57cfca4f04eafd9ba49f462a6638b8ceb4d18360c6321cf0e169ce1427b87ad"
+    },
+    {
+      "file": "atlas-north.jpg",
+      "bytes": 133707,
+      "sha256": "e9e8b197b67a5f0b3340056fff97ecddbe4b232f174506ba40167b2138c650a4"
+    },
+    {
+      "file": "atlas-northeast-dom.txt",
+      "bytes": 2324,
+      "sha256": "c597052eb7a0533b3641954ace89c4c112a52dbb14d9834b44900a8991f0ea8e"
+    },
+    {
+      "file": "atlas-northeast.jpg",
+      "bytes": 151623,
+      "sha256": "3b1ee2434f7a47410e7d3ab0030fc5808b309ab57113d4cf50982e2062700757"
+    },
+    {
+      "file": "atlas-six-dom.txt",
+      "bytes": 2312,
+      "sha256": "876a42bc99bcb6a98a29c0719409cf003637b895792e336e2ae1058848425e0c"
+    },
+    {
+      "file": "atlas-six.jpg",
+      "bytes": 150983,
+      "sha256": "63d5e90b8c3c7d666663d98770c00f4c52ca4b29ba07166cd421450ca188ebc2"
+    },
+    {
+      "file": "atlas-south-dom.txt",
+      "bytes": 2325,
+      "sha256": "18555afd4740abc55d08288a95d71cc8ad07c469b1f47d70689c899cbfa90009"
+    },
+    {
+      "file": "atlas-south.jpg",
+      "bytes": 180962,
+      "sha256": "d14a67fea9bfcc64d5d8bdcda29a97ba7eb65efe75edd7e06f20a4d7c1c4307f"
+    },
+    {
+      "file": "gis-addresses-lks94.json",
+      "bytes": 3145,
+      "sha256": "c4d1b5c3f6f0fc26a8cbab4f72849dff7a317275feced9de9d415d4fce518267"
+    },
+    {
+      "file": "gis-addresses-wgs84.json",
+      "bytes": 1143,
+      "sha256": "122bc0d3ab257580ca2e6c372333ff8478a9a4346b6cf5aff5657f691e730b8d"
+    },
+    {
+      "file": "gis-classification.json",
+      "bytes": 12268,
+      "sha256": "5ea725f41a641a6781344191f93909e3f899e8ab5596b934c1eb4873fc432d60"
+    },
+    {
+      "file": "gis-ortho2024-metadata.json",
+      "bytes": 5311,
+      "sha256": "05d0b30046c2c7f0d1c7b0ae5f9ab51779b59898387760ac8b6fcd9eef120926"
+    },
+    {
+      "file": "gis-selected-lines.json",
+      "bytes": 19250,
+      "sha256": "4f42a07161d7b8f80030d3fabbfc689ccb0cc64bae9b72cd625f068e86982d55"
+    },
+    {
+      "file": "gis-selected-local-index.json",
+      "bytes": 38155,
+      "sha256": "d50f960d2ad3741267035a410c6d2307e390f7a3feeb38c2209055715c905aa7"
+    },
+    {
+      "file": "gis-selected-path-axes.json",
+      "bytes": 7200,
+      "sha256": "2064488b9f4e084a11e35552cc81edbc0ed1531f88c740ff423dd26299146ac3"
+    },
+    {
+      "file": "gis-selected-step-lines.json",
+      "bytes": 7115,
+      "sha256": "802749aeb09e9067ee375c26de5137b771a587fa105175b44c6861ce33de2cb1"
+    },
+    {
+      "file": "gis-selected-surfaces.json",
+      "bytes": 135116,
+      "sha256": "c142b164d50182239c9d8706291e8f0d4a65110a47d5b45d16cd83f5ad433952"
+    },
+    {
+      "file": "grass-493131-classification-review.json",
+      "bytes": 1068,
+      "sha256": "c6eda09639d15ae626a7981dadfa63e0bdadc15e01d0c95dbf1aaa7d84f03170"
+    },
+    {
+      "file": "liepojos4-north-platform-review.json",
+      "bytes": 11839,
+      "sha256": "60563769af69de4be28579ba8dbcf55b034af3ef305cdbca0914f31d48b52fbb"
+    },
+    {
+      "file": "ortho2024-e-export.json",
+      "bytes": 411,
+      "sha256": "067f3d13527198260cefebd2c46e151f93ec6864fb74cfbed8c25598a722fb21"
+    },
+    {
+      "file": "ortho2024-e.png",
+      "bytes": 2504853,
+      "sha256": "c9fbc12163c5f9728d701deb9ad1b327ba0520f5b7e890cab1eed32f6fc59871"
+    },
+    {
+      "file": "source-manifest.json",
+      "bytes": 7364,
+      "sha256": "076f4ba1848c16ad7c08890d59df3153818eabce5a5dd7fe0fb61fd73eb218c7"
+    },
+    {
+      "file": "source-selection.json",
+      "bytes": 6246,
+      "sha256": "de5f64890c36173b6645e8c1b6de7d1a0e317efd8377efb536a014f8e7f9ae88"
+    },
+    {
+      "file": "svg-building-associations.json",
+      "bytes": 4016,
+      "sha256": "e3b6bd51153f73b47c3a270f3964a759366babb052fb55aad7c68db4a3c00d80"
+    }
+  ]
+}

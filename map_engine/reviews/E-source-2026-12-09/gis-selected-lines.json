@@ -1,0 +1,795 @@
+{
+  "displayFieldName": "Kval_nr",
+  "fieldAliases": {
+    "Tikslumas": "Tikslumas, m",
+    "Kval_nr": "Kvalif. paž. nr.",
+    "Kodas": "EO kodas",
+    "Medziaga": "Medžiaga",
+    "created_user": "created_user",
+    "created_date": "created_date",
+    "last_edited_user": "last_edited_user",
+    "last_edited_date": "last_edited_date",
+    "GlobalID": "GlobalID",
+    "META_DUOME": "META_DUOMENYS",
+    "Shape.STLength()": "Shape.STLength()",
+    "OBJECTID": "OBJECTID",
+    "DATA": "DATA",
+    "LICENCIJA": "LICENCIJA",
+    "GKODAS": "GKODAS",
+    "MEDZIAGA_OLD": "MEDZIAGA_OLD",
+    "TEKSTAS": "TEKSTAS",
+    "PASKIRTIS": "PASKIRTIS"
+  },
+  "geometryType": "esriGeometryPolyline",
+  "spatialReference": {
+    "wkid": 2600,
+    "latestWkid": 3346
+  },
+  "fields": [
+    {
+      "name": "Tikslumas",
+      "type": "esriFieldTypeDouble",
+      "alias": "Tikslumas, m"
+    },
+    {
+      "name": "Kval_nr",
+      "type": "esriFieldTypeString",
+      "alias": "Kvalif. paž. nr.",
+      "length": 20
+    },
+    {
+      "name": "Kodas",
+      "type": "esriFieldTypeSmallInteger",
+      "alias": "EO kodas"
+    },
+    {
+      "name": "Medziaga",
+      "type": "esriFieldTypeString",
+      "alias": "Medžiaga",
+      "length": 6
+    },
+    {
+      "name": "created_user",
+      "type": "esriFieldTypeString",
+      "alias": "created_user",
+      "length": 255
+    },
+    {
+      "name": "created_date",
+      "type": "esriFieldTypeDate",
+      "alias": "created_date",
+      "length": 8
+    },
+    {
+      "name": "last_edited_user",
+      "type": "esriFieldTypeString",
+      "alias": "last_edited_user",
+      "length": 255
+    },
+    {
+      "name": "last_edited_date",
+      "type": "esriFieldTypeDate",
+      "alias": "last_edited_date",
+      "length": 8
+    },
+    {
+      "name": "GlobalID",
+      "type": "esriFieldTypeGlobalID",
+      "alias": "GlobalID",
+      "length": 38
+    },
+    {
+      "name": "META_DUOME",
+      "type": "esriFieldTypeString",
+      "alias": "META_DUOMENYS",
+      "length": 10
+    },
+    {
+      "name": "Shape.STLength()",
+      "type": "esriFieldTypeDouble",
+      "alias": "Shape.STLength()"
+    },
+    {
+      "name": "OBJECTID",
+      "type": "esriFieldTypeOID",
+      "alias": "OBJECTID"
+    },
+    {
+      "name": "DATA",
+      "type": "esriFieldTypeDate",
+      "alias": "DATA",
+      "length": 8
+    },
+    {
+      "name": "LICENCIJA",
+      "type": "esriFieldTypeInteger",
+      "alias": "LICENCIJA"
+    },
+    {
+      "name": "GKODAS",
+      "type": "esriFieldTypeString",
+      "alias": "GKODAS",
+      "length": 10
+    },
+    {
+      "name": "MEDZIAGA_OLD",
+      "type": "esriFieldTypeString",
+      "alias": "MEDZIAGA_OLD",
+      "length": 4
+    },
+    {
+      "name": "TEKSTAS",
+      "type": "esriFieldTypeString",
+      "alias": "TEKSTAS",
+      "length": 30
+    },
+    {
+      "name": "PASKIRTIS",
+      "type": "esriFieldTypeString",
+      "alias": "PASKIRTIS",
+      "length": 2
+    }
+  ],
+  "features": [
+    {
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-376",
+        "Kodas": 2653,
+        "Medziaga": " ",
+        "created_user": "GEO",
+        "created_date": 1779086085000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1779086085000,
+        "GlobalID": "{D68B09FF-D1E1-4A9C-846C-A33CD9865AEB}",
+        "META_DUOME": null,
+        "Shape.STLength()": 26.39929815946138,
+        "OBJECTID": 517342,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319524.1741000004,
+              6181131.392000001
+            ],
+            [
+              319523.87540000025,
+              6181127.7881000005
+            ],
+            [
+              319525.1021999996,
+              6181127.692299999
+            ],
+            [
+              319525.13850000035,
+              6181128.3159
+            ],
+            [
+              319535.0209999997,
+              6181127.482999999
+            ],
+            [
+              319535.13379999995,
+              6181128.8652
+            ],
+            [
+              319527.1659000004,
+              6181129.5088
+            ],
+            [
+              319527.3004999999,
+              6181131.1329
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2654,
+        "Medziaga": " ",
+        "created_user": "GEO",
+        "created_date": 1785912144000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912144000,
+        "GlobalID": "{9A181A1D-1E3A-40A3-B9E6-AE04DCD93D2F}",
+        "META_DUOME": null,
+        "Shape.STLength()": 0.5731770843290929,
+        "OBJECTID": 531655,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319554.5362,
+              6181146.656300001
+            ],
+            [
+              319555.10759999976,
+              6181146.611199999
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2434,
+        "Medziaga": " ",
+        "created_user": "GEO",
+        "created_date": 1785912144000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912144000,
+        "GlobalID": "{89E321B5-5512-44E0-8ECE-5BE0C7D9A987}",
+        "META_DUOME": null,
+        "Shape.STLength()": 1.8249913643631301,
+        "OBJECTID": 531674,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319557.5926000001,
+              6181146.9277
+            ],
+            [
+              319559.41139999963,
+              6181146.7775
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2434,
+        "Medziaga": " ",
+        "created_user": "GEO",
+        "created_date": 1785912144000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912144000,
+        "GlobalID": "{8F825296-F5B4-433D-BD60-946BF5E5DBCA}",
+        "META_DUOME": null,
+        "Shape.STLength()": 0.6350104557857991,
+        "OBJECTID": 531675,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319557.2248999998,
+              6181146.435699999
+            ],
+            [
+              319557.2620000001,
+              6181146.955
+            ],
+            [
+              319557.37600000016,
+              6181146.945599999
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2707,
+        "Medziaga": " ",
+        "created_user": "GEO",
+        "created_date": 1785912144000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912144000,
+        "GlobalID": "{D169E62B-D9A8-4507-BD90-884A627921DF}",
+        "META_DUOME": null,
+        "Shape.STLength()": 4.675040322257455,
+        "OBJECTID": 531676,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319553.6320000002,
+              6181144.7654
+            ],
+            [
+              319553.78809999954,
+              6181146.717599999
+            ],
+            [
+              319554.5362,
+              6181146.656300001
+            ],
+            [
+              319554.36000000034,
+              6181144.709100001
+            ],
+            [
+              319554.3590000002,
+              6181144.6983
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2434,
+        "Medziaga": " ",
+        "created_user": "GEO",
+        "created_date": 1785912144000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912144000,
+        "GlobalID": "{2D917C1C-E4D4-4563-9101-42998E484D92}",
+        "META_DUOME": null,
+        "Shape.STLength()": 2.0123319428273008,
+        "OBJECTID": 531729,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319544.1639999999,
+              6181145.924000001
+            ],
+            [
+              319544.7999999998,
+              6181145.880999999
+            ],
+            [
+              319544.91089999955,
+              6181147.2513999995
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2654,
+        "Medziaga": " ",
+        "created_user": "GEO",
+        "created_date": 1785912144000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912144000,
+        "GlobalID": "{35AD3AE9-FB02-4426-89CB-1F9052B1FE0E}",
+        "META_DUOME": null,
+        "Shape.STLength()": 7.846766109967171,
+        "OBJECTID": 531809,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319534.7790000001,
+              6181148.501
+            ],
+            [
+              319536.5870000003,
+              6181148.354
+            ],
+            [
+              319536.0630000001,
+              6181142.3440000005
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2434,
+        "Medziaga": " ",
+        "created_user": "GEO",
+        "created_date": 1785912144000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912144000,
+        "GlobalID": "{8A415515-B629-4B2D-AB53-25E01D29D32D}",
+        "META_DUOME": null,
+        "Shape.STLength()": 11.579383775532932,
+        "OBJECTID": 531812,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319541.43840000033,
+              6181140.0589000005
+            ],
+            [
+              319545.7520000003,
+              6181139.691500001
+            ],
+            [
+              319545.95639999956,
+              6181142.0929000005
+            ],
+            [
+              319550.7795000002,
+              6181141.6877999995
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2434,
+        "Medziaga": " ",
+        "created_user": "GEO",
+        "created_date": 1785912144000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912144000,
+        "GlobalID": "{7692B5AD-97F1-4A0E-8116-FFDE75B8C97B}",
+        "META_DUOME": null,
+        "Shape.STLength()": 7.795193307798584,
+        "OBJECTID": 531814,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319541.33779999986,
+              6181139.459799999
+            ],
+            [
+              319541.34970000014,
+              6181139.6029
+            ],
+            [
+              319541.3995000003,
+              6181139.5987
+            ],
+            [
+              319541.43840000033,
+              6181140.0589000005
+            ],
+            [
+              319541.7712000003,
+              6181143.9925999995
+            ],
+            [
+              319543.8256999999,
+              6181145.905099999
+            ],
+            [
+              319544.15940000024,
+              6181145.8741999995
+            ],
+            [
+              319544.1639999999,
+              6181145.924000001
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2434,
+        "Medziaga": " ",
+        "created_user": "GEO",
+        "created_date": 1785912144000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912144000,
+        "GlobalID": "{0565321B-ADE1-4639-8971-6EFEEB19F8F0}",
+        "META_DUOME": null,
+        "Shape.STLength()": 11.097048553290785,
+        "OBJECTID": 531815,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319544.1639999999,
+              6181145.924000001
+            ],
+            [
+              319544.30150000006,
+              6181147.311799999
+            ],
+            [
+              319544.91089999955,
+              6181147.2513999995
+            ],
+            [
+              319545.0192,
+              6181147.240700001
+            ],
+            [
+              319545.03199999966,
+              6181147.436000001
+            ],
+            [
+              319553.78809999954,
+              6181146.717599999
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2654,
+        "Medziaga": " ",
+        "created_user": "GEO",
+        "created_date": 1785912144000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912144000,
+        "GlobalID": "{5321EBC8-C45E-47D5-961F-887CDD8E20F7}",
+        "META_DUOME": null,
+        "Shape.STLength()": 13.371913080448028,
+        "OBJECTID": 531822,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319567.2821000004,
+              6181099.7491
+            ],
+            [
+              319568.1969999997,
+              6181111.061000001
+            ],
+            [
+              319566.17920000013,
+              6181111.207
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2707,
+        "Medziaga": " ",
+        "created_user": "GEO",
+        "created_date": 1785912144000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912144000,
+        "GlobalID": "{4206A14A-CB5A-46D7-B397-5634A1409CEC}",
+        "META_DUOME": null,
+        "Shape.STLength()": 7.59342718627257,
+        "OBJECTID": 532072,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319556.9205,
+              6181142.102600001
+            ],
+            [
+              319557.3272000002,
+              6181146.427200001
+            ],
+            [
+              319557.37600000016,
+              6181146.945599999
+            ],
+            [
+              319557.5926000001,
+              6181146.9277
+            ],
+            [
+              319557.3662999999,
+              6181144.426200001
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2707,
+        "Medziaga": " ",
+        "created_user": "GEO",
+        "created_date": 1785912144000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912144000,
+        "GlobalID": "{329EEE4D-86D4-481F-AD63-966660AB8D2F}",
+        "META_DUOME": null,
+        "Shape.STLength()": 4.112484783623656,
+        "OBJECTID": 532073,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319559.23819999956,
+              6181144.8663
+            ],
+            [
+              319559.41139999963,
+              6181146.7775
+            ],
+            [
+              319559.68400000036,
+              6181146.755000001
+            ],
+            [
+              319559.5198999997,
+              6181144.8421
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "attributes": {
+        "Tikslumas": null,
+        "Kval_nr": "1GKV-148",
+        "Kodas": 2654,
+        "Medziaga": " ",
+        "created_user": "GEO",
+        "created_date": 1785912144000,
+        "last_edited_user": "GEO",
+        "last_edited_date": 1785912144000,
+        "GlobalID": "{CC57AC15-24BC-4776-891D-05838ACCC4EC}",
+        "META_DUOME": null,
+        "Shape.STLength()": 4.762133151335388,
+        "OBJECTID": 532074,
+        "DATA": null,
+        "LICENCIJA": null,
+        "GKODAS": null,
+        "MEDZIAGA_OLD": null,
+        "TEKSTAS": null,
+        "PASKIRTIS": null
+      },
+      "geometry": {
+        "paths": [
+          [
+            [
+              319557.3272000002,
+              6181146.427200001
+            ],
+            [
+              319557.2248999998,
+              6181146.435699999
+            ],
+            [
+              319555.10759999976,
+              6181146.611199999
+            ],
+            [
+              319554.9308000002,
+              6181144.657400001
+            ],
+            [
+              319554.36000000034,
+              6181144.709100001
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "selection_provenance": {
+    "source_service": "TOPO_sedr",
+    "layer": 1,
+    "source_request_url": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/1/query?f=pjson&where=1%3D1&geometry=319514.4235013104%2C6181087.058791141%2C319580.4235013104%2C6181165.058791141&geometryType=esriGeometryEnvelope&inSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=3346",
+    "source_response_sha256": "3c161c5fd84fb3a98f0e920029cc10b9a75964d5554af25b9ada135747c3131d",
+    "source_retrieved_utc": "2026-12-09T16:26:37.273232+00:00",
+    "selected_object_ids": [
+      517342,
+      531655,
+      531674,
+      531675,
+      531676,
+      531729,
+      531809,
+      531812,
+      531814,
+      531815,
+      531822,
+      532072,
+      532073,
+      532074
+    ],
+    "original_attributes_and_lks94_geometry_unchanged": true
+  }
+}

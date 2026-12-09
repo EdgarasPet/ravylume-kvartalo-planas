@@ -1,0 +1,126 @@
+{
+  "source_file": ".map-work/e-source/gis-surfaces.json",
+  "source_sha256": "40fdeb3dfcaf1eeb511c6ec2808e5e51552adf603378ce6583e3739684597ac8",
+  "map_owner": "60887bca-f47c-4a6a-a0de-451a0daabefc",
+  "legacy_map_metadata": {
+    "name": "Šaligatvis",
+    "kind": "walk",
+    "source_status": "user-drawing"
+  },
+  "sample_points": [
+    {
+      "point": [
+        18,
+        270
+      ],
+      "source_hits": [
+        {
+          "object_id": 493299,
+          "code": 2425,
+          "material": "plyt",
+          "purpose": "pėsč"
+        }
+      ]
+    },
+    {
+      "point": [
+        34.5,
+        271
+      ],
+      "source_hits": [
+        {
+          "object_id": 493299,
+          "code": 2425,
+          "material": "plyt",
+          "purpose": "pėsč"
+        }
+      ]
+    },
+    {
+      "point": [
+        29,
+        276
+      ],
+      "source_hits": [
+        {
+          "object_id": 493299,
+          "code": 2425,
+          "material": "plyt",
+          "purpose": "pėsč"
+        }
+      ]
+    },
+    {
+      "point": [
+        48,
+        278
+      ],
+      "source_hits": [
+        {
+          "object_id": 493299,
+          "code": 2425,
+          "material": "plyt",
+          "purpose": "pėsč"
+        }
+      ]
+    },
+    {
+      "point": [
+        22,
+        275.6
+      ],
+      "source_hits": [
+        {
+          "object_id": 493299,
+          "code": 2425,
+          "material": "plyt",
+          "purpose": "pėsč"
+        }
+      ]
+    },
+    {
+      "point": [
+        17,
+        274
+      ],
+      "source_hits": [
+        {
+          "object_id": 493299,
+          "code": 2425,
+          "material": "plyt",
+          "purpose": "pėsč"
+        }
+      ]
+    },
+    {
+      "point": [
+        40,
+        277
+      ],
+      "source_hits": [
+        {
+          "object_id": 493299,
+          "code": 2425,
+          "material": "plyt",
+          "purpose": "pėsč"
+        }
+      ]
+    },
+    {
+      "point": [
+        32,
+        277
+      ],
+      "source_hits": [
+        {
+          "object_id": 493299,
+          "code": 2425,
+          "material": "plyt",
+          "purpose": "pėsč"
+        }
+      ]
+    }
+  ],
+  "finding": "All eight separated open-courtyard points fall within official polygon493299: paving slabs, pedestrian purpose. The2024ortho shows slab joints in the open court. Parked cars do not by themselves establish asphalt or authorize new bay markings. Existing walkway-bond material is supported; historical purpose does not establish current vehicle permission.",
+  "source_date_limit": "TOPO DATA is null;2024ortho and dated3D screenshots do not certify2026 measured conditions."
+}

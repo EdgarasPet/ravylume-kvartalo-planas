@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "stage": "E — Liepojos g. 2, 4 and 6 surroundings",
+  "baseline_map_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+  "whole_stage_review_bbox": [
+    -12,
+    252,
+    62,
+    333
+  ],
+  "scope_note": "Review includes all three buildings and their connections within the original district clip. Liepojos6 address marker lies beyond the current visible circle; the clipped northern roof is not a separate small building. The review bbox is not an edit permission or a new boundary.",
+  "completion_criterion": "Verified open approaches are connected and graphically complete; each remaining uncertain node has a precise source question. No inferred under-building passage is promoted to an existing route.",
+  "preserve": {
+    "roof_objects": [
+      "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
+      "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee",
+      "auto-building-37b9c739-532c-556a-8230-0181429f0756"
+    ],
+    "roof_note": "These are globally protected imported atlasRoof projections, not ground-level building footprints. No geometry change or route-cut is justified from ortho alone.",
+    "measured_source_anchors": [
+      {
+        "id": "svg:liepojos2-survey-landing",
+        "bbox": [
+          12.581,
+          276.576,
+          14.163,
+          282.715
+        ],
+        "source_ids": [
+          "531809"
+        ]
+      },
+      {
+        "id": "svg:liepojos2-south-approach",
+        "bbox": [
+          1.452,
+          295.325,
+          12.71,
+          297.576
+        ],
+        "source_ids": [
+          "517342"
+        ]
+      },
+      {
+        "id": "svg:liepojos4-survey-landing",
+        "bbox": [
+          31.936,
+          278.402,
+          34.904,
+          280.401
+        ],
+        "source_ids": [
+          "411640",
+          "411641",
+          "411642",
+          "411643",
+          "531655",
+          "532074"
+        ]
+      },
+      {
+        "id": "svg:liepojos6-survey-landing",
+        "bbox": [
+          43.877,
+          313.861,
+          45.773,
+          325.31
+        ],
+        "source_ids": [
+          "531822"
+        ]
+      },
+      {
+        "id": "svg:liepojos6-survey-seam",
+        "bbox": [
+          31.476,
+          309.832,
+          31.924,
+          311.119
+        ],
+        "source_ids": [
+          "493314"
+        ]
+      }
+    ],
+    "other_accepted_work": "A/B/C/D objects, source definitions, district clipping, road and parking layouts remain unchanged outside specifically reviewed E paint.",
+    "global_shape_guard": "No bbox bypass for non-scaling strokes; local bounded source-backed overlays are the supported approach if legacy stroke changes cannot be proven."
+  },
+  "confirmed_source_facts": [
+    {
+      "location": "Liepojos2 south",
+      "finding": "TOPO517342 is type2653 outer contour; surface478907 is material met. Actual3D screenshot shows a low above-ground approach with railings. It does not justify a new canopy or an ordinary open paving route drawn through the building.",
+      "source_ids": [
+        517342,
+        478907
+      ],
+      "source_image": "atlas-south.jpg"
+    },
+    {
+      "location": "Liepojos4 north",
+      "finding": "Survey approach edges531655/532074 and four tread lines411640–643 match source vertices to about0.000587m; the3D view supports stairs and a raised approach. Concrete polygons493184–493189 support localized surface fills, without establishing an entrance aperture or access rights.",
+      "source_ids": [
+        531655,
+        532074,
+        411640,
+        411641,
+        411642,
+        411643,
+        493184,
+        493185,
+        493186,
+        493187,
+        493188,
+        493189
+      ]
+    },
+    {
+      "location": "Liepojos4 northwest garden",
+      "finding": "Official493131 code2403 identifies natural meadow; a dark orthophoto shadow alone is not evidence that the whole garden is a roof. Preserve the supported grass rather than deleting it.",
+      "source_ids": [
+        493131
+      ]
+    },
+    {
+      "location": "Northern oval lawns",
+      "finding": "Current088233bd and53edd3d2 lawn footprints overlap official grass to more than99.8%; no source-based reason for redesign was identified.",
+      "source_ids": [
+        493130,
+        493129
+      ]
+    }
+  ],
+  "priority_material_corrections": [
+    {
+      "map_object_id": "02df1830-f43a-454d-9b0b-51df289822ea",
+      "location": "Liepojos2 north",
+      "source_pavements": [
+        {
+          "id": 493220,
+          "material": "trink",
+          "purpose": "park",
+          "intersection_m2": 13.73227175068309,
+          "actual_native_green_sample_fraction": 0.9665211062590975
+        },
+        {
+          "id": 493299,
+          "material": "plyt",
+          "purpose": "pėsč",
+          "intersection_m2": 14.727640313805976,
+          "actual_native_green_sample_fraction": 0.946611909650924
+        }
+      ],
+      "evidence": "nr2-north-source-overlay.png",
+      "assessment": "Substantial visible lawn paint occupies source-backed hard surfaces, outside preserved roof projections. Orthophoto also shows hard surface in the northern excess. Do not call493220 a pedestrian route or introduce new bays."
+    },
+    {
+      "map_object_id": "0444c11d-dadc-4c94-bf67-02ce830b0176",
+      "location": "Liepojos4 northwest garden edge",
+      "source_pavements": [
+        {
+          "id": 493296,
+          "material": "plyt",
+          "purpose": "pėsč",
+          "intersection_m2": 5.734079808093611,
+          "actual_native_green_sample_fraction": 0.9947735191637631
+        }
+      ],
+      "evidence": "nr4-northwest-source-overlay.png",
+      "assessment": "Visible green paint overlaps a source-backed paved margin. Restore only supported ground surfaces; do not extend official grass into a potentially raised northern platform simply because its ground polygon is larger."
+    }
+  ],
+  "remaining_questions": [
+    {
+      "location": "Connecting volume between2 and4, aboutx14.6–18.9,y285.3–294.9",
+      "question": "Is there an open passage at ground level?",
+      "status": "Not established by current ortho/3D evidence; do not add a route or cut the roof."
+    },
+    {
+      "location": "Nr2 east andNr6 east approaches",
+      "question": "Exact door aperture, step heights, gradient and public accessibility?",
+      "status": "Contours and concrete surface classes are supported; these functional details remain unverified."
+    },
+    {
+      "location": "Nr4 northwest northern rectangular strip",
+      "question": "Which visible surface lies above the historical natural-meadow footprint?",
+      "status": "Do not blindly expand grass; use3D height evidence and maintain known raised approaches."
+    },
+    {
+      "location": "Small northeast islandc72cd23f",
+      "question": "Historical TOPO calls it paved, but2024orthophoto appears to show soil/grass.",
+      "status": "Do not remove current grass on GIS class alone; source chronology may explain change."
+    }
+  ],
+  "evidence_files": [
+    "source-anchor-alignment.json",
+    "lawn-source-comparison.json",
+    "visible-material-mismatches.json",
+    "nr2-north-source-overlay.png",
+    "nr4-northwest-source-overlay.png"
+  ],
+  "source_image_checksums": {
+    "atlas-south.jpg": {
+      "sha256": "d14a67fea9bfcc64d5d8bdcda29a97ba7eb65efe75edd7e06f20a4d7c1c4307f",
+      "inspected": true
+    },
+    "atlas-north.jpg": {
+      "sha256": "e9e8b197b67a5f0b3340056fff97ecddbe4b232f174506ba40167b2138c650a4",
+      "inspected": true
+    },
+    "atlas-northeast.jpg": {
+      "sha256": "3b1ee2434f7a47410e7d3ab0030fc5808b309ab57113d4cf50982e2062700757",
+      "inspected": true
+    },
+    "ortho2024-e.png": {
+      "sha256": "c9fbc12163c5f9728d701deb9ad1b327ba0520f5b7e890cab1eed32f6fc59871",
+      "inspected": true
+    }
+  },
+  "limitations": [
+    "TOPO records may be historical or have nullDATA.2024orthophoto and3D scene do not establish2026 measured state.",
+    "Geometric overlap is separated from actual native visible-green sampling; samples prove visible examples, not exact pixel area.",
+    "No invented entrances, under-building passages, slopes, parking rights or accessibility conclusions."
+  ],
+  "map_work_ledger_policy_changes_by_reviewer": false,
+  "quality_score": "Deferred until the complete E candidate and affected connections are reviewed."
+}

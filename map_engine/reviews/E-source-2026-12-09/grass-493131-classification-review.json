@@ -1,0 +1,26 @@
+{
+  "reviewed_utc": "2026-12-09T16:33:18.918483+00:00",
+  "code": 2403,
+  "official_label": "Natūrali pieva",
+  "primary_sources": [
+    {
+      "url": "https://www.e-tar.lt/rs/legalact/5ae454f0578e11ee81b8b446907f594f/",
+      "document": "GKTR 3.01:2023",
+      "meaning": "Savaime augančios pievos klasė; ne specialios prižiūrimos vejos 2405 klasė."
+    },
+    {
+      "url": "https://www.e-tar.lt/portal/en/legalActPrint?actualEditionId=YyQQPaJTbZ&documentId=TAR.C22485A39821",
+      "document": "Ankstesnis topografinių ženklų kodynas",
+      "meaning": "2403 plotas: Natūrali pieva."
+    }
+  ],
+  "site_feature": 493131,
+  "source_service": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/3",
+  "source_feature_file": "gis-surfaces.json",
+  "source_DATE": null,
+  "limits": [
+    "GIS klasė pagrindžia žolinį paviršių, ne grindinį.",
+    "Tuščia DATA ir šešėlis nepatvirtina dabartinės tikslios ribos ar priežiūros būklės.",
+    "Nepakeičia žemės lygio / konstrukcijų patikros 3D arba antžeminiu vaizdu."
+  ]
+}

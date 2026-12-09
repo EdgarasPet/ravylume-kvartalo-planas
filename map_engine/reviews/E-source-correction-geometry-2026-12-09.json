@@ -1,0 +1,114 @@
+{
+  "draft_id": "draft-20261209T165909Z-8f4dc90d47cc4895",
+  "base_hash": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+  "candidate_hash": "ebc810d1217f27d06023dad09c126316a421dad882a774f9b5ed62bfd6f75779",
+  "request_sha256": "135f732ca38e266f95e740df49eaf28e91732461f8af6b866510e62e5da5f4f7",
+  "native_objects_before": 898,
+  "native_objects_after": 910,
+  "modified_existing_ids": [],
+  "removed_ids": [],
+  "added_ids": [
+    "e-house2-neutral-projection-edges-20261209",
+    "e-house4-nw-neutral-projection-edges-20261209",
+    "e-house4-south-neutral-projection-edges-20261209",
+    "e-liepojos2-east-concrete-20261209",
+    "e-liepojos2-north-block-pavers-20261209",
+    "e-liepojos2-north-slab-pavers-20261209",
+    "e-liepojos2-south-metal-20261209",
+    "e-liepojos4-6-paving-seam-fill-20261209",
+    "e-liepojos4-north-concrete-20261209",
+    "e-liepojos4-north-foundations-20261209",
+    "e-liepojos4-nw-slab-pavers-20261209",
+    "e-liepojos6-east-concrete-20261209"
+  ],
+  "changed_definition_ids": [],
+  "original_screen_space_owners": 249,
+  "all_original_screen_space_owners_byte_identical": true,
+  "original_approach_anchors_byte_identical": {
+    "liepojos2-survey-landing": true,
+    "liepojos2-south-approach": true,
+    "liepojos4-survey-landing": true,
+    "liepojos6-survey-landing": true,
+    "liepojos6-survey-seam": true
+  },
+  "new_graphic_centerlines_exactly_original": {
+    "e-house2-neutral-projection-edges-20261209": true,
+    "e-house4-nw-neutral-projection-edges-20261209": true,
+    "e-house4-south-neutral-projection-edges-20261209": true
+  },
+  "spatial_audit": {
+    "e-liepojos2-east-concrete-20261209": {
+      "area_m2": 10.49736329615439,
+      "outside_source_subset_m2": 1.8409316453471547e-06,
+      "overlap_roof_m2": 2.054243850579951e-07,
+      "outside_current_district_m2": 0,
+      "serialized_symmetric_difference_m2": 2.836156681951252e-06
+    },
+    "e-liepojos2-south-metal-20261209": {
+      "area_m2": 16.427619005107175,
+      "outside_source_subset_m2": 1.9416884242673405e-06,
+      "overlap_roof_m2": 2.204039333264518e-07,
+      "outside_current_district_m2": 0,
+      "serialized_symmetric_difference_m2": 4.651444982073372e-06
+    },
+    "e-liepojos4-north-concrete-20261209": {
+      "area_m2": 10.625239624196183,
+      "outside_source_subset_m2": 2.397026037215255e-06,
+      "overlap_roof_m2": 1.7351430869894102e-07,
+      "outside_current_district_m2": 0,
+      "serialized_symmetric_difference_m2": 4.614646059053484e-06
+    },
+    "e-liepojos4-north-foundations-20261209": {
+      "area_m2": 2.575355650667916,
+      "outside_source_subset_m2": 2.114010385412257e-06,
+      "overlap_roof_m2": 1.3566022971644998e-08,
+      "outside_current_district_m2": 0,
+      "serialized_symmetric_difference_m2": 4.3591062421910465e-06
+    },
+    "e-liepojos6-east-concrete-20261209": {
+      "area_m2": 7.462334110072334,
+      "outside_source_subset_m2": 9.41257894737646e-07,
+      "overlap_roof_m2": 8.416009222855791e-07,
+      "outside_current_district_m2": 7.730886864010245e-08,
+      "serialized_symmetric_difference_m2": 2.261586814711336e-06
+    },
+    "e-liepojos2-north-block-pavers-20261209": {
+      "area_m2": 13.732270142780635,
+      "outside_source_subset_m2": 3.868082245617188e-07,
+      "overlap_roof_m2": 0,
+      "outside_current_district_m2": 0,
+      "serialized_symmetric_difference_m2": 2.381518598326693e-06
+    },
+    "e-liepojos2-north-slab-pavers-20261209": {
+      "area_m2": 14.727635204724757,
+      "outside_source_subset_m2": 1.5145926681725541e-06,
+      "overlap_roof_m2": 0,
+      "outside_current_district_m2": 0,
+      "serialized_symmetric_difference_m2": 8.138266052171161e-06
+    },
+    "e-liepojos4-nw-slab-pavers-20261209": {
+      "area_m2": 5.733786563369904,
+      "outside_source_subset_m2": 2.2881117729411926e-06,
+      "overlap_roof_m2": 4.897833605355117e-07,
+      "outside_current_district_m2": 0,
+      "serialized_symmetric_difference_m2": 4.014058959000977e-06
+    },
+    "e-liepojos4-6-paving-seam-fill-20261209": {
+      "area_m2": 0.17270075000215002,
+      "outside_source_subset_m2": 1.1737938621081412e-08,
+      "overlap_roof_m2": 1.1737938621081412e-08,
+      "outside_current_district_m2": 0,
+      "serialized_symmetric_difference_m2": 1.1737938621081412e-08
+    }
+  },
+  "rounding_tolerance_m2": 0.0001,
+  "district_circle_max_inset_m": 2.9413711777337426e-05,
+  "limits": [
+    "No under-building connection is inferred.",
+    "No roof equipment is added.",
+    "No measured heights, slopes or extra tread count are claimed.",
+    "Source grass493131 is not expanded into the northern raised-platform context.",
+    "Two oval lawns and northeast grass/soil island remain unchanged."
+  ],
+  "passed": true
+}

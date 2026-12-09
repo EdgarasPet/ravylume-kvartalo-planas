@@ -1,0 +1,147 @@
+{
+  "baseline_commit": "94982144400fb4c882ed0291b4c4409f922ca2f0",
+  "baseline_map_sha256": "80bd559cf462276cc3402921505b383116a1f14867b2a996d24175a5e1787313",
+  "selected_queries": [
+    {
+      "file": "gis-selected-surfaces.json",
+      "source_service": "TOPO_sedr",
+      "layer": 3,
+      "source_request_url": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/3/query?f=pjson&where=1%3D1&geometry=319514.4235013104%2C6181087.058791141%2C319580.4235013104%2C6181165.058791141&geometryType=esriGeometryEnvelope&inSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=3346",
+      "source_response_sha256": "40fdeb3dfcaf1eeb511c6ec2808e5e51552adf603378ce6583e3739684597ac8",
+      "source_retrieved_utc": "2026-12-09T16:26:37.003447+00:00",
+      "selected_object_ids": [
+        477773,
+        478907,
+        493087,
+        493089,
+        493090,
+        493128,
+        493131,
+        493184,
+        493185,
+        493186,
+        493187,
+        493188,
+        493189,
+        493192,
+        493193,
+        493220,
+        493222,
+        493290,
+        493296,
+        493297,
+        493299,
+        493314
+      ],
+      "original_attributes_and_lks94_geometry_unchanged": true
+    },
+    {
+      "file": "gis-selected-lines.json",
+      "source_service": "TOPO_sedr",
+      "layer": 1,
+      "source_request_url": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/1/query?f=pjson&where=1%3D1&geometry=319514.4235013104%2C6181087.058791141%2C319580.4235013104%2C6181165.058791141&geometryType=esriGeometryEnvelope&inSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=3346",
+      "source_response_sha256": "3c161c5fd84fb3a98f0e920029cc10b9a75964d5554af25b9ada135747c3131d",
+      "source_retrieved_utc": "2026-12-09T16:26:37.273232+00:00",
+      "selected_object_ids": [
+        517342,
+        531655,
+        531674,
+        531675,
+        531676,
+        531729,
+        531809,
+        531812,
+        531814,
+        531815,
+        531822,
+        532072,
+        532073,
+        532074
+      ],
+      "original_attributes_and_lks94_geometry_unchanged": true
+    },
+    {
+      "file": "gis-selected-step-lines.json",
+      "source_service": "TOPO_sedr",
+      "layer": 0,
+      "source_request_url": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/0/query?f=pjson&objectIds=411640%2C411641%2C411642%2C411643&outFields=%2A&returnGeometry=true&outSR=3346",
+      "source_response_sha256": "7f222aa3442f7eb679c9c5fe47efa44431ed45abf8c289ade793adb43ccc6392",
+      "source_retrieved_utc": "2026-12-09T16:26:36.288583+00:00",
+      "selected_object_ids": [
+        411640,
+        411641,
+        411642,
+        411643
+      ],
+      "original_attributes_and_lks94_geometry_unchanged": true
+    },
+    {
+      "file": "gis-selected-path-axes.json",
+      "source_service": "Ivaz_takai_line",
+      "layer": 0,
+      "source_request_url": "https://maps.klaipeda.lt/arcgis/rest/services/Ivaz_takai_line/MapServer/0/query?f=pjson&where=1%3D1&geometry=319514.4235013104%2C6181087.058791141%2C319580.4235013104%2C6181165.058791141&geometryType=esriGeometryEnvelope&inSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=3346",
+      "source_response_sha256": "7321d9228bc2bc697c14b8e34b7efcc095d3bddc5516e8c884208a23e50307d6",
+      "source_retrieved_utc": "2026-12-09T16:26:50.577443+00:00",
+      "selected_object_ids": [
+        33050,
+        12361,
+        12388
+      ],
+      "original_attributes_and_lks94_geometry_unchanged": true
+    }
+  ],
+  "retained_exact_source_requests": [
+    {
+      "file": "gis-addresses-lks94.json",
+      "url": "https://maps.klaipeda.lt/arcgis/rest/services/Adresai/MapServer/0/query?f=pjson&where=ADRESAS+IN+%28%27Liepojos+g.+2%27%2C%27Liepojos+g.+4%27%2C%27Liepojos+g.+6%27%29&outFields=%2A&returnGeometry=true&outSR=3346",
+      "retrieved_utc": "2026-12-09T16:25:19.621578+00:00",
+      "bytes": 3145,
+      "sha256": "c4d1b5c3f6f0fc26a8cbab4f72849dff7a317275feced9de9d415d4fce518267",
+      "feature_count": 3,
+      "error": null
+    },
+    {
+      "file": "gis-addresses-wgs84.json",
+      "url": "https://maps.klaipeda.lt/arcgis/rest/services/Adresai/MapServer/0/query?f=pjson&where=ADRESAS+IN+%28%27Liepojos+g.+2%27%2C%27Liepojos+g.+4%27%2C%27Liepojos+g.+6%27%29&outFields=OBJECTID%2CADRESAS%2CDATA_R&returnGeometry=true&outSR=4326",
+      "retrieved_utc": "2026-12-09T16:25:19.513313+00:00",
+      "bytes": 1143,
+      "sha256": "122bc0d3ab257580ca2e6c372333ff8478a9a4346b6cf5aff5657f691e730b8d",
+      "feature_count": 3,
+      "error": null
+    },
+    {
+      "file": "gis-ortho2024-metadata.json",
+      "url": "https://maps.klaipeda.lt/arcgis/rest/services/Ortofoto_2024_WM/MapServer?f=pjson",
+      "retrieved_utc": "2026-12-09T16:25:18.567585+00:00",
+      "bytes": 5311,
+      "sha256": "05d0b30046c2c7f0d1c7b0ae5f9ab51779b59898387760ac8b6fcd9eef120926",
+      "feature_count": 0,
+      "error": null
+    },
+    {
+      "file": "ortho2024-e-export.json",
+      "url": "https://maps.klaipeda.lt/arcgis/rest/services/Ortofoto_2024_WM/MapServer/export?f=pjson&bbox=319514.4235013104%2C6181087.058791141%2C319580.4235013104%2C6181165.058791141&bboxSR=3346&imageSR=3346&size=1320%2C1560&format=png32&transparent=false&dpi=96",
+      "retrieved_utc": "2026-12-09T16:26:49.166822+00:00",
+      "bytes": 411,
+      "sha256": "067f3d13527198260cefebd2c46e151f93ec6864fb74cfbed8c25598a722fb21",
+      "feature_count": 0,
+      "error": null
+    },
+    {
+      "file": "ortho2024-e.png",
+      "url": "https://maps.klaipeda.lt/arcgis/rest/directories/arcgisoutput/Ortofoto_2024_WM_MapServer/_ags_mapeaed48cff3134a47962ed7febf6f4afb.png",
+      "source_request_file": "ortho2024-e-export.json",
+      "retrieved_utc": "2026-12-09T16:26:56.400638+00:00",
+      "bytes": 2504853,
+      "sha256": "c9fbc12163c5f9728d701deb9ad1b327ba0520f5b7e890cab1eed32f6fc59871"
+    }
+  ],
+  "excluded": [
+    "Diagnostic wrong-layer ID probe",
+    "Duplicate /2 query identical to /3",
+    "Full service metadata and drawing symbols",
+    "Unrelated large road polygons",
+    "Provisional camera interpolation",
+    "Unavailable national raster"
+  ]
+}
