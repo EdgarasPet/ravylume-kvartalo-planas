@@ -322,6 +322,45 @@ test('real build embeds safely escaped metadata in its checksum and preserves au
   } finally { fs.rmSync(temporary, { recursive: true, force: true }); }
 });
 
+test('Kerb T junctions preserve the crossbar and ignore gaps, forks and crossings', () => {
+  const code = source.slice(source.indexOf('const finishKerbs ='), source.indexOf('const prepareDrawing ='));
+  const element = () => ({
+    attrs: {}, children: [], style: {}, localName: 'path',
+    getAttribute(key) { return this.attrs[key]; },
+    setAttribute(key,value) { this.attrs[key]=value; },
+    hasAttribute(key) { return key in this.attrs; },
+    appendChild(child) { this.children.push(child); }
+  });
+  const finish = vm.runInNewContext(code+'; finishKerbs', {document:{createElementNS:element}});
+  function draw(lines) {
+    const parent={}, joins=[];
+    const groups=lines.map(([x,y,X,Y]) => {
+      const length=Math.hypot(X-x,Y-y);
+      const children=['#74736c','#bcb9ae'].map(stroke=>({
+        ...element(), attrs:{d:'M'+x+' '+y+' L'+X+' '+Y,fill:'none',stroke},
+        getTotalLength:()=>length, getPointAtLength:s=>({x:x+(X-x)*s/length,y:y+(Y-y)*s/length})
+      }));
+      return {children,parentNode:parent,closest:()=>null,after:j=>joins.push(j)};
+    });
+    const svg={querySelector:()=>joins[0],querySelectorAll:q=>q==='g[data-object-id]'?groups:[]};
+    finish(svg);
+    finish(svg);
+    return joins.filter(j=>j.hasAttribute('data-kerb-tee'));
+  }
+  const bar=[-2,0,2,0], side=[0,.001,0,2];
+  const result=draw([bar,side]);
+  assert.equal(result.length,1);
+  assert.equal(result[0].children.length,2);
+  assert.equal(draw([side,bar]).length,1);
+  assert.equal(draw([bar,[0,.02,0,2]]).length,0);
+  assert.equal(draw([bar,[0,0,2,.1]]).length,0);
+  assert.equal(draw([bar,[0,-2,0,2]]).length,0);
+  assert.equal(draw([[0,0,2,0],[0,0,-2,0],[0,0,0,1]]).length,1);
+  assert.equal(draw([[0,0,2,0],[0,0,-1,2],[0,0,-1,-2]]).length,0);
+});
+
+
+
 (async () => {
   const controls = template.split('<div class="rv-controls"')[1].split('</div>')[0];
   assert.equal((controls.match(/<button /g) || []).length, 5, 'Zoom, overview, zones and quality');
