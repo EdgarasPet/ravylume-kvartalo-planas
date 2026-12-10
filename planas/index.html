@@ -15,6 +15,8 @@
     #rv-simple-plan .rv-stage { position: relative; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; background: #f4f3ef; }
     #rv-simple-plan #rv-plan-canvas { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; cursor: grab; }
     #rv-simple-plan #rv-plan-canvas.rv-dragging { cursor: grabbing; }
+    /* Review notes are an optional layer. The authored drawing remains intact. */
+    #rv-simple-plan:not([data-show-notes="true"]) #rv-plan-canvas [data-kind="annotation"][data-render-role="editor-annotation"][data-source-status="needs-verification"] { display: none; }
     #rv-simple-plan [hidden] { display: none !important; }
     #rv-simple-plan .rv-zone-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     #rv-simple-plan .rv-navigation { position: absolute; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: none; }
@@ -55,6 +57,7 @@
           <label class="rv-zone-boundary-control" data-zone-boundary-control><input type="checkbox" data-zone-boundary-toggle checked>Rodyti darbo ribą</label>
           <p class="rv-zone-note" data-zone-approximate hidden>Apytikslė peržiūros sritis. Tikslus kontūras dar nepažymėtas.</p>
         </article>
+        <label class="rv-zone-boundary-control"><input type="checkbox" data-zone-notes-toggle aria-controls="rv-plan-canvas">Rodyti tikrintinų įėjimų žymas</label>
       </section>
       <div class="rv-controls" role="group" aria-label="Žemėlapio peržiūra">
         <button type="button" class="rv-control cursor-interaction" data-map-action="in" aria-label="Priartinti">＋</button>
@@ -87,6 +90,7 @@
     const zoneAddress = root.querySelector('[data-zone-address]');
     const boundaryControl = root.querySelector('[data-zone-boundary-control]');
     const boundaryToggle = root.querySelector('[data-zone-boundary-toggle]');
+    const notesToggle = root.querySelector('[data-zone-notes-toggle]');
     const zoneApproximate = root.querySelector('[data-zone-approximate]');
     const zoneOverlay = root.querySelector('[data-zone-overlay]');
     const boundaryPaths = [root.querySelector('[data-zone-outline-halo]'), root.querySelector('[data-zone-outline]')];
@@ -227,6 +231,12 @@
       saveCamera();
     });
     boundaryToggle.addEventListener('change', () => { boundaryVisible = boundaryToggle.checked; renderZone(); saveCamera(); });
+    // Session-only viewing choice, independent of the shared camera and source visibility.
+    notesToggle.checked = false;
+    notesToggle.addEventListener('change', () => {
+      root.dataset.showNotes = String(notesToggle.checked);
+      status.textContent = notesToggle.checked ? 'Rodomos tikrintinų įėjimų žymos.' : 'Tikrintinų įėjimų žymos paslėptos.';
+    });
     canvas.addEventListener('wheel', event => {
       event.preventDefault();
       const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? bounds().height : 1);

@@ -66,7 +66,8 @@ function fixture(responses, initial = {}) {
     '#rv-plan-canvas': canvas,
     '[data-map-action="in"]': node('button'), '[data-map-action="out"]': node('button'),
     '[data-map-action="full"]': node('button'), '[data-map-status]': node(),
-    '[data-zone-action="toggle"]': node('button')
+    '[data-zone-action="toggle"]': node('button'),
+    '[data-zone-notes-toggle]': node('input')
   };
   for (const name of ['panel', 'select', 'card', 'name', 'purpose', 'kind', 'status', 'address',
     'boundary-control', 'boundary-toggle', 'approximate', 'overlay', 'outline-halo', 'outline']) {
@@ -127,6 +128,26 @@ function fixture(responses, initial = {}) {
 const tests = [];
 const test = (name, callback) => tests.push({ name, callback });
 const close = (actual, expected, message) => assert.ok(Math.abs(actual - expected) < .00001, message || `${actual} != ${expected}`);
+
+test('optional entrance notes survive a drawing refresh without moving the camera or changing the work boundary', async () => {
+  const f = fixture([manifest(), asset()], { url: 'https://example.test/planas/#zone=KL-Z001&view=50,260,30,20' });
+  const toggle = f.control('notes-toggle');
+  const initial = f.canvas.getAttribute('viewBox');
+  assert.equal(toggle.checked, false);
+  assert.notEqual(f.root.dataset.showNotes, 'true');
+  toggle.checked = true;
+  toggle.listeners.change();
+  await settle();
+  assert.equal(f.replaces, 1);
+  assert.equal(f.root.dataset.showNotes, 'true');
+  assert.equal(f.root.dataset.mapHash, svgHash);
+  toggle.checked = false;
+  toggle.listeners.change();
+  assert.equal(f.root.dataset.showNotes, 'false');
+  assert.equal(f.control('overlay').getAttribute('visibility'), 'visible');
+  assert.equal(f.canvas.getAttribute('viewBox'), initial);
+  assert.equal(f.root.dataset.zoneCode, pilot.code);
+});
 
 test('manifest/network failures and SVG hash mismatch retain the current map', async () => {
   for (const response of [{ ok: false }, { ok: true, json: async () => { throw Error('bad json'); } }, new Error('offline')]) {
