@@ -268,6 +268,20 @@ vienodos paskirties elementai priklauso tai pačiai dizaino šeimai.
 
 ### 11. Bendras dangų, kontūrų ir mastelio užbaigimas — pradėta
 
+**K1. „Maximos“ fasado trinkelės.** [Brėžinyje](https://github.com/EdgarasPet/ravylume-kvartalo-planas/commit/b79f566f8ad044bb2ef87248b04b7adc65415323) du tos pačios dangos plotai turėjo 10 sutampančių kraštinių. Jų ilgis 151,884 m. Nors dangų kontūrai sutapo, tarp jų ekrane matėsi plona šviesi siūlė. Po sandūra pridėtas 0,12 m pločio ir 151,684 m ilgio to paties `walkway-bond` rašto fonas, nuo abiejų galų atsitraukus po 0,10 m. Tai grafinis sluoksnis. Fizinis praėjimo plotis ir visos 945 ankstesnės grupės išliko tokie patys.
+
+[Atkuriama patikra](reviews/K-dangos-2026-12-10.py) tikrina 536 kitas šių dviejų dangų kraštines. Mažiausia atsarga nuo juostos krašto yra 0,033 m. Išėmus vieną naują objektą atmintyje tiksliai atkuriamas J brėžinys. Patikrą galima pakartoti iš K1 leidimo komanda `python map_engine/reviews/K-dangos-2026-12-10.py`.
+
+**K1 sandūros peržiūra 9/10.** [Publikavimas sėkmingas](https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48507240531). Paskelbto brėžinio SHA-256 yra `de4c79484c227959aa3f36a5ec61d7d742cc0269d04c25f22d54a652f5d52bb7`. Debesijos „Chrome“ [prie dviračių stovų](https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=21.85043%2C189%2C23.29915%2C16) išliko ta pati kamera kaip J etape. Įstrižame ruože ir ties [rytiniu kampu](https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=83.35043%2C185%2C23.29915%2C16) nebesimato šviesios linijos. Išliko vienodas trinkelių raštas, [krovos kiemo prieigos](https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=48.33226%2C214%2C55.33547%2C38) ir [bendras vaizdas](https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-98.56532%2C114.07452%2C302.88889%2C208&full=1). Vertinimas apima tik šią pataisą. Viso K etapo dar nevertiname.
+
+**K etapo tęsinys.** Atranka aptiko 49 objektų porų ir kraštinių krypties derinius su vienodu raštu ir sutampančiais galais. Į šį skaičių įeina K1 ir to paties ploto denginiai. Kiekvienu atveju būtina apžiūrėti matomą rezultatą. Paieška apima uždarus tiesių atkarpų kontūrus. Kreivės, skirtingos medžiagos, nevienodai suskaidytos atkarpos ir linijų storiai vertinami atskirai.
+
+| Kito patikrinimo vieta | Radinys |
+| --- | --- |
+| Pietinis pravažiavimas | Dvi vienodos dangos kraštinės, iš viso 45,28 m. Ilgiausia tęsiasi nuo (1,161 m, 258,218 m) iki (46,127 m, 261,431 m). Matyti plona šviesi linija. Aikštelė ir gatvė naudoja tą patį asfalto raštą, abu objektai neturi kontūro. Patikrinti kitus sluoksnius ir kraštines prieš sprendžiant dėl pataisos. |
+| Šiaurinis namas ir Liepojos g. gyvenamieji pastatai | Tikrinti trinkelių ir fasadų sandūras. Vien sutampantys kraštai gali būti teisinga dviejų plotų riba. |
+| Mažasis kiemas, vakarinė prieiga ir pietinė vejos juosta | Peržiūrėti bortų galus, siūles, pločius ir linijų ryškumą bendru bei artimu masteliu. |
+
 Pereiti visą kvartalą vienodu bendru ir artimu masteliu. Šalinti atsitiktines
 siūles, dvigubus bortus, nepaaiškinamus persidengimus, rašto mastelio šuolius
 bei nesuderintus linijų storius. Išsaugoti prasmingus skirtingų dangų vaidmenis.
@@ -305,7 +319,7 @@ atskirai. Viso kvartalo procentą skaičiuoti tik suskaidžius šiuos nevienodos
 apimties etapus į patikrinamus darbus; vien 1 iš 12 etapų nereiškia 8,3 %
 visos teritorijos darbo. Kokybės balas ir darbų baigtumas yra atskiri rodikliai.
 
-**Toliau tikriname trinkelių sandūras palei parduotuvę.** Du takų paviršiai turi 10 tiksliai sutampančių kraštinių. Jos sudaro 151,88 m ilgio jungtį. Artimu masteliu matyti plona šviesi linija, todėl išbandytas to paties trinkelių rašto fonas po sandūra.
+**Toliau tikriname pietinio pravažiavimo asfalto sandūrą.** Po jos pereisime likusias K etapo vietas, sutikrinsime linijų storius, bortus ir dangų mastelį.
 
 ## Šaltiniai projekte
 

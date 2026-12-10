@@ -2,9 +2,9 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K etapas. Pritaikyta pirmoji trinkelių sandūros pataisa prie „Maximos“. Visas K etapas atviras.",
+  "current_task": "J įranga priimta 9/10. K etapas vyksta. K1 trinkelių sandūra prie „Maximos“ paskelbta ir peržiūrėta. Baigti 10 iš 12 etapų.",
   "current_zone": "whole-district",
-  "next_action": "Patikrinti paskelbtą K pataisą prie stovų ir kitų pastato kraštų, įvertinti peržiūrėtos dalies vaizdą. Toliau peržiūrėti likusias dangų sandūras, linijas bei bortelius visame kvartale.",
+  "next_action": "K2. Pirmiausia patikrinti pietinio pravažiavimo 45,28 m asfalto sandūrą. Atskirkite gretimų formų atvaizdavimo siūles nuo tikro ženklinimo. Peržiūrėti kitus fasadus, mažąjį kiemą, linijų ir bortų storius vienodais masteliais. K lieka atviras.",
   "checkpoint_map_hash": "de4c79484c227959aa3f36a5ec61d7d742cc0269d04c25f22d54a652f5d52bb7",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -54,7 +54,7 @@
   "last_map_change": {
     "date": "2026-12-10",
     "task": "K. Pirmoji dalis. „Maximos“ fasado trinkelių sandūra",
-    "status": "applied-validated-awaiting-publication",
+    "status": "published-verified-stage-open",
     "stage_complete": false,
     "completed_percent": null,
     "before_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
@@ -128,21 +128,59 @@
           "passed": true,
           "log_sha256": "da9bdf2401e78543bf2835ad7d4a222203e20045dd5e6374782ba78ee48756bf"
         }
-      }
+      },
+      "published_review": "passed",
+      "reversible_insert_bytes": 821,
+      "pattern_pair_candidates": 49
     },
     "design_quality_acceptance": {
-      "status": "pending-live-review",
+      "status": "accepted-k1-only",
       "scope": "K1. „Maximos“ trinkelių sandūra",
-      "subjective_visual_score": null,
+      "subjective_visual_score": 9,
       "target_score": 9,
       "scale": 10,
       "reviewed_map_hash": "de4c79484c227959aa3f36a5ec61d7d742cc0269d04c25f22d54a652f5d52bb7",
-      "static_review": "Vietoje vieno 65,9 m bandymo pasirinkta 10 sutampančių briaunų grandinė. Tas pats pasaulio koordinatėmis išdėstytas raštas. Peržiūrėtas viso kvartalo vaizdas, įstrižas fasadas, šiaurinė atkarpa, rytiniai laiptai, krovos kampas ir pietinis galas. Pataisa apsiriboja siūlės atvaizdavimu."
+      "static_review": "Vietoje vieno 65,9 m bandymo pasirinkta 10 sutampančių briaunų grandinė. Tas pats pasaulio koordinatėmis išdėstytas raštas. Peržiūrėtas viso kvartalo vaizdas, įstrižas fasadas, šiaurinė atkarpa, rytiniai laiptai, krovos kampas ir pietinis galas. Pataisa apsiriboja siūlės atvaizdavimu.",
+      "whole_quarter_subjective_score": 8.7,
+      "whole_quarter_accepted": false,
+      "stage_score": null,
+      "basis": [
+        "Lyginant su J vaizdu prie stovų tuo pačiu masteliu, įstrižos ir šiaurinės briaunų šviesi linija išnyko. Išliko trinkelių ritmas, suolas ir stovai.",
+        "Rytiniame kampe neliko šviesios linijos prie fasado. Tako kryptis, laiptai, krovos prieiga ir jų kontūrai nesikeitė. Bendrame vaizde naujos išskirtinės juostos nesimato.",
+        "Esami 945 objektai nepakeisti. Pakartotinės J vietų patikros ir visi 416 palyginimų su G atkarpomis praėjo."
+      ],
+      "essential_blockers_observed": [],
+      "remaining_stage_work": [
+        "Pietinio pravažiavimo asfalto sandūra matoma artimu masteliu.",
+        "Likusios dangų sandūros, dvigubi bortai ir linijų storiai visame kvartale dar neįvertinti iki galo."
+      ],
+      "live_review": "last_map_change.publication.live_review"
     },
     "publication": {
-      "status": "pending",
-      "map_hash": "de4c79484c227959aa3f36a5ec61d7d742cc0269d04c25f22d54a652f5d52bb7"
-    }
+      "status": "published-verified",
+      "map_hash": "de4c79484c227959aa3f36a5ec61d7d742cc0269d04c25f22d54a652f5d52bb7",
+      "implementation_commit": "b79f566f8ad044bb2ef87248b04b7adc65415323",
+      "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48507240531",
+      "github_actions_conclusion": "success",
+      "source_git_blob_matches_local_bytes": true,
+      "live_hash_and_revision_verified": true,
+      "live_review": {
+        "browser": "Cloud Chrome",
+        "revision": "b79f566f8ad044bb2ef87248b04b7adc65415323",
+        "viewer_hash": "32563121f883d279faa9773f8fd880f7bd3fc1055ff25e668f4a97c453b5998b",
+        "map_hash": "de4c79484c227959aa3f36a5ec61d7d742cc0269d04c25f22d54a652f5d52bb7",
+        "views": {
+          "whole": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-98.56532%2C114.07452%2C302.88889%2C208&full=1",
+          "west": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=21.85043%2C189%2C23.29915%2C16",
+          "east": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=83.35043%2C185%2C23.29915%2C16",
+          "annex": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=48.33226%2C214%2C55.33547%2C38"
+        },
+        "live_j_groups": 16,
+        "same_camera_after_live_update": true
+      }
+    },
+    "review_document": "map_engine/KVARTALO-PLANAS.md",
+    "reproducible_audit": "map_engine/reviews/K-dangos-2026-12-10.py"
   },
   "zone_system": {
     "stage": "first-exact-zone-and-viewer",
@@ -3511,7 +3549,7 @@
     "document": "map_engine/KVARTALO-PLANAS.md",
     "active_stage": 11,
     "active_label": "K — bendras dangų, kontūrų ir mastelio užbaigimas",
-    "status": "stage-k-facade-awaiting-live-review",
+    "status": "stage-k-in-progress-k1-published",
     "next_stage": 11,
     "next_label": "K — bendras dangų, kontūrų ir mastelio užbaigimas",
     "whole_quarter_percent": null,
@@ -3528,23 +3566,35 @@
       9,
       10
     ],
-    "quality_review": "map_engine/work.json: last_map_change.design_quality_acceptance",
+    "quality_review": "map_engine/KVARTALO-PLANAS.md",
     "completed_stage_count": 10,
     "total_stage_count": 12,
     "stage_count_ratio_percent": 83.33,
-    "next_stage_preflight": "map_engine/KVARTALO-PLANAS.md"
+    "next_stage_preflight": "map_engine/reviews/K-dangos-2026-12-10.py"
   },
   "quality_reassessment": {
     "date": "2026-12-10",
     "stage": "K",
-    "scope": "K1. Fasado trinkelių sandūra",
-    "status": "pending-live-review",
+    "scope": "K1. Tik trinkelių sandūra prie „Maximos“",
+    "status": "partial-open",
     "map_hash": "de4c79484c227959aa3f36a5ec61d7d742cc0269d04c25f22d54a652f5d52bb7",
-    "subjective_visual_score": null,
+    "subjective_visual_score": 9,
     "score_scale": 10,
     "target_score": 9,
     "whole_quarter_subjective_score": 8.7,
-    "completed_percent": null
+    "completed_percent": null,
+    "stage_score": null,
+    "whole_quarter_acceptance": "pending K–L",
+    "evidence": "map_engine/KVARTALO-PLANAS.md",
+    "basis": [
+      "Lyginant su J vaizdu prie stovų tuo pačiu masteliu, įstrižos ir šiaurinės briaunų šviesi linija išnyko. Išliko trinkelių ritmas, suolas ir stovai.",
+      "Rytiniame kampe neliko šviesios linijos prie fasado. Tako kryptis, laiptai, krovos prieiga ir jų kontūrai nesikeitė. Bendrame vaizde naujos išskirtinės juostos nesimato.",
+      "Esami 945 objektai nepakeisti. Pakartotinės J vietų patikros ir visi 416 palyginimų su G atkarpomis praėjo."
+    ],
+    "remaining_stage_work": [
+      "Pietinio pravažiavimo asfalto sandūra matoma artimu masteliu.",
+      "Likusios dangų sandūros, dvigubi bortai ir linijų storiai visame kvartale dar neįvertinti iki galo."
+    ]
   },
   "quality_completion_rule": {
     "required": true,
@@ -3840,6 +3890,52 @@
         },
         "matched_view_height_m": 16,
         "live_j_groups": 16
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "stage": "K",
+      "scope": "K1. Tik trinkelių sandūra prie „Maximos“",
+      "status": "partial-open",
+      "map_hash": "de4c79484c227959aa3f36a5ec61d7d742cc0269d04c25f22d54a652f5d52bb7",
+      "subjective_visual_score": 9,
+      "score_scale": 10,
+      "target_score": 9,
+      "whole_quarter_subjective_score": 8.7,
+      "completed_percent": null,
+      "stage_score": null,
+      "whole_quarter_acceptance": "pending K–L",
+      "evidence": "map_engine/KVARTALO-PLANAS.md",
+      "basis": [
+        "Lyginant su J vaizdu prie stovų tuo pačiu masteliu, įstrižos ir šiaurinės briaunų šviesi linija išnyko. Išliko trinkelių ritmas, suolas ir stovai.",
+        "Rytiniame kampe neliko šviesios linijos prie fasado. Tako kryptis, laiptai, krovos prieiga ir jų kontūrai nesikeitė. Bendrame vaizde naujos išskirtinės juostos nesimato.",
+        "Esami 945 objektai nepakeisti. Pakartotinės J vietų patikros ir visi 416 palyginimų su G atkarpomis praėjo."
+      ],
+      "remaining_stage_work": [
+        "Pietinio pravažiavimo asfalto sandūra matoma artimu masteliu.",
+        "Likusios dangų sandūros, dvigubi bortai ir linijų storiai visame kvartale dar neįvertinti iki galo."
+      ],
+      "implementation_commit": "b79f566f8ad044bb2ef87248b04b7adc65415323",
+      "review_document": "map_engine/KVARTALO-PLANAS.md",
+      "live_evidence": {
+        "browser": "Cloud Chrome",
+        "revision": "b79f566f8ad044bb2ef87248b04b7adc65415323",
+        "viewer_hash": "32563121f883d279faa9773f8fd880f7bd3fc1055ff25e668f4a97c453b5998b",
+        "map_hash": "de4c79484c227959aa3f36a5ec61d7d742cc0269d04c25f22d54a652f5d52bb7",
+        "views": {
+          "whole": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-98.56532%2C114.07452%2C302.88889%2C208&full=1",
+          "west": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=21.85043%2C189%2C23.29915%2C16",
+          "east": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=83.35043%2C185%2C23.29915%2C16",
+          "annex": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=48.33226%2C214%2C55.33547%2C38"
+        },
+        "live_j_groups": 16,
+        "same_camera_after_live_update": true
+      },
+      "verification": {
+        "python_tests": 171,
+        "viewer_acceptance_groups": 16,
+        "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48507240531",
+        "archived_g_comparisons": 416
       }
     }
   ],
