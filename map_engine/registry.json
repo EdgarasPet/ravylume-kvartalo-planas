@@ -16903,5 +16903,177 @@
       ],
       "limitations": "Šaltinio registracija nepatvirtina esamo sprendimo atitikties. Skaitinės privalomos normos įvedamos tik nustačius konkretų taikomą punktą ir turint reikalingus duomenis."
     }
+  ],
+  "exact_appearance_exceptions": [
+    {
+      "id": "i-thirteen-architecture-colours-20261210",
+      "type": "exact_unzoned_path_recolour",
+      "reason": "Explicit separately reviewed appearance permission for these thirteen existing foreground paths and their exact inverse only. Their complete SVG states and literal fill/stroke colours are fixed. Unchanged rendered support does not prove metric containment. Patch approval, locks, protected anchors, connections and shared metadata validation remain mandatory.",
+      "source_sha256": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
+      "candidate_sha256": "458fc76a21018b5ceb6e45183e19d0e6466dc9dc9e19c543823670feb3300052",
+      "allow_reverse": true,
+      "changes": [
+        {
+          "object_id": "32365a03-0172-435c-903d-db83496fa6ce",
+          "target": [
+            1
+          ],
+          "before": {
+            "stroke": "rgb(176, 136, 205)",
+            "fill": "rgb(176, 136, 205)"
+          },
+          "after": {
+            "stroke": "#989b96",
+            "fill": "#989b96"
+          }
+        },
+        {
+          "object_id": "f7cdb796-2989-47ad-a448-b97092de4e82",
+          "target": [
+            1
+          ],
+          "before": {
+            "stroke": "rgb(176, 136, 205)",
+            "fill": "rgb(176, 136, 205)"
+          },
+          "after": {
+            "stroke": "#989b96",
+            "fill": "#989b96"
+          }
+        },
+        {
+          "object_id": "1ce8b9b1-f2ea-4851-8226-b720e30d58ab",
+          "target": [
+            1
+          ],
+          "before": {
+            "stroke": "rgb(176, 136, 205)"
+          },
+          "after": {
+            "stroke": "rgb(150, 159, 158)"
+          }
+        },
+        {
+          "object_id": "b2bd057c-a57c-489c-a585-3a62b2f03341",
+          "target": [
+            1
+          ],
+          "before": {
+            "stroke": "rgb(176, 136, 205)"
+          },
+          "after": {
+            "stroke": "#989b96"
+          }
+        },
+        {
+          "object_id": "f652076e-b77a-451f-adef-95a870357651",
+          "target": [
+            1
+          ],
+          "before": {
+            "stroke": "rgb(176, 136, 205)"
+          },
+          "after": {
+            "stroke": "#989b96"
+          }
+        },
+        {
+          "object_id": "33616dfb-d341-45d6-8493-477f51144dc1",
+          "target": [
+            1
+          ],
+          "before": {
+            "stroke": "rgb(176, 136, 205)"
+          },
+          "after": {
+            "stroke": "#989b96"
+          }
+        },
+        {
+          "object_id": "db16cf28-e411-4cc0-89b0-a821984484ff",
+          "target": [
+            1
+          ],
+          "before": {
+            "stroke": "rgb(176, 136, 205)"
+          },
+          "after": {
+            "stroke": "#989b96"
+          }
+        },
+        {
+          "object_id": "e47c587c-ef85-4425-80ee-ce40229c6932",
+          "target": [
+            1
+          ],
+          "before": {
+            "stroke": "rgb(224, 195, 245)"
+          },
+          "after": {
+            "stroke": "#b8bbb0"
+          }
+        },
+        {
+          "object_id": "eae69c75-d72b-458b-a074-c3a753335771",
+          "target": [
+            1
+          ],
+          "before": {
+            "stroke": "rgb(224, 195, 245)"
+          },
+          "after": {
+            "stroke": "#b8bbb0"
+          }
+        },
+        {
+          "object_id": "d6d4c35b-a34a-4728-b8f1-9010814ecd34",
+          "target": [
+            1
+          ],
+          "before": {
+            "stroke": "rgb(224, 195, 245)"
+          },
+          "after": {
+            "stroke": "#b8bbb0"
+          }
+        },
+        {
+          "object_id": "dd198a47-fdac-4526-9c97-15f3af9661e6",
+          "target": [
+            1
+          ],
+          "before": {
+            "stroke": "rgb(224, 195, 245)"
+          },
+          "after": {
+            "stroke": "#b8bbb0"
+          }
+        },
+        {
+          "object_id": "82550f66-78ad-456a-9846-054646aaf847",
+          "target": [
+            1
+          ],
+          "before": {
+            "stroke": "rgb(224, 195, 245)"
+          },
+          "after": {
+            "stroke": "#b8bbb0"
+          }
+        },
+        {
+          "object_id": "8fa292a6-eca6-4071-84ac-adc13eff1c78",
+          "target": [
+            1
+          ],
+          "before": {
+            "stroke": "rgb(176, 136, 205)"
+          },
+          "after": {
+            "stroke": "rgb(150, 159, 158)"
+          }
+        }
+      ]
+    }
   ]
 }

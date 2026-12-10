@@ -5,6 +5,7 @@ All mutations use temporary fixtures. Production assertions are read-only.
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -205,6 +206,289 @@ class ZoneGeometryTests(unittest.TestCase):
         for index, rules in enumerate(cases):
             with self.subTest(index=index):
                 self.assertCode(validate_zone_metadata(SVG, rules), 'zone_metadata')
+
+
+class ExactAppearancePolicyTests(unittest.TestCase):
+    """Explicit appearance permission is separate from geometric containment.
+
+    Each fixture policy binds two complete source states. Adversarial tests
+    also refresh a candidate hash, so hashes alone cannot mask extra changes.
+    No production map is written, approved or applied by these tests.
+    """
+    old_colour = "rgb(176, 136, 205)"
+    new_colour = "rgb(150, 159, 158)"
+
+    def setUp(self):
+        def projection(identity, path):
+            return group(identity, '<path d="'+path+'" fill="none" stroke="rgb(24, 38, 33)" '
+                         'stroke-width="5.4px" stroke-opacity=".8" vector-effect="non-scaling-stroke"/>'
+                         '<path d="'+path+'" fill="none" stroke="'+self.old_colour+'" '
+                         'stroke-width="3.1px" vector-effect="non-scaling-stroke"/>')
+        # One existing support is in the required zone and one is outside it.
+        # Their exact unzoned colour permission is explicit, never inferred.
+        shapes = projection('projection-a', 'M1 1H2V2Z') + projection('projection-b', 'M21 21L22 21')
+        self.before = SVG.replace(b'</g></svg>', (shapes+'</g></svg>').encode())
+        self.request = {'title': 'TEST ONLY exact projection colours',
+                        'reason': 'Exercise separately reviewed appearance permission',
+                        'operations': [{'op': 'set_attributes', 'object_id': identity, 'target': [1],
+                                        'attributes': {'stroke': self.new_colour}}
+                                       for identity in ('projection-a', 'projection-b')]}
+        self.rules = registry()
+        self.bind()
+
+    @staticmethod
+    def sha(data):
+        return hashlib.sha256(data).hexdigest()
+
+    def bind(self):
+        """Prepare independently reviewable exact fixture states, never consent."""
+        old = ET.fromstring(self.before)
+        changes = []
+        for operation in self.request['operations']:
+            node = next(node for node in old.iter() if node.get('data-object-id') == operation['object_id'])
+            for index in operation['target']:
+                node = node[index]
+            changes.append({'object_id': operation['object_id'], 'target': operation['target'],
+                            'before': {name: node.get(name) for name in operation['attributes']},
+                            'after': operation['attributes']})
+        self.after, _ = patches._build(self.before, self.request)
+        self.rules['exact_appearance_exceptions'] = [{
+            'id': 'TEST-ONLY-two-projections', 'type': 'exact_unzoned_path_recolour',
+            'reason': 'TEST ONLY explicit unzoned appearance permission; no containment claim',
+            'source_sha256': self.sha(self.before), 'candidate_sha256': self.sha(self.after),
+            'allow_reverse': True, 'changes': changes}]
+
+    def report(self, after=None, *, before=None, rules=None, request=None):
+        return validate_zone_change(self.before if before is None else before,
+                                    self.after if after is None else after,
+                                    self.rules if rules is None else rules,
+                                    self.request if request is None else request)
+
+    def assertRejected(self, report, code='zone_shape_unsupported'):
+        self.assertFalse(report['ok'], report)
+        self.assertIn(code, {error['code'] for error in report['errors']}, report)
+        self.assertNotIn('exact_appearance_exception', report)
+
+    def rehashed_report(self, after):
+        rules = copy.deepcopy(self.rules)
+        rules['exact_appearance_exceptions'][0]['candidate_sha256'] = self.sha(after)
+        return self.report(after, rules=rules)
+
+    def alter(self, data, identity, attributes, target=None):
+        root = ET.fromstring(data)
+        node = next(node for node in root.iter() if node.get('data-object-id') == identity or node.get('id') == identity)
+        for index in target or []:
+            node = node[index]
+        node.attrib.update(attributes)
+        return ET.tostring(root)
+
+    def temporary_repo(self):
+        temporary = tempfile.TemporaryDirectory(prefix='ravylume-exact-appearance-test-')
+        self.addCleanup(temporary.cleanup)
+        repo = Path(temporary.name)
+        (repo/'planas').mkdir(); (repo/'map_engine').mkdir()
+        (repo/'planas/map.svg').write_bytes(self.before)
+        (repo/'map_engine/registry.json').write_text(json.dumps(self.rules))
+        return repo
+
+    def test_exact_rgb_change_reports_permission_without_claiming_containment(self):
+        report = self.report()
+        self.assertTrue(report['ok'], report)
+        evidence = report['exact_appearance_exception']
+        self.assertTrue(evidence['all_other_svg_bytes_preserved'])
+        self.assertFalse(evidence['containment_proved'])
+        self.assertFalse(report['affected_zones_evaluated'])
+        self.assertEqual(evidence['direction'], 'forward')
+        self.assertEqual(report['changed_shape_count'], 2)
+        self.assertIn('zone_exact_appearance_exception', {warning['code'] for warning in report['warnings']})
+
+    def test_without_explicit_policy_or_with_selected_zone_existing_guards_remain(self):
+        self.assertRejected(self.report(rules=registry()))
+        request = copy.deepcopy(self.request); request['zone_id'] = 'T-Z001'
+        self.assertRejected(self.report(request=request))
+        request['zone_id'] = 'invented'
+        self.assertRejected(self.report(request=request), 'zone_selection')
+
+    def test_exact_opaque_fill_and_stroke_hex_changes_are_eligible(self):
+        self.before = self.alter(self.before, 'projection-a', {'fill': self.old_colour}, [1])
+        self.request['operations'][0]['attributes'] = {'fill': '#989b96', 'stroke': '#989b96'}
+        self.bind()
+        self.assertTrue(self.report()['ok'], self.report())
+
+    def test_width_alpha_visibility_dash_style_transform_and_path_cannot_piggyback(self):
+        cases = [('stroke-width', '6.2px'), ('stroke-opacity', '.4'), ('fill-opacity', '.4'),
+                 ('opacity', '.5'), ('display', 'none'), ('visibility', 'hidden'),
+                 ('stroke-dasharray', '1 1'), ('stroke-dashoffset', '1'),
+                 ('stroke-linecap', 'square'), ('stroke-linejoin', 'bevel'),
+                 ('stroke-miterlimit', '8'), ('vector-effect', 'none'),
+                 ('style', 'stroke-width:6.2px'), ('transform', 'translate(1 0)'),
+                 ('d', 'M40 40L42 42'), ('fill', 'url(#pavers)')]
+        for name, value in cases:
+            with self.subTest(attribute=name):
+                candidate = self.alter(self.after, 'projection-a', {name: value}, [1])
+                self.assertRejected(self.rehashed_report(candidate))
+
+    def test_ancestor_inheritance_definitions_and_source_metadata_cannot_piggyback(self):
+        cases = [('map-drawing', {'transform': 'translate(1 0)'}),
+                 ('map-drawing', {'opacity': '.5'}),
+                 ('map-drawing', {'style': 'stroke-width:9px'}),
+                 ('map-drawing', {'clip-path': 'url(#building-clip)'}),
+                 ('pavers', {'width': '5'}), ('building-clip', {'transform': 'translate(1 0)'}),
+                 ('projection-a', {'data-source': 'Altered source claim'})]
+        for identity, attributes in cases:
+            with self.subTest(identity=identity, attributes=attributes):
+                report = self.rehashed_report(self.alter(self.after, identity, attributes))
+                self.assertFalse(report['ok'], report)
+                self.assertNotIn('exact_appearance_exception', report)
+
+    def test_anchor_boundary_and_connection_protection_remain_global(self):
+        cases = [('building', {'transform': 'translate(1 0)'}, 'zone_anchor_locked'),
+                 ('zone-boundary', {'d': 'M0 0H14V12H0Z'}, 'zone_boundary_locked'),
+                 ('entry', {'d': 'M1 1L1 3'}, 'zone_connection_locked')]
+        for identity, attributes, code in cases:
+            with self.subTest(code=code):
+                self.assertRejected(self.rehashed_report(self.alter(self.after, identity, attributes)), code)
+
+    def test_added_removed_reordered_and_new_outside_shapes_cannot_piggyback(self):
+        for mode in ('add-leaf', 'remove-leaf', 'reorder-leaves', 'outside-object'):
+            with self.subTest(mode=mode):
+                root = ET.fromstring(self.after)
+                node = next(node for node in root.iter() if node.get('data-object-id') == 'projection-a')
+                if mode == 'add-leaf':
+                    node.append(ET.fromstring(f'<path xmlns="{NS}" d="M40 40L41 40" stroke="#000000"/>'))
+                elif mode == 'remove-leaf':
+                    node.remove(node[0])
+                elif mode == 'reorder-leaves':
+                    first = node[0]; node.remove(first); node.append(first)
+                else:
+                    root[-1].append(ET.fromstring(f'<g xmlns="{NS}">'+group('outside', '<rect x="40" y="40" width="1" height="1"/>')+'</g>'))
+                self.assertRejected(self.rehashed_report(ET.tostring(root)))
+
+    def test_extra_noop_or_transient_operation_cannot_share_exact_candidate(self):
+        for extras in ([{'op': 'set_attributes', 'object_id': 'projection-a', 'target': [1],
+                         'attributes': {'stroke-width': '3.1px'}}],
+                       [{'op': 'set_attributes', 'object_id': 'mutable', 'target': [0], 'attributes': {'fill': '#bbbbbb'}},
+                        {'op': 'set_attributes', 'object_id': 'mutable', 'target': [0], 'attributes': {'fill': '#aaa'}}]):
+            with self.subTest(extras=extras):
+                request = copy.deepcopy(self.request); request['operations'].extend(extras)
+                candidate, _ = patches._build(self.before, request)
+                self.assertEqual(candidate, self.after)
+                self.assertRejected(self.report(candidate, request=request))
+
+    def test_complete_source_and_candidate_leases_expire_after_unrelated_changes(self):
+        self.assertRejected(self.report(self.after+b' '))
+        self.assertRejected(self.report(self.after+b' ', before=self.before+b' '))
+        partial_request = copy.deepcopy(self.request); partial_request['operations'].pop()
+        partial, _ = patches._build(self.before, partial_request)
+        self.assertRejected(self.report(partial, request=partial_request))
+
+    def test_exact_byte_claim_rejects_attribute_quote_normalization(self):
+        self.before = self.before.replace(('stroke="'+self.old_colour+'"').encode(),
+                                          ("stroke = '"+self.old_colour+"'").encode())
+        self.bind()
+        self.assertRejected(self.report())
+
+    def test_reverse_transition_requires_its_explicit_policy_permission(self):
+        request = copy.deepcopy(self.request)
+        for operation in request['operations']:
+            operation['attributes']['stroke'] = self.old_colour
+        report = self.report(self.before, before=self.after, request=request)
+        self.assertTrue(report['ok'], report)
+        self.assertEqual(report['exact_appearance_exception']['direction'], 'reverse')
+        rules = copy.deepcopy(self.rules); rules['exact_appearance_exceptions'][0]['allow_reverse'] = False
+        self.assertRejected(self.report(self.before, before=self.after, rules=rules, request=request))
+
+    def test_ordinary_new_shapes_still_require_scope_containment_and_anchor_checks(self):
+        cases = [('<rect x="1" y="3" width="1" height=".5"/>', {}, 'zone_required'),
+                 ('<rect x="21" y="21" width="1" height="1"/>', {'zone_id': 'T-Z001'}, 'zone_outside_boundary'),
+                 ('<rect x="1.5" y="6.5" width="1" height="1"/>', {'zone_id': 'T-Z001'}, 'zone_protected_footprint'),
+                 ('<path d="M1 3L2 3" fill="none" stroke="#000000" stroke-width="3.1px" '
+                  'vector-effect="non-scaling-stroke"/>', {'zone_id': 'T-Z001'}, 'zone_shape_unsupported')]
+        for shape, request, code in cases:
+            with self.subTest(code=code):
+                self.assertRejected(self.report(add(self.before, shape), request=request), code)
+
+    def test_invalid_or_support_changing_paint_policy_fails_closed(self):
+        for value in ('none', 'transparent', 'currentColor', 'rgba(0,0,0,0)', '#00000000', 'url(#pavers)', 'rgb(999,0,0)'):
+            with self.subTest(value=value):
+                rules = copy.deepcopy(self.rules)
+                rules['exact_appearance_exceptions'][0]['changes'][0]['after']['stroke'] = value
+                self.assertRejected(self.report(rules=rules), 'zone_appearance_policy')
+                self.assertFalse(validate_zone_metadata(self.before, rules)['ok'])
+        for field, value in [('type', 'any-colour'), ('allow_reverse', 'true'), ('source_sha256', 'not-a-hash')]:
+            with self.subTest(field=field):
+                rules = copy.deepcopy(self.rules); rules['exact_appearance_exceptions'][0][field] = value
+                self.assertRejected(self.report(rules=rules), 'zone_appearance_policy')
+
+    def test_unsupported_shapes_and_effects_remain_ineligible_even_with_exact_hashes(self):
+        original = self.before
+        for tag in ('text', 'use', 'image'):
+            with self.subTest(tag=tag):
+                root = ET.fromstring(original)
+                owner = next(node for node in root.iter() if node.get('data-object-id') == 'projection-a')
+                owner[1].tag = '{'+NS+'}'+tag
+                self.before = ET.tostring(root); self.bind()
+                self.assertRejected(self.report())
+        for effect in ('filter', 'mask', 'marker-start'):
+            with self.subTest(effect=effect):
+                # _shape rejects filter/marker effects and non-scaling strokes.
+                self.before = self.alter(original, 'projection-a', {effect: 'url(#building-clip)'})
+                self.bind()
+                self.assertRejected(self.report())
+        self.before = self.alter(original, 'projection-a', {'mix-blend-mode': 'multiply'})
+        self.bind(); self.assertRejected(self.report())
+
+    def test_reused_colour_source_is_ineligible_even_with_exact_hashes(self):
+        self.before = self.alter(self.before, 'projection-a', {'id': 'reused-colour'}, [1])
+        root = ET.fromstring(self.before)
+        definitions = root.find('{'+NS+'}defs')
+        mask = ET.SubElement(definitions, '{'+NS+'}mask', {'id': 'luminance'})
+        ET.SubElement(mask, '{'+NS+'}use', {'href': '#reused-colour'})
+        self.before = ET.tostring(root)
+        self.bind()
+        self.assertRejected(self.report())
+
+    def test_real_draft_check_and_fixture_rollback_keep_approval_gate(self):
+        repo = self.temporary_repo()
+        draft = patches.create_draft(repo, self.request)
+        self.assertTrue(draft['validation']['ok'], draft)
+        self.assertTrue(patches.validate_draft(repo, draft['draft_id'])['ok'])
+        self.assertEqual((repo/'planas/map.svg').read_bytes(), self.before)
+        with self.assertRaisesRegex(patches.PatchError, 'approval_required'):
+            patches.apply_draft(repo, draft['draft_id'])
+        patches.approve_draft(repo, draft['draft_id'], 'TEST ONLY explicit appearance fixture approval')
+        event = patches.apply_draft(repo, draft['draft_id'])
+        self.assertEqual((repo/'planas/map.svg').read_bytes(), self.after)
+        patches.rollback(repo, event['event_id'], 'TEST ONLY exact appearance fixture rollback')
+        self.assertEqual((repo/'planas/map.svg').read_bytes(), self.before)
+
+    def test_registry_lock_and_shared_metadata_gates_are_not_exempted(self):
+        self.rules['constraints'] = [{'id': 'locked-fixture', 'type': 'locked', 'enforcement': 'required',
+                                     'object_ids': ['projection-a']}]
+        repo = self.temporary_repo()
+        draft = patches.create_draft(repo, self.request)
+        self.assertFalse(draft['validation']['ok'], draft)
+        self.assertIn('constraint', {error['code'] for error in draft['validation']['errors']})
+        self.rules['constraints'] = []
+        self.before = self.alter(self.before, 'projection-a', {'data-source-status': 'invented'})
+        self.bind()
+        repo = self.temporary_repo()
+        draft = patches.create_draft(repo, self.request)
+        self.assertFalse(draft['validation']['ok'], draft)
+        self.assertIn('object_metadata', {error['code'] for error in draft['validation']['errors']})
+
+    def test_policy_change_invalidates_fixture_approval(self):
+        repo = self.temporary_repo()
+        draft = patches.create_draft(repo, self.request)
+        patches.approve_draft(repo, draft['draft_id'], 'TEST ONLY policy lease approval')
+        rules = copy.deepcopy(self.rules); rules['exact_appearance_exceptions'][0]['reason'] += ' changed'
+        (repo/'map_engine/registry.json').write_text(json.dumps(rules))
+        report = patches.validate_draft(repo, draft['draft_id'])
+        self.assertFalse(report['ok'], report)
+        self.assertIn('policies_changed', {error['code'] for error in report['errors']})
+        with self.assertRaises(patches.PatchError):
+            patches.apply_draft(repo, draft['draft_id'])
+        self.assertEqual((repo/'planas/map.svg').read_bytes(), self.before)
 
 
 class ZonePatchIntegrationTests(unittest.TestCase):
