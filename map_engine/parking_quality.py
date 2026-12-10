@@ -112,11 +112,52 @@ def _inspect_row(row, marks, emit):
                  f"Linija {size:.2f} × {thickness:.2f} m, eilėje {length:.2f} × {width:.2f} m.")
 
 
+def _check_end_strips(rows, buildings, drives, paving, emit):
+    """Flag a narrow drive remnant between a full row end and a parallel wall."""
+    from shapely.geometry import LineString
+    from shapely.ops import unary_union
+
+    if not buildings or not drives:
+        return
+    exposed = unary_union(drives).difference(unary_union(paving))
+    for key, row, count in rows:
+        if count == 1 or row.area < 15:
+            continue
+        axis, length, depth = _rect(row)
+        if length < depth * 1.25 or not 3.5 <= depth <= 6.5 or row.area < .99 * length * depth:
+            continue
+        center = complex(row.centroid.x, row.centroid.y)
+        for sign in (-1, 1):
+            end = center + sign * axis * length / 2
+            for owner, wall in buildings:
+                if row.distance(wall) > .75:
+                    continue
+                distances = []
+                for offset in (-.35, 0, .35):
+                    start = end + offset * depth * axis * 1j
+                    stop = start + sign * axis * .75
+                    ray = LineString([(start.real, start.imag), (stop.real, stop.imag)])
+                    hit = ray.intersection(wall)
+                    if hit.is_empty:
+                        break
+                    gap = hit.distance(ray.boundary.geoms[0])
+                    if gap < .08 or ray.intersection(exposed).length < .65 * gap:
+                        break
+                    distances.append(gap)
+                if len(distances) == 3 and max(distances) - min(distances) < .12:
+                    pos = end + sign * axis * distances[1] / 2
+                    emit("parking.end_strip", [key, owner], pos.real, pos.imag,
+                         f"Tarp eilės ir sienos liko apie {distances[1]:.2f} m važiuojamosios dangos. Patikrinkite nuogrindą.")
+
+
+
+
 def scan(root, emit):
     """Audit row footprints, declared bays and local spacing, ignoring access hatching."""
     from shapely import STRtree
 
     rows, paint, bays = [], [], []
+    buildings, drives, paving = [], [], []
     for group in _groups(root):
         key = group.get("data-object-id")
         if group.get("data-use") == "accessible-reservation":
@@ -127,6 +168,12 @@ def scan(root, emit):
         for node in group:
             role = node.get("data-part")
             colour = node.get("fill") if node.get("fill") != "none" else node.get("stroke")
+            if role == "court-footprint" or colour == "url(#court-weave)":
+                drives.extend(_parts(node))
+            elif colour == "url(#walkway-bond)" and node.get("fill-rule") != "evenodd":
+                paving.extend(_parts(node))
+            elif (key.startswith("auto-building-") or group.get("data-kind") == "building") and node is group[0]:
+                buildings.extend((key, poly) for poly in _parts(node))
             surface = role == "parking-surface" or (not role and node.get("fill") == "url(#court-bond)")
             stripe = role == "separator" or colour in {"#faf4df", "rgb(250, 244, 223)"}
             if not surface and not stripe and role != "bay-surface":
@@ -152,6 +199,7 @@ def scan(root, emit):
                 if width and depth and (abs(long-max(depth,width)) > .04 or abs(short-min(depth,width)) > .04):
                     emit("parking.dimensions", [key], bay.centroid.x, bay.centroid.y,
                          f"Vieta {short:.2f} × {long:.2f} m, įrašyta {width:g} × {depth:g} m.")
+    _check_end_strips(rows, buildings, drives, paving, emit)
     tree = STRtree([p for _, p in bays])
     for i, (key, bay) in enumerate(bays):
         for j in tree.query(bay):

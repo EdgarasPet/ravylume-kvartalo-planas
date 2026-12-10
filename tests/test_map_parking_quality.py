@@ -23,6 +23,16 @@ def row(*centres):
 
 @unittest.skipUnless(importlib.util.find_spec('shapely'), 'Install Shapely to run spatial QA')
 class ParkingQualityTests(unittest.TestCase):
+    def test_aisle_sliver_at_wall_and_flush_repair(self):
+        lot = row(2.5, 5, 7.5, 10, 12.5)
+        wall = '<g data-object-id="wall" data-kind="building"><path d="M15.5 0H21V5H15.5Z"/></g>'
+        drive = '<g data-object-id="base"><path fill="url(#court-weave)" d="M0 0H15.5V5H0Z"/></g>'
+        apron = '<g data-object-id="walk"><path fill="url(#walkway-bond)" d="M15 0H15.5V5H15Z"/></g>'
+        self.assertEqual(audit(lot + wall + drive), [('parking.end_strip', None)])
+        self.assertEqual(audit(lot + wall + drive + apron), [])
+        self.assertEqual(audit(lot + drive), [])
+        self.assertEqual(audit(lot + wall.replace('15.5', '18') + drive), [])
+
     def test_uniform_row_leaves_open_ends_alone(self):
         self.assertEqual(audit(row(2.5, 5, 7.5, 10, 12.5)), [])
 
