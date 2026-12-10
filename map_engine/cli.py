@@ -84,6 +84,11 @@ def run(args):
     repo = Path(args.repo).resolve()
     command = args.command
     if command == "quality":
+        if args.turn_request:
+            from .shared_turns import request
+            zones = json.loads((repo / "map_engine/registry.json").read_bytes())["zones"]
+            locked = {key for z in zones for key in z.get("protected_object_ids", [])}
+            return request((repo / "planas/map.svg").read_bytes(), locked)
         if args.kerb_request:
             from .kerb_repair import propose
             return propose((repo / "planas/map.svg").read_bytes())
@@ -228,6 +233,7 @@ def parser():
     quality = sub.add_parser("quality", help="Audit the drawing or a pending candidate")
     modes = quality.add_mutually_exclusive_group()
     modes.add_argument("--draft", metavar="DRAFT_ID")
+    modes.add_argument("--turn-request", action="store_true", help="Propose shared tangent turns for matched surfaces and kerbs")
     modes.add_argument("--kerb-request", action="store_true", help="Only propose short kerb joins")
     find = sub.add_parser("find")
     find.add_argument("query", nargs="?", default="")

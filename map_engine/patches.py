@@ -495,6 +495,48 @@ def _ancestors(node):
         node = node.parent
 
 
+def _linear_batch(data, operations):
+    """Index once for path-only edits. Preserve each sequential ledger entry.
+
+    Only existing d attributes on separate path tags with numeric linear data
+    qualify. No operation can change node identity, order or XML structure.
+    """
+    if len(operations) < 2 or not all(
+        isinstance(op, dict) and set(op) == {"op", "object_id", "target", "attributes"}
+        and op["op"] == "set_attributes" and isinstance(op["object_id"], str)
+        and op["object_id"] and not op["object_id"].startswith("svg:")
+        and isinstance(op["target"], list) and isinstance(op["attributes"], dict)
+        and set(op["attributes"]) == {"d"} and isinstance(op["attributes"]["d"], str)
+        and re.fullmatch(r"[MLZ0-9. \-]+", op["attributes"]["d"]) for op in operations
+    ):
+        return None
+    doc = _Document(data)
+    edits, changes = {}, []
+    for op in operations:
+        owner = doc.resolve(op["object_id"])
+        _structural_guard(owner)
+        node = _target(doc, owner, op["target"])
+        if node.local != "path" or "d" not in node.attributes or node.start in edits:
+            return None
+        def offset(pos):
+            return pos + sum(delta for at, delta in edits.items() if at < pos)
+        start, end = offset(owner.start), offset(owner.end)
+        left, right = offset(node.start), offset(node.open_end)
+        opening = _attributes(data[left:right], op["attributes"])
+        edits[node.start] = len(opening) - (right-left)
+        if not edits[node.start] and opening == data[left:right]:
+            continue
+        replacement = data[start:left] + opening + data[right:end]
+        changed = data[:start] + replacement + data[end:]
+        changes.append({"op": op["op"], "object_id": op["object_id"], "target": op["target"],
+                        "start": start, "before": data[start:end].decode("utf-8"),
+                        "after": replacement.decode("utf-8"), "before_hash": _sha(data),
+                        "after_hash": _sha(changed)})
+        data = changed
+    _Document(data)
+    return data, changes
+
+
 def _build(data, request):
     if not isinstance(request, dict) or not isinstance(request.get("title"), str) or not request["title"].strip():
         raise PatchError("request", "A nonempty title is required")
@@ -504,6 +546,12 @@ def _build(data, request):
     if not isinstance(operations, list) or not 1 <= len(operations) <= 100:
         raise PatchError("request", "Provide 1 to 100 explicit operations")
     changes = []
+    split = next((i for i, op in enumerate(operations)
+                  if not isinstance(op, dict) or op.get("op") != "set_attributes"), len(operations))
+    batch = _linear_batch(data, operations[:split])
+    if batch is not None:
+        data, changes = batch
+        operations = operations[split:]
     for operation in operations:
         candidate, change = _operation(data, operation)
         if candidate != data:
