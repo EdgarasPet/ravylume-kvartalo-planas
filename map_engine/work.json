@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "I etapas tęsiamas: pirmoji stogų grafikos ir įėjimų klasifikacijos dalis paskelbta, patikrinta gyvoje Chrome peržiūroje. Vertinimas 8,5/10; visas I dar nepriimtas.",
+  "current_task": "I etapas. Patvirtintos 13 projekcijų spalvos, pritaikyta šiaurinio stogo grafika, įėjimų žymos atskirtos peržiūroje. Laukiama gyvos patikros.",
   "current_zone": "whole-district",
-  "next_action": "Laukti Edgaro aiškaus pritarimo konkrečiam draft PR #7 ir jo 13 spalvų operacijų apimčiai. Nejungti politikos ir nekeisti jos hash be pritarimo. Gavus pritarimą patikrinti aktualų main, įtraukti tris peržiūrėtus engine failus ir iš tikslaus 79b5d2dd... pagrindo atlikti įprastą naujo draft / diff / check / peržiūros / autorizacijos / apply / ledger / publikavimo eigą. Toliau užbaigti I pagal tikrus šaltinius; J–L dar neatlikti.",
-  "checkpoint_map_hash": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
+  "next_action": "Patikrinti paskelbtą versiją ir vienodo mastelio vaizdus, jungiklį bei bendrą kvartalą. Įvertinti visą I etapą ir atnaujinti kvartalo planą.",
+  "checkpoint_map_hash": "0111df5bfc8f3b08852cd3039ce2bcff0829cf2b6a98a18c4e7ac5451e1c14e0",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,
@@ -52,368 +52,239 @@
     "scope": "Istorinis Engine 1.0 priėmimas prieš pirmą žemėlapio pakeitimą"
   },
   "last_map_change": {
-    "task": "I — esamų stogų grafikos šeima ir įėjimų klasifikacija; pirmoji patikrinta dalis",
     "date": "2026-12-10",
-    "status": "published-verified; full-stage-open",
-    "before_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
-    "after_hash": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
+    "task": "I — architektūros briaunos, šiaurinio stogo detalės ir pasirenkamas tikrintinų įėjimų sluoksnis",
+    "status": "applied-validated-awaiting-publication",
+    "stage_complete": false,
+    "before_hash": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
+    "intermediate_hash": "458fc76a21018b5ceb6e45183e19d0e6466dc9dc9e19c543823670feb3300052",
+    "after_hash": "0111df5bfc8f3b08852cd3039ce2bcff0829cf2b6a98a18c4e7ac5451e1c14e0",
     "event_ids": [
-      "event-20261210T053003Z-f1656dbccef04999"
+      "event-20261210T075946Z-fc9eb127b69a4d38",
+      "event-20261210T080226Z-9118c20918fb4820"
     ],
     "draft_ids": [
-      "draft-20261210T052147Z-19a2f37e870c4917"
+      "draft-20261210T075745Z-97cfacc872f14e32",
+      "draft-20261210T080110Z-f60075e8ad8140fc"
     ],
-    "operation_count": 47,
-    "authorization": "Edgaro 2026-12-10 sio pokalbio tesk pavedimas, kartu su anksciau aiskiai suteiktu sio RAVYLUME zemelapio autonomisko sutvarkymo ir publikavimo leidimu. Taikoma tik perziuretam I etapo esamu stogu grafikos ir iejimu klasifikacijos 47 operaciju pakeitimui, kandidatas 79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf. Root perziurejo tikslu diff, PASS check, visa kvartala ir stogu artimus vaizdus; nepriklausoma perziura patvirtino visu 926 objektu ir 2286 esamu lapu geometrijos, matomumo, eiles, 39 saugomu atramu ir 7 jungciu issaugojima. Tai realaus esamo pavedimo taikymas jo apimtyje, ne teiginys apie nauja atskira vartotojo sio draft perziura. Engine taisykles ir registry nekeisti. I etapas lieka atviras, 9/10 nepatvirtinta.",
-    "changes": [
-      "Suvienodintos esamų gyvenamųjų ir šiaurinio pastato stogų plokštumų spalvos bei scheminės siūlių tekstūros.",
-      "Suderinti abu Maximos stogeliai ir esamos dvi ilgojo krovos priestato stogo plokštumos.",
-      "Patikslinti dešimties architektūros / įėjimų objektų metaduomenys išlaikant šaltinių neapibrėžtumą; pakeista vieno esamo techninio slenksčio spalva."
+    "authorizations": [
+      "Edgaro 2026-12-10 atsakymas „Lets go“ į tiesioginį klausimą, ar patvirtina PR #7 ir sutartą 13 objektų perdažymą. Patvirtintas konkretus PR 73a3eb24dd94dda2571964cff5945bf61a6239be, sujungtas 1e5709211ea93800798c1d173434ef703cd187dd. Tiksliai tas pats anksčiau vizualiai peržiūrėtas rezultatas 458fc76a21018b5ceb6e45183e19d0e6466dc9dc9e19c543823670feb3300052 atkurtas iš 79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf. Peržiūrėtas naujas diff ir check. Pasikeitė tik 15 RGB atributų 13 architektūrinių elementų. Tai konkreti išvaizdos išimtis, ekrano linijų metrinė aprėptis nevertinta.",
+      "Anksčiau suteiktas Edgaro pavedimas savarankiškai tęsti RAVYLUME žemėlapio etapus iki peržiūrėto rezultato ir skelbti GitHub. 2026-12-10 tęsiamas I etapas. Taikoma atskirai peržiūrėtoms trims šiaurinio stogo grafikos grupėms, kurios remiasi D2 ortofoto ir atlasu. Pritaikoma įprasta zonų patikra, ne PR #7 spalvų išimtis. Patikrinti bendras bei artimas vaizdai, originalų išsaugojimas, diff ir check. Esamas pavedimas apima šią stogo grafiką, atskiro vartotojo šios versijos vertinimo neteigiama."
     ],
-    "preservation": {
-      "native_objects": 926,
-      "unchanged_native_object_bytes": 898,
-      "original_render_leaf_count": 2286,
-      "all_existing_geometry_visibility_world_transforms_stroke_widths_and_effects_exact": true,
-      "native_and_leaf_order_exact": true,
-      "protected_zones": [
+    "approved_policy": {
+      "pr": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/pull/7",
+      "merge_commit": "1e5709211ea93800798c1d173434ef703cd187dd",
+      "applied_to_first_event_only": true,
+      "changed_attributes": 15,
+      "existing_paths": 13,
+      "comparison_count": 4407,
+      "containment_proved": false,
+      "affected_zones_evaluated": false,
+      "approval": "Edgaras, 2026-12-10, „Lets go“ atsakant į konkretų PR #7 ir 13 spalvų patvirtinimo klausimą."
+    },
+    "north_roof": {
+      "sources": [
         {
-          "id": "small-courtyard",
-          "protected_anchor_count": 26,
-          "connection_count": 5,
-          "anchors_connections_and_boundary_exact": true
+          "file": "ortho2024-north-d.png",
+          "github_blob_sha": "7afdb7740f4723da32c99dbe82d314de8a502afd",
+          "url": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/blob/f27203f/map_engine/reviews/D2-source-2026-12-09/ortho2024-north-d.png",
+          "encoding": "base64",
+          "role": "North U roof and lower covered roof surface character",
+          "sha256": "4e214b5dab9c8c76c5c777562f19c26fbae979c1c33e35afbc45ef3774dbea27"
         },
         {
-          "id": "maxima-east-parking",
-          "protected_anchor_count": 13,
-          "connection_count": 2,
-          "anchors_connections_and_boundary_exact": true
+          "file": "atlas-overview.jpg",
+          "github_blob_sha": "3c95713a1df1e1340e2b80b2fc14d3782de7a6d1",
+          "url": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/blob/f27203f/map_engine/reviews/D2-source-2026-12-09/atlas-overview.jpg",
+          "encoding": "base64",
+          "role": "North U elevation and lower roof separation; no equipment locations inferred",
+          "sha256": "147ba20f8e4cecf94f53fb5766800c9cbd84e172c73c03027d2f371362724272"
         }
       ],
-      "added_definitions": [
-        "roof-surface-i-deep-20261210",
-        "roof-surface-i-field-20261210",
-        "roof-surface-i-high-20261210",
-        "roof-surface-i-light-20261210",
-        "roof-surface-i-low-20261210",
-        "roof-surface-i-mid-20261210",
-        "roof-surface-i-warm-20261210"
-      ],
-      "modified_definitions": [
-        "grain-roof-ce1-east",
-        "grain-roof-ce1-finish"
-      ],
-      "all_other_definitions_exact": true,
-      "new_roof_patterns_have_opaque_bounded_tiles_and_schematic_source_notes": true,
-      "definition_users": {
-        "roof-surface-i-deep-20261210": [
-          "auto-building-d345e56d-5ba2-5161-99c7-0bfe3e89935a"
+      "source_registration": {
+        "url": "map_engine/reviews/D2-source-2026-12-09/ortho2024-north-d.png",
+        "bbox": [
+          68,
+          133,
+          138,
+          188
         ],
-        "roof-surface-i-field-20261210": [
-          "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
-          "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee"
+        "export_resolution": [
+          1400,
+          1100
         ],
-        "roof-surface-i-high-20261210": [
-          "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee"
+        "map_conversion": "x = 68 + px/20, y = 133 + py/20",
+        "squares_px": [
+          [
+            508,
+            469,
+            37
+          ],
+          [
+            411,
+            688,
+            38
+          ],
+          [
+            405,
+            747,
+            38
+          ],
+          [
+            399,
+            806,
+            38
+          ],
+          [
+            1038,
+            831,
+            38
+          ],
+          [
+            1015,
+            903,
+            39
+          ],
+          [
+            1109,
+            874,
+            37
+          ]
         ],
-        "roof-surface-i-light-20261210": [
-          "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee"
-        ],
-        "roof-surface-i-low-20261210": [
-          "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
-          "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee"
-        ],
-        "roof-surface-i-mid-20261210": [
-          "74f21f99-48dd-4845-bbd0-9ed76a4af49f",
-          "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
-          "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee"
-        ],
-        "roof-surface-i-warm-20261210": [
-          "auto-building-37b9c739-532c-556a-8230-0181429f0756",
-          "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a"
-        ],
-        "grain-roof-ce1-east": [
-          "roof-ce1-east"
-        ],
-        "grain-roof-ce1-finish": [
-          "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc",
-          "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0",
-          "roof-ce1-finish"
+        "bars_px": [
+          [
+            427,
+            513,
+            72,
+            16
+          ],
+          [
+            566,
+            652,
+            58,
+            14
+          ],
+          [
+            634,
+            769,
+            63,
+            14
+          ],
+          [
+            778,
+            785,
+            56,
+            13
+          ],
+          [
+            1122,
+            698,
+            91,
+            15
+          ],
+          [
+            1253,
+            705,
+            113,
+            14
+          ],
+          [
+            638,
+            932,
+            33,
+            12
+          ],
+          [
+            773,
+            941,
+            38,
+            12
+          ],
+          [
+            525,
+            951,
+            31,
+            11
+          ],
+          [
+            745,
+            901,
+            29,
+            11
+          ]
         ]
       },
-      "changed_paint_leaf_count": 30,
-      "changed_paint_object_count": 21,
-      "undeclared_paint_changes": [],
-      "vegetation_kind_objects_exact": 79,
-      "movement_surface_kind_objects_exact": 431,
-      "roof_graphic_markings_explicitly_excluded_from_movement": [
-        "roof-ce1-finish",
-        "roof-ce1-east"
-      ],
-      "doors": {
-        "uncertain_service_dashes_and_original_inner_xml_exact": true,
-        "door_turgus_hidden_fragment_exact": true,
-        "door7_uncertainty_retained": true,
-        "technical_threshold_shape_and_source_limits_preserved": true,
-        "technical_source_text_discloses_colour_change": true
-      },
-      "source_status_review": "No current doorway, physical material, equipment, opening width or route is newly asserted; roof seam repeats are explicitly schematic graphics. Unknown projections and approximate doors retain needs-verification.",
-      "engine_registry_and_rule_files_match_restored_baseline": true
+      "approximation": "Interpreted in local drawing units from the registered orthophoto and checked visually against the oblique atlas. Positions, edge thicknesses, seam rhythms and inner frame graphics are approximate. The seven square symbols and ten rectangular symbols represent selected visible forms without assigning a function.",
+      "original_bytes_recovered_by_removing_three_insertions": true,
+      "graphic_group_count": 3,
+      "path_count": 46,
+      "minimum_ink_clearance_m": 0.0955
     },
-    "design_quality_acceptance": {
-      "status": "open-below-target",
-      "candidate_whole_stage_score": 8.5,
-      "subjective_visual_score": 8.5,
-      "score_scale": 10,
-      "target_score": 9,
-      "scope": "I — whole-quarter existing roofs, roof edges, canopies and entrance graphics, including affected context.",
-      "reviewed_map_hash": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
-      "root_visual_review": {
-        "date": "2026-12-10T05:29:04.645145+00:00",
-        "source_sha256": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
-        "candidate_sha256": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
-        "diff_reviewed": true,
-        "exact_candidate_check_passed": true,
-        "exact_candidate_static_views": [
-          "overview",
-          "maxima",
-          "courtyard"
-        ],
-        "identical_final_roof_paint_views_reviewed": [
-          "north",
-          "residential"
-        ],
-        "finding": "Consistent existing slate roof fields and subtle seams; both Maxima canopies and loading annex planes coherent. No changed site contours, doors, circulation surfaces, vegetation geometry or visible new connections. Technical threshold colour is restrained. Purple projection strokes and north roof detail remain unresolved.",
-        "roof_family_subjective_score": 8.5,
-        "whole_i_stage_accepted": false,
-        "publication_live_review": "passed; exact hash and implementation revision verified in Chrome cloud browser at overview and five closeups"
-      },
-      "independent_review": "passed; no must-fix issue in this exact partial candidate, full I acceptance withheld",
-      "render_evidence": {
-        "source": "/workspace/scratch/43048f3d890a/repo/.map-work/drafts/draft-20261210T052147Z-19a2f37e870c4917/candidate.svg",
-        "sha256": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
-        "views": {
-          "overview": [
-            -51.12087154,
-            114.07452327,
-            208,
-            208
-          ],
-          "north": [
-            66,
-            141,
-            74,
-            51
-          ],
-          "residential": [
-            -6,
-            261,
-            55,
-            61
-          ],
-          "courtyard": [
-            72,
-            258,
-            55,
-            49
-          ],
-          "maxima": [
-            18,
-            188,
-            82,
-            66
-          ]
-        },
-        "renderer": "Inkscape local SVG from exact source; only camera and output dimensions altered. Non-scaling strokes require live browser confirmation."
-      },
-      "remaining": [
-        "13 violetinės projekcijų / briaunų spalvos: parengta atskira tiksliai apribota engine / registro išvaizdos leidimo politika, dar neautorizuota ir nepritaikyta.",
-        "Šiaurinio stogo detalumo skirtumas: papildomos įrangos ir konstrukcijų vietos nepatvirtintos pakankamai tiksliais šaltiniais; jų neprigalvota.",
-        "Mažo techninio pastato stogo grafika nepakeista: dabartinės zonų apsaugos atmetė platesnę išvaizdos operaciją."
+    "viewer": {
+      "commit": "8b7144f4447d42d1e75829967afb45bd6603f04f",
+      "toggle": "Zonos → Rodyti tikrintinų įėjimų žymas",
+      "default": "off",
+      "visible_on_request": [
+        "door-26",
+        "door-28"
       ],
+      "source_visibility_preserved": true,
+      "hidden_in_source": "door-turgus",
+      "review_layer_basis": "KVARTALO-PLANAS.md §9, separate working notes from the main view."
+    },
+    "review_document": "map_engine/reviews/I-stogai-2026-12-10.md",
+    "design_quality_acceptance": {
+      "status": "pending-live-review",
+      "scope": "Whole-quarter roofs, entrances, affected connections and prior stage context",
+      "target_score": 9,
+      "scale": 10,
+      "subjective_visual_score": null,
+      "reviewed_map_hash": "0111df5bfc8f3b08852cd3039ce2bcff0829cf2b6a98a18c4e7ac5451e1c14e0",
+      "static_review": "Bendras ir priartintas vaizdas sutikrintas su D2 ortofotografija. Vidinės briaunos atskiria stogo lygius, 17 apytikslių formų nekeičia pastato kontūro. Tamsus techninis pastatas išlieka aiškus, jo briaunos atitinka gretimo stogo sistemą.",
       "limits": [
-        "Raštai ir spalvos yra scheminė projektinė grafika, ne dabartinių medžiagų ar konstrukcijų matavimas.",
-        "Tikrintinų angų, jų matmenų, naudojimo ir prieinamumo statusas nepakeltas į patvirtintą.",
-        "Inkscape kandidato peržiūra nepakeičia tikro Chrome vaizdo patikros po publikavimo."
+        "Šiaurinio stogo detalių paskirtis ir tikslūs matmenys nepatvirtinti.",
+        "Tikrintinų angų ir dangų faktinis statusas išsaugotas.",
+        "Mažasis stogas paliktas be papildomo siūlių rašto."
       ]
     },
     "verification": {
-      "checked_at": "2026-12-10T05:32:52.321458+00:00",
-      "map_hash": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
-      "python_tests": 153,
-      "python_tests_result": "passed",
-      "viewer_acceptance_groups": 15,
-      "viewer_tests_result": "passed",
-      "source_validation": "passed",
-      "required_zone_checks": "passed",
-      "build": "passed",
-      "exact_request_replay": "passed",
-      "independent_source_review": "passed",
+      "map_hash": "0111df5bfc8f3b08852cd3039ce2bcff0829cf2b6a98a18c4e7ac5451e1c14e0",
+      "viewer_hash": "32563121f883d279faa9773f8fd880f7bd3fc1055ff25e668f4a97c453b5998b",
+      "source_groups": 929,
+      "python_tests": 171,
+      "viewer_acceptance_groups": 16,
       "checks": {
-        "python-tests": {
-          "exit_code": 0,
-          "seconds": 92.985,
-          "log_sha256": "c82bddd250c659eff326a7baf86f3bae711ed23d1a13f17998b36d23ad3303a8",
-          "tail": [
-            "",
-            "----------------------------------------------------------------------",
-            "Ran 153 tests in 92.812s",
-            "",
-            "OK"
-          ]
+        "python": {
+          "passed": true,
+          "log_sha256": "df426c299b645aa8352ab77470af75ee57e42d13f0f62ca4ae31c738cf3e3d2a",
+          "seconds": 94.47
         },
-        "viewer-tests": {
-          "exit_code": 0,
-          "seconds": 1.684,
-          "log_sha256": "5c48ebcd8c87902f7ba740de142cb65bde9c35f34db54bc7a4b0478396716076",
-          "tail": [
-            "PASS: native zone select keyboard navigation does not pan and Escape returns focus",
-            "PASS: metadata stays text, invalid zones are excluded and legacy paths cannot become real boundaries",
-            "PASS: a fresh viewer restores only camera preferences and resolves zone data from the new release",
-            "PASS: real build embeds safely escaped metadata in its checksum and preserves authoritative SVG bytes",
-            "PASS: 15 map viewer acceptance groups."
-          ]
+        "viewer": {
+          "passed": true,
+          "log_sha256": "1e6b185d0ee3f0a968b7c0b030e04488f835bf061f327a30a14806f7d0a2c7f2",
+          "seconds": 1.7
         },
         "validate": {
-          "exit_code": 0,
-          "seconds": 1.417,
-          "log_sha256": "25c55cc2f9f1dc0437a5ef31a9fd347ff94b491f7cc473998aec69ed9d45d553",
-          "tail": [
-            "    \"Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.\",",
-            "    \"Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.\",",
-            "    \"No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here.\"",
-            "  ]",
-            "}"
-          ]
+          "passed": true,
+          "log_sha256": "2fcd4c734ba06f7abd3f54d31f29f41f65f75a5054fee42f8464a1168dcb6894",
+          "seconds": 1.45
         },
         "zones": {
-          "exit_code": 0,
-          "seconds": 3.025,
-          "log_sha256": "44528b0aa2edce9b1cd3663a00d470731d055d89f05dd50a7b4ca22ed7f79f25",
-          "tail": [
-            "    \"zone_count\": 11,",
-            "    \"required_zone_count\": 2",
-            "  },",
-            "  \"ok\": true",
-            "}"
-          ]
+          "passed": true,
+          "log_sha256": "2fe92c8c6962e12075635738521ec70fe27a4c1eec57e9950ea72ca49e426eaf",
+          "seconds": 3.07
         },
         "build": {
-          "exit_code": 0,
-          "seconds": 2.585,
-          "log_sha256": "7d1fb0baec8fca105a180633a44fb0c7394a222234b3ca5da9109e6256ce2f67",
-          "tail": [
-            "{\"status\": \"ready\", \"source\": \"planas/map.svg\", \"objects\": 926, \"map_hash\": \"79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf\", \"viewer_hash\": \"25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed\", \"output\": \"public/planas/\"}"
-          ]
+          "passed": true,
+          "log_sha256": "02df5c2b9a2d8adb433ca9f94cc4a5a830221c8a5a589462af53569f6b5c5c01",
+          "seconds": 2.57
         }
       },
-      "published_review": "passed"
+      "normal_north_zone_validation": true
     },
     "publication": {
-      "status": "published-verified",
-      "base_commit": "f27203f66c601a1a9b92d2392833dd82ffe1391b",
-      "map_hash": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
-      "files": [
-        "planas/map.svg",
-        "map_engine/ledger.jsonl",
-        "map_engine/work.json"
-      ],
-      "implementation_commit": "3af45c7db744be31952ef5c33913fecb25108320",
-      "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48480460157",
-      "github_actions_conclusion": "success",
-      "source_git_blob": "32dd4e1b7563f807c0caf90957af7a58f767996b",
-      "source_git_blob_matches_local_bytes": true,
-      "live_hash_and_revision_verified": true,
-      "live_review": {
-        "checked_at": "2026-12-10T05:39:33.391677+00:00",
-        "browser": "Chrome cloud browser; connected Chrome plugin became unavailable before final review",
-        "map_hash": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
-        "revision": "3af45c7db744be31952ef5c33913fecb25108320",
-        "map_hash_matches_tested_source": true,
-        "revision_matches_implementation_commit": true,
-        "views": [
-          {
-            "name": "whole-quarter",
-            "view_box": [
-              -98.56531598338717,
-              114.07452327299706,
-              302.88888888888886,
-              208
-            ]
-          },
-          {
-            "name": "maxima-and-loading-annex",
-            "view_box": [
-              10.945507820512823,
-              188,
-              96.10897435897435,
-              66
-            ]
-          },
-          {
-            "name": "north",
-            "requested_view_box": [
-              66,
-              141,
-              74,
-              51
-            ]
-          },
-          {
-            "name": "residential",
-            "requested_view_box": [
-              -6,
-              261,
-              55,
-              61
-            ]
-          },
-          {
-            "name": "courtyard",
-            "view_box": [
-              63.82318376068376,
-              258,
-              71.35363247863248,
-              49
-            ]
-          },
-          {
-            "name": "technical-threshold",
-            "view_box": [
-              81.10950854700855,
-              265,
-              7.280982905982905,
-              5
-            ]
-          }
-        ],
-        "finding": "Exact deployed candidate reviewed at overview and five closeups. Roof fields, levels and two canopies remain clear; east loading annex coherent. Existing movement/vegetation context intact. The neutral technical threshold remains visible against its unchanged dark background. Purple projections remain conspicuous; north roof is still simplified. No new blocking defect in this published partial change.",
-        "full_i_stage_accepted": false,
-        "subjective_visual_score": 8.5,
-        "whole_quarter_subjective_score": 8.5,
-        "final_url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-98.56532%2C114.07452%2C302.88889%2C208&full=1"
-      }
-    },
-    "stage_complete": false,
-    "pending_policy_proposal": {
-      "status": "draft-awaiting-explicit-user-approval",
-      "url": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/pull/7",
-      "head_commit": "73a3eb24dd94dda2571964cff5945bf61a6239be",
-      "files": [
-        "map_engine/zones.py",
-        "tests/test_map_zones.py",
-        "map_engine/registry.json"
-      ],
-      "operation_count": 13,
-      "colour_attribute_count": 15,
-      "source_sha256": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
-      "candidate_sha256": "458fc76a21018b5ceb6e45183e19d0e6466dc9dc9e19c543823670feb3300052",
-      "tests_passed": 171,
-      "independent_code_review": "passed; no must-fix findings",
-      "candidate_visual_review": "Root and independent overview, Maxima, north: no new visible defect; colour-only XML comparison passed",
-      "live_engine_or_policy_changed": false,
-      "user_approval_received": false,
-      "reason_for_separate_approval": "Repository AGENTS.md treats engine/policy changes as separately authorized work. This exact appearance permission is not a metric containment proof."
+      "status": "pending",
+      "map_hash": "0111df5bfc8f3b08852cd3039ce2bcff0829cf2b6a98a18c4e7ac5451e1c14e0"
     }
   },
   "zone_system": {
@@ -2829,13 +2700,378 @@
         "review_package_replay": "passed",
         "replayed_candidate_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d"
       }
+    },
+    {
+      "task": "I — esamų stogų grafikos šeima ir įėjimų klasifikacija; pirmoji patikrinta dalis",
+      "date": "2026-12-10",
+      "status": "published-verified; full-stage-open",
+      "before_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
+      "after_hash": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
+      "event_ids": [
+        "event-20261210T053003Z-f1656dbccef04999"
+      ],
+      "draft_ids": [
+        "draft-20261210T052147Z-19a2f37e870c4917"
+      ],
+      "operation_count": 47,
+      "authorization": "Edgaro 2026-12-10 sio pokalbio tesk pavedimas, kartu su anksciau aiskiai suteiktu sio RAVYLUME zemelapio autonomisko sutvarkymo ir publikavimo leidimu. Taikoma tik perziuretam I etapo esamu stogu grafikos ir iejimu klasifikacijos 47 operaciju pakeitimui, kandidatas 79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf. Root perziurejo tikslu diff, PASS check, visa kvartala ir stogu artimus vaizdus; nepriklausoma perziura patvirtino visu 926 objektu ir 2286 esamu lapu geometrijos, matomumo, eiles, 39 saugomu atramu ir 7 jungciu issaugojima. Tai realaus esamo pavedimo taikymas jo apimtyje, ne teiginys apie nauja atskira vartotojo sio draft perziura. Engine taisykles ir registry nekeisti. I etapas lieka atviras, 9/10 nepatvirtinta.",
+      "changes": [
+        "Suvienodintos esamų gyvenamųjų ir šiaurinio pastato stogų plokštumų spalvos bei scheminės siūlių tekstūros.",
+        "Suderinti abu Maximos stogeliai ir esamos dvi ilgojo krovos priestato stogo plokštumos.",
+        "Patikslinti dešimties architektūros / įėjimų objektų metaduomenys išlaikant šaltinių neapibrėžtumą; pakeista vieno esamo techninio slenksčio spalva."
+      ],
+      "preservation": {
+        "native_objects": 926,
+        "unchanged_native_object_bytes": 898,
+        "original_render_leaf_count": 2286,
+        "all_existing_geometry_visibility_world_transforms_stroke_widths_and_effects_exact": true,
+        "native_and_leaf_order_exact": true,
+        "protected_zones": [
+          {
+            "id": "small-courtyard",
+            "protected_anchor_count": 26,
+            "connection_count": 5,
+            "anchors_connections_and_boundary_exact": true
+          },
+          {
+            "id": "maxima-east-parking",
+            "protected_anchor_count": 13,
+            "connection_count": 2,
+            "anchors_connections_and_boundary_exact": true
+          }
+        ],
+        "added_definitions": [
+          "roof-surface-i-deep-20261210",
+          "roof-surface-i-field-20261210",
+          "roof-surface-i-high-20261210",
+          "roof-surface-i-light-20261210",
+          "roof-surface-i-low-20261210",
+          "roof-surface-i-mid-20261210",
+          "roof-surface-i-warm-20261210"
+        ],
+        "modified_definitions": [
+          "grain-roof-ce1-east",
+          "grain-roof-ce1-finish"
+        ],
+        "all_other_definitions_exact": true,
+        "new_roof_patterns_have_opaque_bounded_tiles_and_schematic_source_notes": true,
+        "definition_users": {
+          "roof-surface-i-deep-20261210": [
+            "auto-building-d345e56d-5ba2-5161-99c7-0bfe3e89935a"
+          ],
+          "roof-surface-i-field-20261210": [
+            "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
+            "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee"
+          ],
+          "roof-surface-i-high-20261210": [
+            "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee"
+          ],
+          "roof-surface-i-light-20261210": [
+            "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee"
+          ],
+          "roof-surface-i-low-20261210": [
+            "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
+            "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee"
+          ],
+          "roof-surface-i-mid-20261210": [
+            "74f21f99-48dd-4845-bbd0-9ed76a4af49f",
+            "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
+            "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee"
+          ],
+          "roof-surface-i-warm-20261210": [
+            "auto-building-37b9c739-532c-556a-8230-0181429f0756",
+            "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a"
+          ],
+          "grain-roof-ce1-east": [
+            "roof-ce1-east"
+          ],
+          "grain-roof-ce1-finish": [
+            "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc",
+            "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0",
+            "roof-ce1-finish"
+          ]
+        },
+        "changed_paint_leaf_count": 30,
+        "changed_paint_object_count": 21,
+        "undeclared_paint_changes": [],
+        "vegetation_kind_objects_exact": 79,
+        "movement_surface_kind_objects_exact": 431,
+        "roof_graphic_markings_explicitly_excluded_from_movement": [
+          "roof-ce1-finish",
+          "roof-ce1-east"
+        ],
+        "doors": {
+          "uncertain_service_dashes_and_original_inner_xml_exact": true,
+          "door_turgus_hidden_fragment_exact": true,
+          "door7_uncertainty_retained": true,
+          "technical_threshold_shape_and_source_limits_preserved": true,
+          "technical_source_text_discloses_colour_change": true
+        },
+        "source_status_review": "No current doorway, physical material, equipment, opening width or route is newly asserted; roof seam repeats are explicitly schematic graphics. Unknown projections and approximate doors retain needs-verification.",
+        "engine_registry_and_rule_files_match_restored_baseline": true
+      },
+      "design_quality_acceptance": {
+        "status": "open-below-target",
+        "candidate_whole_stage_score": 8.5,
+        "subjective_visual_score": 8.5,
+        "score_scale": 10,
+        "target_score": 9,
+        "scope": "I — whole-quarter existing roofs, roof edges, canopies and entrance graphics, including affected context.",
+        "reviewed_map_hash": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
+        "root_visual_review": {
+          "date": "2026-12-10T05:29:04.645145+00:00",
+          "source_sha256": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
+          "candidate_sha256": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
+          "diff_reviewed": true,
+          "exact_candidate_check_passed": true,
+          "exact_candidate_static_views": [
+            "overview",
+            "maxima",
+            "courtyard"
+          ],
+          "identical_final_roof_paint_views_reviewed": [
+            "north",
+            "residential"
+          ],
+          "finding": "Consistent existing slate roof fields and subtle seams; both Maxima canopies and loading annex planes coherent. No changed site contours, doors, circulation surfaces, vegetation geometry or visible new connections. Technical threshold colour is restrained. Purple projection strokes and north roof detail remain unresolved.",
+          "roof_family_subjective_score": 8.5,
+          "whole_i_stage_accepted": false,
+          "publication_live_review": "passed; exact hash and implementation revision verified in Chrome cloud browser at overview and five closeups"
+        },
+        "independent_review": "passed; no must-fix issue in this exact partial candidate, full I acceptance withheld",
+        "render_evidence": {
+          "source": "/workspace/scratch/43048f3d890a/repo/.map-work/drafts/draft-20261210T052147Z-19a2f37e870c4917/candidate.svg",
+          "sha256": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
+          "views": {
+            "overview": [
+              -51.12087154,
+              114.07452327,
+              208,
+              208
+            ],
+            "north": [
+              66,
+              141,
+              74,
+              51
+            ],
+            "residential": [
+              -6,
+              261,
+              55,
+              61
+            ],
+            "courtyard": [
+              72,
+              258,
+              55,
+              49
+            ],
+            "maxima": [
+              18,
+              188,
+              82,
+              66
+            ]
+          },
+          "renderer": "Inkscape local SVG from exact source; only camera and output dimensions altered. Non-scaling strokes require live browser confirmation."
+        },
+        "remaining": [
+          "13 violetinės projekcijų / briaunų spalvos: parengta atskira tiksliai apribota engine / registro išvaizdos leidimo politika, dar neautorizuota ir nepritaikyta.",
+          "Šiaurinio stogo detalumo skirtumas: papildomos įrangos ir konstrukcijų vietos nepatvirtintos pakankamai tiksliais šaltiniais; jų neprigalvota.",
+          "Mažo techninio pastato stogo grafika nepakeista: dabartinės zonų apsaugos atmetė platesnę išvaizdos operaciją."
+        ],
+        "limits": [
+          "Raštai ir spalvos yra scheminė projektinė grafika, ne dabartinių medžiagų ar konstrukcijų matavimas.",
+          "Tikrintinų angų, jų matmenų, naudojimo ir prieinamumo statusas nepakeltas į patvirtintą.",
+          "Inkscape kandidato peržiūra nepakeičia tikro Chrome vaizdo patikros po publikavimo."
+        ]
+      },
+      "verification": {
+        "checked_at": "2026-12-10T05:32:52.321458+00:00",
+        "map_hash": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
+        "python_tests": 153,
+        "python_tests_result": "passed",
+        "viewer_acceptance_groups": 15,
+        "viewer_tests_result": "passed",
+        "source_validation": "passed",
+        "required_zone_checks": "passed",
+        "build": "passed",
+        "exact_request_replay": "passed",
+        "independent_source_review": "passed",
+        "checks": {
+          "python-tests": {
+            "exit_code": 0,
+            "seconds": 92.985,
+            "log_sha256": "c82bddd250c659eff326a7baf86f3bae711ed23d1a13f17998b36d23ad3303a8",
+            "tail": [
+              "",
+              "----------------------------------------------------------------------",
+              "Ran 153 tests in 92.812s",
+              "",
+              "OK"
+            ]
+          },
+          "viewer-tests": {
+            "exit_code": 0,
+            "seconds": 1.684,
+            "log_sha256": "5c48ebcd8c87902f7ba740de142cb65bde9c35f34db54bc7a4b0478396716076",
+            "tail": [
+              "PASS: native zone select keyboard navigation does not pan and Escape returns focus",
+              "PASS: metadata stays text, invalid zones are excluded and legacy paths cannot become real boundaries",
+              "PASS: a fresh viewer restores only camera preferences and resolves zone data from the new release",
+              "PASS: real build embeds safely escaped metadata in its checksum and preserves authoritative SVG bytes",
+              "PASS: 15 map viewer acceptance groups."
+            ]
+          },
+          "validate": {
+            "exit_code": 0,
+            "seconds": 1.417,
+            "log_sha256": "25c55cc2f9f1dc0437a5ef31a9fd347ff94b491f7cc473998aec69ed9d45d553",
+            "tail": [
+              "    \"Stroke caps/joins require supported literal values and a finite unitless miter limit of at least one; unresolved CSS-wide values are not guessed.\",",
+              "    \"Connection references prove that a drawing element exists, not that a route is accessible, connected in reality or legally compliant.\",",
+              "    \"No Lithuanian regulatory, swept-path, gradient, utility or real-world accuracy compliance is certified here.\"",
+              "  ]",
+              "}"
+            ]
+          },
+          "zones": {
+            "exit_code": 0,
+            "seconds": 3.025,
+            "log_sha256": "44528b0aa2edce9b1cd3663a00d470731d055d89f05dd50a7b4ca22ed7f79f25",
+            "tail": [
+              "    \"zone_count\": 11,",
+              "    \"required_zone_count\": 2",
+              "  },",
+              "  \"ok\": true",
+              "}"
+            ]
+          },
+          "build": {
+            "exit_code": 0,
+            "seconds": 2.585,
+            "log_sha256": "7d1fb0baec8fca105a180633a44fb0c7394a222234b3ca5da9109e6256ce2f67",
+            "tail": [
+              "{\"status\": \"ready\", \"source\": \"planas/map.svg\", \"objects\": 926, \"map_hash\": \"79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf\", \"viewer_hash\": \"25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed\", \"output\": \"public/planas/\"}"
+            ]
+          }
+        },
+        "published_review": "passed"
+      },
+      "publication": {
+        "status": "published-verified",
+        "base_commit": "f27203f66c601a1a9b92d2392833dd82ffe1391b",
+        "map_hash": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
+        "files": [
+          "planas/map.svg",
+          "map_engine/ledger.jsonl",
+          "map_engine/work.json"
+        ],
+        "implementation_commit": "3af45c7db744be31952ef5c33913fecb25108320",
+        "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48480460157",
+        "github_actions_conclusion": "success",
+        "source_git_blob": "32dd4e1b7563f807c0caf90957af7a58f767996b",
+        "source_git_blob_matches_local_bytes": true,
+        "live_hash_and_revision_verified": true,
+        "live_review": {
+          "checked_at": "2026-12-10T05:39:33.391677+00:00",
+          "browser": "Chrome cloud browser; connected Chrome plugin became unavailable before final review",
+          "map_hash": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
+          "revision": "3af45c7db744be31952ef5c33913fecb25108320",
+          "map_hash_matches_tested_source": true,
+          "revision_matches_implementation_commit": true,
+          "views": [
+            {
+              "name": "whole-quarter",
+              "view_box": [
+                -98.56531598338717,
+                114.07452327299706,
+                302.88888888888886,
+                208
+              ]
+            },
+            {
+              "name": "maxima-and-loading-annex",
+              "view_box": [
+                10.945507820512823,
+                188,
+                96.10897435897435,
+                66
+              ]
+            },
+            {
+              "name": "north",
+              "requested_view_box": [
+                66,
+                141,
+                74,
+                51
+              ]
+            },
+            {
+              "name": "residential",
+              "requested_view_box": [
+                -6,
+                261,
+                55,
+                61
+              ]
+            },
+            {
+              "name": "courtyard",
+              "view_box": [
+                63.82318376068376,
+                258,
+                71.35363247863248,
+                49
+              ]
+            },
+            {
+              "name": "technical-threshold",
+              "view_box": [
+                81.10950854700855,
+                265,
+                7.280982905982905,
+                5
+              ]
+            }
+          ],
+          "finding": "Exact deployed candidate reviewed at overview and five closeups. Roof fields, levels and two canopies remain clear; east loading annex coherent. Existing movement/vegetation context intact. The neutral technical threshold remains visible against its unchanged dark background. Purple projections remain conspicuous; north roof is still simplified. No new blocking defect in this published partial change.",
+          "full_i_stage_accepted": false,
+          "subjective_visual_score": 8.5,
+          "whole_quarter_subjective_score": 8.5,
+          "final_url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-98.56532%2C114.07452%2C302.88889%2C208&full=1"
+        }
+      },
+      "stage_complete": false,
+      "policy_status_at_publication": {
+        "status": "draft-awaiting-explicit-user-approval",
+        "url": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/pull/7",
+        "head_commit": "73a3eb24dd94dda2571964cff5945bf61a6239be",
+        "files": [
+          "map_engine/zones.py",
+          "tests/test_map_zones.py",
+          "map_engine/registry.json"
+        ],
+        "operation_count": 13,
+        "colour_attribute_count": 15,
+        "source_sha256": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
+        "candidate_sha256": "458fc76a21018b5ceb6e45183e19d0e6466dc9dc9e19c543823670feb3300052",
+        "tests_passed": 171,
+        "independent_code_review": "passed; no must-fix findings",
+        "candidate_visual_review": "Root and independent overview, Maxima, north: no new visible defect; colour-only XML comparison passed",
+        "live_engine_or_policy_changed": false,
+        "user_approval_received": false,
+        "reason_for_separate_approval": "Repository AGENTS.md treats engine/policy changes as separately authorized work. This exact appearance permission is not a metric containment proof."
+      }
     }
   ],
   "quarter_roadmap": {
     "document": "map_engine/KVARTALO-PLANAS.md",
     "active_stage": 9,
     "active_label": "I — visų pastatų stogai ir įėjimų grafika",
-    "status": "stage-i-partial-published-verified; exact-colour-policy-awaiting-approval",
+    "status": "stage-i-final-candidate-awaiting-live-review",
     "next_stage": 9,
     "next_label": "I — visų pastatų stogai ir įėjimų grafika",
     "whole_quarter_percent": null,
@@ -2858,14 +3094,14 @@
   },
   "quality_reassessment": {
     "date": "2026-12-10",
-    "status": "open-below-target",
-    "map_hash": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
-    "subjective_visual_score": 8.5,
+    "status": "pending-live-review",
+    "map_hash": "0111df5bfc8f3b08852cd3039ce2bcff0829cf2b6a98a18c4e7ac5451e1c14e0",
+    "subjective_visual_score": null,
     "score_scale": 10,
     "target_score": 9,
     "whole_quarter_subjective_score": 8.5,
-    "scope": "Current I roofs and entrances, in the whole-quarter context; neither I nor the complete quarter accepted at 9/10.",
-    "evidence": "map_engine/work.json: last_map_change",
+    "scope": "I — visų pastatų stogai ir įėjimai",
+    "evidence": "map_engine/reviews/I-stogai-2026-12-10.md",
     "completed_percent": null
   },
   "quality_completion_rule": {
