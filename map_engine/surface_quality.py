@@ -214,10 +214,47 @@ def _seams(sheets, tree):
                    point, width, hi-lo)
 
 
+def _lawn_wedges(sheets, masks, emit):
+    """Find tapering drive slivers between planted edges and kerb faces."""
+    if not masks:
+        return
+    kerbs = STRtree(masks)
+    drives = STRtree([s.shape for s in sheets if s.kind == "drive"])
+    other = STRtree([s.shape for s in sheets if s.kind not in ("drive", "lawn")])
+    for s in sheets:
+        if s.kind != "lawn":
+            continue
+        ring = s.shape.simplify(.004).exterior
+        for a, b in zip(ring.coords, list(ring.coords)[1:]):
+            edge = LineString([a, b])
+            if edge.length < MIN_RUN:
+                continue
+            hits = []
+            for f in (.1, .3, .5, .7, .9):
+                pt = edge.interpolate(f, normalized=True)
+                j = kerbs.nearest(pt)
+                face = nearest_points(pt, masks[j])[1]
+                gap = pt.distance(face)
+                if gap < MIN_WIDTH or gap > MAX_WIDTH:
+                    continue
+                probe = LineString([pt, face])
+                mid = probe.centroid
+                if (s.shape.covers(mid) or len(other.query(mid, predicate="intersects"))
+                        or not len(drives.query(probe, predicate="covered_by"))):
+                    continue
+                hits.append((f, gap, mid))
+            if len(hits) >= 3 and hits[-1][0] - hits[0][0] >= .39:
+                _, width, pin = max(hits, key=lambda item: item[1])
+                emit("surface_lawn_strip", [s.key], pin.x, pin.y,
+                     f"Tarp vejos ir borto liko iki {100*width:.1f} cm važiuojamosios dangos.")
+
+
+
 def scan(root, emit):
     """Return coverage counts and emit local review pins without editing objects."""
     masks = []
     sheets = list(_sheets(root, masks))
+    _lawn_wedges(sheets, masks, emit)
     covers = STRtree(masks)
     tree = STRtree([s.shape for s in sheets])
     seen = {}

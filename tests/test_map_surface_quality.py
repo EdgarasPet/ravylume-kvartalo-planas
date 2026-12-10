@@ -18,6 +18,17 @@ def findings(*parts):
 
 
 class TestSurfaceQuality(unittest.TestCase):
+    def test_exposed_drive_wedge_along_kerb(self):
+        drive = rect('drive', 0, 4, 'drive')
+        lawn = rect('grass', 0, 2, 'lawn')
+        curb = '<g data-object-id="edge"><path fill="#74736c" d="M2.14 0L2.29 0L2.15 3L2 3Z"/></g>'
+        def wedges(*items):
+            return [pin for pin in findings(*items) if pin[0] == 'surface_lawn_strip']
+        self.assertEqual(len(wedges(drive, lawn, curb)), 1)
+        self.assertFalse(wedges(lawn, curb))
+        self.assertFalse(wedges(drive, rect('grass', 0, 2.15, 'lawn'), curb))
+        self.assertFalse(wedges(drive, lawn, rect('walk', 2, .15), curb))
+
     def test_gap_position_after_transform(self):
         out = findings('<g transform="translate(3 5)">', rect('walk', 0),
                        rect('road', 2.08, kind='road'), '</g>')
