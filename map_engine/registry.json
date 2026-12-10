@@ -16904,6 +16904,13 @@
       "limitations": "Šaltinio registracija nepatvirtina esamo sprendimo atitikties. Skaitinės privalomos normos įvedamos tik nustačius konkretų taikomą punktą ir turint reikalingus duomenis."
     }
   ],
+  "reviewed_kerb_migration": {
+    "id": "K4-20261210",
+    "source_sha256": "55c94cebe6d90a1dbbadf59699814c1fce87b1a5b2df0f0fe1ad76542c3e05c6",
+    "candidate_sha256": "0b574b03cf71185163452ae96b1b27f03b0c5ec6dede38418e1c1e61caee8b2e",
+    "review": "map_engine/reviews/K4-bortai-2026-12-10",
+    "count": 83
+  },
   "exact_appearance_exceptions": [
     {
       "id": "i-thirteen-architecture-colours-20261210",

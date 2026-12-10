@@ -289,6 +289,8 @@ bei nesuderintus linijų storius. Išsaugoti prasmingus skirtingų dangų vaidme
 **Baigta, kai:** nebelieka lokalios pataisos ir aplinkos grafinių konfliktų;
 žemėlapis vienodai tvarkingas iš toli ir priartintas.
 
+**K4. Bortelių mastelis.** [83 iš 86 importuotų bortelių](reviews/K4-bortai-2026-12-10/README.md) įgijo vienodą grafinį plotį. Trys saugomi objektai liko nepakeisti. K4 priėmimas ir viso kvartalo vertinimas fiksuojami atskirai.
+
 ### 12. Viso kvartalo priėmimas ir pakartotinis naudojimas
 
 Prieš pakartotinį naudojimą sutikrinti du istorinius registro aprašus `roof-grain-main` ir `roof-grain-east`. Dabartinio SVG raštai `grain-roof-ce1-finish` ir `grain-roof-ce1-east` kartojasi kas 1,2 × 6 m ir pasukti 4,8°. Registre saugomi ankstesnės versijos matmenys ir kampas.

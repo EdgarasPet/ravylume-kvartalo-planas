@@ -15,7 +15,7 @@ transition without claiming metric containment; it is not user approval.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import json
 import math
@@ -950,6 +950,49 @@ def _exact_appearance_exception(before_bytes, after_bytes, before, after, polici
     return None
 
 
+def _kerb_migration(before_bytes, after_bytes, old, new, changed, registry, request):
+    """Retire a reviewed legacy screen halo, never grant general px support.
+
+    Both full SVG states must match. Check BOTH states at 3 CSS px/m or
+    closer, including a 0.9 m guard disk around the old 5.4 px line.
+    At smaller scales the retired halo has no finite metric bound. Only
+    its removal (or the audited exact undo) is covered by this policy.
+    """
+    policy = registry.get("reviewed_kerb_migration")
+    if not policy or request.get("zone_id") is not None or not changed:
+        return None
+    pair = (hashlib.sha256(before_bytes).hexdigest(), hashlib.sha256(after_bytes).hexdigest())
+    expected = (policy.get("source_sha256"), policy.get("candidate_sha256"))
+    if pair not in (expected, expected[::-1]):
+        return None
+    reverse = pair != expected
+    ops = request.get("operations", [])
+    owners = {key[0] for key in changed}
+    if (len(owners) != policy.get("count") or len(changed) != 2 * len(owners)
+            or len(ops) != len(owners) or {op.get("object_id") for op in ops} != owners
+            or any(op.get("op") != ("rollback" if reverse else "replace_object") for op in ops)):
+        return None
+    screen, metric = (new, old) if reverse else (old, new)
+    for key in changed:
+        a, b = screen.get(key), metric.get(key)
+        if (not a or not b or a.owner != b.owner or a.matrix != IDENTITY or b.matrix != IDENTITY
+                or a.element.tag != b.element.tag or local_name(a.element.tag) != "path"
+                or a.element.get("d") != b.element.get("d") or a.effects != b.effects
+                or a.order != b.order or not a.visible or not b.visible
+                or a.style.get("vector-effect") != "non-scaling-stroke"
+                or b.style.get("vector-effect", "none") != "none"
+                or a.style.get("stroke-linejoin") != "round" or a.style.get("stroke-linecap") != "round"
+                or (a.style.get("stroke-width"), b.style.get("stroke-width"))
+                not in {("5.4px", "0.15"), ("3.1px", "0.134")}):
+            return None
+    return "after" if reverse else "before"
+
+
+def _kerb_envelope(record):
+    width = float(record.style["stroke-width"][:-2]) / 3
+    return _shape(replace(record, style={**record.style, "stroke-width": str(width), "vector-effect": "none"}))
+
+
 def validate_zone_change(before_bytes, after_bytes, registry, request):
     """Mandatory draft/check guard, including omitted-zone and ancestor edits.
 
@@ -1010,6 +1053,10 @@ def validate_zone_change(before_bytes, after_bytes, registry, request):
             changed.update(key for key in old.keys() & new.keys()
                            if any(old[key].order < old_anchor.order and new[key].order > new_anchor.order
                                   for old_anchor, new_anchor in zip(old_footprints[identity], new_footprints[identity])))
+        screen_state = _kerb_migration(before_bytes, after_bytes, old, new, changed, registry, request)
+        if screen_state:
+            report["warnings"].append({"code": "reviewed_kerb_migration", "screen_state": screen_state,
+                "message": "Legacy halo checked at >=3 CSS px/m. At lower zoom only the exact reviewed retirement or restoration is authorized. Metric paint checked at every scale."})
         shapes = {}
         affected = set()
         conservative = set()
@@ -1021,7 +1068,7 @@ def validate_zone_change(before_bytes, after_bytes, registry, request):
                 if record is None or not record.visible:
                     continue
                 try:
-                    shape = _shape(record)
+                    shape = _kerb_envelope(record) if label == screen_state else _shape(record)
                     shapes[(label, key)] = shape
                     if shape is None:
                         continue

@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K2 ir K3 paskelbti. K3b pietinio asfalto korekcija viso kvartalo masteliui. A–J baigti, 10 iš 12.",
+  "current_task": "K4 pritaikyta 83 borteliams. A–J priimti. K ir L vertinami atskirai.",
   "current_zone": "whole-district",
-  "next_action": "Patikrinti naują viešą brėžinį po K3b. K4 lieka 83 bortų mastelio pasiūlymas.",
-  "checkpoint_map_hash": "55c94cebe6d90a1dbbadf59699814c1fce87b1a5b2df0f0fe1ad76542c3e05c6",
+  "next_action": "Patikrinti viešos K4 versijos mastelius ir jungtis, užfiksuoti balą.",
+  "checkpoint_map_hash": "0b574b03cf71185163452ae96b1b27f03b0c5ec6dede38418e1c1e61caee8b2e",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,
