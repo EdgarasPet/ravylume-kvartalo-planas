@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K etapas. J įranga ir orientavimas paskelbti, patikrinti ir įvertinti 9/10. Toliau dangų bei kontūrų peržiūra.",
+  "current_task": "K etapas. Pritaikyta pirmoji trinkelių sandūros pataisa prie „Maximos“. Visas K etapas atviras.",
   "current_zone": "whole-district",
-  "next_action": "Patikrinti ir pritaikyti K etapo pirmąją trinkelių siūlės pataisą prie „Maximos“, paliekant pirminius kontūrus. Toliau lyginti viso kvartalo sandūras, bortelius ir linijų storius vienodais masteliais.",
-  "checkpoint_map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
+  "next_action": "Patikrinti paskelbtą K pataisą prie stovų ir kitų pastato kraštų, įvertinti peržiūrėtos dalies vaizdą. Toliau peržiūrėti likusias dangų sandūras, linijas bei bortelius visame kvartale.",
+  "checkpoint_map_hash": "de4c79484c227959aa3f36a5ec61d7d742cc0269d04c25f22d54a652f5d52bb7",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,
@@ -52,249 +52,53 @@
     "scope": "Istorinis Engine 1.0 priėmimas prieš pirmą žemėlapio pakeitimą"
   },
   "last_map_change": {
-    "task": "J — teritorijos įranga ir orientavimas",
     "date": "2026-12-10",
-    "status": "completed-published-quality-accepted",
-    "stage_complete": true,
-    "before_hash": "0111df5bfc8f3b08852cd3039ce2bcff0829cf2b6a98a18c4e7ac5451e1c14e0",
-    "intermediate_hash": "ca33cae71d0dd6698df15ac7a07939640f957631b3161a9f78b216f86a22e514",
-    "after_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
+    "task": "K. Pirmoji dalis. „Maximos“ fasado trinkelių sandūra",
+    "status": "applied-validated-awaiting-publication",
+    "stage_complete": false,
+    "completed_percent": null,
+    "before_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
+    "after_hash": "de4c79484c227959aa3f36a5ec61d7d742cc0269d04c25f22d54a652f5d52bb7",
     "event_ids": [
-      "event-20261210T082728Z-1f31a482932e42e5",
-      "event-20261210T083031Z-0b0e0b90f18a41f4"
+      "event-20261210T084053Z-ebbfa53e490f47d8"
     ],
     "draft_ids": [
-      "draft-20261210T082513Z-6ccdbcfb6abc4a7d",
-      "draft-20261210T082844Z-9d4bfece2bdd4e4a"
+      "draft-20261210T084007Z-84b81de70b5446cf"
     ],
     "authorizations": [
-      "Ankstesnis Edgaro pavedimas savarankiškai tęsti RAVYLUME žemėlapio etapus iki galo ir skelbti GitHub. 2026-12-10 „Tesk“ po J etapo inventoriaus su siūlomais šviestuvais ir šiukšliadėže. KL-Z001 peržiūrėtas šviestuvas ir 12,5 cm į tako pusę patikslinta šiukšliadėžė, tik projektiniai objektai. Patikrinti diff, check, vaizdai prieš ir po, užimamas plotas ir G jungtys. Atskiro naudotojo vertinimo ar realios padėties patvirtinimo neteigiama.",
-      "Ankstesnis Edgaro pavedimas savarankiškai tęsti RAVYLUME kvartalo etapus ir skelbti GitHub. 2026-12-10 „Tesk“ po J inventoriaus. Šiai peržiūrėtai J apimčiai taikoma ankstesnė darbo apimtis. Aštuoni šviestuvai, trys stovai, suolas, dviračių simbolis ir kryptis pėstiesiems. 14 projektinių objektų už privalomų darbo ribų. Patikrinti diff, check, vietų bei bendras vaizdai, statinės erdvės ir ryšys su G atkarpomis. Atskiro šio piešinio naudotojo vertinimo ar realios būklės patvirtinimo neteigiama."
+      "Ankstesnis Edgaro pavedimas savarankiškai tęsti RAVYLUME žemėlapio etapus iki galo, peržiūrėti bei skelbti GitHub. 2026-12-10 „Tesk“. Pirmoji K pataisa. Po J priėmimo iš naujo parengtas ir patikrintas tas pats peržiūrėtas vaizdas de4c79484c227959aa3f36a5ec61d7d742cc0269d04c25f22d54a652f5d52bb7. Vienas to paties rašto fonas po 10 sutampančių trinkelių kraštinių. Patikrinta diff, check, bendras ir penki artimi vaizdai, 0,12 m pločio grafinės juostos aprėptis. Taikomas turimas pavedimas, atskiro vartotojo peržiūros patvirtinimo neteigiama."
     ],
-    "operation_count": 16,
-    "changes": {
-      "proposal_only": true,
-      "KL-Z001": [
-        "j-light-court-20261210",
-        "j-waste-court-20261210"
+    "operation_count": 1,
+    "changes": [
+      "k-facade-underpaint-20261210"
+    ],
+    "local_proof": {
+      "source_objects": [
+        "be351347-ce0f-419a-9a55-614a2d6ddb37",
+        "facade-paving-ebd56251-7e6f-5cb8-b856-2edc111e3851"
       ],
-      "outside_both_work_zones": [
-        "j-bench-20261210",
-        "j-cycle-mark-20261210",
-        "j-light-annex-20261210",
-        "j-light-crossing-20261210",
-        "j-light-east-20261210",
-        "j-light-ne-20261210",
-        "j-light-north-20261210",
-        "j-light-south-20261210",
-        "j-light-stairs-20261210",
-        "j-light-west-20261210",
-        "j-parking-east-20261210",
-        "j-rack-1-20261210",
-        "j-rack-2-20261210",
-        "j-rack-3-20261210"
-      ],
-      "proposal_types": {
-        "lights": 9,
-        "bin": 1,
-        "bike_stands": 3,
-        "bench": 1,
-        "pedestrian_parking_direction": 1,
-        "bicycle_parking_mark": 1
-      },
-      "bin_original_m": [
-        71.6,
-        268.5
-      ],
-      "bin_final_m": [
-        71.475,
-        268.491
-      ]
-    },
-    "preservation": {
-      "existing_groups_unchanged": 929,
-      "new_groups": 16,
-      "new_leaves": 86,
-      "definitions_changed": 0,
-      "original_bytes_exact_after_removing_insertions": true,
-      "previous_ledger_bytes_preserved": true
-    },
-    "local_checks": {
-      "court": {
-        "clearances_m": {
-          "j-light-court-20261210": {
-            "zone": 0.894364,
-            "walk": 0.809227,
-            "curb_base": 0.659227,
-            "curb_finish": 0.667227,
-            "tree_shadow": 1.336308,
-            "accessible_reservation": 9.499144,
-            "service": 11.217139
-          },
-          "j-waste-court-20261210": {
-            "zone": 0.50899,
-            "walk": 0.219837,
-            "curb_base": 0.069837,
-            "curb_finish": 0.077837,
-            "tree_shadow": 1.382281,
-            "accessible_reservation": 8.880068,
-            "service": 11.259212
-          }
-        },
-        "walk_width_m": 1.8,
-        "temporary_service_space_m": [
-          0.6,
-          1.2
-        ],
-        "during_service_m": 1.2
-      },
-      "northwest": {
-        "bypass_width_m": 2.2,
-        "approach_radius_m": 0.9,
-        "axis_gaps_m": {
-          "paving": 0.924729,
-          "canopy": 0.999583,
-          "kerb": 1.42145,
-          "north_door_box": 2.600063,
-          "north_parking": 0.934936,
-          "ramp": 43.738338,
-          "road": 1.421559,
-          "wall": 1.423135,
-          "west_door_box": 38.066304,
-          "west_entry": 36.786754,
-          "west_parking": 16.11681,
-          "j-rack-1-20261210": 1.3,
-          "j-rack-2-20261210": 1.3,
-          "j-rack-3-20261210": 1.3,
-          "j-bench-20261210": 1.698483
-        }
-      },
-      "east_link": {
-        "diagonal_seam_inside_m": 0.714904,
-        "parking_head_seam_inside_m": 0.15,
-        "opening_m": 1.8,
-        "path_direction_deg": 3.625251,
-        "arrow_direction_deg": 3.625154
-      },
-      "archived_G": {
-        "witnesses": 26,
-        "comparisons": 416,
-        "nearest": {
-          "j-rack-1-20261210": {
-            "route": "zebra_north",
-            "gap_m": 11.594834
-          },
-          "j-rack-2-20261210": {
-            "route": "zebra_north",
-            "gap_m": 11.516984
-          },
-          "j-rack-3-20261210": {
-            "route": "zebra_north",
-            "gap_m": 11.408645
-          },
-          "j-bench-20261210": {
-            "route": "zebra_north",
-            "gap_m": 11.820756
-          },
-          "j-cycle-mark-20261210": {
-            "route": "zebra_north",
-            "gap_m": 11.898351
-          },
-          "j-light-ne-20261210": {
-            "route": "D-exterior-west-to-south",
-            "gap_m": 2.480589
-          },
-          "j-light-north-20261210": {
-            "route": "D-exterior-west-to-south",
-            "gap_m": 15.867577
-          },
-          "j-light-east-20261210": {
-            "route": "b_north_link",
-            "gap_m": 25.162823
-          },
-          "j-light-stairs-20261210": {
-            "route": "b_facade_mid_to_stairs",
-            "gap_m": 1.471244
-          },
-          "j-light-annex-20261210": {
-            "route": "annex_west_to_east_by_existing_south_walk",
-            "gap_m": 1.981043
-          },
-          "j-light-west-20261210": {
-            "route": "c_west_covered_entry_to_ramp",
-            "gap_m": 10.467612
-          },
-          "j-light-crossing-20261210": {
-            "route": "zebra_south_inner",
-            "gap_m": 2.69409
-          },
-          "j-light-south-20261210": {
-            "route": "E4-north-stair-approach-only",
-            "gap_m": 4.963217
-          },
-          "j-parking-east-20261210": {
-            "route": "b_north_link",
-            "gap_m": 1.803937
-          },
-          "j-light-court-20261210": {
-            "route": "a_transfer_to_kretingos51_stair_approach_width1_2",
-            "gap_m": 1.309966
-          },
-          "j-waste-court-20261210": {
-            "route": "a_transfer_to_kretingos51_stair_approach",
-            "gap_m": 0.318728
-          }
-        },
-        "minimum_gap_m": 0.318728,
-        "limits": "Static checks against archived G probes. No new route search, emptying simulation or field validation."
-      },
-      "test_sources": [
-        "map_engine/reviews/J-iranga-2026-12-10/lights.py",
-        "map_engine/reviews/J-iranga-2026-12-10/west.py",
-        "map_engine/reviews/J-iranga-2026-12-10/court.py"
-      ]
-    },
-    "design_quality_acceptance": {
-      "status": "accepted",
-      "scope": "J — teritorijos įranga ir orientavimas",
-      "target_score": 9,
-      "scale": 10,
-      "subjective_visual_score": 9,
-      "reviewed_map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
-      "limits": [
-        "Visi nauji elementai yra projektiniai. Faktinės vietos ir apšviestumas nepatvirtinti.",
-        "Šeši dviračiai ir sėdintis žmogus modeliuoti statiškai. Manevrai ir praėjimas po stogeliu nepatvirtinti.",
-        "Esant 0,60 m pločio laikinai aptarnavimo vietai palei tako kraštą praeiti lieka 1,20 m. Tai tik planinis scenarijus.",
-        "Šulinių ir lietaus surinkimo grotelių vietoms trūksta tinklų ir nuolydžių duomenų. Jos nebraižytos."
-      ],
-      "static_review": "Palyginti bendri vaizdai ir abi mažojo kiemo vietos, visi aštuoni kiti šviestuvai, rytinis ženklas, šiaurės vakarų prieiga ir stovų detalės. Vienoda šviestuvų grafika ir abu P simboliai. Esamos dangos išlaikytos.",
-      "whole_quarter_subjective_score": 8.7,
-      "whole_quarter_accepted": false,
-      "basis": [
-        "Bendrame vaizde šviestuvai ir simboliai neužgožia gatvių ar namų. Trys stovai lygiagrečiai išrikiuoti palei įstrižą fasadą. Suolo ir dviračių vietos atpažįstamos iš arti.",
-        "Prie kiemo tako tamsi šiukšliadėžės anga aiškiai skiriasi nuo šviesaus gaubto. Praėjimo ties želdynais grafika liko vientisa. Rytinėje dalyje rodyklė seka tako kryptį į aikštelę.",
-        "Statiniame modelyje su šešiais dviračiais ir naudojamu suolu lieka 2,20 m juosta. Visi 416 palyginimų su G etapo išsaugotomis atkarpomis paliko teigiamą tarpą."
-      ],
-      "remaining_nonblocking": [
-        "Visi nauji elementai yra projektiniai. Faktinės vietos ir apšviestumas nepatvirtinti.",
-        "Šeši dviračiai ir sėdintis žmogus modeliuoti statiškai. Manevrai ir praėjimas po stogeliu nepatvirtinti.",
-        "Esant 0,60 m pločio laikinai aptarnavimo vietai palei tako kraštą praeiti lieka 1,20 m. Tai tik planinis scenarijus.",
-        "Šulinių ir lietaus surinkimo grotelių vietoms trūksta tinklų ir nuolydžių duomenų. Jos nebraižytos.",
-        "Ties fasadu matyti plona dviejų dangų atvaizdavimo linija. Jų bendrų kraštų koordinatės sutampa. Pataisa priklauso K etapui."
-      ],
-      "essential_blockers_observed": [],
-      "live_review": "last_map_change.publication.live_review"
+      "common_edges": 10,
+      "shared_length_m": 151.884413,
+      "underpaint_length_m": 151.684413,
+      "pen_width_m": 0.12,
+      "end_inset_m": 0.1,
+      "nonshared_nonzero_edges": 536,
+      "minimum_margin_after_paint_m": 0.033,
+      "original_bytes_restored_without_insert": true,
+      "existing_groups_preserved": 945
     },
     "verification": {
-      "map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
+      "map_hash": "de4c79484c227959aa3f36a5ec61d7d742cc0269d04c25f22d54a652f5d52bb7",
       "viewer_hash": "32563121f883d279faa9773f8fd880f7bd3fc1055ff25e668f4a97c453b5998b",
-      "source_groups": 945,
+      "source_groups": 946,
       "python_tests": 171,
       "viewer_acceptance_groups": 16,
+      "archived_G_comparisons": 416,
+      "versioned_build_matches_original_bytes": true,
       "checks": {
         "python": {
           "passed": true,
-          "log_sha256": "dcb2ab0205740ced750e6f60d255404b47f864164cc2137583e4f439da1a1074"
+          "log_sha256": "74372ec54e58b2801dd517e22c6027ea6ea45bfd43d187a2e103b9118d71971a"
         },
         "viewer": {
           "passed": true,
@@ -302,45 +106,43 @@
         },
         "validate": {
           "passed": true,
-          "log_sha256": "421b7613d8c2390ae5a48afcef17ca6bec130907ff0f9126cf234e2f788193b6"
+          "log_sha256": "8e89c3edac934c8765a5edd6059d182511c47486c765f07bc072f6eba90cc8e1"
         },
         "zones": {
           "passed": true,
-          "log_sha256": "e3bce2906e518c9f178addc22288578d110ce50dd8152c9b2fbde5912fe17ceb"
+          "log_sha256": "64d145c69099165462623fdba6d5cff18613f6cfe93ed2b2c2749e6d179c286c"
         },
         "build": {
           "passed": true,
-          "log_sha256": "045c77a2c26061da3bb05efa59572966ff0c2cf51396b8322e826a9ea94a9d2d"
-        }
-      },
-      "versioned_build_matches_original_bytes": true,
-      "published_review": "passed"
-    },
-    "publication": {
-      "status": "published-verified",
-      "map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
-      "implementation_commit": "2cd659c9a663f45d903f5bb9735b4896fab81888",
-      "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48505700724",
-      "github_actions_conclusion": "success",
-      "source_git_blob_matches_local_bytes": true,
-      "live_hash_and_revision_verified": true,
-      "live_review": {
-        "browser": "Cloud Chrome",
-        "map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
-        "viewer_hash": "32563121f883d279faa9773f8fd880f7bd3fc1055ff25e668f4a97c453b5998b",
-        "revision": "2cd659c9a663f45d903f5bb9735b4896fab81888",
-        "views": {
-          "whole": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-98.56532%2C114.07452%2C302.88889%2C208&full=1",
-          "west": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=21.85043%2C189%2C23.29915%2C16",
-          "east": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=83.35043%2C185%2C23.29915%2C16",
-          "court": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=59.35043%2C261%2C23.29915%2C16"
+          "log_sha256": "378620d8a780fcbf9efe4b3da15c03fa41891c38b3ff595eda8ced11c2b11bbe"
         },
-        "matched_view_height_m": 16,
-        "live_j_groups": 16
+        "court": {
+          "passed": true,
+          "log_sha256": "6eea1893ecd36f185781d0c64c87ba6148c4075fb869bc8046dd23dc0e9d25cf"
+        },
+        "west": {
+          "passed": true,
+          "log_sha256": "89ae4eae743ea190c951b9156ed903a6214a4c57a0d70896809961f052d600e9"
+        },
+        "lights": {
+          "passed": true,
+          "log_sha256": "da9bdf2401e78543bf2835ad7d4a222203e20045dd5e6374782ba78ee48756bf"
+        }
       }
     },
-    "completed_percent": 100,
-    "review_document": "map_engine/reviews/J-iranga-2026-12-10/README.md"
+    "design_quality_acceptance": {
+      "status": "pending-live-review",
+      "scope": "K1. „Maximos“ trinkelių sandūra",
+      "subjective_visual_score": null,
+      "target_score": 9,
+      "scale": 10,
+      "reviewed_map_hash": "de4c79484c227959aa3f36a5ec61d7d742cc0269d04c25f22d54a652f5d52bb7",
+      "static_review": "Vietoje vieno 65,9 m bandymo pasirinkta 10 sutampančių briaunų grandinė. Tas pats pasaulio koordinatėmis išdėstytas raštas. Peržiūrėtas viso kvartalo vaizdas, įstrižas fasadas, šiaurinė atkarpa, rytiniai laiptai, krovos kampas ir pietinis galas. Pataisa apsiriboja siūlės atvaizdavimu."
+    },
+    "publication": {
+      "status": "pending",
+      "map_hash": "de4c79484c227959aa3f36a5ec61d7d742cc0269d04c25f22d54a652f5d52bb7"
+    }
   },
   "zone_system": {
     "stage": "first-exact-zone-and-viewer",
@@ -3412,13 +3214,304 @@
         }
       },
       "completed_percent": 100
+    },
+    {
+      "task": "J — teritorijos įranga ir orientavimas",
+      "date": "2026-12-10",
+      "status": "completed-published-quality-accepted",
+      "stage_complete": true,
+      "before_hash": "0111df5bfc8f3b08852cd3039ce2bcff0829cf2b6a98a18c4e7ac5451e1c14e0",
+      "intermediate_hash": "ca33cae71d0dd6698df15ac7a07939640f957631b3161a9f78b216f86a22e514",
+      "after_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
+      "event_ids": [
+        "event-20261210T082728Z-1f31a482932e42e5",
+        "event-20261210T083031Z-0b0e0b90f18a41f4"
+      ],
+      "draft_ids": [
+        "draft-20261210T082513Z-6ccdbcfb6abc4a7d",
+        "draft-20261210T082844Z-9d4bfece2bdd4e4a"
+      ],
+      "authorizations": [
+        "Ankstesnis Edgaro pavedimas savarankiškai tęsti RAVYLUME žemėlapio etapus iki galo ir skelbti GitHub. 2026-12-10 „Tesk“ po J etapo inventoriaus su siūlomais šviestuvais ir šiukšliadėže. KL-Z001 peržiūrėtas šviestuvas ir 12,5 cm į tako pusę patikslinta šiukšliadėžė, tik projektiniai objektai. Patikrinti diff, check, vaizdai prieš ir po, užimamas plotas ir G jungtys. Atskiro naudotojo vertinimo ar realios padėties patvirtinimo neteigiama.",
+        "Ankstesnis Edgaro pavedimas savarankiškai tęsti RAVYLUME kvartalo etapus ir skelbti GitHub. 2026-12-10 „Tesk“ po J inventoriaus. Šiai peržiūrėtai J apimčiai taikoma ankstesnė darbo apimtis. Aštuoni šviestuvai, trys stovai, suolas, dviračių simbolis ir kryptis pėstiesiems. 14 projektinių objektų už privalomų darbo ribų. Patikrinti diff, check, vietų bei bendras vaizdai, statinės erdvės ir ryšys su G atkarpomis. Atskiro šio piešinio naudotojo vertinimo ar realios būklės patvirtinimo neteigiama."
+      ],
+      "operation_count": 16,
+      "changes": {
+        "proposal_only": true,
+        "KL-Z001": [
+          "j-light-court-20261210",
+          "j-waste-court-20261210"
+        ],
+        "outside_both_work_zones": [
+          "j-bench-20261210",
+          "j-cycle-mark-20261210",
+          "j-light-annex-20261210",
+          "j-light-crossing-20261210",
+          "j-light-east-20261210",
+          "j-light-ne-20261210",
+          "j-light-north-20261210",
+          "j-light-south-20261210",
+          "j-light-stairs-20261210",
+          "j-light-west-20261210",
+          "j-parking-east-20261210",
+          "j-rack-1-20261210",
+          "j-rack-2-20261210",
+          "j-rack-3-20261210"
+        ],
+        "proposal_types": {
+          "lights": 9,
+          "bin": 1,
+          "bike_stands": 3,
+          "bench": 1,
+          "pedestrian_parking_direction": 1,
+          "bicycle_parking_mark": 1
+        },
+        "bin_original_m": [
+          71.6,
+          268.5
+        ],
+        "bin_final_m": [
+          71.475,
+          268.491
+        ]
+      },
+      "preservation": {
+        "existing_groups_unchanged": 929,
+        "new_groups": 16,
+        "new_leaves": 86,
+        "definitions_changed": 0,
+        "original_bytes_exact_after_removing_insertions": true,
+        "previous_ledger_bytes_preserved": true
+      },
+      "local_checks": {
+        "court": {
+          "clearances_m": {
+            "j-light-court-20261210": {
+              "zone": 0.894364,
+              "walk": 0.809227,
+              "curb_base": 0.659227,
+              "curb_finish": 0.667227,
+              "tree_shadow": 1.336308,
+              "accessible_reservation": 9.499144,
+              "service": 11.217139
+            },
+            "j-waste-court-20261210": {
+              "zone": 0.50899,
+              "walk": 0.219837,
+              "curb_base": 0.069837,
+              "curb_finish": 0.077837,
+              "tree_shadow": 1.382281,
+              "accessible_reservation": 8.880068,
+              "service": 11.259212
+            }
+          },
+          "walk_width_m": 1.8,
+          "temporary_service_space_m": [
+            0.6,
+            1.2
+          ],
+          "during_service_m": 1.2
+        },
+        "northwest": {
+          "bypass_width_m": 2.2,
+          "approach_radius_m": 0.9,
+          "axis_gaps_m": {
+            "paving": 0.924729,
+            "canopy": 0.999583,
+            "kerb": 1.42145,
+            "north_door_box": 2.600063,
+            "north_parking": 0.934936,
+            "ramp": 43.738338,
+            "road": 1.421559,
+            "wall": 1.423135,
+            "west_door_box": 38.066304,
+            "west_entry": 36.786754,
+            "west_parking": 16.11681,
+            "j-rack-1-20261210": 1.3,
+            "j-rack-2-20261210": 1.3,
+            "j-rack-3-20261210": 1.3,
+            "j-bench-20261210": 1.698483
+          }
+        },
+        "east_link": {
+          "diagonal_seam_inside_m": 0.714904,
+          "parking_head_seam_inside_m": 0.15,
+          "opening_m": 1.8,
+          "path_direction_deg": 3.625251,
+          "arrow_direction_deg": 3.625154
+        },
+        "archived_G": {
+          "witnesses": 26,
+          "comparisons": 416,
+          "nearest": {
+            "j-rack-1-20261210": {
+              "route": "zebra_north",
+              "gap_m": 11.594834
+            },
+            "j-rack-2-20261210": {
+              "route": "zebra_north",
+              "gap_m": 11.516984
+            },
+            "j-rack-3-20261210": {
+              "route": "zebra_north",
+              "gap_m": 11.408645
+            },
+            "j-bench-20261210": {
+              "route": "zebra_north",
+              "gap_m": 11.820756
+            },
+            "j-cycle-mark-20261210": {
+              "route": "zebra_north",
+              "gap_m": 11.898351
+            },
+            "j-light-ne-20261210": {
+              "route": "D-exterior-west-to-south",
+              "gap_m": 2.480589
+            },
+            "j-light-north-20261210": {
+              "route": "D-exterior-west-to-south",
+              "gap_m": 15.867577
+            },
+            "j-light-east-20261210": {
+              "route": "b_north_link",
+              "gap_m": 25.162823
+            },
+            "j-light-stairs-20261210": {
+              "route": "b_facade_mid_to_stairs",
+              "gap_m": 1.471244
+            },
+            "j-light-annex-20261210": {
+              "route": "annex_west_to_east_by_existing_south_walk",
+              "gap_m": 1.981043
+            },
+            "j-light-west-20261210": {
+              "route": "c_west_covered_entry_to_ramp",
+              "gap_m": 10.467612
+            },
+            "j-light-crossing-20261210": {
+              "route": "zebra_south_inner",
+              "gap_m": 2.69409
+            },
+            "j-light-south-20261210": {
+              "route": "E4-north-stair-approach-only",
+              "gap_m": 4.963217
+            },
+            "j-parking-east-20261210": {
+              "route": "b_north_link",
+              "gap_m": 1.803937
+            },
+            "j-light-court-20261210": {
+              "route": "a_transfer_to_kretingos51_stair_approach_width1_2",
+              "gap_m": 1.309966
+            },
+            "j-waste-court-20261210": {
+              "route": "a_transfer_to_kretingos51_stair_approach",
+              "gap_m": 0.318728
+            }
+          },
+          "minimum_gap_m": 0.318728,
+          "limits": "Static checks against archived G probes. No new route search, emptying simulation or field validation."
+        },
+        "test_sources": [
+          "map_engine/reviews/J-iranga-2026-12-10/lights.py",
+          "map_engine/reviews/J-iranga-2026-12-10/west.py",
+          "map_engine/reviews/J-iranga-2026-12-10/court.py"
+        ]
+      },
+      "design_quality_acceptance": {
+        "status": "accepted",
+        "scope": "J — teritorijos įranga ir orientavimas",
+        "target_score": 9,
+        "scale": 10,
+        "subjective_visual_score": 9,
+        "reviewed_map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
+        "limits": [
+          "Visi nauji elementai yra projektiniai. Faktinės vietos ir apšviestumas nepatvirtinti.",
+          "Šeši dviračiai ir sėdintis žmogus modeliuoti statiškai. Manevrai ir praėjimas po stogeliu nepatvirtinti.",
+          "Esant 0,60 m pločio laikinai aptarnavimo vietai palei tako kraštą praeiti lieka 1,20 m. Tai tik planinis scenarijus.",
+          "Šulinių ir lietaus surinkimo grotelių vietoms trūksta tinklų ir nuolydžių duomenų. Jos nebraižytos."
+        ],
+        "static_review": "Palyginti bendri vaizdai ir abi mažojo kiemo vietos, visi aštuoni kiti šviestuvai, rytinis ženklas, šiaurės vakarų prieiga ir stovų detalės. Vienoda šviestuvų grafika ir abu P simboliai. Esamos dangos išlaikytos.",
+        "whole_quarter_subjective_score": 8.7,
+        "whole_quarter_accepted": false,
+        "basis": [
+          "Bendrame vaizde šviestuvai ir simboliai neužgožia gatvių ar namų. Trys stovai lygiagrečiai išrikiuoti palei įstrižą fasadą. Suolo ir dviračių vietos atpažįstamos iš arti.",
+          "Prie kiemo tako tamsi šiukšliadėžės anga aiškiai skiriasi nuo šviesaus gaubto. Praėjimo ties želdynais grafika liko vientisa. Rytinėje dalyje rodyklė seka tako kryptį į aikštelę.",
+          "Statiniame modelyje su šešiais dviračiais ir naudojamu suolu lieka 2,20 m juosta. Visi 416 palyginimų su G etapo išsaugotomis atkarpomis paliko teigiamą tarpą."
+        ],
+        "remaining_nonblocking": [
+          "Visi nauji elementai yra projektiniai. Faktinės vietos ir apšviestumas nepatvirtinti.",
+          "Šeši dviračiai ir sėdintis žmogus modeliuoti statiškai. Manevrai ir praėjimas po stogeliu nepatvirtinti.",
+          "Esant 0,60 m pločio laikinai aptarnavimo vietai palei tako kraštą praeiti lieka 1,20 m. Tai tik planinis scenarijus.",
+          "Šulinių ir lietaus surinkimo grotelių vietoms trūksta tinklų ir nuolydžių duomenų. Jos nebraižytos.",
+          "Ties fasadu matyti plona dviejų dangų atvaizdavimo linija. Jų bendrų kraštų koordinatės sutampa. Pataisa priklauso K etapui."
+        ],
+        "essential_blockers_observed": [],
+        "live_review": "last_map_change.publication.live_review"
+      },
+      "verification": {
+        "map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
+        "viewer_hash": "32563121f883d279faa9773f8fd880f7bd3fc1055ff25e668f4a97c453b5998b",
+        "source_groups": 945,
+        "python_tests": 171,
+        "viewer_acceptance_groups": 16,
+        "checks": {
+          "python": {
+            "passed": true,
+            "log_sha256": "dcb2ab0205740ced750e6f60d255404b47f864164cc2137583e4f439da1a1074"
+          },
+          "viewer": {
+            "passed": true,
+            "log_sha256": "1e6b185d0ee3f0a968b7c0b030e04488f835bf061f327a30a14806f7d0a2c7f2"
+          },
+          "validate": {
+            "passed": true,
+            "log_sha256": "421b7613d8c2390ae5a48afcef17ca6bec130907ff0f9126cf234e2f788193b6"
+          },
+          "zones": {
+            "passed": true,
+            "log_sha256": "e3bce2906e518c9f178addc22288578d110ce50dd8152c9b2fbde5912fe17ceb"
+          },
+          "build": {
+            "passed": true,
+            "log_sha256": "045c77a2c26061da3bb05efa59572966ff0c2cf51396b8322e826a9ea94a9d2d"
+          }
+        },
+        "versioned_build_matches_original_bytes": true,
+        "published_review": "passed"
+      },
+      "publication": {
+        "status": "published-verified",
+        "map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
+        "implementation_commit": "2cd659c9a663f45d903f5bb9735b4896fab81888",
+        "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48505700724",
+        "github_actions_conclusion": "success",
+        "source_git_blob_matches_local_bytes": true,
+        "live_hash_and_revision_verified": true,
+        "live_review": {
+          "browser": "Cloud Chrome",
+          "map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
+          "viewer_hash": "32563121f883d279faa9773f8fd880f7bd3fc1055ff25e668f4a97c453b5998b",
+          "revision": "2cd659c9a663f45d903f5bb9735b4896fab81888",
+          "views": {
+            "whole": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-98.56532%2C114.07452%2C302.88889%2C208&full=1",
+            "west": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=21.85043%2C189%2C23.29915%2C16",
+            "east": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=83.35043%2C185%2C23.29915%2C16",
+            "court": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=59.35043%2C261%2C23.29915%2C16"
+          },
+          "matched_view_height_m": 16,
+          "live_j_groups": 16
+        }
+      },
+      "completed_percent": 100,
+      "review_document": "map_engine/reviews/J-iranga-2026-12-10/README.md"
     }
   ],
   "quarter_roadmap": {
     "document": "map_engine/KVARTALO-PLANAS.md",
     "active_stage": 11,
     "active_label": "K — bendras dangų, kontūrų ir mastelio užbaigimas",
-    "status": "stage-j-accepted-stage-k-seam-review",
+    "status": "stage-k-facade-awaiting-live-review",
     "next_stage": 11,
     "next_label": "K — bendras dangų, kontūrų ir mastelio užbaigimas",
     "whole_quarter_percent": null,
@@ -3435,7 +3528,7 @@
       9,
       10
     ],
-    "quality_review": "map_engine/reviews/J-iranga-2026-12-10/README.md",
+    "quality_review": "map_engine/work.json: last_map_change.design_quality_acceptance",
     "completed_stage_count": 10,
     "total_stage_count": 12,
     "stage_count_ratio_percent": 83.33,
@@ -3443,34 +3536,15 @@
   },
   "quality_reassessment": {
     "date": "2026-12-10",
-    "stage": "J",
-    "scope": "J — teritorijos įranga ir orientavimas",
-    "status": "accepted",
-    "subjective_visual_score": 9,
+    "stage": "K",
+    "scope": "K1. Fasado trinkelių sandūra",
+    "status": "pending-live-review",
+    "map_hash": "de4c79484c227959aa3f36a5ec61d7d742cc0269d04c25f22d54a652f5d52bb7",
+    "subjective_visual_score": null,
     "score_scale": 10,
     "target_score": 9,
     "whole_quarter_subjective_score": 8.7,
-    "completed_percent": 100,
-    "map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
-    "whole_quarter_acceptance": "pending K–L",
-    "whole_quarter_remaining": [
-      "K. Dangų sandūros, kontūrai ir mastelis",
-      "L. Bendra peržiūra ir pakartotinis naudojimas"
-    ],
-    "evidence": "map_engine/reviews/J-iranga-2026-12-10/README.md",
-    "essential_blockers_observed": [],
-    "remaining_nonblocking": [
-      "Visi nauji elementai yra projektiniai. Faktinės vietos ir apšviestumas nepatvirtinti.",
-      "Šeši dviračiai ir sėdintis žmogus modeliuoti statiškai. Manevrai ir praėjimas po stogeliu nepatvirtinti.",
-      "Esant 0,60 m pločio laikinai aptarnavimo vietai palei tako kraštą praeiti lieka 1,20 m. Tai tik planinis scenarijus.",
-      "Šulinių ir lietaus surinkimo grotelių vietoms trūksta tinklų ir nuolydžių duomenų. Jos nebraižytos.",
-      "Ties fasadu matyti plona dviejų dangų atvaizdavimo linija. Jų bendrų kraštų koordinatės sutampa. Pataisa priklauso K etapui."
-    ],
-    "basis": [
-      "Bendrame vaizde šviestuvai ir simboliai neužgožia gatvių ar namų. Trys stovai lygiagrečiai išrikiuoti palei įstrižą fasadą. Suolo ir dviračių vietos atpažįstamos iš arti.",
-      "Prie kiemo tako tamsi šiukšliadėžės anga aiškiai skiriasi nuo šviesaus gaubto. Praėjimo ties želdynais grafika liko vientisa. Rytinėje dalyje rodyklė seka tako kryptį į aikštelę.",
-      "Statiniame modelyje su šešiais dviračiais ir naudojamu suolu lieka 2,20 m juosta. Visi 416 palyginimų su G etapo išsaugotomis atkarpomis paliko teigiamą tarpą."
-    ]
+    "completed_percent": null
   },
   "quality_completion_rule": {
     "required": true,
