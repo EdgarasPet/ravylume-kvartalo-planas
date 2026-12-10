@@ -57,6 +57,15 @@
       stroke-linecap: round;
       &:nth-of-type(even) { stroke: none; }
     }
+    /* The survey records only the exposed sides. Keep the footprint readable
+       at open ends without adding steps, doors or a wall along the facade. */
+    #rv-plan-canvas :is(#liepojos2-survey-landing,#liepojos2-south-approach) polyline[data-stair-role="edge"] {
+      stroke-width: .105;
+      stroke: #65706a;
+      stroke-linecap: butt;
+      stroke-linejoin: miter;
+      &:nth-of-type(2) { stroke-width: .065; stroke: #c0c4b9; }
+    }
     /* Optional screen-only grain control. Geometry and pattern scale stay intact. */
     #rv-simple-plan[data-quiet="true"] #rv-plan-canvas pattern:is([id="site-finish-pavement-_2362717a"],[id="site-finish-pavement-_234c5c64"]) circle { opacity: .07; }
     /* Review notes are an optional layer. The authored drawing remains intact. */

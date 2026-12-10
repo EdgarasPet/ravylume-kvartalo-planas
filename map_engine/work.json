@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K16 ir K15 pritaikyti. Suvienodintos sandūros ir ženklinimas, atnaujinta šiaurinė prieiga.",
+  "current_task": "K17 · Aikštelių kraštai, prieigos, kiemo takas ir pervaža pritaikyti.",
   "current_zone": "whole-district",
-  "next_action": "Pagal papildomą vietos vaizdą patikslinti praėjimą po stogeliu, slenkstį ir durų padėtį.",
-  "checkpoint_map_hash": "8461972313e086fdb678322c881182c2bd06e33f157752792d845f9049f27e13",
+  "next_action": "Sutikrinti šiaurės rytų vietos ženklinimą pagal naują ortofotografiją.",
+  "checkpoint_map_hash": "fe2277027884717ac5be93c7b18e52a920697b1be595b05b798ac785adc73077",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,

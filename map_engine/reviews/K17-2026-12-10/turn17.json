@@ -1,0 +1,1 @@
+{"vehicle": "CAR", "size_m": [4.5, 1.8], "rear_axle_radius_m": 4.2, "approach_length_m": 6, "local_arc_centre_m": [5.45, 4.15], "occupied_area_outside_m2": 0.0, "clearance_m": 0.30000000000000754, "bay_clearance_m": 0.29999999999998056, "samples": 1051}
