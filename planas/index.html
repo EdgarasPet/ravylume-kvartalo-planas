@@ -3,18 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="RAVYLUME kvartalo planas. Priartinkite ir apžiūrėkite atnaujinamą brėžinį.">
   <title>RAVYLUME · Kvartalo planas</title>
-  <style>html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #f4f3ef; } * { box-sizing: border-box; }</style>
+  <style>html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #202b2d; } * { box-sizing: border-box; }</style>
 </head>
 <body>
 <main id="rv-simple-plan" data-revision="__MAP_REVISION__" data-map-hash="__MAP_HASH__" data-viewer-hash="__VIEWER_HASH__" data-build-time="__BUILD_TIME__">
   <style>
     #rv-simple-plan { --rv-surface: light-dark(#ffffff, #202320); --rv-text: light-dark(#26332b, #f1f3ed); --rv-line: light-dark(#d5d9d2, #4b514a); color: var(--rv-text); font: 400 14px/1.4 system-ui, sans-serif; width: 100%; }
-    #rv-simple-plan .rv-stage { position: relative; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; background: #f4f3ef; }
+    #rv-simple-plan .rv-stage { position: relative; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; background: #202b2d; }
     #rv-simple-plan #rv-plan-canvas { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; cursor: grab; }
     #rv-simple-plan #rv-plan-canvas.rv-dragging { cursor: grabbing; }
+    /* Optional screen-only grain control. Geometry and pattern scale stay intact. */
+    #rv-simple-plan[data-quiet="true"] #rv-plan-canvas pattern:is([id="site-finish-pavement-_2362717a"],[id="site-finish-pavement-_234c5c64"]) circle { opacity: .07; }
     /* Review notes are an optional layer. The authored drawing remains intact. */
     #rv-simple-plan:not([data-show-notes="true"]) #rv-plan-canvas [data-kind="annotation"][data-render-role="editor-annotation"][data-source-status="needs-verification"] { display: none; }
     #rv-simple-plan [hidden] { display: none !important; }
@@ -57,6 +59,7 @@
           <label class="rv-zone-boundary-control" data-zone-boundary-control><input type="checkbox" data-zone-boundary-toggle checked>Rodyti darbo ribą</label>
           <p class="rv-zone-note" data-zone-approximate hidden>Apytikslė peržiūros sritis. Tikslus kontūras dar nepažymėtas.</p>
         </article>
+        <label class="rv-zone-boundary-control"><input type="checkbox" checked data-grain aria-controls="rv-plan-canvas">Švelnesnė asfalto tekstūra</label>
         <label class="rv-zone-boundary-control"><input type="checkbox" data-zone-notes-toggle aria-controls="rv-plan-canvas">Rodyti tikrintinų įėjimų žymas</label>
       </section>
       <div class="rv-controls" role="group" aria-label="Žemėlapio peržiūra">
@@ -75,6 +78,31 @@
     if (!root || root.dataset.ready) return;
     root.dataset.ready = 'true';
     const canvas = root.querySelector('#rv-plan-canvas');
+    // Preserve assistive names without a browser tooltip over the drawing.
+    const prepareDrawing = svg => {
+      for (const title of svg.querySelectorAll?.('title') || []) {
+        const owner = title.parentElement;
+        if (owner && !owner.hasAttribute('aria-label')) {
+          owner.setAttribute('aria-label', title.textContent.trim());
+        }
+        title.remove();
+      }
+    };
+    prepareDrawing(canvas);
+    const grain = root.querySelector('[data-grain]');
+    if (grain) {
+      const setQuiet = quiet => {
+        root.dataset.quiet = String(quiet);
+        grain.checked = quiet;
+      };
+      let quiet = true;
+      try { quiet = localStorage.getItem('rv-quiet-asphalt') !== 'false'; } catch (_) {}
+      setQuiet(quiet);
+      grain.addEventListener('change', () => {
+        setQuiet(grain.checked);
+        try { localStorage.setItem('rv-quiet-asphalt', root.dataset.quiet); } catch (_) {}
+      });
+    }
     const zoomIn = root.querySelector('[data-map-action="in"]');
     const zoomOut = root.querySelector('[data-map-action="out"]');
     const fullButton = root.querySelector('[data-map-action="full"]');
@@ -148,6 +176,15 @@
       viewLinkTimer = setTimeout(writeViewLink, 180);
       zoomIn.disabled = camera.span <= minSpan + 1e-8;
       zoomOut.disabled = camera.span >= maxSpan - 1e-8;
+    };
+    // Use the latest pointer position. Never queue a redraw for every input sample.
+    let pendingFrame = null;
+    const scheduleDraw = () => {
+      if (typeof window.requestAnimationFrame !== 'function') return draw();
+      if (pendingFrame === null) pendingFrame = window.requestAnimationFrame(() => {
+        pendingFrame = null;
+        draw();
+      });
     };
     const showFull = () => {
       isFull = true;
@@ -274,9 +311,14 @@
       }
       isFull = false;
       isZoneFit = false;
-      draw();
+      scheduleDraw();
     });
     const endPointer = event => {
+      if (pendingFrame !== null) {
+        window.cancelAnimationFrame(pendingFrame);
+        pendingFrame = null;
+        draw();
+      }
       pointers.delete(event.pointerId);
       beginGesture();
       saveCamera();
@@ -393,6 +435,7 @@
         const drawing = xml.documentElement;
         if (xml.querySelector('parsererror') || drawing.localName !== 'svg' || drawing.namespaceURI !== 'http://www.w3.org/2000/svg' || !drawing.querySelector('[data-object-id]') || pointers.size) return;
         if (drawing.querySelector('script, foreignObject') || [...drawing.querySelectorAll('*')].some(node => [...node.attributes].some(attribute => /^on/i.test(attribute.name)))) return;
+        prepareDrawing(drawing);
         const children = [...drawing.childNodes].map(node => document.importNode(node, true));
         canvas.replaceChildren(...children);
         activeMapHash = release.map_hash;

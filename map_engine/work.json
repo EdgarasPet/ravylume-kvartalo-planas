@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K4 paskelbta ir patikrinta. Bortelių mastelis 9/10, kvartalas 8,7/10. A–J priimti.",
+  "current_task": "Pritaikytos 22 patvirtintos K5–K14 pataisos ec633b7f. Tęsiama jungčių patikra.",
   "current_zone": "whole-district",
-  "next_action": "K5. Atskirai peržiūrėti saugomą bortą 161d38cf-bd60-4e94-ace0-9d7a17491f85 prie P rodyklės. Kamera 83.195946,188,15.608108,11.",
-  "checkpoint_map_hash": "0b574b03cf71185163452ae96b1b27f03b0c5ec6dede38418e1c1e61caee8b2e",
+  "next_action": "Patikrinti šiaurinį dviračių tako posūkį ir siūlomą praėjimą po stogeliu. Saugomos atramos paliekamos.",
+  "checkpoint_map_hash": "ec633b7f04bd9abe5db8c65e79c2b34072269d9535f221cc6fe7c44a70f00164",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,

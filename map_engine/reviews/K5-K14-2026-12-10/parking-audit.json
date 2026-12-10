@@ -1,0 +1,1224 @@
+{
+  "method": "SVG metres. Triples denote minimum, median, maximum. Pitch projects centroids onto normal to doubled-angle mean separator orientation. Depth is a surface cross-section through each painted mark, never the paint length. Short/long dimensions are enclosing oriented rectangles, not usable clearances. Terminal edge offsets and special reservations may differ intentionally. No legal, surveyed or swept-path certification.",
+  "references": [
+    "map_engine/DESIGN-DNA.md sections A/B/C/D",
+    "map_engine/reviews/KL-Z002-stage-b-north-end-2026-12-08.md"
+  ],
+  "before": {
+    "svg_sha256": "0b574b03cf71185163452ae96b1b27f03b0c5ec6dede38418e1c1e61caee8b2e",
+    "rows": [
+      {
+        "id": "row33-0",
+        "surface_bounds_short_long_m": [
+          4.90045,
+          44.56811
+        ],
+        "separator_ids": [
+          "paint-row33-0-1",
+          "paint-row33-0-2",
+          "paint-row33-0-3",
+          "paint-row33-0-4",
+          "paint-row33-0-5",
+          "paint-row33-0-6",
+          "paint-row33-0-7",
+          "paint-row33-0-8",
+          "paint-row33-0-9",
+          "paint-row33-0-10",
+          "paint-row33-0-11",
+          "paint-row33-0-12",
+          "paint-row33-0-13",
+          "paint-row33-0-14",
+          "paint-row33-0-15"
+        ],
+        "separator_count": 15,
+        "surface_sha256": "363420fc01d0fd60e94d30cd700d00e23c645002e4c449e929a60032ed45478a",
+        "separator_pitch_m": [
+          2.59992,
+          2.60016,
+          2.60019
+        ],
+        "interior_pitch_m": [
+          2.59992,
+          2.60016,
+          2.60019
+        ],
+        "surface_depth_at_marks_m": [
+          4.8994,
+          4.89989,
+          4.90038
+        ],
+        "paint_length_m": [
+          4.57978,
+          4.58047,
+          4.58084
+        ],
+        "paint_width_m": [
+          0.10032,
+          0.10032,
+          0.10032
+        ],
+        "max_angle_delta_deg": 0.0083
+      },
+      {
+        "id": "row33-1",
+        "surface_bounds_short_long_m": [
+          2.32047,
+          4.93977
+        ],
+        "separator_ids": [],
+        "separator_count": 0,
+        "surface_sha256": "c7d6f4accc90fd3edeac1f6cda8f782f2029f7c54405812952c484e84ce90213"
+      },
+      {
+        "id": "row33-2",
+        "surface_bounds_short_long_m": [
+          4.9408,
+          17.9007
+        ],
+        "separator_ids": [
+          "paint-row33-2-0",
+          "paint-row33-2-1",
+          "paint-row33-2-2",
+          "paint-row33-2-3",
+          "paint-row33-2-4",
+          "paint-row33-2-5",
+          "paint-row33-2-6"
+        ],
+        "separator_count": 7,
+        "surface_sha256": "e63b4dd06e0f3a38ec2b8fd7b18d1c4deb1d0a38c41fcaaf391b1acd048d7643",
+        "separator_pitch_m": [
+          2.50223,
+          2.5571,
+          2.55735
+        ],
+        "interior_pitch_m": [
+          2.55707,
+          2.5571,
+          2.55735
+        ],
+        "surface_depth_at_marks_m": [
+          4.93987,
+          4.94026,
+          4.94066
+        ],
+        "paint_length_m": [
+          4.62017,
+          4.62048,
+          4.6209
+        ],
+        "paint_width_m": [
+          0.10018,
+          0.10024,
+          0.10024
+        ],
+        "max_angle_delta_deg": 0.0088
+      },
+      {
+        "id": "row33-3",
+        "surface_bounds_short_long_m": [
+          4.93476,
+          23.73553
+        ],
+        "separator_ids": [
+          "paint-row33-3-0",
+          "paint-row33-3-1",
+          "paint-row33-3-2",
+          "paint-row33-3-3",
+          "paint-row33-3-4",
+          "paint-row33-3-5",
+          "paint-row33-3-6",
+          "paint-row33-3-7",
+          "paint-row33-3-8",
+          "paint-row33-3-9"
+        ],
+        "separator_count": 10,
+        "surface_sha256": "d6a8d741679bbba09a9c234cc5f99e967d181c8a0accd9ebd85ccfd4179d3a9a",
+        "separator_pitch_m": [
+          2.61071,
+          2.61117,
+          2.61147
+        ],
+        "interior_pitch_m": [
+          2.61071,
+          2.61117,
+          2.61147
+        ],
+        "surface_depth_at_marks_m": [
+          4.89387,
+          4.92791,
+          4.93402
+        ],
+        "paint_length_m": [
+          4.57406,
+          4.60805,
+          4.61474
+        ],
+        "paint_width_m": [
+          0.10024,
+          0.10024,
+          0.10032
+        ],
+        "max_angle_delta_deg": 0.0091
+      },
+      {
+        "id": "row33-4",
+        "surface_bounds_short_long_m": [
+          4.95077,
+          47.39262
+        ],
+        "separator_ids": [
+          "paint-row33-4-1",
+          "paint-row33-4-2",
+          "paint-row33-4-3",
+          "paint-row33-4-4",
+          "paint-row33-4-5",
+          "paint-row33-4-6",
+          "paint-row33-4-7",
+          "paint-row33-4-8",
+          "paint-row33-4-9",
+          "paint-row33-4-10",
+          "paint-row33-4-11",
+          "paint-row33-4-12",
+          "paint-row33-4-13",
+          "paint-row33-4-14",
+          "paint-row33-4-15",
+          "paint-row33-4-16",
+          "paint-row33-4-17",
+          "paint-row33-4-18"
+        ],
+        "separator_count": 18,
+        "surface_sha256": "172d1f7580ae7400f96873459209581c0acb62035a637037419b44ee7713037d",
+        "separator_pitch_m": [
+          2.49392,
+          2.49446,
+          2.49463
+        ],
+        "interior_pitch_m": [
+          2.49392,
+          2.49446,
+          2.49463
+        ],
+        "surface_depth_at_marks_m": [
+          4.94991,
+          4.95032,
+          4.95072
+        ],
+        "paint_length_m": [
+          4.62987,
+          4.63009,
+          4.63079
+        ],
+        "paint_width_m": [
+          0.09976,
+          0.10045,
+          0.10045
+        ],
+        "max_angle_delta_deg": 0.006
+      },
+      {
+        "id": "inner-court-west-bays",
+        "surface_bounds_short_long_m": [
+          5.05855,
+          15.90139
+        ],
+        "separator_ids": [
+          "paint-row47-inner-court-west-line-0",
+          "paint-row47-inner-court-west-line-1",
+          "paint-row47-inner-court-west-line-2",
+          "paint-row47-inner-court-west-line-3",
+          "paint-row47-inner-court-west-line-4",
+          "paint-row47-inner-court-west-line-5",
+          "paint-row47-inner-court-west-line-6"
+        ],
+        "separator_count": 7,
+        "surface_sha256": "4ea95c24731294ee1606e9a9df11a2b2dce2984a37319f7ea23fd1fc49759965",
+        "separator_pitch_m": [
+          2.61108,
+          2.61112,
+          2.61137
+        ],
+        "interior_pitch_m": [
+          2.6111,
+          2.61112,
+          2.61137
+        ],
+        "surface_depth_at_marks_m": [
+          5.00041,
+          5.02948,
+          5.05855
+        ],
+        "paint_length_m": [
+          4.68027,
+          4.70936,
+          4.73821
+        ],
+        "paint_width_m": [
+          0.09925,
+          0.10024,
+          0.10032
+        ],
+        "max_angle_delta_deg": 0.0097
+      },
+      {
+        "id": "3e3ac520-4d4b-4d2c-98c7-f7be6dba8295",
+        "surface_bounds_short_long_m": [
+          5.24767,
+          50.13233
+        ],
+        "separator_ids": [
+          "paint-service-row-1",
+          "paint-service-row-2",
+          "paint-service-row-3",
+          "paint-service-row-4",
+          "paint-service-row-5",
+          "paint-service-row-6",
+          "paint-service-row-7",
+          "paint-service-row-8",
+          "paint-service-row-9",
+          "paint-service-row-10",
+          "paint-service-row-11",
+          "paint-service-row-12",
+          "paint-service-row-13",
+          "paint-service-row-14",
+          "paint-service-row-15",
+          "paint-service-row-16",
+          "paint-service-row-17",
+          "paint-service-row-18",
+          "paint-service-row-19"
+        ],
+        "separator_count": 19,
+        "surface_sha256": "9bd4711d6973cb275c54a0b6bd0675b2bf7f8f02b4658b179957e245f7e4a854",
+        "separator_pitch_m": [
+          2.5061,
+          2.5066,
+          2.50714
+        ],
+        "interior_pitch_m": [
+          2.50614,
+          2.5066,
+          2.50714
+        ],
+        "surface_depth_at_marks_m": [
+          4.94917,
+          5.14844,
+          5.24258
+        ],
+        "paint_length_m": [
+          4.62929,
+          4.82878,
+          4.92304
+        ],
+        "paint_width_m": [
+          0.10024,
+          0.10024,
+          0.10024
+        ],
+        "max_angle_delta_deg": 0.0085
+      },
+      {
+        "id": "east-paver-west",
+        "surface_bounds_short_long_m": [
+          4.97598,
+          49.3912
+        ],
+        "separator_ids": [
+          "paint-east-paver-west-1",
+          "paint-east-paver-west-2",
+          "paint-east-paver-west-3",
+          "paint-east-paver-west-4",
+          "paint-east-paver-west-5",
+          "paint-east-paver-west-6",
+          "paint-east-paver-west-7",
+          "paint-east-paver-west-8",
+          "paint-east-paver-west-9",
+          "paint-east-paver-west-10",
+          "paint-east-paver-west-11",
+          "paint-east-paver-west-12",
+          "paint-east-paver-west-13",
+          "paint-east-paver-west-14",
+          "paint-east-paver-west-15",
+          "paint-east-paver-west-16",
+          "paint-east-paver-west-17",
+          "paint-east-paver-west-18"
+        ],
+        "separator_count": 18,
+        "surface_sha256": "85d086266a7a22a4c67bf154acd58a3cb8bad8d707a0c930a5ccff65afe9ac5a",
+        "separator_pitch_m": [
+          2.59919,
+          2.59946,
+          2.59973
+        ],
+        "interior_pitch_m": [
+          2.59919,
+          2.59946,
+          2.59973
+        ],
+        "surface_depth_at_marks_m": [
+          4.97598,
+          4.97598,
+          4.97598
+        ],
+        "paint_length_m": [
+          4.46491,
+          4.46591,
+          4.46598
+        ],
+        "paint_width_m": [
+          0.10972,
+          0.11022,
+          0.11022
+        ],
+        "max_angle_delta_deg": 0.0087
+      },
+      {
+        "id": "east-paver-east",
+        "surface_bounds_short_long_m": [
+          4.97598,
+          49.3912
+        ],
+        "separator_ids": [
+          "paint-east-paver-east-1",
+          "paint-east-paver-east-2",
+          "paint-east-paver-east-3",
+          "paint-east-paver-east-4",
+          "paint-east-paver-east-5",
+          "paint-east-paver-east-6",
+          "paint-east-paver-east-7",
+          "paint-east-paver-east-8",
+          "paint-east-paver-east-9",
+          "paint-east-paver-east-10",
+          "paint-east-paver-east-11",
+          "paint-east-paver-east-12",
+          "paint-east-paver-east-13",
+          "paint-east-paver-east-14",
+          "paint-east-paver-east-15",
+          "paint-east-paver-east-16",
+          "paint-east-paver-east-17",
+          "paint-east-paver-east-18"
+        ],
+        "separator_count": 18,
+        "surface_sha256": "7fff55c3bd166b38d2d9b1a6f6d97280d0bc5fd393bd74318ae3c40cd3078cf2",
+        "separator_pitch_m": [
+          2.59921,
+          2.59946,
+          2.59973
+        ],
+        "interior_pitch_m": [
+          2.59921,
+          2.59946,
+          2.59973
+        ],
+        "surface_depth_at_marks_m": [
+          4.97598,
+          4.97598,
+          4.97598
+        ],
+        "paint_length_m": [
+          4.46491,
+          4.46591,
+          4.46598
+        ],
+        "paint_width_m": [
+          0.10969,
+          0.11022,
+          0.11022
+        ],
+        "max_angle_delta_deg": 0.0079
+      },
+      {
+        "id": "court-redesign-row-west",
+        "surface_bounds_short_long_m": [
+          5.1,
+          10.0
+        ],
+        "separator_ids": [
+          "court-redesign-row-west#1",
+          "court-redesign-row-west#2",
+          "court-redesign-row-west#3"
+        ],
+        "separator_count": 3,
+        "surface_sha256": "a425903189a807af46994cc2144e7fd513d831fd56694eacd0d362608e8c88ac",
+        "separator_pitch_m": [
+          2.5,
+          2.5,
+          2.5
+        ],
+        "interior_pitch_m": [],
+        "surface_depth_at_marks_m": [
+          5.1,
+          5.1,
+          5.1
+        ],
+        "paint_length_m": [
+          5.1,
+          5.1,
+          5.1
+        ],
+        "paint_width_m": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "max_angle_delta_deg": 0.0
+      },
+      {
+        "id": "court-redesign-row-east",
+        "surface_bounds_short_long_m": [
+          5.1,
+          20.0
+        ],
+        "separator_ids": [
+          "court-redesign-row-east#1",
+          "court-redesign-row-east#2",
+          "court-redesign-row-east#3",
+          "court-redesign-row-east#4",
+          "court-redesign-row-east#5",
+          "court-redesign-row-east#6",
+          "court-redesign-row-east#7"
+        ],
+        "separator_count": 7,
+        "surface_sha256": "d156ce1aac67c81dda335ef94e42e927f63c6e03702ea27261c1d3bbb60b58dd",
+        "separator_pitch_m": [
+          2.5,
+          2.5,
+          2.5
+        ],
+        "interior_pitch_m": [
+          2.5,
+          2.5,
+          2.5
+        ],
+        "surface_depth_at_marks_m": [
+          5.1,
+          5.1,
+          5.1
+        ],
+        "paint_length_m": [
+          5.1,
+          5.1,
+          5.1
+        ],
+        "paint_width_m": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "max_angle_delta_deg": 0.0
+      },
+      {
+        "id": "proposal-d-west-parking-surface",
+        "surface_bounds_short_long_m": [
+          5.22212,
+          42.5
+        ],
+        "separator_ids": [
+          "proposal-d-west-parking-completion-marks#0",
+          "proposal-d-west-parking-completion-marks#1",
+          "proposal-d-west-parking-completion-marks#2",
+          "proposal-d-west-parking-completion-marks#3",
+          "paint-7177a69b-8dd2-537c-a55c-c3a423fe243d",
+          "paint-65c76f01-8352-561c-aa74-5a8192833265",
+          "paint-c416181f-f576-5d1f-a830-67a71b97bd51",
+          "paint-2bcc8a2c-31c4-5218-8987-0e8da9b800a2",
+          "paint-603b6a20-c867-549a-b986-5f330df91357",
+          "paint-92aa1146-a9fc-5e86-837a-d1fb3b16a15c",
+          "paint-8c6bdd9a-d4f7-594d-a0d1-60b4596f1de5",
+          "paint-1ee774f4-46af-5bba-9239-a1c2c9c4097e",
+          "paint-3a92d42a-e5ad-540c-95fe-b325b7bd5291",
+          "paint-eb9be5a2-c866-5f5e-8d52-112576c660af",
+          "paint-afb0f57a-d00a-51db-b6fc-f46be013892d",
+          "paint-dae27481-7fa7-5fed-98ab-d8fffadcc160",
+          "paint-1407aed5-a3ed-52a3-b0b9-1aeb2badeb98",
+          "paint-f37218a7-51fe-5963-a24e-55c96b2adeef"
+        ],
+        "separator_count": 18,
+        "surface_sha256": "109a8b279fd07905b9a327a42b309981501ca79f6592705bb071a171b11ceeb2",
+        "separator_pitch_m": [
+          2.44,
+          2.5,
+          2.5
+        ],
+        "interior_pitch_m": [
+          2.5,
+          2.5,
+          2.5
+        ],
+        "surface_depth_at_marks_m": [
+          5.12106,
+          5.14885,
+          5.21756
+        ],
+        "paint_length_m": [
+          4.94,
+          4.94,
+          4.94
+        ],
+        "paint_width_m": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "max_angle_delta_deg": 0.0
+      },
+      {
+        "id": "proposal-d-north-parking-surface",
+        "surface_bounds_short_long_m": [
+          5.1,
+          17.5
+        ],
+        "separator_ids": [
+          "proposal-d-north-parking-completion-marks#0",
+          "proposal-d-north-parking-completion-marks#1",
+          "proposal-d-north-parking-completion-marks#2",
+          "proposal-d-north-parking-completion-marks#3",
+          "proposal-d-north-parking-completion-marks#4",
+          "paint-fa23d150-b3dd-5e8c-aad0-825c61f9426f",
+          "paint-90fe7135-7541-5468-9857-957bf7dfdfdb",
+          "paint-c31bdfd8-d0b1-540b-8764-7ef01b768f5d"
+        ],
+        "separator_count": 8,
+        "surface_sha256": "5d0f1915c5293fcf0a9888614353909a6d8fe050dac8d1e79cd0340ad87ab650",
+        "separator_pitch_m": [
+          2.44,
+          2.5,
+          2.5
+        ],
+        "interior_pitch_m": [
+          2.5,
+          2.5,
+          2.5
+        ],
+        "surface_depth_at_marks_m": [
+          5.1,
+          5.1,
+          5.1
+        ],
+        "paint_length_m": [
+          4.94,
+          4.94,
+          4.94
+        ],
+        "paint_width_m": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "max_angle_delta_deg": 0.0
+      }
+    ],
+    "special_reservation_a_m": [
+      4.9,
+      8.2
+    ]
+  },
+  "candidate": {
+    "svg_sha256": "ec633b7f04bd9abe5db8c65e79c2b34072269d9535f221cc6fe7c44a70f00164",
+    "rows": [
+      {
+        "id": "row33-0",
+        "surface_bounds_short_long_m": [
+          4.90045,
+          44.56811
+        ],
+        "separator_ids": [
+          "paint-row33-0-1",
+          "paint-row33-0-2",
+          "paint-row33-0-3",
+          "paint-row33-0-4",
+          "paint-row33-0-5",
+          "paint-row33-0-6",
+          "paint-row33-0-7",
+          "paint-row33-0-8",
+          "paint-row33-0-9",
+          "paint-row33-0-10",
+          "paint-row33-0-11",
+          "paint-row33-0-12",
+          "paint-row33-0-13",
+          "paint-row33-0-14",
+          "paint-row33-0-15"
+        ],
+        "separator_count": 15,
+        "surface_sha256": "363420fc01d0fd60e94d30cd700d00e23c645002e4c449e929a60032ed45478a",
+        "separator_pitch_m": [
+          2.59992,
+          2.60016,
+          2.60019
+        ],
+        "interior_pitch_m": [
+          2.59992,
+          2.60016,
+          2.60019
+        ],
+        "surface_depth_at_marks_m": [
+          4.8994,
+          4.89989,
+          4.90038
+        ],
+        "paint_length_m": [
+          4.57978,
+          4.58047,
+          4.58084
+        ],
+        "paint_width_m": [
+          0.10032,
+          0.10032,
+          0.10032
+        ],
+        "max_angle_delta_deg": 0.0083
+      },
+      {
+        "id": "row33-1",
+        "surface_bounds_short_long_m": [
+          2.32047,
+          4.93977
+        ],
+        "separator_ids": [],
+        "separator_count": 0,
+        "surface_sha256": "c7d6f4accc90fd3edeac1f6cda8f782f2029f7c54405812952c484e84ce90213"
+      },
+      {
+        "id": "row33-2",
+        "surface_bounds_short_long_m": [
+          4.9408,
+          17.9007
+        ],
+        "separator_ids": [
+          "paint-row33-2-0",
+          "paint-row33-2-1",
+          "paint-row33-2-2",
+          "paint-row33-2-3",
+          "paint-row33-2-4",
+          "paint-row33-2-5",
+          "paint-row33-2-6"
+        ],
+        "separator_count": 7,
+        "surface_sha256": "e63b4dd06e0f3a38ec2b8fd7b18d1c4deb1d0a38c41fcaaf391b1acd048d7643",
+        "separator_pitch_m": [
+          2.50223,
+          2.5571,
+          2.55735
+        ],
+        "interior_pitch_m": [
+          2.55707,
+          2.5571,
+          2.55735
+        ],
+        "surface_depth_at_marks_m": [
+          4.93987,
+          4.94026,
+          4.94066
+        ],
+        "paint_length_m": [
+          4.62017,
+          4.62048,
+          4.6209
+        ],
+        "paint_width_m": [
+          0.10018,
+          0.10024,
+          0.10024
+        ],
+        "max_angle_delta_deg": 0.0088
+      },
+      {
+        "id": "row33-3",
+        "surface_bounds_short_long_m": [
+          4.93476,
+          23.73553
+        ],
+        "separator_ids": [
+          "paint-row33-3-0",
+          "paint-row33-3-1",
+          "paint-row33-3-2",
+          "paint-row33-3-3",
+          "paint-row33-3-4",
+          "paint-row33-3-5",
+          "paint-row33-3-6",
+          "paint-row33-3-7",
+          "paint-row33-3-8",
+          "paint-row33-3-9"
+        ],
+        "separator_count": 10,
+        "surface_sha256": "d6a8d741679bbba09a9c234cc5f99e967d181c8a0accd9ebd85ccfd4179d3a9a",
+        "separator_pitch_m": [
+          2.61071,
+          2.61117,
+          2.61147
+        ],
+        "interior_pitch_m": [
+          2.61071,
+          2.61117,
+          2.61147
+        ],
+        "surface_depth_at_marks_m": [
+          4.89387,
+          4.92791,
+          4.93402
+        ],
+        "paint_length_m": [
+          4.57406,
+          4.60805,
+          4.61474
+        ],
+        "paint_width_m": [
+          0.10024,
+          0.10024,
+          0.10032
+        ],
+        "max_angle_delta_deg": 0.0091
+      },
+      {
+        "id": "row33-4",
+        "surface_bounds_short_long_m": [
+          4.95077,
+          47.39262
+        ],
+        "separator_ids": [
+          "paint-row33-4-1",
+          "paint-row33-4-2",
+          "paint-row33-4-3",
+          "paint-row33-4-4",
+          "paint-row33-4-5",
+          "paint-row33-4-6",
+          "paint-row33-4-7",
+          "paint-row33-4-8",
+          "paint-row33-4-9",
+          "paint-row33-4-10",
+          "paint-row33-4-11",
+          "paint-row33-4-12",
+          "paint-row33-4-13",
+          "paint-row33-4-14",
+          "paint-row33-4-15",
+          "paint-row33-4-16",
+          "paint-row33-4-17",
+          "paint-row33-4-18"
+        ],
+        "separator_count": 18,
+        "surface_sha256": "172d1f7580ae7400f96873459209581c0acb62035a637037419b44ee7713037d",
+        "separator_pitch_m": [
+          2.49392,
+          2.49446,
+          2.49463
+        ],
+        "interior_pitch_m": [
+          2.49392,
+          2.49446,
+          2.49463
+        ],
+        "surface_depth_at_marks_m": [
+          4.94991,
+          4.95032,
+          4.95072
+        ],
+        "paint_length_m": [
+          4.62987,
+          4.63009,
+          4.63079
+        ],
+        "paint_width_m": [
+          0.09976,
+          0.10045,
+          0.10045
+        ],
+        "max_angle_delta_deg": 0.006
+      },
+      {
+        "id": "inner-court-west-bays",
+        "surface_bounds_short_long_m": [
+          5.06111,
+          17.52389
+        ],
+        "separator_ids": [
+          "paint-row47-inner-court-west-line-0",
+          "paint-row47-inner-court-west-line-1",
+          "paint-row47-inner-court-west-line-2",
+          "paint-row47-inner-court-west-line-3",
+          "paint-row47-inner-court-west-line-4",
+          "paint-row47-inner-court-west-line-5",
+          "paint-row47-inner-court-west-line-6"
+        ],
+        "separator_count": 7,
+        "surface_sha256": "934425acd9f350e6e2373368035b23e34e0de229d130137ea7ac55b43f43aef6",
+        "separator_pitch_m": [
+          2.61108,
+          2.61112,
+          2.61137
+        ],
+        "interior_pitch_m": [
+          2.6111,
+          2.61112,
+          2.61137
+        ],
+        "surface_depth_at_marks_m": [
+          5.00088,
+          5.03077,
+          5.06066
+        ],
+        "paint_length_m": [
+          4.68027,
+          4.70936,
+          4.73821
+        ],
+        "paint_width_m": [
+          0.09925,
+          0.10024,
+          0.10032
+        ],
+        "max_angle_delta_deg": 0.0097
+      },
+      {
+        "id": "3e3ac520-4d4b-4d2c-98c7-f7be6dba8295",
+        "surface_bounds_short_long_m": [
+          5.24767,
+          50.13233
+        ],
+        "separator_ids": [
+          "paint-service-row-1",
+          "paint-service-row-2",
+          "paint-service-row-3",
+          "paint-service-row-4",
+          "paint-service-row-5",
+          "paint-service-row-6",
+          "paint-service-row-7",
+          "paint-service-row-8",
+          "paint-service-row-9",
+          "paint-service-row-10",
+          "paint-service-row-11",
+          "paint-service-row-12",
+          "paint-service-row-13",
+          "paint-service-row-14",
+          "paint-service-row-15",
+          "paint-service-row-16",
+          "paint-service-row-17",
+          "paint-service-row-18",
+          "paint-service-row-19"
+        ],
+        "separator_count": 19,
+        "surface_sha256": "9bd4711d6973cb275c54a0b6bd0675b2bf7f8f02b4658b179957e245f7e4a854",
+        "separator_pitch_m": [
+          2.5061,
+          2.5066,
+          2.50714
+        ],
+        "interior_pitch_m": [
+          2.50614,
+          2.5066,
+          2.50714
+        ],
+        "surface_depth_at_marks_m": [
+          4.94917,
+          5.14844,
+          5.24258
+        ],
+        "paint_length_m": [
+          4.62929,
+          4.82878,
+          4.92304
+        ],
+        "paint_width_m": [
+          0.10024,
+          0.10024,
+          0.10024
+        ],
+        "max_angle_delta_deg": 0.0085
+      },
+      {
+        "id": "east-paver-west",
+        "surface_bounds_short_long_m": [
+          4.97598,
+          49.3912
+        ],
+        "separator_ids": [
+          "paint-east-paver-west-1",
+          "paint-east-paver-west-2",
+          "paint-east-paver-west-3",
+          "paint-east-paver-west-4",
+          "paint-east-paver-west-5",
+          "paint-east-paver-west-6",
+          "paint-east-paver-west-7",
+          "paint-east-paver-west-8",
+          "paint-east-paver-west-9",
+          "paint-east-paver-west-10",
+          "paint-east-paver-west-11",
+          "paint-east-paver-west-12",
+          "paint-east-paver-west-13",
+          "paint-east-paver-west-14",
+          "paint-east-paver-west-15",
+          "paint-east-paver-west-16",
+          "paint-east-paver-west-17",
+          "paint-east-paver-west-18"
+        ],
+        "separator_count": 18,
+        "surface_sha256": "85d086266a7a22a4c67bf154acd58a3cb8bad8d707a0c930a5ccff65afe9ac5a",
+        "separator_pitch_m": [
+          2.59919,
+          2.59946,
+          2.59973
+        ],
+        "interior_pitch_m": [
+          2.59919,
+          2.59946,
+          2.59973
+        ],
+        "surface_depth_at_marks_m": [
+          4.97598,
+          4.97598,
+          4.97598
+        ],
+        "paint_length_m": [
+          4.46491,
+          4.46591,
+          4.46598
+        ],
+        "paint_width_m": [
+          0.10972,
+          0.11022,
+          0.11022
+        ],
+        "max_angle_delta_deg": 0.0087
+      },
+      {
+        "id": "east-paver-east",
+        "surface_bounds_short_long_m": [
+          4.97598,
+          49.3912
+        ],
+        "separator_ids": [
+          "paint-east-paver-east-1",
+          "paint-east-paver-east-2",
+          "paint-east-paver-east-3",
+          "paint-east-paver-east-4",
+          "paint-east-paver-east-5",
+          "paint-east-paver-east-6",
+          "paint-east-paver-east-7",
+          "paint-east-paver-east-8",
+          "paint-east-paver-east-9",
+          "paint-east-paver-east-10",
+          "paint-east-paver-east-11",
+          "paint-east-paver-east-12",
+          "paint-east-paver-east-13",
+          "paint-east-paver-east-14",
+          "paint-east-paver-east-15",
+          "paint-east-paver-east-16",
+          "paint-east-paver-east-17",
+          "paint-east-paver-east-18"
+        ],
+        "separator_count": 18,
+        "surface_sha256": "7fff55c3bd166b38d2d9b1a6f6d97280d0bc5fd393bd74318ae3c40cd3078cf2",
+        "separator_pitch_m": [
+          2.59921,
+          2.59946,
+          2.59973
+        ],
+        "interior_pitch_m": [
+          2.59921,
+          2.59946,
+          2.59973
+        ],
+        "surface_depth_at_marks_m": [
+          4.97598,
+          4.97598,
+          4.97598
+        ],
+        "paint_length_m": [
+          4.46491,
+          4.46591,
+          4.46598
+        ],
+        "paint_width_m": [
+          0.10969,
+          0.11022,
+          0.11022
+        ],
+        "max_angle_delta_deg": 0.0079
+      },
+      {
+        "id": "court-redesign-row-west",
+        "surface_bounds_short_long_m": [
+          5.1,
+          10.0
+        ],
+        "separator_ids": [
+          "court-redesign-row-west#1",
+          "court-redesign-row-west#2",
+          "court-redesign-row-west#3"
+        ],
+        "separator_count": 3,
+        "surface_sha256": "a425903189a807af46994cc2144e7fd513d831fd56694eacd0d362608e8c88ac",
+        "separator_pitch_m": [
+          2.5,
+          2.5,
+          2.5
+        ],
+        "interior_pitch_m": [],
+        "surface_depth_at_marks_m": [
+          5.1,
+          5.1,
+          5.1
+        ],
+        "paint_length_m": [
+          5.1,
+          5.1,
+          5.1
+        ],
+        "paint_width_m": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "max_angle_delta_deg": 0.0
+      },
+      {
+        "id": "court-redesign-row-east",
+        "surface_bounds_short_long_m": [
+          5.1,
+          20.0
+        ],
+        "separator_ids": [
+          "court-redesign-row-east#1",
+          "court-redesign-row-east#2",
+          "court-redesign-row-east#3",
+          "court-redesign-row-east#4",
+          "court-redesign-row-east#5",
+          "court-redesign-row-east#6",
+          "court-redesign-row-east#7"
+        ],
+        "separator_count": 7,
+        "surface_sha256": "d156ce1aac67c81dda335ef94e42e927f63c6e03702ea27261c1d3bbb60b58dd",
+        "separator_pitch_m": [
+          2.5,
+          2.5,
+          2.5
+        ],
+        "interior_pitch_m": [
+          2.5,
+          2.5,
+          2.5
+        ],
+        "surface_depth_at_marks_m": [
+          5.1,
+          5.1,
+          5.1
+        ],
+        "paint_length_m": [
+          5.1,
+          5.1,
+          5.1
+        ],
+        "paint_width_m": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "max_angle_delta_deg": 0.0
+      },
+      {
+        "id": "proposal-d-west-parking-surface",
+        "surface_bounds_short_long_m": [
+          5.22212,
+          42.5
+        ],
+        "separator_ids": [
+          "proposal-d-west-parking-completion-marks#0",
+          "proposal-d-west-parking-completion-marks#1",
+          "proposal-d-west-parking-completion-marks#2",
+          "proposal-d-west-parking-completion-marks#3",
+          "paint-7177a69b-8dd2-537c-a55c-c3a423fe243d",
+          "paint-65c76f01-8352-561c-aa74-5a8192833265",
+          "paint-c416181f-f576-5d1f-a830-67a71b97bd51",
+          "paint-2bcc8a2c-31c4-5218-8987-0e8da9b800a2",
+          "paint-603b6a20-c867-549a-b986-5f330df91357",
+          "paint-92aa1146-a9fc-5e86-837a-d1fb3b16a15c",
+          "paint-8c6bdd9a-d4f7-594d-a0d1-60b4596f1de5",
+          "paint-1ee774f4-46af-5bba-9239-a1c2c9c4097e",
+          "paint-3a92d42a-e5ad-540c-95fe-b325b7bd5291",
+          "paint-eb9be5a2-c866-5f5e-8d52-112576c660af",
+          "paint-afb0f57a-d00a-51db-b6fc-f46be013892d",
+          "paint-dae27481-7fa7-5fed-98ab-d8fffadcc160",
+          "paint-1407aed5-a3ed-52a3-b0b9-1aeb2badeb98",
+          "paint-f37218a7-51fe-5963-a24e-55c96b2adeef"
+        ],
+        "separator_count": 18,
+        "surface_sha256": "109a8b279fd07905b9a327a42b309981501ca79f6592705bb071a171b11ceeb2",
+        "separator_pitch_m": [
+          2.44,
+          2.5,
+          2.5
+        ],
+        "interior_pitch_m": [
+          2.5,
+          2.5,
+          2.5
+        ],
+        "surface_depth_at_marks_m": [
+          5.12106,
+          5.14885,
+          5.21756
+        ],
+        "paint_length_m": [
+          4.94,
+          4.94,
+          4.94
+        ],
+        "paint_width_m": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "max_angle_delta_deg": 0.0
+      },
+      {
+        "id": "proposal-d-north-parking-surface",
+        "surface_bounds_short_long_m": [
+          5.1,
+          17.5
+        ],
+        "separator_ids": [
+          "proposal-d-north-parking-completion-marks#0",
+          "proposal-d-north-parking-completion-marks#1",
+          "proposal-d-north-parking-completion-marks#2",
+          "proposal-d-north-parking-completion-marks#3",
+          "proposal-d-north-parking-completion-marks#4",
+          "paint-fa23d150-b3dd-5e8c-aad0-825c61f9426f",
+          "paint-90fe7135-7541-5468-9857-957bf7dfdfdb",
+          "paint-c31bdfd8-d0b1-540b-8764-7ef01b768f5d"
+        ],
+        "separator_count": 8,
+        "surface_sha256": "5d0f1915c5293fcf0a9888614353909a6d8fe050dac8d1e79cd0340ad87ab650",
+        "separator_pitch_m": [
+          2.44,
+          2.5,
+          2.5
+        ],
+        "interior_pitch_m": [
+          2.5,
+          2.5,
+          2.5
+        ],
+        "surface_depth_at_marks_m": [
+          5.1,
+          5.1,
+          5.1
+        ],
+        "paint_length_m": [
+          4.94,
+          4.94,
+          4.94
+        ],
+        "paint_width_m": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "max_angle_delta_deg": 0.0
+      }
+    ],
+    "special_reservation_a_m": [
+      4.9,
+      8.2
+    ]
+  },
+  "changed_rows": [
+    "inner-court-west-bays"
+  ]
+}

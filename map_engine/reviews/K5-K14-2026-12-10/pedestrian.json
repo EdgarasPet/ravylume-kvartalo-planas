@@ -1,0 +1,184 @@
+{
+  "west_to_north_recheck": {
+    "west_on_floor": true,
+    "north_on_floor": true,
+    "on_same_eroded_floor": false,
+    "centres": [
+      [
+        24.567713685411153,
+        211.18589105612313
+      ],
+      [
+        26.75,
+        201.34196196347204
+      ]
+    ],
+    "eroded_component_distance_m": 8.627970640592917
+  },
+  "map_hash": "ec633b7f04bd9abe5db8c65e79c2b34072269d9535f221cc6fe7c44a70f00164",
+  "reference": "map_engine\\reviews\\G-pedestrian-network-2026-12-09",
+  "actual_floor_owners": [
+    "0ea6d938-7237-47b3-8bc0-5c4300b9941d",
+    "be351347-ce0f-419a-9a55-614a2d6ddb37",
+    "dc3c85e0-f973-4783-b145-e10d2d42c757",
+    "b6da09d3-911d-42a4-a7bc-9226d20337d6",
+    "maxima-return-ramp-deck",
+    "maxima-covered-entry-apron",
+    "walk-south-outside-0",
+    "facade-paving-south-walk-0",
+    "stage-b-north-pedestrian-link"
+  ],
+  "stripe_count": 7,
+  "cycle_overpaint_m2": 0.0,
+  "zebra_to_footway_gap_m": [
+    7.814240220354344e-06,
+    0.19848747719023788
+  ],
+  "radius_m": 0.3001,
+  "tests": {
+    "north_zebra": {
+      "distance_m": 8.524883799215079,
+      "axis": [
+        [
+          21.851299671061298,
+          191.18178819981011
+        ],
+        [
+          23.64205576198086,
+          189.01491334082593
+        ],
+        [
+          27.489277625611276,
+          184.7904048720219
+        ]
+      ],
+      "raw_outside_m2": 0.0,
+      "pass_at_tolerance": true,
+      "tolerance_m": 0.001
+    },
+    "c_west_covered_entry_to_ramp": {
+      "distance_m": 7.40368356015922,
+      "axis": [
+        [
+          22.333520768801044,
+          239.61957201743573
+        ],
+        [
+          18.261814269488852,
+          245.80307720805624
+        ]
+      ],
+      "raw_outside_m2": 0.0,
+      "pass_at_tolerance": true,
+      "tolerance_m": 1e-06
+    },
+    "c_west_covered_entry_to_north_walk": {
+      "distance_m": 28.521322392174273,
+      "axis": [
+        [
+          22.333520768801044,
+          239.61957201743573
+        ],
+        [
+          24.567713685411153,
+          211.18589105612313
+        ]
+      ],
+      "raw_outside_m2": 0.0,
+      "pass_at_tolerance": true,
+      "tolerance_m": 1e-06
+    },
+    "c_south_ramp_to_outer_walk": {
+      "distance_m": 2.328498498237619,
+      "axis": [
+        [
+          18.261814269488852,
+          245.80307720805624
+        ],
+        [
+          18.13409687850769,
+          248.12807043908634
+        ]
+      ],
+      "raw_outside_m2": 0.0,
+      "pass_at_tolerance": true,
+      "tolerance_m": 1e-06
+    },
+    "c_south_outer_to_east": {
+      "distance_m": 41.254562176450946,
+      "axis": [
+        [
+          18.13409687850769,
+          248.12807043908634
+        ],
+        [
+          55.48267780226264,
+          251.01009572550495
+        ],
+        [
+          58.83661701500907,
+          252.7856899906705
+        ]
+      ],
+      "raw_outside_m2": 0.0,
+      "pass_at_tolerance": true,
+      "tolerance_m": 1e-06
+    },
+    "c_door19_to_b_head": {
+      "distance_m": 16.60257897553983,
+      "axis": [
+        [
+          88.75,
+          195.36347384494678
+        ],
+        [
+          105.35,
+          195.65609756072774
+        ]
+      ],
+      "raw_outside_m2": 0.0,
+      "pass_at_tolerance": true,
+      "tolerance_m": 1e-06
+    },
+    "c_door21_to_b_head": {
+      "distance_m": 13.55155570464467,
+      "axis": [
+        [
+          91.80000000000001,
+          195.5692274316943
+        ],
+        [
+          95.98267780226264,
+          195.51009572550495
+        ],
+        [
+          105.35,
+          195.65609756072774
+        ]
+      ],
+      "raw_outside_m2": 2.2872869731271508e-11,
+      "pass_at_tolerance": true,
+      "tolerance_m": 1e-06
+    },
+    "b_north_link": {
+      "distance_m": 12.610941529836662,
+      "axis": [
+        [
+          105.35,
+          195.65609756072774
+        ],
+        [
+          92.75,
+          195.13088687066215
+        ]
+      ],
+      "raw_outside_m2": 0.0,
+      "pass_at_tolerance": true,
+      "tolerance_m": 1e-06
+    }
+  },
+  "unproved": [
+    "c_west_north_walk_to_north_entry_approach"
+  ],
+  "limitations": "Static plan coverage of G axes on current floor polygons. Does not prove accessibility, door use, slope, obstacle avoidance, parked vehicles, traffic priority or legal compliance. 0.6 m is a geometric sample, not a design width."
+}

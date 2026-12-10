@@ -1,0 +1,10 @@
+{
+  "independent_replay": "PASS",
+  "original_byte_bindings": 213,
+  "required_links": 57,
+  "required_routes": 64,
+  "semantic_relocation": "PASS",
+  "status": "PASS",
+  "archive": "F-network-model-2026-12-09",
+  "scope": "Historical archive, LF bytes via git archive at a68aefb. Not current traffic simulation."
+}

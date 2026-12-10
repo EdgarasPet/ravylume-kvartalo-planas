@@ -1,0 +1,84 @@
+{
+  "sha256": "ec633b7f04bd9abe5db8c65e79c2b34072269d9535f221cc6fe7c44a70f00164",
+  "D": {
+    "proposal-d-west-parking-surface": {
+      "length_m": 42.5,
+      "nominal_bays": 17,
+      "physical_pitch_m": 2.5,
+      "paint_centres_m": [
+        0.06,
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5,
+        15.0,
+        17.5,
+        20.0,
+        22.5,
+        25.0,
+        27.5,
+        30.0,
+        32.5,
+        35.0,
+        37.5,
+        40.0,
+        42.44
+      ],
+      "terminal_paint_bounds_m": [
+        [
+          -0.0,
+          0.12
+        ],
+        [
+          42.38,
+          42.5
+        ]
+      ]
+    },
+    "proposal-d-north-parking-surface": {
+      "length_m": 17.5,
+      "nominal_bays": 7,
+      "physical_pitch_m": 2.5,
+      "paint_centres_m": [
+        0.06,
+        2.5,
+        5.0,
+        7.5,
+        10.0,
+        12.5,
+        15.0,
+        17.44
+      ],
+      "terminal_paint_bounds_m": [
+        [
+          0.0,
+          0.12
+        ],
+        [
+          17.38,
+          17.5
+        ]
+      ]
+    }
+  },
+  "row33-1": {
+    "minimum_rotated_rectangle_m": [
+      2.320472355173682,
+      4.939770546176284
+    ],
+    "hatch_min_distance_m": 0.06513347051864393,
+    "hatch_ids": [
+      "paint-d1afdd6e-6d15-50d5-8155-43c0a936977d",
+      "paint-3c81f713-0f3d-5857-bc7d-bca58be5aff3",
+      "paint-739d6e71-cb22-5c42-99e0-3a1da30637f9",
+      "paint-7f5c5073-14c5-5f84-a956-0e14a67a8b76",
+      "paint-679c90db-0bd1-5037-a7ba-2481db64f8c7",
+      "paint-1db3ed0e-8a50-5b36-96f1-223bb5202b49",
+      "paint-69b26c9e-9163-5ca7-a246-3f47f6ee94c6"
+    ],
+    "adjacent_row_distance_m": 1.474623554081157,
+    "gap_measured_on_axis_m": 0.06471958133162303,
+    "hatch_overlap_after_2_5_m_extension_to_right_m2": 0.14436265423740716
+  }
+}

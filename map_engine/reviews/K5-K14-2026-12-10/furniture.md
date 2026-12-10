@@ -1,0 +1,4 @@
+# K11 · įrangos inventorius ir ženklų grafika
+Šaltiniai – map_engine/reviews/J-inventorius-2026-12-10.md, J-iranga-2026-12-10/README.md ir K4 planas 0b574b03. Patikrinta 16 J objektų. Devyni šviestuvai, viena šiukšliadėžė, trys dviračių stovai, vienas suolas ir du orientaciniai simboliai yra pasiūlymai. Stovų ašių žingsnis 1,65 m, atramų tarpas 0,90 m, suolo plotas 1,80 × 0,60 m, šviestuvo ženklo skersmuo 0,40 m. Krovos kieme išliko du atviri konteineriai, o mažajame kieme į vieną grupę court61-service-strip sujungti šeši rūšiavimo konteineriai ir pagrindas. Nei naujų šulinių, nei lietaus grotelių vietų nepatvirtina turimi šaltiniai. Jų nepridedame.
+
+K11 dviejų P simbolių šešių tiesių lankelį keičia dvi liestinėmis sujungtos ketvirčio elipsės. Skaičiuojama pagal kiekvieno pirminę vietą, kampą ir dydį. Pagrindai, rodyklė, fizinės įrangos vietos ir praėjimų pločiai nekinta. Projektinių vietų nepateikiame kaip faktinių.

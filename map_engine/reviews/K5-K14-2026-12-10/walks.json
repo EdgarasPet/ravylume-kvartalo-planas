@@ -1,0 +1,147 @@
+{
+  "source": "0b574b03cf71185163452ae96b1b27f03b0c5ec6dede38418e1c1e61caee8b2e",
+  "method": "Five orthogonal cuts at 12/25/50/75/88% along each named drawing edge in metres. Local polygon width only, not clear passage, field data or a certification. Excludes curb height and context occlusion.",
+  "walk_sections": {
+    "west_storefront": {
+      "id": "0ea6d938-7237-47b3-8bc0-5c4300b9941d",
+      "start": [
+        21.465,
+        240.22
+      ],
+      "end": [
+        23.631,
+        209.987
+      ],
+      "section_widths_m": [
+        1.8154,
+        1.7956,
+        1.7575,
+        1.7193,
+        1.6995
+      ],
+      "spread_m": 0.1159
+    },
+    "south_diagonal": {
+      "id": "fb9a0582-ec81-4dbc-925e-c34b358653b5",
+      "start": [
+        73.830092,
+        295.744364
+      ],
+      "end": [
+        88.382,
+        311.56
+      ],
+      "section_widths_m": [
+        1.549,
+        1.538,
+        1.517,
+        1.4961,
+        1.4851
+      ],
+      "spread_m": 0.0639
+    },
+    "ramp_outline": {
+      "id": "maxima-return-ramp-deck",
+      "start": [
+        13.168,
+        243.729
+      ],
+      "end": [
+        21.163,
+        244.362
+      ],
+      "section_widths_m": [
+        2.8009,
+        2.8245,
+        2.8698,
+        2.9151,
+        2.9387
+      ],
+      "spread_m": 0.1378
+    },
+    "north_link_including_returns": {
+      "id": "stage-b-north-pedestrian-link",
+      "start": [
+        91.714936042,
+        193.858113451
+      ],
+      "end": [
+        106.41088729,
+        194.789206848
+      ],
+      "section_widths_m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8,
+        1.95
+      ],
+      "spread_m": 0.15
+    }
+  },
+  "north_cycle": {
+    "id": "6d242168-1f4c-4bd2-b76e-ccdefe41ac69",
+    "method": "Half absolute difference of shortest distances to the two reference outlines at stripe centroids. The actual new centres are derived from transverse intersections.",
+    "pitch_m": 3.9494,
+    "bars": 21,
+    "old_max_asymmetry_m": 0.8856,
+    "new_max_asymmetry_m": 0.00344,
+    "angles": [
+      {
+        "side": "left",
+        "xy": [
+          24.622,
+          182.653
+        ],
+        "deflection_deg": 27.45
+      }
+    ]
+  },
+  "residuals": [
+    {
+      "id": "facade-paving-south-walk-0",
+      "area_m2": 73.054338,
+      "diagnostic": "Self-intersection[58.945 250.305]",
+      "bbox": [
+        20.874,
+        247.326,
+        60.31,
+        256.373
+      ]
+    },
+    {
+      "id": "09816ecd-b9aa-48a5-abdd-250a332635ec",
+      "area_m2": 0.011546,
+      "diagnostic": "Valid Geometry",
+      "bbox": [
+        50.261,
+        174.87,
+        71.977,
+        176.246
+      ]
+    },
+    {
+      "id": "maxima-covered-entry-apron-edge49-0",
+      "area_m2": 0.017906,
+      "diagnostic": "Valid Geometry",
+      "bbox": [
+        16.549,
+        237.216,
+        16.732,
+        239.762
+      ]
+    },
+    {
+      "id": "walk-south-outside-0-piece57-0",
+      "area_m2": 0.0,
+      "diagnostic": "Too few points in geometry component[16.542 239.865]",
+      "bbox": [
+        16.542,
+        239.865,
+        21.422,
+        240.217
+      ]
+    }
+  ],
+  "notes": "Do not use residuals as width samples or interpret them as missing links. Abrupt turns are recorded without automatic corner cutting."
+}
