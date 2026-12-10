@@ -2,9 +2,9 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "I etapas tęsiamas: pritaikyta ir patikrinta pirmoji stogų grafikos bei įėjimų klasifikacijos dalis; visas I dar nepriimtas 9/10.",
+  "current_task": "I etapas tęsiamas: pirmoji stogų grafikos ir įėjimų klasifikacijos dalis paskelbta, patikrinta gyvoje Chrome peržiūroje. Vertinimas 8,5/10; visas I dar nepriimtas.",
   "current_zone": "whole-district",
-  "next_action": "Paskelbti patikrintus SVG, ledger ir šį checkpoint; sutikrinti gyvos Chrome peržiūros hash ir vaizdą. Atskirai pateikti 13 projekcijų spalvų leidimo politikos trijų failų draft PR vartotojo pritarimui. I lieka atviras; tęsti likusią stogų grafiką tik pagal tikrus šaltinius ir galiojančias zonas.",
+  "next_action": "Laukti Edgaro aiškaus pritarimo konkrečiam draft PR #7 ir jo 13 spalvų operacijų apimčiai. Nejungti politikos ir nekeisti jos hash be pritarimo. Gavus pritarimą patikrinti aktualų main, įtraukti tris peržiūrėtus engine failus ir iš tikslaus 79b5d2dd... pagrindo atlikti įprastą naujo draft / diff / check / peržiūros / autorizacijos / apply / ledger / publikavimo eigą. Toliau užbaigti I pagal tikrus šaltinius; J–L dar neatlikti.",
   "checkpoint_map_hash": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -54,7 +54,7 @@
   "last_map_change": {
     "task": "I — esamų stogų grafikos šeima ir įėjimų klasifikacija; pirmoji patikrinta dalis",
     "date": "2026-12-10",
-    "status": "applied-validated-awaiting-publication; full-stage-open",
+    "status": "published-verified; full-stage-open",
     "before_hash": "69cacd28ca1a1b09ed66c5cc8a465d20da420d007b326622229272deaf0d720d",
     "after_hash": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
     "event_ids": [
@@ -186,7 +186,7 @@
         "finding": "Consistent existing slate roof fields and subtle seams; both Maxima canopies and loading annex planes coherent. No changed site contours, doors, circulation surfaces, vegetation geometry or visible new connections. Technical threshold colour is restrained. Purple projection strokes and north roof detail remain unresolved.",
         "roof_family_subjective_score": 8.5,
         "whole_i_stage_accepted": false,
-        "publication_live_review": "pending after source publication; require exact hash match"
+        "publication_live_review": "passed; exact hash and implementation revision verified in Chrome cloud browser at overview and five closeups"
       },
       "independent_review": "passed; no must-fix issue in this exact partial candidate, full I acceptance withheld",
       "render_evidence": {
@@ -306,19 +306,115 @@
             "{\"status\": \"ready\", \"source\": \"planas/map.svg\", \"objects\": 926, \"map_hash\": \"79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf\", \"viewer_hash\": \"25629bc7571c961d6648cdbc568db296effbb8c451d73db9264f330cde84cbed\", \"output\": \"public/planas/\"}"
           ]
         }
-      }
+      },
+      "published_review": "passed"
     },
     "publication": {
-      "status": "pending",
+      "status": "published-verified",
       "base_commit": "f27203f66c601a1a9b92d2392833dd82ffe1391b",
       "map_hash": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
       "files": [
         "planas/map.svg",
         "map_engine/ledger.jsonl",
         "map_engine/work.json"
-      ]
+      ],
+      "implementation_commit": "3af45c7db744be31952ef5c33913fecb25108320",
+      "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48480460157",
+      "github_actions_conclusion": "success",
+      "source_git_blob": "32dd4e1b7563f807c0caf90957af7a58f767996b",
+      "source_git_blob_matches_local_bytes": true,
+      "live_hash_and_revision_verified": true,
+      "live_review": {
+        "checked_at": "2026-12-10T05:39:33.391677+00:00",
+        "browser": "Chrome cloud browser; connected Chrome plugin became unavailable before final review",
+        "map_hash": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
+        "revision": "3af45c7db744be31952ef5c33913fecb25108320",
+        "map_hash_matches_tested_source": true,
+        "revision_matches_implementation_commit": true,
+        "views": [
+          {
+            "name": "whole-quarter",
+            "view_box": [
+              -98.56531598338717,
+              114.07452327299706,
+              302.88888888888886,
+              208
+            ]
+          },
+          {
+            "name": "maxima-and-loading-annex",
+            "view_box": [
+              10.945507820512823,
+              188,
+              96.10897435897435,
+              66
+            ]
+          },
+          {
+            "name": "north",
+            "requested_view_box": [
+              66,
+              141,
+              74,
+              51
+            ]
+          },
+          {
+            "name": "residential",
+            "requested_view_box": [
+              -6,
+              261,
+              55,
+              61
+            ]
+          },
+          {
+            "name": "courtyard",
+            "view_box": [
+              63.82318376068376,
+              258,
+              71.35363247863248,
+              49
+            ]
+          },
+          {
+            "name": "technical-threshold",
+            "view_box": [
+              81.10950854700855,
+              265,
+              7.280982905982905,
+              5
+            ]
+          }
+        ],
+        "finding": "Exact deployed candidate reviewed at overview and five closeups. Roof fields, levels and two canopies remain clear; east loading annex coherent. Existing movement/vegetation context intact. The neutral technical threshold remains visible against its unchanged dark background. Purple projections remain conspicuous; north roof is still simplified. No new blocking defect in this published partial change.",
+        "full_i_stage_accepted": false,
+        "subjective_visual_score": 8.5,
+        "whole_quarter_subjective_score": 8.5,
+        "final_url": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-98.56532%2C114.07452%2C302.88889%2C208&full=1"
+      }
     },
-    "stage_complete": false
+    "stage_complete": false,
+    "pending_policy_proposal": {
+      "status": "draft-awaiting-explicit-user-approval",
+      "url": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/pull/7",
+      "head_commit": "73a3eb24dd94dda2571964cff5945bf61a6239be",
+      "files": [
+        "map_engine/zones.py",
+        "tests/test_map_zones.py",
+        "map_engine/registry.json"
+      ],
+      "operation_count": 13,
+      "colour_attribute_count": 15,
+      "source_sha256": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
+      "candidate_sha256": "458fc76a21018b5ceb6e45183e19d0e6466dc9dc9e19c543823670feb3300052",
+      "tests_passed": 171,
+      "independent_code_review": "passed; no must-fix findings",
+      "candidate_visual_review": "Root and independent overview, Maxima, north: no new visible defect; colour-only XML comparison passed",
+      "live_engine_or_policy_changed": false,
+      "user_approval_received": false,
+      "reason_for_separate_approval": "Repository AGENTS.md treats engine/policy changes as separately authorized work. This exact appearance permission is not a metric containment proof."
+    }
   },
   "zone_system": {
     "stage": "first-exact-zone-and-viewer",
@@ -2739,7 +2835,7 @@
     "document": "map_engine/KVARTALO-PLANAS.md",
     "active_stage": 9,
     "active_label": "I — visų pastatų stogai ir įėjimų grafika",
-    "status": "stage-i-partial-validated-awaiting-publication",
+    "status": "stage-i-partial-published-verified; exact-colour-policy-awaiting-approval",
     "next_stage": 9,
     "next_label": "I — visų pastatų stogai ir įėjimų grafika",
     "whole_quarter_percent": null,
