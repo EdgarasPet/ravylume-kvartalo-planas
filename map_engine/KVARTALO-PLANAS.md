@@ -1,8 +1,8 @@
 # RAVYLUME — kvartalo užbaigimo planas iki vientiso 9/10 vaizdo
 
-2026-12-10. **Baigti 9 iš 12 etapų (75 % pagal etapų skaičių).** A–I paskelbti ir patikrinti. Kiekvieną etapą jo apimtyje vertiname 9/10. Viso kvartalo vaizdą po H vertinome apie 8,5/10, po I – apie **8,6/10**. Dar liko įranga, dangų ir linijų peržiūra bei galutinis kvartalo įvertinimas.
+2026-12-10. **Baigti 10 iš 12 etapų (83,3 % pagal etapų skaičių).** A–J paskelbti ir patikrinti. Kiekvieno etapo rezultatą jo apimtyje vertiname 9/10. Po I visas kvartalas įvertintas apie 8,6/10, po J – apie **8,7/10**. Likę K ir L etapai apima dangas, kontūrus, mastelį ir galutinį priėmimą.
 
-G priimtas pagal tikrą Chrome bendrą vaizdą ir penkias jungčių peržiūras, tikslų viešo SVG baitų sutapimą ir sėkmingą publikavimą. H taip pat priimtas pagal tikrą bendrą ir keturis artimus Chrome vaizdus bei tikslų paskelbtą SVG. Po [I etapo peržiūros](reviews/I-stogai-2026-12-10.md) parengtas [J etapo inventorius](reviews/J-inventorius-2026-12-10.md). [H galutinis priėmimas](reviews/H-vegetation-2026-12-09/README.md). Etapų skaičius nėra svertinis viso kvartalo baigtumo procentas. [G galutinis priėmimas](reviews/G-live-acceptance-2026-12-09/README.md), [A–C dabartinis įvertinimas](reviews/A-C-quality-recheck-2026-12-09/README.md). Ankstesnė D grąžinimo pataisoms istorija ir visi šaltinių ribojimai išsaugomi toliau.
+G priimtas pagal tikrą Chrome bendrą vaizdą ir penkias jungčių peržiūras, tikslų viešo SVG baitų sutapimą ir sėkmingą publikavimą. H taip pat priimtas pagal tikrą bendrą ir keturis artimus Chrome vaizdus bei tikslų paskelbtą SVG. Po [I etapo peržiūros](reviews/I-stogai-2026-12-10.md) parengtas [įrangos inventorius](reviews/J-inventorius-2026-12-10.md) ir [priimtas J etapas](reviews/J-iranga-2026-12-10/README.md). [H galutinis priėmimas](reviews/H-vegetation-2026-12-09/README.md). Etapų skaičius nėra svertinis viso kvartalo baigtumo procentas. [G galutinis priėmimas](reviews/G-live-acceptance-2026-12-09/README.md), [A–C dabartinis įvertinimas](reviews/A-C-quality-recheck-2026-12-09/README.md). Ankstesnė D grąžinimo pataisoms istorija ir visi šaltinių ribojimai išsaugomi toliau.
 
 ## Audito pagrindas ir dabartinė būsena
 
@@ -53,7 +53,7 @@ perėjos ir rausvas dviračių takas bendrame vaizde turi tęstinę struktūrą.
 
 Etapai apima dabartinio kvartalo 2D planą. Kiekvienas etapas turi konkrečią
 peržiūrą, o jo pakeitimai pritaikomi per galiojančią Map Engine darbo eigą.
-1–9 etapai **užbaigti, paskelbti ir patikrinti sutarta apimtimi**. Dešimtajam etapui parengtos siūlomos įrangos vietos. 11 ir 12 etapai suplanuoti. [Pradiniai I etapo radiniai ir šaltinių ribos](reviews/I-preflight-2026-12-09.md).
+1–10 etapai **užbaigti, paskelbti ir patikrinti sutarta apimtimi**. 11 etapas pradėtas, 12 etapas suplanuotas. [Pradiniai I etapo radiniai ir šaltinių ribos](reviews/I-preflight-2026-12-09.md).
 
 ### 1. Etaloninis kiemas ir visa artimiausia jo aplinka — užbaigta
 
@@ -253,9 +253,9 @@ sluoksniui, o ne galutiniam pasaulio vaizdui.
 **Baigta, kai:** visi pastatai atpažįstami kaip tos pačios vizualinės sistemos
 dalis; įėjimai ir stogo detalės nebesimaišo su redaktoriaus anotacijomis.
 
-### 10. Teritorijos įranga ir orientavimas — parengtas inventorius
+### 10. Teritorijos įranga ir orientavimas — paskelbta ir priimta, 9/10
 
-[J etapo inventoriuje](reviews/J-inventorius-2026-12-10.md) aprašyti esami konteineriai, prieigos ir trys projektinės vietos. Naujų šviestuvų ir šiukšliadėžės brėžinyje dar nėra.
+Pagal [pradinį inventorių](reviews/J-inventorius-2026-12-10.md) įbraižyti devyni šviestuvai, šiukšliadėžė, trys dviračių stovai, suolas ir du simboliai. Tai projektinės vietos. [J patikros ir gyvos peržiūros išvados](reviews/J-iranga-2026-12-10/README.md) apima ir 416 palyginimų su 26 išsaugotomis atkarpomis. Be tinklų ir nuolydžių duomenų nebraižome šulinių ar lietaus surinkimo grotelių.
 
 Inventorizuoti ir prasmingai papildyti apšvietimą, ženklus, dviračių stovus,
 suolus, šiukšliadėžes, šulinių dangčius bei lietaus surinkimo detales ten,
@@ -266,7 +266,7 @@ naudoja paprastą anglų kalbą ir bendrą RAVYLUME grafiką.
 **Baigta, kai:** įranga padeda perskaityti vietos paskirtį ir neužkemša takų;
 vienodos paskirties elementai priklauso tai pačiai dizaino šeimai.
 
-### 11. Bendras dangų, kontūrų ir mastelio užbaigimas
+### 11. Bendras dangų, kontūrų ir mastelio užbaigimas — pradėta
 
 Pereiti visą kvartalą vienodu bendru ir artimu masteliu. Šalinti atsitiktines
 siūles, dvigubus bortus, nepaaiškinamus persidengimus, rašto mastelio šuolius
@@ -291,7 +291,7 @@ nepaskelbia jau veikiančiu.
 
 ## Lygiagretūs darbai ir duomenų ribos
 
-Likusių J–L etapų metu neaiškius įėjimus, architektūrines projekcijas ir numanomus praėjimus tikrinti pagal konkrečius šaltinius. Ankstesnės D2 / E šaltinių pataisos galioja; nauja grafika neturi pakeisti patvirtintos stogo ir žemės paviršiaus interpretacijos. Šaltinio klausimai neturi stabdyti aiškių pataisų kitose vietose.
+Likusių K–L etapų metu neaiškius įėjimus, architektūrines projekcijas ir numanomus praėjimus tikrinti pagal konkrečius šaltinius. Ankstesnės D2 / E šaltinių pataisos galioja; nauja grafika neturi pakeisti patvirtintos stogo ir žemės paviršiaus interpretacijos. Šaltinio klausimai neturi stabdyti aiškių pataisų kitose vietose.
 
 Išorinis 100 m apskritimas yra turimo šaltinio aprėptis. Kai kurių pietinių
 figūrų raw kontūrai jau baigiasi tuo lanku. Šio krašto užpildymas išgalvotais
@@ -305,7 +305,7 @@ atskirai. Viso kvartalo procentą skaičiuoti tik suskaidžius šiuos nevienodos
 apimties etapus į patikrinamus darbus; vien 1 iš 12 etapų nereiškia 8,3 %
 visos teritorijos darbo. Kokybės balas ir darbų baigtumas yra atskiri rodikliai.
 
-**Toliau projektuojame du vienodo stiliaus šviestuvus.** Atskirai tikrinsime mažojo kiemo KL-Z001 ir „Maximos“ šiaurės rytų želdyno ribas. Prieš įtraukdami šiukšliadėžę patikrinsime, ar patogu ją pasiekti ir ištuštinti.
+**Toliau tikriname trinkelių sandūras palei parduotuvę.** Du takų paviršiai turi 10 tiksliai sutampančių kraštinių. Jos sudaro 151,88 m ilgio jungtį. Artimu masteliu matyti plona šviesi linija, todėl išbandytas to paties trinkelių rašto fonas po sandūra.
 
 ## Šaltiniai projekte
 

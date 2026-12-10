@@ -2,9 +2,9 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "J etapas. Pritaikyta 16 projektinių įrangos ir žymėjimo objektų. Vyksta patikra.",
+  "current_task": "K etapas. J įranga ir orientavimas paskelbti, patikrinti ir įvertinti 9/10. Toliau dangų bei kontūrų peržiūra.",
   "current_zone": "whole-district",
-  "next_action": "Sutikrinti paskelbtą brėžinį ir jo kontrolinę sumą. Peržiūrėti visą plotą, stovus su suolu, mažojo kiemo prieigą, rytinės aikštelės jungtį, apšvietimo vietas. Atskirai įvertinti J kokybę.",
+  "next_action": "Patikrinti ir pritaikyti K etapo pirmąją trinkelių siūlės pataisą prie „Maximos“, paliekant pirminius kontūrus. Toliau lyginti viso kvartalo sandūras, bortelius ir linijų storius vienodais masteliais.",
   "checkpoint_map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -54,8 +54,8 @@
   "last_map_change": {
     "task": "J — teritorijos įranga ir orientavimas",
     "date": "2026-12-10",
-    "status": "applied-validated-awaiting-publication",
-    "stage_complete": false,
+    "status": "completed-published-quality-accepted",
+    "stage_complete": true,
     "before_hash": "0111df5bfc8f3b08852cd3039ce2bcff0829cf2b6a98a18c4e7ac5451e1c14e0",
     "intermediate_hash": "ca33cae71d0dd6698df15ac7a07939640f957631b3161a9f78b216f86a22e514",
     "after_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
@@ -255,11 +255,11 @@
       ]
     },
     "design_quality_acceptance": {
-      "status": "pending-live-review",
+      "status": "accepted",
       "scope": "J — teritorijos įranga ir orientavimas",
       "target_score": 9,
       "scale": 10,
-      "subjective_visual_score": null,
+      "subjective_visual_score": 9,
       "reviewed_map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
       "limits": [
         "Visi nauji elementai yra projektiniai. Faktinės vietos ir apšviestumas nepatvirtinti.",
@@ -267,7 +267,23 @@
         "Esant 0,60 m pločio laikinai aptarnavimo vietai palei tako kraštą praeiti lieka 1,20 m. Tai tik planinis scenarijus.",
         "Šulinių ir lietaus surinkimo grotelių vietoms trūksta tinklų ir nuolydžių duomenų. Jos nebraižytos."
       ],
-      "static_review": "Palyginti bendri vaizdai ir abi mažojo kiemo vietos, visi aštuoni kiti šviestuvai, rytinis ženklas, šiaurės vakarų prieiga ir stovų detalės. Vienoda šviestuvų grafika ir abu P simboliai. Esamos dangos išlaikytos."
+      "static_review": "Palyginti bendri vaizdai ir abi mažojo kiemo vietos, visi aštuoni kiti šviestuvai, rytinis ženklas, šiaurės vakarų prieiga ir stovų detalės. Vienoda šviestuvų grafika ir abu P simboliai. Esamos dangos išlaikytos.",
+      "whole_quarter_subjective_score": 8.7,
+      "whole_quarter_accepted": false,
+      "basis": [
+        "Bendrame vaizde šviestuvai ir simboliai neužgožia gatvių ar namų. Trys stovai lygiagrečiai išrikiuoti palei įstrižą fasadą. Suolo ir dviračių vietos atpažįstamos iš arti.",
+        "Prie kiemo tako tamsi šiukšliadėžės anga aiškiai skiriasi nuo šviesaus gaubto. Praėjimo ties želdynais grafika liko vientisa. Rytinėje dalyje rodyklė seka tako kryptį į aikštelę.",
+        "Statiniame modelyje su šešiais dviračiais ir naudojamu suolu lieka 2,20 m juosta. Visi 416 palyginimų su G etapo išsaugotomis atkarpomis paliko teigiamą tarpą."
+      ],
+      "remaining_nonblocking": [
+        "Visi nauji elementai yra projektiniai. Faktinės vietos ir apšviestumas nepatvirtinti.",
+        "Šeši dviračiai ir sėdintis žmogus modeliuoti statiškai. Manevrai ir praėjimas po stogeliu nepatvirtinti.",
+        "Esant 0,60 m pločio laikinai aptarnavimo vietai palei tako kraštą praeiti lieka 1,20 m. Tai tik planinis scenarijus.",
+        "Šulinių ir lietaus surinkimo grotelių vietoms trūksta tinklų ir nuolydžių duomenų. Jos nebraižytos.",
+        "Ties fasadu matyti plona dviejų dangų atvaizdavimo linija. Jų bendrų kraštų koordinatės sutampa. Pataisa priklauso K etapui."
+      ],
+      "essential_blockers_observed": [],
+      "live_review": "last_map_change.publication.live_review"
     },
     "verification": {
       "map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
@@ -297,12 +313,34 @@
           "log_sha256": "045c77a2c26061da3bb05efa59572966ff0c2cf51396b8322e826a9ea94a9d2d"
         }
       },
-      "versioned_build_matches_original_bytes": true
+      "versioned_build_matches_original_bytes": true,
+      "published_review": "passed"
     },
     "publication": {
-      "status": "pending",
-      "map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60"
-    }
+      "status": "published-verified",
+      "map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
+      "implementation_commit": "2cd659c9a663f45d903f5bb9735b4896fab81888",
+      "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48505700724",
+      "github_actions_conclusion": "success",
+      "source_git_blob_matches_local_bytes": true,
+      "live_hash_and_revision_verified": true,
+      "live_review": {
+        "browser": "Cloud Chrome",
+        "map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
+        "viewer_hash": "32563121f883d279faa9773f8fd880f7bd3fc1055ff25e668f4a97c453b5998b",
+        "revision": "2cd659c9a663f45d903f5bb9735b4896fab81888",
+        "views": {
+          "whole": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-98.56532%2C114.07452%2C302.88889%2C208&full=1",
+          "west": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=21.85043%2C189%2C23.29915%2C16",
+          "east": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=83.35043%2C185%2C23.29915%2C16",
+          "court": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=59.35043%2C261%2C23.29915%2C16"
+        },
+        "matched_view_height_m": 16,
+        "live_j_groups": 16
+      }
+    },
+    "completed_percent": 100,
+    "review_document": "map_engine/reviews/J-iranga-2026-12-10/README.md"
   },
   "zone_system": {
     "stage": "first-exact-zone-and-viewer",
@@ -3378,11 +3416,11 @@
   ],
   "quarter_roadmap": {
     "document": "map_engine/KVARTALO-PLANAS.md",
-    "active_stage": 10,
-    "active_label": "J — teritorijos įranga ir orientavimas",
-    "status": "stage-j-awaiting-live-review",
-    "next_stage": 10,
-    "next_label": "J — teritorijos įranga ir orientavimas",
+    "active_stage": 11,
+    "active_label": "K — bendras dangų, kontūrų ir mastelio užbaigimas",
+    "status": "stage-j-accepted-stage-k-seam-review",
+    "next_stage": 11,
+    "next_label": "K — bendras dangų, kontūrų ir mastelio užbaigimas",
     "whole_quarter_percent": null,
     "note": "Stages are not equally weighted; one completed stage does not define the whole-quarter percentage.",
     "completed_stages": [
@@ -3394,25 +3432,45 @@
       6,
       7,
       8,
-      9
+      9,
+      10
     ],
-    "quality_review": "map_engine/work.json: last_map_change.design_quality_acceptance",
-    "completed_stage_count": 9,
+    "quality_review": "map_engine/reviews/J-iranga-2026-12-10/README.md",
+    "completed_stage_count": 10,
     "total_stage_count": 12,
-    "stage_count_ratio_percent": 75,
-    "next_stage_preflight": "map_engine/reviews/J-inventorius-2026-12-10.md"
+    "stage_count_ratio_percent": 83.33,
+    "next_stage_preflight": "map_engine/KVARTALO-PLANAS.md"
   },
   "quality_reassessment": {
     "date": "2026-12-10",
     "stage": "J",
     "scope": "J — teritorijos įranga ir orientavimas",
-    "status": "pending-live-review",
-    "subjective_visual_score": null,
+    "status": "accepted",
+    "subjective_visual_score": 9,
     "score_scale": 10,
     "target_score": 9,
-    "whole_quarter_subjective_score": 8.6,
-    "completed_percent": null,
-    "map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60"
+    "whole_quarter_subjective_score": 8.7,
+    "completed_percent": 100,
+    "map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
+    "whole_quarter_acceptance": "pending K–L",
+    "whole_quarter_remaining": [
+      "K. Dangų sandūros, kontūrai ir mastelis",
+      "L. Bendra peržiūra ir pakartotinis naudojimas"
+    ],
+    "evidence": "map_engine/reviews/J-iranga-2026-12-10/README.md",
+    "essential_blockers_observed": [],
+    "remaining_nonblocking": [
+      "Visi nauji elementai yra projektiniai. Faktinės vietos ir apšviestumas nepatvirtinti.",
+      "Šeši dviračiai ir sėdintis žmogus modeliuoti statiškai. Manevrai ir praėjimas po stogeliu nepatvirtinti.",
+      "Esant 0,60 m pločio laikinai aptarnavimo vietai palei tako kraštą praeiti lieka 1,20 m. Tai tik planinis scenarijus.",
+      "Šulinių ir lietaus surinkimo grotelių vietoms trūksta tinklų ir nuolydžių duomenų. Jos nebraižytos.",
+      "Ties fasadu matyti plona dviejų dangų atvaizdavimo linija. Jų bendrų kraštų koordinatės sutampa. Pataisa priklauso K etapui."
+    ],
+    "basis": [
+      "Bendrame vaizde šviestuvai ir simboliai neužgožia gatvių ar namų. Trys stovai lygiagrečiai išrikiuoti palei įstrižą fasadą. Suolo ir dviračių vietos atpažįstamos iš arti.",
+      "Prie kiemo tako tamsi šiukšliadėžės anga aiškiai skiriasi nuo šviesaus gaubto. Praėjimo ties želdynais grafika liko vientisa. Rytinėje dalyje rodyklė seka tako kryptį į aikštelę.",
+      "Statiniame modelyje su šešiais dviračiais ir naudojamu suolu lieka 2,20 m juosta. Visi 416 palyginimų su G etapo išsaugotomis atkarpomis paliko teigiamą tarpą."
+    ]
   },
   "quality_completion_rule": {
     "required": true,
@@ -3655,6 +3713,59 @@
           "Liepojos g. 2, 4 ir 6 stogo lygius skiria subtilus tonų pokytis. Kiemo pakraščiuose matomos laiptų jungtys.",
           "Tamsų mažąjį stogą ir šviesų slenkstį lengva atskirti. Kretingos g. 51, praėjimų ir mažosios aikštelės kontūrai liko savo vietose."
         ]
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "stage": "J",
+      "scope": "J — teritorijos įranga ir orientavimas",
+      "status": "accepted",
+      "subjective_visual_score": 9,
+      "score_scale": 10,
+      "target_score": 9,
+      "whole_quarter_subjective_score": 8.7,
+      "completed_percent": 100,
+      "map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
+      "whole_quarter_acceptance": "pending K–L",
+      "whole_quarter_remaining": [
+        "K. Dangų sandūros, kontūrai ir mastelis",
+        "L. Bendra peržiūra ir pakartotinis naudojimas"
+      ],
+      "evidence": "map_engine/reviews/J-iranga-2026-12-10/README.md",
+      "essential_blockers_observed": [],
+      "remaining_nonblocking": [
+        "Visi nauji elementai yra projektiniai. Faktinės vietos ir apšviestumas nepatvirtinti.",
+        "Šeši dviračiai ir sėdintis žmogus modeliuoti statiškai. Manevrai ir praėjimas po stogeliu nepatvirtinti.",
+        "Esant 0,60 m pločio laikinai aptarnavimo vietai palei tako kraštą praeiti lieka 1,20 m. Tai tik planinis scenarijus.",
+        "Šulinių ir lietaus surinkimo grotelių vietoms trūksta tinklų ir nuolydžių duomenų. Jos nebraižytos.",
+        "Ties fasadu matyti plona dviejų dangų atvaizdavimo linija. Jų bendrų kraštų koordinatės sutampa. Pataisa priklauso K etapui."
+      ],
+      "basis": [
+        "Bendrame vaizde šviestuvai ir simboliai neužgožia gatvių ar namų. Trys stovai lygiagrečiai išrikiuoti palei įstrižą fasadą. Suolo ir dviračių vietos atpažįstamos iš arti.",
+        "Prie kiemo tako tamsi šiukšliadėžės anga aiškiai skiriasi nuo šviesaus gaubto. Praėjimo ties želdynais grafika liko vientisa. Rytinėje dalyje rodyklė seka tako kryptį į aikštelę.",
+        "Statiniame modelyje su šešiais dviračiais ir naudojamu suolu lieka 2,20 m juosta. Visi 416 palyginimų su G etapo išsaugotomis atkarpomis paliko teigiamą tarpą."
+      ],
+      "implementation_commit": "2cd659c9a663f45d903f5bb9735b4896fab81888",
+      "review_document": "map_engine/reviews/J-iranga-2026-12-10/README.md",
+      "verification": {
+        "python_tests": 171,
+        "viewer_acceptance_groups": 16,
+        "archived_corridor_comparisons": 416,
+        "publication": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48505700724"
+      },
+      "live_evidence": {
+        "browser": "Cloud Chrome",
+        "map_hash": "c8511b88b1a384c4b58a1c3d1f9ca521fa88dd9b2a9361b0739bb8804b55dc60",
+        "viewer_hash": "32563121f883d279faa9773f8fd880f7bd3fc1055ff25e668f4a97c453b5998b",
+        "revision": "2cd659c9a663f45d903f5bb9735b4896fab81888",
+        "views": {
+          "whole": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-98.56532%2C114.07452%2C302.88889%2C208&full=1",
+          "west": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=21.85043%2C189%2C23.29915%2C16",
+          "east": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=83.35043%2C185%2C23.29915%2C16",
+          "court": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=59.35043%2C261%2C23.29915%2C16"
+        },
+        "matched_view_height_m": 16,
+        "live_j_groups": 16
       }
     }
   ],
