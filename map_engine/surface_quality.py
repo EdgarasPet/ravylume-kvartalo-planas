@@ -257,6 +257,8 @@ def scan(root, emit):
     _lawn_wedges(sheets, masks, emit)
     covers = STRtree(masks)
     tree = STRtree([s.shape for s in sheets])
+    from . import planted_buffer
+    planted_buffer.check(sheets, tree, emit)
     seen = {}
     for code, a, b, point, width, run in _seams(sheets, tree):
         if len(covers.query(point, predicate="intersects")):

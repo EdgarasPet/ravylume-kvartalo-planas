@@ -18,6 +18,31 @@ def findings(*parts):
 
 
 class TestSurfaceQuality(unittest.TestCase):
+    def test_buffer_repair_rotates_and_does_not_repeat(self):
+        from shapely.affinity import rotate
+        from shapely.geometry import Polygon
+        from map_engine.planted_buffer import straighten
+
+        strip = Polygon([(0,0),(1.5,0),(1.555,10),(0,10.1)])
+        path = Polygon([(1.35,-2),(3.3,-2),(3.3,10),(1.5,10),(1.5,.8),(1.35,0)])
+        for angle in (0, 4.3, 90, 161):
+            grass = rotate(strip.reverse(), angle, origin=(0,0))
+            walk = rotate(path, angle, origin=(0,0))
+            lawn, fixed = straighten(grass, walk)
+            self.assertAlmostEqual(lawn.intersection(fixed).area, 0)
+            self.assertAlmostEqual(fixed.difference(walk).area, 0)
+            self.assertAlmostEqual(walk.difference(lawn).area, fixed.area)
+            self.assertIsNone(straighten(lawn, fixed))
+        self.assertIsNone(straighten(strip, Polygon([(0,4),(4,4),(4,5),(0,5)])))
+        self.assertIsNone(straighten(Polygon([(0,0),(1.5,0),(2,10),(0,10)]), path))
+
+    def test_shared_buffer_report(self):
+        grass = '<g data-object-id="a"><path fill="url(#surveyed-turf-819a78)" d="M0 0L1.5 0L1.555 10L0 10.1Z"/></g>'
+        walk = '<g data-object-id="b"><path fill="url(#walkway-bond)" d="M1.35 -2L3.3 -2L3.3 10L1.5 10L1.5 .8L1.35 0Z"/></g>'
+        self.assertIn("surface_buffer_intrusion", [f[0] for f in findings(grass, walk)])
+
+
+
     def test_exposed_drive_wedge_along_kerb(self):
         drive = rect('drive', 0, 4, 'drive')
         lawn = rect('grass', 0, 2, 'lawn')
