@@ -14,4 +14,17 @@ Registro leidimas apima tik nurodytą failų porą ir tikslų atšaukimą. Visi 
 
 ## Peržiūra
 
-Vietinis juodraštis patikrintas. Viešos versijos patikra ir galutinis vertinimas įrašomi po paskelbimo.
+[Paskelbta versija](https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48585167136) · c67e7cd · [šeši vaizdai](live.jpg) · [tako jungtis](live-jungtis.jpg).
+
+Viešas SVG sutampa su K4 pagal SHA-256. Chrome 1050 × 740. Viešo ir vietinio plano šeši kadrai sutapo baitas į baitą. Kameros pagal vaizdų eilę nuo viršaus kairėje, x, y, plotis, aukštis
+
+    -94.687568,114.07,295.135135,208
+    33.493243,154,61.013514,43
+    -13.331081,228,49.662162,35
+    58.547297,188,97.905405,69
+    83.195946,188,15.608108,11
+    5.398649,252,75.202703,53
+
+83 bortelių mastelio pakeitimas vertinamas 9/10. Bendrame vaizde sumažėjo juodų rėmų aplink želdynus ir vietų eiles, priartinus matosi betoninių dalių ritmas. Perėjos prieiga, takai, įvažos ir vietų ženklinimas liko laisvi. Smulkus trūkumas – šviesių trinkelių ir betono kontrastas. Visas kvartalas 8,7/10. K lieka atviras. Prie P rodyklės įstrižo tako kraštai vis dar skirtingi. Chrome patikra ties (524,266) identifikavo saugomą maxima-east-parking bortą `161d38cf-bd60-4e94-ace0-9d7a17491f85` su 5,4 ir 3,1 px kontūrais. Jo keitimas reikalauja atskiros peržiūros.
+
+GitHub Linux patikros praėjo. Vietoje 172 iš 173 Python testų praėjo, vieną simbolinės nuorodos testą sustabdė Windows teisės (1314). Visos 16 peržiūros programos patikrų grupių praėjo.

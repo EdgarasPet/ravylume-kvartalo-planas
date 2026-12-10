@@ -289,7 +289,7 @@ bei nesuderintus linijų storius. Išsaugoti prasmingus skirtingų dangų vaidme
 **Baigta, kai:** nebelieka lokalios pataisos ir aplinkos grafinių konfliktų;
 žemėlapis vienodai tvarkingas iš toli ir priartintas.
 
-**K4. Bortelių mastelis.** [83 iš 86 importuotų bortelių](reviews/K4-bortai-2026-12-10/README.md) įgijo vienodą grafinį plotį. Trys saugomi objektai liko nepakeisti. K4 priėmimas ir viso kvartalo vertinimas fiksuojami atskirai.
+**K4. Bortelių mastelis.** [83 iš 86 importuotų bortelių](reviews/K4-bortai-2026-12-10/README.md) įgijo vienodą grafinį plotį. Trys saugomi objektai liko nepakeisti. K4 paskelbta ir patikrinta šešiais vaizdais. Bortelių mastelis 9/10, kvartalas 8,7/10. K lieka atviras ties įstrižo tako jungtimi prie P rodyklės.
 
 ### 12. Viso kvartalo priėmimas ir pakartotinis naudojimas
 
