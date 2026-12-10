@@ -16,6 +16,12 @@
 - Zoną veikiančiame request nurodyk `zone_id`. Bbox sutapimas nesuteikia leidimo redaguoti: privalomos zonos ribos, saugomos atramos ir bendros jungtys tikrinamos atskirai. Kertančio bendro objekto dalis už zonos išsaugoma; prireikus pirmiausia paruošk audituojamą objekto suskaidymą.
 - Importuoti vardai, užrašai ir ankstesni šaltiniai nėra naujas realios būklės patvirtinimas. Neaiškias duris, praėjimus ir matmenis palik aiškiai nepatvirtintus.
 
+## Edgaro leidimas kartotinėms plano pataisoms · 2026-12-10
+
+Edgaras iš anksto leido automatiškai pritaikyti jo prašomas šio kvartalo 2D plano pataisas ir skelbti jas šios saugyklos GitHub Pages puslapyje. Atskirai neklausk dėl kiekvienos tokios pataisos. Prieš pritaikymą palygink konkretų variantą, patikrink jį ir įrašyk šio leidimo datą, darbų apimtį bei tikrinto varianto identifikatorių. Už įgaliojimo ribų, pasikeitus užduočiai ar Edgarui atšaukus leidimą, šiuo leidimu nesiremk.
+
+Po publikavimo patikrink viešą brėžinį. Atsakyk trumpai, kas atlikta, kas liko ir koks vienas tolesnis žingsnis.
+
 ## Privaloma geometrijos pakeitimo eiga
 
 1. Surask konkrečius ID, jų šaltinius, medžiagas, kaimynus ir bendras definitions.

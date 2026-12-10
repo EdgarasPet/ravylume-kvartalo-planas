@@ -1,0 +1,148 @@
+{
+  "draft": "draft-20261210T174556Z-20cc1c8b1e8e49a0",
+  "source": "ec633b7f04bd9abe5db8c65e79c2b34072269d9535f221cc6fe7c44a70f00164",
+  "candidate": "2d344bf4c78c47aeac1c8fe742645f8a1ca42584586381e631da6f068b4a74bc",
+  "viewer": "b5a013d969b26eaa1706d13feba65ebcbfcd22f06a5d585fd56eb562f47c4c3d",
+  "operations": {
+    "replace_object": 2,
+    "add_object": 3,
+    "remove_object": 1,
+    "set_attributes": 77
+  },
+  "objects": 81,
+  "views": [
+    [
+      "Šiaurinė eilė",
+      36.2,
+      185,
+      6,
+      4.5
+    ],
+    [
+      "Prie P",
+      82,
+      183,
+      22,
+      36
+    ],
+    [
+      "Salelė",
+      7.8,
+      216.9,
+      3.6,
+      2.8
+    ],
+    [
+      "Sankirta",
+      16.9,
+      181.25,
+      11.4,
+      10
+    ],
+    [
+      "Bortelis",
+      18,
+      186.85,
+      3.9,
+      2.6
+    ],
+    [
+      "Stovėjimo kampas",
+      -15,
+      229.8,
+      4.5,
+      3.4
+    ],
+    [
+      "Gatvės galai",
+      -40,
+      221.5,
+      10,
+      8
+    ],
+    [
+      "Pietūs",
+      -32,
+      231,
+      25,
+      13
+    ],
+    [
+      "Gatvė",
+      18,
+      143,
+      30,
+      25
+    ],
+    [
+      "Privažiavimas",
+      -21,
+      193,
+      19,
+      20
+    ],
+    [
+      "Pietinis kiemas",
+      -3,
+      262,
+      36,
+      31
+    ],
+    [
+      "Šiaurinis pakraštys",
+      81,
+      121,
+      43,
+      44
+    ],
+    [
+      "Vakarinis kraštas",
+      -45,
+      207,
+      20,
+      19
+    ],
+    [
+      "Rytinis takas",
+      137,
+      246,
+      15,
+      12
+    ],
+    [
+      "Kiemo kraštas",
+      24,
+      292,
+      11,
+      10
+    ],
+    [
+      "Pietrytinė jungtis",
+      114,
+      289,
+      8,
+      6
+    ],
+    [
+      "Pastato briauna",
+      20,
+      198,
+      10,
+      13
+    ],
+    [
+      "Vakarinė įvaža",
+      -44,
+      198,
+      26,
+      31
+    ],
+    [
+      "Kvartalas",
+      -51.12,
+      114.07,
+      208,
+      208
+    ]
+  ]
+}

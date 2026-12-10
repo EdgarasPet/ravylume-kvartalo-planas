@@ -1,0 +1,44 @@
+{
+  "area_m2": 18.46349964687273,
+  "under_canopy_m2": 18.45823334484241,
+  "overlap_m2": {
+    "0ea6d938-7237-47b3-8bc0-5c4300b9941d": 0.0,
+    "be351347-ce0f-419a-9a55-614a2d6ddb37": 0.0,
+    "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f": 0.0,
+    "c4eb90dd-3d60-43e3-8556-c3ca868981d6": 0.0,
+    "facade-paving-ebd56251-7e6f-5cb8-b856-2edc111e3851": 3.208608243047809e-17
+  },
+  "links_m": {
+    "0ea6d938-7237-47b3-8bc0-5c4300b9941d": 0.0,
+    "be351347-ce0f-419a-9a55-614a2d6ddb37": 5.653596819724571
+  },
+  "proposed_axis_m": [
+    [
+      24.567713685411153,
+      211.18589105612313
+    ],
+    [
+      24.47,
+      210.04
+    ],
+    [
+      24.96,
+      203.02
+    ],
+    [
+      26.75,
+      202.96
+    ],
+    [
+      26.75,
+      201.34196196347204
+    ]
+  ],
+  "axis_length_m": 11.596173385810252,
+  "minimum_clearance_m": 0.5176801128827089,
+  "missing_before_m2": 5.782344687637312,
+  "missing_after_m2": 0.0,
+  "status": "Hypothesis only. Exterior walk from historical approach to approach. Real floor, slope, posts, threshold and actual door position remain unverified.",
+  "map_hash": "8461972313e086fdb678322c881182c2bd06e33f157752792d845f9049f27e13",
+  "included": true
+}

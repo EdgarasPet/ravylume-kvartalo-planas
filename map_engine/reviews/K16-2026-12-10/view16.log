@@ -1,0 +1,17 @@
+PASS: optional entrance notes survive a drawing refresh without moving the camera or changing the work boundary
+PASS: manifest/network failures and SVG hash mismatch retain the current map
+PASS: verified map replacement preserves zoom and the selected boundary overlay
+PASS: same release performs no asset fetch or navigation
+PASS: viewer navigation requires fetched HTML with matching release root and canvas
+PASS: viewer update persists live camera, selected zone and release watermark before navigation
+PASS: old releases cannot roll back the viewer and matching hashes advance the watermark
+PASS: shared view and immediate pagehide preserve the latest camera
+PASS: zone-only links fit the pilot and expose clear Lithuanian labels
+PASS: an explicit view wins over zone fit and saved camera, including on resize
+PASS: boundary preference persists and legacy windows never draw a guessed boundary
+PASS: selected zones refit on resize while a manually moved camera stays put
+PASS: native zone select keyboard navigation does not pan and Escape returns focus
+PASS: metadata stays text, invalid zones are excluded and legacy paths cannot become real boundaries
+PASS: a fresh viewer restores only camera preferences and resolves zone data from the new release
+PASS: real build embeds safely escaped metadata in its checksum and preserves authoritative SVG bytes
+PASS: 16 map viewer acceptance groups.

@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "Pritaikytos 22 patvirtintos K5–K14 pataisos ec633b7f. Tęsiama jungčių patikra.",
+  "current_task": "K16 ir K15 pritaikyti. Suvienodintos sandūros ir ženklinimas, atnaujinta šiaurinė prieiga.",
   "current_zone": "whole-district",
-  "next_action": "Patikrinti šiaurinį dviračių tako posūkį ir siūlomą praėjimą po stogeliu. Saugomos atramos paliekamos.",
-  "checkpoint_map_hash": "ec633b7f04bd9abe5db8c65e79c2b34072269d9535f221cc6fe7c44a70f00164",
+  "next_action": "Pagal papildomą vietos vaizdą patikslinti praėjimą po stogeliu, slenkstį ir durų padėtį.",
+  "checkpoint_map_hash": "8461972313e086fdb678322c881182c2bd06e33f157752792d845f9049f27e13",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,

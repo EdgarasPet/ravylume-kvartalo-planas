@@ -1,0 +1,184 @@
+{
+  "source_sha256": "ec633b7f04bd9abe5db8c65e79c2b34072269d9535f221cc6fe7c44a70f00164",
+  "operations": 34,
+  "runs": {
+    "west": {
+      "before": {
+        "count": 11,
+        "length_m": [
+          2.052281,
+          2.233529
+        ],
+        "width_m": [
+          0.216776,
+          0.237708
+        ],
+        "centre_chord_m": [
+          7.711695,
+          16.134827
+        ],
+        "edge_gap_m": [
+          5.636655,
+          14.05042
+        ]
+      },
+      "after": {
+        "count": 12,
+        "length_m": [
+          2.0,
+          2.0
+        ],
+        "width_m": [
+          0.22,
+          0.22
+        ],
+        "centre_chord_m": [
+          7.999519,
+          8.0
+        ],
+        "edge_gap_m": [
+          5.996039,
+          5.9999
+        ]
+      },
+      "axis_pitch_m": 8.0,
+      "interpolated_proposal": [
+        [
+          30.083290816721604,
+          154.04492772641655
+        ]
+      ],
+      "maximum_centroid_shift_m": 0.2888305906647209,
+      "min_road_edge_m": 2.418535958042561,
+      "ids": [
+        "paint-2fb52f20-924f-5e31-9a3b-216f776f108f",
+        "paint-f7eb693e-21b2-5f7f-a322-69ccae5f73bf",
+        "paint-894e4f5d-65de-5a27-bd1d-f0fc16f00cd4",
+        "paint-9d84638e-7cab-525f-b29c-b8d26a781127",
+        "paint-970e5d48-e50b-55b9-bde9-84c2952c1aac",
+        null,
+        "paint-b3f47199-7ebe-583c-8d7c-52515ec39e38",
+        "paint-b98736ff-7bec-59fa-b656-cb751b2ad55d",
+        "paint-5e1f6134-24df-5fdb-860b-6a8cfb697354",
+        "paint-ebd49494-ae36-506a-823f-028a9e3f8274",
+        "paint-a0cde1fd-609e-5882-bf41-f29a4bca2782",
+        "paint-c95740cc-f33b-5be9-8bdd-529f377fde7d"
+      ]
+    },
+    "approach": {
+      "before": {
+        "count": 3,
+        "length_m": [
+          3.062201,
+          3.166386
+        ],
+        "width_m": [
+          0.216415,
+          0.245874
+        ],
+        "centre_chord_m": [
+          3.966258,
+          4.045832
+        ],
+        "edge_gap_m": [
+          0.842871,
+          0.974517
+        ]
+      },
+      "after": {
+        "count": 3,
+        "length_m": [
+          3.0,
+          3.0
+        ],
+        "width_m": [
+          0.22,
+          0.22
+        ],
+        "centre_chord_m": [
+          3.999999,
+          3.999999
+        ],
+        "edge_gap_m": [
+          0.999794,
+          0.999804
+        ]
+      },
+      "axis_pitch_m": 4.0,
+      "interpolated_proposal": [],
+      "maximum_centroid_shift_m": 0.02291668694614935,
+      "min_road_edge_m": 2.8609584689810146,
+      "ids": [
+        "paint-e08d073f-45d4-5bdb-b0bc-2fa0eeb182cf",
+        "paint-19d5c3d5-d189-5392-bcd1-9b5e14559ae5",
+        "paint-167816a3-f5ad-5bd4-84bc-638491712ca0"
+      ]
+    },
+    "east": {
+      "before": {
+        "count": 19,
+        "length_m": [
+          1.899446,
+          2.214644
+        ],
+        "width_m": [
+          0.219887,
+          0.246998
+        ],
+        "centre_chord_m": [
+          7.635938,
+          8.899609
+        ],
+        "edge_gap_m": [
+          5.564281,
+          6.835009
+        ]
+      },
+      "after": {
+        "count": 19,
+        "length_m": [
+          2.0,
+          2.0
+        ],
+        "width_m": [
+          0.22,
+          0.22
+        ],
+        "centre_chord_m": [
+          7.999565,
+          8.0
+        ],
+        "edge_gap_m": [
+          5.995883,
+          5.999924
+        ]
+      },
+      "axis_pitch_m": 8.0,
+      "interpolated_proposal": [],
+      "maximum_centroid_shift_m": 0.5042440892263935,
+      "min_road_edge_m": 1.8978422424547021,
+      "ids": [
+        "paint-e456272a-77f9-5cdc-942b-d421e9b01e09",
+        "paint-0750e97f-b268-5452-835e-c4fdb84594b6",
+        "paint-ec49561b-a862-5665-bd0b-319309cfc2fb",
+        "paint-8d65d060-6aed-5883-b2ab-d5c099a53170",
+        "paint-1676d4db-f428-5bb1-b19e-1bee1e4f3d96",
+        "paint-21cee32a-17d4-5df0-b495-07d476bbaa1a",
+        "paint-ef926696-c1d5-5923-8905-c7c31e01067a",
+        "paint-99f8e675-a1c6-5756-971d-e270df28d064",
+        "paint-a1886061-e3c0-5302-bc19-2b3553dbe75a",
+        "paint-4f8e67ce-ee49-51af-8d06-dce5857be2ee",
+        "paint-f037bcfe-ca22-5453-b218-2067c13dc503",
+        "paint-a5ee7e72-8c62-57cb-9fc0-ccb02e98107b",
+        "paint-2a24acf2-e666-57ba-a1d7-a3fff4496f2c",
+        "paint-1ff57539-e34a-5fd4-a28a-59759643771f",
+        "paint-8c9cc934-fd25-55f3-919c-322993c79e2c",
+        "paint-a1dd044d-c0fe-573e-ae29-91f98ddf6834",
+        "paint-971443e8-412d-5d0b-82a1-867a58fdaaa7",
+        "paint-9c3e485b-27fe-5228-86bc-0dfcf1e61d77",
+        "paint-b1ca7ecd-ed71-53f2-8f70-c32e998baa36"
+      ]
+    }
+  },
+  "scope": "Plan units only. Equal steps along individual lane axes, not surveyed or regulatory verification. Untouched solid lines, junction tips and crossings."
+}

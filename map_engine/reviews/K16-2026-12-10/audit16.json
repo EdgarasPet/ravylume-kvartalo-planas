@@ -1,0 +1,932 @@
+{
+ "svg": "2d344bf4c78c47aeac1c8fe742645f8a1ca42584586381e631da6f068b4a74bc",
+ "counts": {
+  "unchanged_filled": 6,
+  "metric_edges": 8,
+  "nonphysical_strokes": 57,
+  "projection_edges": 11,
+  "lawn_edges": 10
+ },
+ "rows": [
+  [
+   "auto-building-0682bbb0-a884-561b-8101-28094eec32c2",
+   "rgb(103, 102, 107)",
+   "rgb(103, 102, 107)",
+   "rgb(24, 38, 33)",
+   "5.4px",
+   "rgb(103, 102, 107)",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "d284c7d7-7c59-449e-8df5-a48eaf4ce54a",
+   "rgb(133, 157, 119)",
+   "rgb(133, 157, 119)",
+   "rgb(24, 38, 33)",
+   "5.4px",
+   "rgb(133, 157, 119)",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "32365a03-0172-435c-903d-db83496fa6ce",
+   "#989b96",
+   "#989b96",
+   "rgb(24, 38, 33)",
+   "5.4px",
+   "rgb(152, 155, 150)",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "f7cdb796-2989-47ad-a448-b97092de4e82",
+   "#989b96",
+   "#989b96",
+   "rgb(24, 38, 33)",
+   "5.4px",
+   "rgb(152, 155, 150)",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "9a13894d-2531-44be-ade9-a186a388a989",
+   "rgb(225, 207, 173)",
+   "rgb(225, 207, 173)",
+   "rgb(24, 38, 33)",
+   "5.4px",
+   "rgb(225, 207, 173)",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "3453c0fe-c9e8-46e5-bf61-d45e75abd9e8",
+   "rgb(96, 110, 116)",
+   "rgb(96, 110, 116)",
+   "rgb(24, 38, 33)",
+   "5.4px",
+   "rgb(96, 110, 116)",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "161d38cf-bd60-4e94-ace0-9d7a17491f85",
+   "none",
+   "rgb(225, 207, 173)",
+   "rgb(116, 115, 108)",
+   "0.15px",
+   "rgb(188, 185, 174)",
+   "0.134px",
+   "none"
+  ],
+  [
+   "6277648c-12e6-4eb2-ad1c-34c0c6bd593e",
+   "none",
+   "rgb(225, 207, 173)",
+   "rgb(116, 115, 108)",
+   "0.15px",
+   "rgb(188, 185, 174)",
+   "0.134px",
+   "none"
+  ],
+  [
+   "a8fd8780-bb83-4f07-b8cb-205973cc27e0",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "ee0dea61-4de1-4315-9566-885d7192b5a6",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "fbd2d111-9e29-4d25-b30e-07ef909f87c9",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "bb735c80-35a8-4d47-affb-5005edbb1e2b",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "1ce8b9b1-f2ea-4851-8226-b720e30d58ab",
+   "none",
+   "rgb(150, 159, 158)",
+   "rgb(98, 105, 102)",
+   "0.12px",
+   "rgb(150, 159, 158)",
+   "0.095px",
+   "none"
+  ],
+  [
+   "b2bd057c-a57c-489c-a585-3a62b2f03341",
+   "none",
+   "#989b96",
+   "rgb(98, 105, 102)",
+   "0.12px",
+   "rgb(152, 155, 150)",
+   "0.095px",
+   "none"
+  ],
+  [
+   "f652076e-b77a-451f-adef-95a870357651",
+   "none",
+   "#989b96",
+   "rgb(98, 105, 102)",
+   "0.12px",
+   "rgb(152, 155, 150)",
+   "0.095px",
+   "none"
+  ],
+  [
+   "33616dfb-d341-45d6-8493-477f51144dc1",
+   "none",
+   "#989b96",
+   "rgb(98, 105, 102)",
+   "0.12px",
+   "rgb(152, 155, 150)",
+   "0.095px",
+   "none"
+  ],
+  [
+   "db16cf28-e411-4cc0-89b0-a821984484ff",
+   "none",
+   "#989b96",
+   "rgb(98, 105, 102)",
+   "0.12px",
+   "rgb(152, 155, 150)",
+   "0.095px",
+   "none"
+  ],
+  [
+   "7c774564-b521-45ca-9dd7-6cd4a6b76409",
+   "none",
+   "rgb(225, 207, 173)",
+   "rgb(116, 115, 108)",
+   "0.15px",
+   "rgb(188, 185, 174)",
+   "0.134px",
+   "none"
+  ],
+  [
+   "ff9dfb84-100f-42ee-a41e-304a46612f9a",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "667cf8fc-60fd-46e1-a2cd-2635a4ba6c01",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "3e3e2f6b-d737-433d-89ff-e9919dfbbbff",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "edaf714c-4cbb-41a9-99ff-a245da58038b",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "33dd962b-017e-41bd-b9b7-82308fe35362",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "b8f2912f-2145-45c0-adcd-0a590dfe75c0",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "86ef6532-1084-405e-b5ed-8ad3ae233353",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "bffcce34-dac6-4bee-a633-490b9f8577ea",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "b459103e-bc70-467b-adb2-1df02838c716",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "06b49cee-a2e6-4c4e-a9bd-8701e13a48a4",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "2be7effc-358e-4c3f-8230-ffc3531c3043",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "007b2cf9-f7ce-4ef4-8e5b-ef8baf46bc4c",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "b2ea43cf-d9a6-4b97-a5b6-f85101ef3410",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "9bba479e-ed8a-423e-875a-42ff4549c5da",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "dde58471-1296-4102-8a0f-20952d8374fb",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "b1dc77cc-8a6e-4642-a31b-ea7597e70b0c",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "9632ae2a-115e-4535-9e90-42773bb85da7",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "b763b08d-f4fe-456d-821e-dedc1a3f43b4",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "4fac77be-541b-4c2d-9e47-aec7b25980f4",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "e586ba21-c43d-411e-9319-389d62142138",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "37f3f843-427a-4f3e-b3ab-77c4468e248c",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "1b61293f-8cbc-45ca-bfdc-7fb4689cdcf6",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "61411361-0156-4261-949c-e87c3a36e7f8",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "b4606fef-7a7f-484a-b55c-9b45ee30e245",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "d6ab0d09-8349-49f2-b047-378c813573b5",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "92cba677-765c-43b9-b1d8-ace8af09ee03",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "afe0fd9d-bdc4-4674-88eb-7707ce002096",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "17adebcd-636a-46c7-952d-732c5444cde5",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "4667bf03-482c-4911-baf5-68cb42c31fb3",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "f9f3cbe3-d83f-4dae-93ce-0a1fd39473c9",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "ae215b84-6694-49f4-814e-f351d4c035c4",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "fb68e9a1-45d9-4b6e-b5e9-3d57cf2f68dd",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "47995dee-4a09-4174-bebe-0eaf1c174283",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "06ac3102-098d-49e8-93f3-9211eaca646c",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "b014d8fe-b17e-4f12-9337-067b922f887b",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "301eda73-d385-4f36-830b-dcece8170886",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "fcf4893d-4144-4656-913c-986cb8c36f93",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "676d4f30-3de9-42aa-811c-1c58076f672b",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "215c60ba-0f52-443d-976a-8d7537a1fe08",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "6bf8838f-afd3-47fd-b82a-df7951d0d03b",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "ce9a5d29-dd05-4642-b51b-f949a649dee3",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "c19ff2a5-b1b1-48db-8af9-5d8a929f3e64",
+   "none",
+   "rgb(223, 132, 108)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "ef24a8c1-cd2d-4ba7-bce1-5068a8c371eb",
+   "none",
+   "rgb(129, 154, 120)",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "none"
+  ],
+  [
+   "f734c8a8-aeb3-40de-9399-4460f25d418f",
+   "none",
+   "rgb(129, 154, 120)",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "none"
+  ],
+  [
+   "d64a0130-dd5c-4c7e-ba30-c1158da88e36",
+   "none",
+   "rgb(129, 154, 120)",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "none"
+  ],
+  [
+   "989a3738-3e82-4a73-b1e5-8913dbd77f05",
+   "none",
+   "rgb(129, 154, 120)",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "none"
+  ],
+  [
+   "e491fcd1-568b-4e2d-ad27-3fc3fc9be194",
+   "none",
+   "rgb(129, 154, 120)",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "none"
+  ],
+  [
+   "ca0e056e-6af6-4c8f-adc6-d85f4d0e3019",
+   "none",
+   "rgb(129, 154, 120)",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "none"
+  ],
+  [
+   "e7826220-843c-485b-bb0e-eb61ddecf86e",
+   "none",
+   "rgb(129, 154, 120)",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "none"
+  ],
+  [
+   "6df037d3-f003-4448-80bd-b5af135ea737",
+   "none",
+   "rgb(129, 154, 120)",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "none"
+  ],
+  [
+   "9d89222c-19a3-46a3-9e77-788986aa80d6",
+   "none",
+   "rgb(129, 154, 120)",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "none"
+  ],
+  [
+   "88505005-c9f4-41b7-b78e-a8957768da12",
+   "none",
+   "rgb(225, 207, 173)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "e47c587c-ef85-4425-80ee-ce40229c6932",
+   "none",
+   "#b8bbb0",
+   "rgb(98, 105, 102)",
+   "0.12px",
+   "rgb(184, 187, 176)",
+   "0.095px",
+   "none"
+  ],
+  [
+   "eae69c75-d72b-458b-a074-c3a753335771",
+   "none",
+   "#b8bbb0",
+   "rgb(98, 105, 102)",
+   "0.12px",
+   "rgb(184, 187, 176)",
+   "0.095px",
+   "none"
+  ],
+  [
+   "d6d4c35b-a34a-4728-b8f1-9010814ecd34",
+   "none",
+   "#b8bbb0",
+   "rgb(98, 105, 102)",
+   "0.12px",
+   "rgb(184, 187, 176)",
+   "0.095px",
+   "none"
+  ],
+  [
+   "dd198a47-fdac-4526-9c97-15f3af9661e6",
+   "none",
+   "#b8bbb0",
+   "rgb(98, 105, 102)",
+   "0.12px",
+   "rgb(184, 187, 176)",
+   "0.095px",
+   "none"
+  ],
+  [
+   "82550f66-78ad-456a-9846-054646aaf847",
+   "none",
+   "#b8bbb0",
+   "rgb(98, 105, 102)",
+   "0.12px",
+   "rgb(184, 187, 176)",
+   "0.095px",
+   "none"
+  ],
+  [
+   "6b7b0a15-f064-4efb-97d1-2ae91a0301ae",
+   "none",
+   "rgb(201, 186, 161)",
+   "rgb(116, 115, 108)",
+   "0.15px",
+   "rgb(188, 185, 174)",
+   "0.134px",
+   "none"
+  ],
+  [
+   "f18bfd72-d98a-442a-b9e5-9441cd27d240",
+   "none",
+   "rgb(201, 186, 161)",
+   "rgb(116, 115, 108)",
+   "0.15px",
+   "rgb(188, 185, 174)",
+   "0.134px",
+   "none"
+  ],
+  [
+   "fe5b0cc2-29f7-45df-9b29-52661e3d91e4",
+   "none",
+   "rgb(225, 207, 173)",
+   "rgb(116, 115, 108)",
+   "0.15px",
+   "rgb(188, 185, 174)",
+   "0.134px",
+   "none"
+  ],
+  [
+   "c9f2abea-516b-4eb0-a8c6-6caf3b3101ec",
+   "none",
+   "rgb(225, 207, 173)",
+   "rgb(116, 115, 108)",
+   "0.15px",
+   "rgb(188, 185, 174)",
+   "0.134px",
+   "none"
+  ],
+  [
+   "7b019244-b700-4ebf-a685-b844a9a10e74",
+   "none",
+   "rgb(129, 154, 120)",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "rgb(105, 124, 97)",
+   "0.018px",
+   "none"
+  ],
+  [
+   "fa3a1882-d4d3-47ae-8195-3dadf919e4aa",
+   "none",
+   "rgb(76, 92, 100)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "9834519b-8218-41ed-a8c3-9fdc62c68a64",
+   "none",
+   "rgb(76, 92, 100)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "cc59de5d-8096-4c43-b820-9991ed1b42b4",
+   "none",
+   "rgb(76, 92, 100)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "d93c0ae7-706b-4a6c-ba3d-1c222de5c3ec",
+   "none",
+   "rgb(76, 92, 100)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "85ff7cbb-fc1b-4017-9d04-311ba3766c32",
+   "none",
+   "rgb(76, 92, 100)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "32be6819-f333-4362-bc72-7837a17a7b26",
+   "none",
+   "rgb(76, 92, 100)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "dd01998b-ed00-4695-8fd4-b791903b0af9",
+   "none",
+   "rgb(76, 92, 100)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "da1baff8-4486-4dc7-b22c-9a49c8a05ee8",
+   "none",
+   "rgb(76, 92, 100)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "d314fb7c-67f5-4526-926e-05ec0702a9e9",
+   "none",
+   "rgb(76, 92, 100)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "dd0cb4de-ad6e-456a-9030-a479e8527443",
+   "none",
+   "rgb(98, 113, 122)",
+   "none",
+   "5.4px",
+   "none",
+   "3.1px",
+   "non-scaling-stroke"
+  ],
+  [
+   "59eea544-94ac-43bf-8b68-8a8a65f4fc28",
+   "none",
+   "rgb(201, 186, 161)",
+   "rgb(116, 115, 108)",
+   "0.15px",
+   "rgb(188, 185, 174)",
+   "0.134px",
+   "none"
+  ],
+  [
+   "8fa292a6-eca6-4071-84ac-adc13eff1c78",
+   "none",
+   "rgb(150, 159, 158)",
+   "rgb(98, 105, 102)",
+   "0.12px",
+   "rgb(150, 159, 158)",
+   "0.095px",
+   "none"
+  ]
+ ]
+}
