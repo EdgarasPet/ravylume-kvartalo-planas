@@ -1,0 +1,140 @@
+{
+  "sample_clearances_m": {
+    "CAR-A-south-gate-departure": [
+      5.8915
+    ],
+    "CAR-B-south-gate-departure": [
+      8.3275
+    ],
+    "CAR-D_N_E-true-N-out-connector": [
+      0.3078
+    ],
+    "CAR-D_W_N-true-N-out-connector": [
+      0.6937
+    ],
+    "CAR-D_W_S-true-N-out-connector": [
+      1.1173
+    ],
+    "CAR-FRONT_E-true-N-out-connector": [
+      2.6702
+    ],
+    "CAR-local-E-inbound": [
+      6.9111
+    ],
+    "CAR-local-S-inbound": [
+      5.9865
+    ],
+    "CAR-main-street-continuation": [
+      6.5666
+    ],
+    "CAR-N-in-stub": [
+      8.7093
+    ],
+    "CAR-N-out-stub": [
+      7.4334
+    ],
+    "CAR-N-to-D_N_E": [
+      4.9689
+    ],
+    "CAR-N-to-D_W_N": [
+      0.9657
+    ],
+    "CAR-N-to-D_W_S": [
+      4.5919
+    ],
+    "CAR-N-to-FRONT_E": [
+      4.9689
+    ],
+    "CAR-N-to-WEST_INNER": [
+      9.7219
+    ],
+    "CAR-north-D_N_E-arrival": [
+      4.9689
+    ],
+    "CAR-north-D_N_E-departure": [
+      0.3078
+    ],
+    "CAR-north-D_W_N-arrival": [
+      0.9657
+    ],
+    "CAR-north-D_W_N-departure": [
+      0.6937
+    ],
+    "CAR-north-D_W_S-arrival": [
+      4.5919
+    ],
+    "CAR-north-D_W_S-departure-local": [
+      2.6388
+    ],
+    "CAR-north-D_W_S-departure": [
+      1.1173
+    ],
+    "CAR-north-FRONT_E-arrival": [
+      4.9689
+    ],
+    "CAR-north-FRONT_E-departure": [
+      2.6702
+    ],
+    "CAR-north-WEST_INNER-arrival": [
+      8.7093
+    ],
+    "CAR-north-WEST_INNER-departure": [
+      7.4334
+    ],
+    "CAR-S-portal-out-stub": [
+      5.7016
+    ],
+    "CAR-south-LOADING-departure": [
+      5.7016
+    ],
+    "CAR-west-external-arrival": [
+      16.3763
+    ],
+    "CAR-WEST_INNER-true-N-out-connector": [
+      8.7884
+    ],
+    "LCV-N-in-stub": [
+      8.4623
+    ],
+    "LCV-N-to-CONTAINERS": [
+      9.3562
+    ],
+    "LCV-N-to-southern-service-approach": [
+      9.3562
+    ],
+    "LCV-north-CONTAINERS-arrival": [
+      8.4623
+    ],
+    "LCV-north-LOADING-arrival": [
+      8.4623
+    ],
+    "LCV-S-portal-out-stub": [
+      5.5519
+    ],
+    "LCV-south-LOADING-departure": [
+      5.5519
+    ],
+    "RIGID-N-in-stub": [
+      8.4649
+    ],
+    "RIGID-N-to-CONTAINERS": [
+      8.9207
+    ],
+    "RIGID-N-to-southern-service-approach": [
+      8.9207
+    ],
+    "RIGID-north-CONTAINERS-arrival": [
+      8.4649
+    ],
+    "RIGID-north-LOADING-arrival": [
+      8.4649
+    ]
+  },
+  "reverse": {
+    "initial_x": -0.23340486442095987,
+    "outside_area_m2": 0.0,
+    "clearance_m": 0.19519395621144825,
+    "existing_bays_intersection_m2": 0.0
+  },
+  "method": "Bay [-9.55,-3.05] \u00d7 [-5.10,-2.90], frame origin on west row SW aisle facing end, x toward NE, y toward aisle. Sample archived vehicles every 0.025 m. CAR 4.5 \u00d7 1.8 m, rear axle follows 5.45 m straight and two reverse mirrored R4.2 arcs from y=1.20 to -4.00, final x=-8.00. Sample 900 intervals per arc. No mirrors or moving obstacles."
+}

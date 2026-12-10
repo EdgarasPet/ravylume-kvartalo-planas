@@ -66,6 +66,8 @@
       stroke-linejoin: miter;
       &:nth-of-type(2) { stroke-width: .065; stroke: #c0c4b9; }
     }
+    /* The two walks are paved continuously across this survey boundary. */
+    #rv-plan-canvas g[data-object-id="f7333572-7a38-4ef9-a66c-a70ec214fefd"] > path[fill="none"] { stroke: none; }
     /* Optional screen-only grain control. Geometry and pattern scale stay intact. */
     #rv-simple-plan[data-quiet="true"] #rv-plan-canvas pattern:is([id="site-finish-pavement-_2362717a"],[id="site-finish-pavement-_234c5c64"]) circle { opacity: .07; }
     /* Review notes are an optional layer. The authored drawing remains intact. */
@@ -130,7 +132,74 @@
     root.dataset.ready = 'true';
     const canvas = root.querySelector('#rv-plan-canvas');
     // Preserve assistive names without a browser tooltip over the drawing.
+    // K18. Finish only identical two-way endpoints of paired concrete strokes.
+    // Never close a gap across an entrance, infer a T branch or move a boundary.
+    const finishKerbs = svg => {
+      if (svg.querySelector?.('[data-kerb-joint]')) return;
+      const nodes = new Map();
+      const colours = new Set(['#bcb9ae', 'rgb(188, 185, 174)', 'rgb(225, 207, 173)', 'rgb(201, 186, 161)']);
+      const key = p => [Math.fround(p.x), Math.fround(p.y)].join(',');
+      for (const group of svg.querySelectorAll?.('g[data-object-id]') || []) {
+        if (group.children.length !== 2 || group.closest('[transform],defs,clipPath,mask,[data-kind="reference-line"]')) continue;
+        const [rim, face] = group.children;
+        if (face.localName !== 'path' || !colours.has(face.getAttribute('stroke')) ||
+            face.getAttribute('fill') !== 'none' || rim.getAttribute('fill') !== 'none' ||
+            face.hasAttribute('transform') || rim.hasAttribute('transform')) continue;
+        const d = face.getAttribute('d') || '';
+        if (rim.getAttribute('d') !== d || !/^M[^MmZz]+$/.test(d)) continue;
+        const length = face.getTotalLength();
+        if (!(length > 0)) continue;
+        // Fit whole modules between ends, keeping the narrow transverse seam
+        // away from corners. A short cut stone needs no extra seam.
+        const pitch = length / Math.max(1, Math.round(length));
+        face.style.strokeDasharray = pitch > .35 ? (pitch - .018) + ' .018' : 'none';
+        face.style.strokeDashoffset = String((pitch - .018) / 2);
+        rim.style.strokeLinecap = face.style.strokeLinecap = 'butt';
+        for (const start of [true,false]) {
+          const p = face.getPointAtLength(start ? 0 : length);
+          const k = key(p);
+          if (!nodes.has(k)) nodes.set(k, []);
+          nodes.get(k).push({p,face,group,length,start});
+        }
+      }
+      const finished = new Set();
+      for (const [k, ends] of nodes) {
+        if (ends.length !== 2 || ends[0].group === ends[1].group ||
+            ends[0].group.parentNode !== ends[1].group.parentNode ||
+            ends.some(e => e.length < .24)) continue;
+        const [a,b] = ends, p = a.p;
+        const point = (e,s) => e.face.getPointAtLength(e.start ? s : e.length-s);
+        const coords = q => q.x+' '+q.y;
+        const pts = [.115,.08,.04].map(s=>point(a,s)).concat(p,[.04,.08,.115].map(s=>point(b,s)));
+        const u = pts[2], v = pts[4];
+        if ((u.x-p.x)*(v.x-p.x)+(u.y-p.y)*(v.y-p.y) > .0012) continue;
+        const joint = document.createElementNS('http://www.w3.org/2000/svg','g');
+        joint.setAttribute('data-kerb-joint',k);
+        joint.setAttribute('pointer-events','none');
+        for (const [stroke,width] of [['#74736c','.15'],['#bcb9ae','.134']]) {
+          const path = document.createElementNS(joint.namespaceURI,'path');
+          path.setAttribute('d','M'+pts.map(coords).join(' L'));
+          path.setAttribute('fill','none');
+          path.setAttribute('stroke',stroke);
+          path.setAttribute('stroke-width',width);
+          path.setAttribute('stroke-linejoin','round');
+          joint.appendChild(path);
+        }
+        b.group.after(joint);
+        finished.add(k);
+      }
+      // Retire only matched legacy cap triples. Leave unrelated repairs intact.
+      for (const cap of svg.querySelectorAll?.('g[data-object-id="k5-kerb-joints-20261210"] > circle') || []) {
+        const p = {x: +cap.getAttribute('cx'), y: +cap.getAttribute('cy')};
+        if (!finished.has(key(p))) continue;
+        for (const item of [cap.previousElementSibling,cap,cap.nextElementSibling]) {
+          if (item) item.setAttribute('display','none');
+        }
+      }
+    };
+
     const prepareDrawing = svg => {
+      finishKerbs(svg);
       for (const title of svg.querySelectorAll?.('title') || []) {
         const owner = title.parentElement;
         if (owner && !owner.hasAttribute('aria-label')) {
