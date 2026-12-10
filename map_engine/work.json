@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K23 · Vienodo pločio vejos juosta prie konteinerių ir tako ribos patikra.",
+  "current_task": "K24 · Mažojo kiemo tako jungtis su konteinerių aikštele ir įvaža.",
   "current_zone": "small-courtyard",
-  "next_action": "Patikrinti manevravimo ir pėsčiųjų maršrutų tęstinumą nuo aikštelės iki įėjimų.",
-  "checkpoint_map_hash": "96501f56107a36318a25dd4d24eb1042a5760f5414e969019df97a8378648066",
+  "next_action": "Sutikrinti pėsčiųjų maršrutą nuo mažojo kiemo iki pastato įėjimo su vietos duomenimis.",
+  "checkpoint_map_hash": "cb37d99ebbc3188ab376bd9f79072528c2b7778d5b26bd13d9e9b45c8502e012",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,

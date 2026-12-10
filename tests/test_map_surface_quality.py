@@ -18,6 +18,27 @@ def findings(*parts):
 
 
 class TestSurfaceQuality(unittest.TestCase):
+    def test_alternating_walk_return(self):
+        from math import cos, sin, radians
+        from shapely.geometry import LinearRing
+        from map_engine.surface_quality import _reverse_turns
+
+        def bend(directions):
+            pts = [(-2, 0), (0, 0)]
+            angle = 0
+            for direction in directions:
+                for _ in range(30):
+                    angle += 3 * direction
+                    x, y = pts[-1]
+                    pts.append((x + .05*cos(radians(angle)), y + .05*sin(radians(angle))))
+            return pts + [(pts[-1][0], 6), (-2, 6)]
+
+        pts = bend([1, -1, 1])
+        for ring in (pts, pts[::-1], pts[20:] + pts[:20]):
+            self.assertEqual(len(list(_reverse_turns(LinearRing(ring)))), 1)
+        for turns in ([1], [1, -1]):
+            self.assertFalse(list(_reverse_turns(LinearRing(bend(turns)))))
+
     def test_buffer_repair_rotates_and_does_not_repeat(self):
         from shapely.affinity import rotate
         from shapely.geometry import Polygon

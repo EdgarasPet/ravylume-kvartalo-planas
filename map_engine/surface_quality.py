@@ -2,12 +2,12 @@
 
 Inspect projected plan geometry, not paint pixels. Clip at the district boundary,
 ignore inset details and never infer a defect from a single free path endpoint.
-A report pin needs two opposing edges or a detached walking surface.
+Check shared edges, detached walking surfaces and compact reverse bends.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
-from math import hypot
+from math import atan2, degrees, hypot
 
 from shapely import STRtree, make_valid, union_all
 from shapely.geometry import LineString, Point, Polygon, box
@@ -250,6 +250,39 @@ def _lawn_wedges(sheets, masks, emit):
 
 
 
+def _reverse_turns(ring):
+    """Flag tight alternating turns between straights, in either winding.
+
+    Only inspect densely sampled returns. A normal tangent corner, a single
+    S transition or a deliberate sharp vertex should not trigger a repair.
+    """
+    pts = list(ring.coords)
+    edges = [(x-a, y-b) for (a,b), (x,y) in zip(pts, pts[1:])]
+    straight = [i for i, e in enumerate(edges) if hypot(*e) >= .6]
+    for start, end in zip(straight, straight[1:] + straight[:1]):
+        run = (edges[start+1:end] if end > start else edges[start+1:] + edges[:end])
+        if len(run) < 12 or max(hypot(*e) for e in run) > .20:
+            continue
+        length = sum(hypot(*e) for e in run)
+        if not 1 <= length <= 6:
+            continue
+        turns = []
+        for (a,b), (x,y) in zip(run, run[1:]):
+            angle = degrees(atan2(a*y-b*x, a*x+b*y))
+            if abs(angle) > 20:
+                break
+            if abs(angle) < .01:
+                continue
+            if turns and turns[-1]*angle > 0:
+                turns[-1] += angle
+            else:
+                turns.append(angle)
+        else:
+            if (len(turns) == 3 and min(map(abs, turns)) > 40
+                    and 65 < abs(sum(turns)) < 115):
+                yield pts[(start+1+len(run)//2) % len(edges)]
+
+
 def scan(root, emit):
     """Return coverage counts and emit local review pins without editing objects."""
     masks = []
@@ -270,6 +303,10 @@ def scan(root, emit):
         label = "Dangų persidengimas" if code == "surface_overlap" else "Tarpas tarp dangų"
         emit(code, [a,b], point.x, point.y, f"{label} apie {100*width:.1f} cm, ruožas {run:.2f} m.")
     walks = [s for s in sheets if s.kind == "walk"]
+    for walk in walks:
+        for x, y in _reverse_turns(walk.shape.exterior):
+            emit("surface_reverse_turn", [walk.key], x, y,
+                 "Trumpame tako posūkyje kryptis dukart keičiasi. Patikrinkite jungtį.")
     index = STRtree([s.shape for s in walks])
     reported = set()
     for i, s in enumerate(walks):
