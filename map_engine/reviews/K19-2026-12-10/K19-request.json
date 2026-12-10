@@ -1,0 +1,86 @@
+{
+ "title": "Trumpų borto sandūrų sujungimas",
+ "reason": "2 poros. Abiejų galų poslinkis iki 3,75 cm. Prieš taikant tikrinti gretimas dangas ir zonų ribas.",
+ "operations": [
+  {
+   "op": "set_attributes",
+   "object_id": "047f5e4a-d230-4e8d-a620-b13c6f028da1",
+   "target": [
+    0
+   ],
+   "attributes": {
+    "d": "M66.359 138.746 L61.499000 144.186500"
+   }
+  },
+  {
+   "op": "set_attributes",
+   "object_id": "047f5e4a-d230-4e8d-a620-b13c6f028da1",
+   "target": [
+    1
+   ],
+   "attributes": {
+    "d": "M66.359 138.746 L61.499000 144.186500"
+   }
+  },
+  {
+   "op": "set_attributes",
+   "object_id": "796bb4fa-88cd-4327-a7c8-8734e4f47934",
+   "target": [
+    0
+   ],
+   "attributes": {
+    "d": "M26.186 184.722 Q27.704 186.055 28.025 186.286 Q28.238 186.493 28.642 186.471 Q28.897 186.482 29.259 186.368 Q32.157 185.799 33.672000 182.182000"
+   }
+  },
+  {
+   "op": "set_attributes",
+   "object_id": "796bb4fa-88cd-4327-a7c8-8734e4f47934",
+   "target": [
+    1
+   ],
+   "attributes": {
+    "d": "M26.186 184.722 Q27.704 186.055 28.025 186.286 Q28.238 186.493 28.642 186.471 Q28.897 186.482 29.259 186.368 Q32.157 185.799 33.672000 182.182000"
+   }
+  },
+  {
+   "op": "set_attributes",
+   "object_id": "80d1a4cc-1827-4202-8427-e288c75a03ec",
+   "target": [
+    0
+   ],
+   "attributes": {
+    "d": "M45.036 162.85 L61.499000 144.186500"
+   }
+  },
+  {
+   "op": "set_attributes",
+   "object_id": "80d1a4cc-1827-4202-8427-e288c75a03ec",
+   "target": [
+    1
+   ],
+   "attributes": {
+    "d": "M45.036 162.85 L61.499000 144.186500"
+   }
+  },
+  {
+   "op": "set_attributes",
+   "object_id": "dffeb8ac-55c4-4e28-8aa7-19e29caa6fa6",
+   "target": [
+    0
+   ],
+   "attributes": {
+    "d": "M30.391 179.251 L33.672000 182.182000"
+   }
+  },
+  {
+   "op": "set_attributes",
+   "object_id": "dffeb8ac-55c4-4e28-8aa7-19e29caa6fa6",
+   "target": [
+    1
+   ],
+   "attributes": {
+    "d": "M30.391 179.251 L33.672000 182.182000"
+   }
+  }
+ ]
+}

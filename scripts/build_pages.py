@@ -12,11 +12,15 @@ from shutil import rmtree
 project = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(project))
 from map_engine.validation import validate_map
+from map_engine.quality import run as audit_plan
 from map_engine.zones import public_zones_payload
 
 report = validate_map(project)
 if not report['ok']:
     raise SystemExit(json.dumps(report, ensure_ascii=False, indent=2))
+quality = audit_plan(project)
+if not quality["ok"]:
+    raise SystemExit(json.dumps(quality["issues"], ensure_ascii=False, indent=2))
 revision = os.environ.get('GITHUB_SHA', report['map_hash'])
 if not re.fullmatch(r'[a-f0-9]{40,64}', revision):
     raise ValueError('Invalid publication revision')
@@ -88,6 +92,10 @@ plan_html = re.sub('|'.join(re.escape(marker) for marker in substitutions),
                    lambda match: substitutions[match.group()], template)
 plan_output = root / 'planas'
 plan_output.mkdir()
+if quality["map_hash"] != map_hash:
+    raise SystemExit("Map changed during quality audit")
+(plan_output / f'quality.{map_hash}.json').write_text(
+    json.dumps(quality, ensure_ascii=False, allow_nan=False), encoding="utf-8")
 (plan_output / f'map.{map_hash}.svg').write_bytes(map_bytes)
 (plan_output / 'index.html').write_text(plan_html, encoding='utf-8')
 (plan_output / f'index.{viewer_hash}.html').write_text(plan_html, encoding='utf-8')

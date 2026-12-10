@@ -1,0 +1,73 @@
+"""Small drawings make it possible to audit the location as well as the count."""
+import unittest
+from xml.etree import ElementTree as ET
+
+from map_engine.surface_quality import scan
+
+
+def rect(key, x, width=2, kind="walk", fill="#bbb", height=3):
+    return (f'<g data-object-id="{key}" data-kind="{kind}">'
+            f'<rect x="{x}" width="{width}" height="{height}" fill="{fill}"/></g>')
+
+
+def findings(*parts):
+    root = ET.fromstring('<svg>' + ''.join(parts) + '</svg>')
+    pins = []
+    scan(root, lambda *args: pins.append(args))
+    return pins
+
+
+class TestSurfaceQuality(unittest.TestCase):
+    def test_gap_position_after_transform(self):
+        out = findings('<g transform="translate(3 5)">', rect('walk', 0),
+                       rect('road', 2.08, kind='road'), '</g>')
+        self.assertEqual(len(out), 1)
+        code, ids, x, y, _ = out[0]
+        self.assertEqual((code, ids), ('surface_gap', ['road', 'walk']))
+        self.assertAlmostEqual(x, 5.04)
+        self.assertAlmostEqual(y, 6.5)
+
+    def test_sliver_and_duplicate_paving(self):
+        self.assertEqual(findings(rect('a', 0), rect('b', 1.91, kind='lawn'))[0][0],
+                         'surface_overlap')
+        self.assertFalse(findings(rect('a', 0), rect('b', 1.91)))
+        self.assertFalse(findings(rect('a', 0), rect('b', .3, width=.65, kind='road')))
+
+    def test_gap_occupied_by_kerb_or_fill(self):
+        a, b = rect('a', 0), rect('b', 2.08, kind='cycleway')
+        self.assertFalse(findings(a, b, rect('verge', 2, width=.08, kind='lawn')))
+        self.assertFalse(findings(a, b, rect('rim', 2, .08, 'kerb', '#bcb9ae')))
+        self.assertFalse(findings(a, b, '<g data-object-id="c"><path fill="none" '
+                                  'd="M2.04 0 V3" stroke="#74736c" stroke-width=".15"/></g>'))
+
+    def test_detached_walk_and_deliberate_separation(self):
+        a, b = rect('a', 0), rect('b', 2.35)
+        self.assertEqual([p[0] for p in findings(a, b)], ['surface_walk_break'])
+        self.assertFalse(findings(a, b, rect('street', 2, .35, 'road')))
+        self.assertFalse(findings(a, rect('b', 4)))
+        # The disconnected sheet may come after the two connected ones.
+        self.assertEqual(len(findings(rect('extension', -2), a, b)), 1)
+
+    def test_unfinished_taper(self):
+        cycle = ('<g data-object-id="c"><path fill="url(#site-finish-pavement-_23df846c)" '
+                 'd="M2 0 L2.15 3 H4 V0 Z"/></g>')
+        self.assertEqual(findings(rect('a', 0), cycle)[0][0], 'surface_gap')
+
+    def test_ignore_hidden_and_unsupported_geometry(self):
+        self.assertFalse(findings())
+        for attr in ('display="none"', 'visibility="hidden"', 'clip-path="url(#local)"'):
+            self.assertFalse(findings(rect('a', 0), f'<g {attr}>', rect('b', 2.05), '</g>'))
+        self.assertFalse(findings(rect('a', 0), '<g data-object-id="b" data-kind="lawn">'
+                                  '<path d="M2.05 0 Q3 2 2.05 3 H5 V0 Z" fill="green"/></g>'))
+
+    def test_district_clip_and_evenodd_hole(self):
+        self.assertFalse(findings('<defs><clipPath id="district"><circle cx="10" cy="10" r="2"/>'
+                                  '</clipPath></defs><g clip-path="url(#district)">',
+                                  rect('a', 0), rect('b', 2.05), '</g>'))
+        ring = ('<g data-object-id="a"><path fill-rule="evenodd" fill="url(#walkway-bond)" '
+                'd="M-2 -2 H8 V6 H-2Z M0 0 V3 H4 V0 Z"/></g>')
+        self.assertTrue(findings(ring, rect('b', .08, 3.84, 'cycleway')))
+
+
+if __name__ == '__main__':
+    unittest.main()

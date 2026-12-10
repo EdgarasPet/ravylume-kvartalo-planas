@@ -638,10 +638,23 @@ def _validate(repo, path, operations, request=None):
         errors.append({"code": "validation_unavailable", "message": "Shared map validation must be installed before approval or apply"})
     except (OSError, ValueError, TypeError) as exc:
         errors.append({"code": "shared_validation", "message": str(exc)})
+    quality = None
+    if not errors and registry.get("objects"):
+        from .quality import audit, compare
+        before = audit(_path(repo, SOURCE).read_bytes(), registry)
+        after = audit(document.data, registry)
+        quality = compare(before, after)
+        if quality["coverage_reductions"]:
+            warnings.append({"code": "quality_coverage_reduced",
+                             "message": "Sumažėjo atpažintų elementų skaičius. Patikrinkite, ar pašalinimas numatytas.",
+                             "counts": quality["coverage_reductions"]})
+        for finding in quality["added"]:
+            (errors if finding["severity"] == "error" else warnings).append(finding)
     return {"ok": not errors, "errors": errors, "warnings": warnings,
             "checks": {"local_xml_safety_and_references": not errors, "shared": shared.get("checks", {}) if shared else {},
                        "zones": zone_report.get("checks", {}) if zone_report else {}},
             "zone_validation": zone_report,
+            "quality": quality,
             "limits": list(dict.fromkeys((shared.get("limits", []) if shared else []) +
                                           (zone_report.get("limits", []) if zone_report else [])))}
 

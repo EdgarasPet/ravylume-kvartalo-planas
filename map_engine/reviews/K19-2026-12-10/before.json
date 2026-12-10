@@ -1,0 +1,88 @@
+{
+  "ok": true,
+  "map_hash": "61f3f673abba1cab2127295d27f166649b869af67c5e721212f2af7cd6b1898a",
+  "objects": 971,
+  "categories": {
+    "edge": "Bortai",
+    "surface": "Dangos",
+    "parking": "Stovėjimas",
+    "access": "Pastatai ir prieigos",
+    "drawing": "Brėžinys",
+    "marking": "Linijos ir simboliai"
+  },
+  "coverage": {
+    "door_symbols": 11,
+    "simple_footprints": 15,
+    "paint_shapes": 335,
+    "edge": {
+      "lines": 265,
+      "free_ends": 89
+    },
+    "surface": {
+      "polygons": 210,
+      "objects": 151
+    },
+    "parking": {
+      "row_surfaces": 16,
+      "marked_rows": 14,
+      "separators": 154,
+      "explicit_bays": 12
+    }
+  },
+  "errors": 0,
+  "review": 4,
+  "issues": [
+    {
+      "id": "0284e847554958a07a48",
+      "category": "edge",
+      "code": "edge_gap",
+      "objects": [
+        "047f5e4a-d230-4e8d-a620-b13c6f028da1",
+        "80d1a4cc-1827-4202-8427-e288c75a03ec"
+      ],
+      "x": 61.499,
+      "y": 144.186,
+      "message": "Bortų galai prasilenkia 4.3 cm. Patikrinti jungtį ir dangos ribą.",
+      "severity": "review"
+    },
+    {
+      "id": "9ed34813acf941305d9a",
+      "category": "edge",
+      "code": "edge_gap",
+      "objects": [
+        "796bb4fa-88cd-4327-a7c8-8734e4f47934",
+        "dffeb8ac-55c4-4e28-8aa7-19e29caa6fa6"
+      ],
+      "x": 33.672,
+      "y": 182.182,
+      "message": "Bortų galai prasilenkia 6.5 cm. Patikrinti jungtį ir dangos ribą.",
+      "severity": "review"
+    },
+    {
+      "id": "852ac39daf6d74873fb8",
+      "category": "edge",
+      "code": "edge_short_return",
+      "objects": [
+        "court-redesign-east-garden",
+        "e8517428-9246-4f66-be03-84ab83ce01e8"
+      ],
+      "x": 90.46,
+      "y": 294.586,
+      "message": "Borto galas iki skersinio borto ašies nesiekia 12.0 cm.",
+      "severity": "review"
+    },
+    {
+      "id": "b8be4291f8e3bbfb3128",
+      "category": "surface",
+      "code": "surface_overlap",
+      "objects": [
+        "court-redesign-walk-network",
+        "f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0"
+      ],
+      "x": 69.842,
+      "y": 272.323,
+      "message": "Dangų persidengimas apie 11.3 cm, ruožas 1.80 m.",
+      "severity": "review"
+    }
+  ]
+}

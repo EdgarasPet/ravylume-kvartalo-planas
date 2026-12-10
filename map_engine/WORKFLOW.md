@@ -162,3 +162,25 @@ Privaloma pagal Edgaro 2026-12-09 nurodymą pačiam tikrai įvertinti užbaigiam
 2026-12-07 visi 10 kriterijų įvykdyti. Priėmimas apėmė 111 Python testų, faktinio peržiūros scenarijaus būsenų testus, originalo validavimą ir visą GitHub Actions publikavimą. Gyvame Chrome patvirtinta paskelbta engine versija, 881 originalo objektas, trys peržiūros mygtukai, priartinimas ir kameros atkūrimas po puslapio perkrovimo. Iš tikros Chrome kameros gautas ribotas CLI kontekstas, sutikrinus to paties SVG hash.
 
 Visa draft → pritarimo patikra → apply → atšaukimo eiga išbandyta izoliuotose kopijose; atšaukimas veikė ir be laikino draft katalogo. Tikras `planas/map.svg` liko baitas į baitą nepakeistas. Konkretūs patikros duomenys ir kita darbo užduotis saugomi `map_engine/work.json`. Naujas žemėlapio pakeitimas toliau vykdomas pagal aukščiau aprašytą eigą.
+
+## K19
+
+Aplinkai reikia Python 3.12 ir numatytos Shapely versijos. Įdiegimas ir patikra projekto šaknyje
+
+    python -m pip install -r requirements.txt
+    python -m map_engine.cli quality
+    python -m map_engine.cli quality --draft DRAFT_ID
+    python -m map_engine.cli --output-json .map-work/joins.json quality --kerb-request
+    python -m unittest discover -s tests -p "test_map_*quality.py"
+
+Prieš draft patikrink, ar joins.json turi operacijų. Užklausa parengia tik abipusiai artimiausius nesujungtus dviejų vienodo pločio bortų galus iki 7,5 cm. Kiekvienas galas juda ne daugiau kaip 3,75 cm. Tada taikoma įprasta draft, diff, check, vaizdo peržiūros, approve ir apply eiga. Dideli tarpai, trišakiai, neaiškios dangos ir realios įvažos automatiškai neužpildomi. Naujas saugomos zonos ribas tikrina esama zonų patikra.
+
+Kiekviena pataisos patikra lygina ankstesnį ir siūlomą brėžinį. Rodomi nauji bei išnykę radiniai ir sumažėjusi patikros aprėptis. Pilna leidinio patikra stabdo skelbimą dėl aiškiai deklaruotų vietų kiekio neatitikimo arba atskirų vietų persidengimo. Atskiro vertinimo reikalaujantys radiniai matomi plane pasirinkus **Patikra**. Išvados saugomos quality_reviews.json pagal viso brėžinio SHA-256 ir radinio ID. Žyma nepanaikina radinio ir neatleidžia nuo privalomų patikrų.
+
+Atpažinimo ribos
+
+- Bortai tikrinami pagal metrines ašis. Vienas laisvas galas savaime nėra klaida.
+- Dangos tikrinamos pagal atpažintus paviršių poligonus, 1,2–18 cm pločio ruožus nuo 65 cm ilgio bei atitrūkusius takus. Sudėtingi kreiviniai paviršiai, nestandartinės kaukės ir nežinomi raštai gali likti neįvertinti.
+- Eilės vertinamos pagal įprastą vietinį linijų žingsnį. Ženklinimo fragmentai tikrinami pagal plotą, dubliavimą ir dydį. Tuščias asfaltas savaime nėra vieta automobiliui.
+- Įėjimų artumas vertinamas tik pagal atpažintus durų simbolius ir paprastus pastatų kontūrus. Tai neįrodo praėjimo, manevravimo ar norminės atitikties.
+- Naujiems objektams naudok aiškius data-kind, data-part, matmenų ir paskirties atributus. Pridėk teigiamą bei neigiamą testą naujai taisyklei. Prieš plėtrą įvertink aprėptį, ne vien radinių skaičių.

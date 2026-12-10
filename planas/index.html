@@ -92,6 +92,15 @@
     #rv-simple-plan .rv-zone-note { margin: 9px 0 0; color: light-dark(#657166, #b3bdb1); font-size: 12px; }
     #rv-simple-plan .rv-zone-boundary-control { display: flex; align-items: center; gap: 9px; min-height: 44px; margin-top: 9px; font-size: 13px; cursor: pointer; }
     #rv-simple-plan .rv-zone-boundary-control input { width: 17px; height: 17px; margin: 0; accent-color: #3c775c; }
+    #rv-audit { position:absolute; top:12px; right:12px; width:min(306px,calc(100% - 24px)); max-height:calc(50dvh - 40px); overflow:auto; padding:14px; background:#172625; color:#eef5ef; border:1px solid #48635d; border-radius:14px; box-shadow:0 8px 30px #0003; color-scheme:dark; }
+    #rv-audit .rv-audit-row { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+    #rv-audit strong { font-size:17px; }
+    #rv-audit p { margin:9px 0 12px; font-size:14px; }
+    #rv-audit [data-audit-index] { font-size:12px; color:#91debf; font-weight:650; }
+    #rv-audit [data-audit-summary] { color:#bfd1cc; font-size:13px; }
+    #rv-audit [data-audit-focus] { flex:1; }
+    #rv-simple-plan [data-audit-pin] { position:absolute; border:3px solid #ffdf61; border-radius:50%; box-shadow:0 0 0 2px #192725,inset 0 0 0 2px #192725; width:54px; height:54px; transform:translate(-50%,-50%); pointer-events:none; }
+    @media(min-width:840px) { #rv-audit {max-height:calc(100dvh - 94px)} }
     #rv-simple-plan .rv-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
   </style>
   <div class="rv-stage">
@@ -100,6 +109,19 @@
       <path data-zone-outline-halo fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity=".9"/>
       <path data-zone-outline fill="none" stroke="#2e7158" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
     </svg>
+    <div data-audit-pin hidden aria-hidden="true"></div>
+    <section id="rv-audit" data-audit-panel hidden aria-label="Plano patikra">
+      <div class="rv-audit-row"><strong>Plano patikra</strong><button class="rv-control" type="button" data-audit-close aria-label="Uždaryti patikrą">×</button></div>
+      <p data-audit-summary role="status"></p>
+      <select class="rv-zone-select" data-audit-filter aria-label="Patikros sritis"></select>
+      <p data-audit-index></p>
+      <p data-audit-message aria-live="polite"></p>
+      <div class="rv-audit-row">
+        <button class="rv-control" type="button" data-audit-back aria-label="Ankstesnė vieta">←</button>
+        <button class="rv-control" type="button" data-audit-focus>Rodyti vietą</button>
+        <button class="rv-control" type="button" data-audit-next aria-label="Kita vieta">→</button>
+      </div>
+    </section>
     <div class="rv-navigation">
       <section id="rv-zone-panel" class="rv-zone-panel" aria-label="Kvartalo zonos" data-zone-panel hidden>
         <label class="rv-zone-label" for="rv-zone-select">Pasirinkite zoną</label>
@@ -120,6 +142,7 @@
         <button type="button" class="rv-control cursor-interaction" data-map-action="out" aria-label="Atitolinti">−</button>
         <button type="button" class="rv-control cursor-interaction" data-map-action="full">Visas planas</button>
         <button type="button" class="rv-control cursor-interaction" data-zone-action="toggle" aria-expanded="false" aria-controls="rv-zone-panel">Zonos</button>
+        <button type="button" class="rv-control" data-audit-toggle aria-controls="rv-audit" aria-expanded="false">Patikra</button>
       </div>
     </div>
   </div>
@@ -284,7 +307,100 @@
       return url;
     };
     const writeViewLink = () => history.replaceState(null, '', cameraUrl().href);
+    // Audit data belongs to a single SVG. Never draw stale pins over a new release.
+    const auditPanel = root.querySelector('[data-audit-panel]');
+    const auditButton = root.querySelector('[data-audit-toggle]');
+    const auditPin = root.querySelector('[data-audit-pin]');
+    let auditPoint = null;
+    const movePin = () => {
+      if (!auditPoint) return;
+      const { w, h } = dimensions();
+      auditPin.style.left = (50 + 100 * (auditPoint.x - camera.x) / w) + '%';
+      auditPin.style.top = (50 + 100 * (auditPoint.y - camera.y) / h) + '%';
+    };
+    const closeAudit = () => {
+      if (!auditPanel) return;
+      auditPanel.hidden = auditPin.hidden = true;
+      auditPoint = null;
+      auditButton.setAttribute('aria-expanded', 'false');
+    };
+    if (auditButton && auditPanel) {
+      const field = name => auditPanel.querySelector('[data-audit-' + name + ']');
+      const picker = field('filter');
+      const summary = field('summary');
+      const message = field('message');
+      const back = field('back'), next = field('next');
+      let data, items = [], position = 0;
+      const showItem = step => {
+        auditPoint = null;
+        auditPin.hidden = true;
+        back.disabled = next.disabled = items.length < 2;
+        field('focus').disabled = !items.length;
+        if (!items.length) {
+          message.textContent = 'Pagal pasirinktas taisykles radinių nėra.';
+          field('index').textContent = '0 / 0';
+          return;
+        }
+        position = (position + step + items.length) % items.length;
+        const issue = items[position];
+        message.textContent = issue.message + (issue.note ? ' Peržiūrėta. ' + issue.note : '');
+        field('index').textContent = (position+1) + ' / ' + items.length + ' · ' + data.categories[issue.category];
+        auditPoint = issue;
+        auditPin.hidden = false;
+        selectedZone = null;
+        renderZone();
+        isFull = isZoneFit = false;
+        camera = {x: issue.x, y: issue.y, span: clamp(6 / Math.min(1, aspect()))};
+        draw();
+        saveCamera();
+      };
+      const filter = () => {
+        items = data.issues.filter(item => !picker.value || item.category === picker.value);
+        position = 0;
+        showItem(0);
+      };
+      picker.addEventListener('change', filter);
+      back.addEventListener('click', () => showItem(-1));
+      next.addEventListener('click', () => showItem(1));
+      field('focus').addEventListener('click', () => showItem(0));
+      field('close').addEventListener('click', () => { closeAudit(); auditButton.focus(); });
+      auditButton.addEventListener('click', async () => {
+        if (!auditPanel.hidden) { closeAudit(); return; }
+        setPanelOpen(false);
+        auditPanel.hidden = false;
+        auditButton.setAttribute('aria-expanded','true');
+        summary.textContent = 'Įkeliami patikros rezultatai…';
+        message.textContent = field('index').textContent = '';
+        picker.disabled = back.disabled = next.disabled = field('focus').disabled = true;
+        const hash = root.dataset.mapHash;
+        try {
+          const response = await fetch(new URL('quality.' + hash + '.json?v=' + root.dataset.revision, baseUrl), {cache:'no-cache'});
+          if (hash !== root.dataset.mapHash || auditPanel.hidden) return;
+          if (!response.ok) throw Error('audit');
+          const result = await response.json();
+          if (hash !== root.dataset.mapHash || auditPanel.hidden) return;
+          if (result.map_hash !== hash || !Array.isArray(result.issues) ||
+              !result.issues.every(p => Number.isFinite(p.x) && Number.isFinite(p.y))) throw Error('version');
+          data = result;
+          picker.replaceChildren();
+          for (const [key, name] of [['','Visos sritys'], ...Object.entries(data.categories)]) {
+            const option = document.createElement('option');
+            option.value = key;
+            option.textContent = name + ' (' + data.issues.filter(p => !key || p.category === key).length + ')';
+            picker.appendChild(option);
+          }
+          picker.disabled = false;
+          summary.textContent = 'Objektų plane – ' + data.objects + '. Radinių – ' + data.issues.length + ', iš jų peržiūrėta – ' + data.issues.filter(p => p.note).length + '.';
+          filter();
+        } catch {
+          if (hash === root.dataset.mapHash) summary.textContent = 'Šios versijos patikra nepasiekiama. Atverkite iš naujo.';
+        }
+      });
+    }
+
+
     const draw = () => {
+      movePin();
       const { w, h } = dimensions();
       const box = [camera.x - w / 2, camera.y - h / 2, w, h];
       canvas.setAttribute('viewBox', box.join(' '));
@@ -314,6 +430,7 @@
       status.textContent = 'Rodomas visas kvartalo planas.';
     };
     const setPanelOpen = (open, focus = false) => {
+      if (open) closeAudit();
       zonePanel.hidden = !open;
       zoneButton.setAttribute('aria-expanded', String(open));
       if (focus) (open ? zoneSelect : zoneButton).focus();
@@ -447,6 +564,7 @@
     canvas.addEventListener('pointercancel', endPointer);
     canvas.addEventListener('lostpointercapture', endPointer);
     root.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && auditPanel && !auditPanel.hidden) { event.preventDefault(); closeAudit(); auditButton.focus(); return; }
       if (event.key === 'Escape' && !zonePanel.hidden) { event.preventDefault(); setPanelOpen(false, true); saveCamera(); return; }
       if (event.target?.closest?.('input, select, textarea, button')) return;
       if (event.key === '+' || event.key === '=') { event.preventDefault(); zoom(1 / 1.5); }
@@ -558,6 +676,7 @@
         prepareDrawing(drawing);
         const children = [...drawing.childNodes].map(node => document.importNode(node, true));
         canvas.replaceChildren(...children);
+        closeAudit();
         activeMapHash = release.map_hash;
         root.dataset.mapHash = activeMapHash;
         root.dataset.revision = release.revision;

@@ -304,6 +304,10 @@ test('real build embeds safely escaped metadata in its checksum and preserves au
       const encoded = html.match(/<script type="application\/json" id="rv-zone-data">([\s\S]*?)<\/script>/)[1];
       assert.equal(release.viewer_hash, sha256(template.replace('__ZONE_DATA__', encoded)));
       assert.equal(release.map_hash, sha256(original));
+      const audit = JSON.parse(fs.readFileSync(path.join(temporary, 'public/planas/quality.' + release.map_hash + '.json')));
+      assert.equal(audit.map_hash, release.map_hash);
+      assert.equal(audit.errors, 0);
+      assert.ok(audit.coverage.edge.lines > 0 && audit.coverage.surface.polygons > 0);
       assert.ok(fs.readFileSync(path.join(temporary, 'public/planas/map.' + release.map_hash + '.svg')).equals(original));
       assert.ok(fs.readFileSync(path.join(temporary, 'planas/map.svg')).equals(original));
       assert.equal(fs.readFileSync(path.join(temporary, 'public/planas/index.' + release.viewer_hash + '.html'), 'utf8'), html);
@@ -319,7 +323,10 @@ test('real build embeds safely escaped metadata in its checksum and preserves au
 });
 
 (async () => {
-  assert.equal((template.match(/<button /g) || []).length, 4, 'Three view controls plus one compact zone toggle');
+  const controls = template.split('<div class="rv-controls"')[1].split('</div>')[0];
+  assert.equal((controls.match(/<button /g) || []).length, 5, 'Zoom, overview, zones and quality');
+  assert.ok(controls.includes('data-audit-toggle'));
+  assert.match(template, /id="rv-audit"[^>]*hidden\b/);
   for (const { name, callback } of tests) { await callback(); console.log('PASS: ' + name); }
   console.log('PASS: ' + tests.length + ' map viewer acceptance groups.');
 })().catch(error => { console.error(error); process.exitCode = 1; });

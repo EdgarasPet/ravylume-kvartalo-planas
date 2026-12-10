@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K18 · Bortų sandūros, vakarinė vieta ir mažojo kiemo takai.",
+  "current_task": "K19 · Automatinė brėžinio patikra, radinių peržiūra ir dvi sutvarkytos vakarinės sandūros.",
   "current_zone": "whole-district",
-  "next_action": "Sutikrinti vakarinės ir šiaurės rytų vietų ženklinimą pagal naują ortofotografiją.",
-  "checkpoint_map_hash": "61f3f673abba1cab2127295d27f166649b869af67c5e721212f2af7cd6b1898a",
+  "next_action": "Tikrinant plėtrą pridėti naujų eismo trajektorijų ir dangų sąsajų patikras.",
+  "checkpoint_map_hash": "0dc4286427bd5cdc21d7c90fa8c7a4e3cd507c6ad919be56fe0945f187790301",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,

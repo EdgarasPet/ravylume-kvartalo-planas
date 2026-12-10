@@ -83,6 +83,12 @@ def _without_geometry(value):
 def run(args):
     repo = Path(args.repo).resolve()
     command = args.command
+    if command == "quality":
+        if args.kerb_request:
+            from .kerb_repair import propose
+            return propose((repo / "planas/map.svg").read_bytes())
+        from .quality import run as audit
+        return audit(repo, args.draft)
     from .catalog import load_catalog, find_objects, inspect_object, context_for_bbox
     if command in {"status", "find", "inspect", "context", "zones", "export", "index"}:
         catalog = load_catalog(repo)
@@ -219,6 +225,10 @@ def parser():
     p.add_argument("--output-json", help="Write the result as JSON instead of printing it")
     sub = p.add_subparsers(dest="command", required=True)
     sub.add_parser("status")
+    quality = sub.add_parser("quality", help="Audit the drawing or a pending candidate")
+    modes = quality.add_mutually_exclusive_group()
+    modes.add_argument("--draft", metavar="DRAFT_ID")
+    modes.add_argument("--kerb-request", action="store_true", help="Only propose short kerb joins")
     find = sub.add_parser("find")
     find.add_argument("query", nargs="?", default="")
     find.add_argument("--zone")
