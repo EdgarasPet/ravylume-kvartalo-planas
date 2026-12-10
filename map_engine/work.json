@@ -2,9 +2,9 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "I etapas. Patvirtintos 13 projekcijų spalvos, pritaikyta šiaurinio stogo grafika, įėjimų žymos atskirtos peržiūroje. Laukiama gyvos patikros.",
+  "current_task": "J etapas. I etapo stogai ir įėjimai paskelbti ir įvertinti 9/10. Parengtas pradinis teritorijos įrangos inventorius.",
   "current_zone": "whole-district",
-  "next_action": "Patikrinti paskelbtą versiją ir vienodo mastelio vaizdus, jungiklį bei bendrą kvartalą. Įvertinti visą I etapą ir atnaujinti kvartalo planą.",
+  "next_action": "Pagal map_engine/reviews/J-inventorius-2026-12-10.md parengti du vienodo stiliaus šviestuvus. Atskirai tikrinti mažojo kiemo KL-Z001 ir šiaurinės vejos vietas. Prieš įtraukiant šiukšliadėžę įvertinti pasiekiamumą ir aptarnavimą. Visas tris vietas žymėti kaip projektines.",
   "checkpoint_map_hash": "0111df5bfc8f3b08852cd3039ce2bcff0829cf2b6a98a18c4e7ac5451e1c14e0",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
@@ -54,8 +54,8 @@
   "last_map_change": {
     "date": "2026-12-10",
     "task": "I — architektūros briaunos, šiaurinio stogo detalės ir pasirenkamas tikrintinų įėjimų sluoksnis",
-    "status": "applied-validated-awaiting-publication",
-    "stage_complete": false,
+    "status": "completed-published-quality-accepted",
+    "stage_complete": true,
     "before_hash": "79b5d2dd72ec21edff1960e8928a8e7619a47e5777cc92086b9e6f1173338dcf",
     "intermediate_hash": "458fc76a21018b5ceb6e45183e19d0e6466dc9dc9e19c543823670feb3300052",
     "after_hash": "0111df5bfc8f3b08852cd3039ce2bcff0829cf2b6a98a18c4e7ac5451e1c14e0",
@@ -234,18 +234,32 @@
     },
     "review_document": "map_engine/reviews/I-stogai-2026-12-10.md",
     "design_quality_acceptance": {
-      "status": "pending-live-review",
+      "status": "accepted",
       "scope": "Whole-quarter roofs, entrances, affected connections and prior stage context",
       "target_score": 9,
       "scale": 10,
-      "subjective_visual_score": null,
+      "subjective_visual_score": 9,
       "reviewed_map_hash": "0111df5bfc8f3b08852cd3039ce2bcff0829cf2b6a98a18c4e7ac5451e1c14e0",
       "static_review": "Bendras ir priartintas vaizdas sutikrintas su D2 ortofotografija. Vidinės briaunos atskiria stogo lygius, 17 apytikslių formų nekeičia pastato kontūro. Tamsus techninis pastatas išlieka aiškus, jo briaunos atitinka gretimo stogo sistemą.",
       "limits": [
         "Šiaurinio stogo detalių paskirtis ir tikslūs matmenys nepatvirtinti.",
         "Tikrintinų angų ir dangų faktinis statusas išsaugotas.",
         "Mažasis stogas paliktas be papildomo siūlių rašto."
-      ]
+      ],
+      "whole_quarter_subjective_score": 8.6,
+      "whole_quarter_accepted": false,
+      "basis": [
+        "Lyginant su pirmąja I etapo dalimi, neutralūs 13 briaunų tonai dera su stogais ir nebekonkuruoja su įėjimais. Šio pakeitimo metu pasikeitė tik 15 spalvų atributų.",
+        "Pagal ortofotografiją papildytos šiaurinio stogo plokštumos, briaunos ir 17 apytikslių detalių skaitomos priartinus. Visas papildymas telpa ankstesniame kontūre. Žemesnė dengta juosta išlaiko D2 interpretaciją.",
+        "Veikiantis žymų jungiklis leidžia atskirai peržiūrėti du tikrintinus įėjimus. Aiškiai matomi gyvenamųjų pastatų stogų lygiai ir mažojo techninio pastato slenkstis. Aplinkinių takų ir aikštelių geometrija išliko."
+      ],
+      "essential_blockers_observed": [],
+      "remaining_nonblocking": [
+        "Šiaurinio stogo detalių paskirtis ir tikslūs matmenys nepatvirtinti.",
+        "Tikrintinų angų ir dangų faktinis statusas išsaugotas.",
+        "Mažasis stogas paliktas be papildomo siūlių rašto."
+      ],
+      "live_review": "last_map_change.publication.live_review"
     },
     "verification": {
       "map_hash": "0111df5bfc8f3b08852cd3039ce2bcff0829cf2b6a98a18c4e7ac5451e1c14e0",
@@ -280,12 +294,54 @@
           "seconds": 2.57
         }
       },
-      "normal_north_zone_validation": true
+      "normal_north_zone_validation": true,
+      "published_review": "passed"
     },
     "publication": {
-      "status": "pending",
-      "map_hash": "0111df5bfc8f3b08852cd3039ce2bcff0829cf2b6a98a18c4e7ac5451e1c14e0"
-    }
+      "status": "published-verified",
+      "map_hash": "0111df5bfc8f3b08852cd3039ce2bcff0829cf2b6a98a18c4e7ac5451e1c14e0",
+      "implementation_commit": "b468a510c32eb7675854972c6beb30fc0f7c34bc",
+      "github_actions_run": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48501322870",
+      "github_actions_conclusion": "success",
+      "source_git_blob_matches_local_bytes": true,
+      "live_hash_and_revision_verified": true,
+      "live_review": {
+        "browser": "Cloud Chrome",
+        "map_hash": "0111df5bfc8f3b08852cd3039ce2bcff0829cf2b6a98a18c4e7ac5451e1c14e0",
+        "viewer_hash": "32563121f883d279faa9773f8fd880f7bd3fc1055ff25e668f4a97c453b5998b",
+        "revision": "b468a510c32eb7675854972c6beb30fc0f7c34bc",
+        "views": {
+          "overview": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-98.56532%2C114.07452%2C302.88889%2C208&full=1",
+          "north": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=48.53312%2C127%2C101.93376%2C70",
+          "maxima": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=8.53312%2C187%2C101.93376%2C70",
+          "liepojos": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-23.46688%2C252%2C101.93376%2C70",
+          "kretingos": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=46.53312%2C252%2C101.93376%2C70",
+          "east_entrances": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=74.02564%2C198%2C34.94872%2C24"
+        },
+        "matched_view_height_m": 70,
+        "notes_toggle": {
+          "visible_dashed_marks": [
+            0,
+            2,
+            0
+          ],
+          "camera_unchanged": true,
+          "states": [
+            "default",
+            "on",
+            "off"
+          ]
+        },
+        "final_view": "overview",
+        "observations": [
+          "Bendrame vaizde neliko violetinių briaunų. Žemas denginys ir šiaurinio pastato kiemas lieka skirtingi.",
+          "Rytinėje ir vakarinėje parduotuvės pusėse matyti stogo kraštai ir prieigos. Abu pagalbiniai ženklai atsiranda pažymėjus langelį ir dingsta jį išvalius.",
+          "Liepojos g. 2, 4 ir 6 stogo lygius skiria subtilus tonų pokytis. Kiemo pakraščiuose matomos laiptų jungtys.",
+          "Tamsų mažąjį stogą ir šviesų slenkstį lengva atskirti. Kretingos g. 51, praėjimų ir mažosios aikštelės kontūrai liko savo vietose."
+        ]
+      }
+    },
+    "completed_percent": 100
   },
   "zone_system": {
     "stage": "first-exact-zone-and-viewer",
@@ -3069,11 +3125,11 @@
   ],
   "quarter_roadmap": {
     "document": "map_engine/KVARTALO-PLANAS.md",
-    "active_stage": 9,
-    "active_label": "I — visų pastatų stogai ir įėjimų grafika",
-    "status": "stage-i-final-candidate-awaiting-live-review",
-    "next_stage": 9,
-    "next_label": "I — visų pastatų stogai ir įėjimų grafika",
+    "active_stage": 10,
+    "active_label": "J — teritorijos įranga ir orientavimas",
+    "status": "stage-i-accepted-stage-j-inventory-ready",
+    "next_stage": 10,
+    "next_label": "J — teritorijos įranga ir orientavimas",
     "whole_quarter_percent": null,
     "note": "Stages are not equally weighted; one completed stage does not define the whole-quarter percentage.",
     "completed_stages": [
@@ -3084,25 +3140,44 @@
       5,
       6,
       7,
-      8
+      8,
+      9
     ],
-    "quality_review": "map_engine/work.json: last_map_change.design_quality_acceptance",
-    "completed_stage_count": 8,
+    "quality_review": "map_engine/reviews/I-stogai-2026-12-10.md",
+    "completed_stage_count": 9,
     "total_stage_count": 12,
-    "stage_count_ratio_percent": 66.67,
-    "next_stage_preflight": "map_engine/reviews/I-preflight-2026-12-09.md"
+    "stage_count_ratio_percent": 75,
+    "next_stage_preflight": "map_engine/reviews/J-inventorius-2026-12-10.md"
   },
   "quality_reassessment": {
     "date": "2026-12-10",
-    "status": "pending-live-review",
+    "status": "accepted",
     "map_hash": "0111df5bfc8f3b08852cd3039ce2bcff0829cf2b6a98a18c4e7ac5451e1c14e0",
-    "subjective_visual_score": null,
+    "subjective_visual_score": 9,
     "score_scale": 10,
     "target_score": 9,
-    "whole_quarter_subjective_score": 8.5,
+    "whole_quarter_subjective_score": 8.6,
     "scope": "I — visų pastatų stogai ir įėjimai",
     "evidence": "map_engine/reviews/I-stogai-2026-12-10.md",
-    "completed_percent": null
+    "completed_percent": 100,
+    "stage": "I",
+    "whole_quarter_acceptance": "pending J–L",
+    "essential_blockers_observed": [],
+    "remaining_nonblocking": [
+      "Šiaurinio stogo detalių paskirtis ir tikslūs matmenys nepatvirtinti.",
+      "Tikrintinų angų ir dangų faktinis statusas išsaugotas.",
+      "Mažasis stogas paliktas be papildomo siūlių rašto."
+    ],
+    "basis": [
+      "Lyginant su pirmąja I etapo dalimi, neutralūs 13 briaunų tonai dera su stogais ir nebekonkuruoja su įėjimais. Šio pakeitimo metu pasikeitė tik 15 spalvų atributų.",
+      "Pagal ortofotografiją papildytos šiaurinio stogo plokštumos, briaunos ir 17 apytikslių detalių skaitomos priartinus. Visas papildymas telpa ankstesniame kontūre. Žemesnė dengta juosta išlaiko D2 interpretaciją.",
+      "Veikiantis žymų jungiklis leidžia atskirai peržiūrėti du tikrintinus įėjimus. Aiškiai matomi gyvenamųjų pastatų stogų lygiai ir mažojo techninio pastato slenkstis. Aplinkinių takų ir aikštelių geometrija išliko."
+    ],
+    "whole_quarter_remaining": [
+      "J etapo įranga ir orientavimas",
+      "K etapo dangų siūlės, linijų storiai ir mastelis",
+      "L etapo bendras patikrinimas ir pakartotiniam naudojimui skirtos taisyklės"
+    ]
   },
   "quality_completion_rule": {
     "required": true,
@@ -3267,6 +3342,85 @@
       "subjective_visual_score": 8.5,
       "whole_quarter_subjective_score": 8.5,
       "reason": "Roof-family consistency improved; blocked violet projections, north roof detail and protected technical roof remain. No completed-stage or whole-quarter percentage increase."
+    },
+    {
+      "date": "2026-12-10",
+      "status": "accepted",
+      "map_hash": "0111df5bfc8f3b08852cd3039ce2bcff0829cf2b6a98a18c4e7ac5451e1c14e0",
+      "subjective_visual_score": 9,
+      "score_scale": 10,
+      "target_score": 9,
+      "whole_quarter_subjective_score": 8.6,
+      "scope": "I — visų pastatų stogai ir įėjimai",
+      "evidence": "map_engine/reviews/I-stogai-2026-12-10.md",
+      "completed_percent": 100,
+      "stage": "I",
+      "whole_quarter_acceptance": "pending J–L",
+      "essential_blockers_observed": [],
+      "remaining_nonblocking": [
+        "Šiaurinio stogo detalių paskirtis ir tikslūs matmenys nepatvirtinti.",
+        "Tikrintinų angų ir dangų faktinis statusas išsaugotas.",
+        "Mažasis stogas paliktas be papildomo siūlių rašto."
+      ],
+      "basis": [
+        "Lyginant su pirmąja I etapo dalimi, neutralūs 13 briaunų tonai dera su stogais ir nebekonkuruoja su įėjimais. Šio pakeitimo metu pasikeitė tik 15 spalvų atributų.",
+        "Pagal ortofotografiją papildytos šiaurinio stogo plokštumos, briaunos ir 17 apytikslių detalių skaitomos priartinus. Visas papildymas telpa ankstesniame kontūre. Žemesnė dengta juosta išlaiko D2 interpretaciją.",
+        "Veikiantis žymų jungiklis leidžia atskirai peržiūrėti du tikrintinus įėjimus. Aiškiai matomi gyvenamųjų pastatų stogų lygiai ir mažojo techninio pastato slenkstis. Aplinkinių takų ir aikštelių geometrija išliko."
+      ],
+      "whole_quarter_remaining": [
+        "J etapo įranga ir orientavimas",
+        "K etapo dangų siūlės, linijų storiai ir mastelis",
+        "L etapo bendras patikrinimas ir pakartotiniam naudojimui skirtos taisyklės"
+      ],
+      "implementation_commit": "b468a510c32eb7675854972c6beb30fc0f7c34bc",
+      "review_document": "map_engine/reviews/I-stogai-2026-12-10.md",
+      "verification": {
+        "python_tests": 171,
+        "viewer_acceptance_groups": 16,
+        "passed_checks": [
+          "python",
+          "viewer",
+          "validate",
+          "zones",
+          "build"
+        ],
+        "publication": "https://github.com/EdgarasPet/ravylume-kvartalo-planas/actions/runs/48501322870"
+      },
+      "live_evidence": {
+        "browser": "Cloud Chrome",
+        "map_hash": "0111df5bfc8f3b08852cd3039ce2bcff0829cf2b6a98a18c4e7ac5451e1c14e0",
+        "viewer_hash": "32563121f883d279faa9773f8fd880f7bd3fc1055ff25e668f4a97c453b5998b",
+        "revision": "b468a510c32eb7675854972c6beb30fc0f7c34bc",
+        "views": {
+          "overview": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-98.56532%2C114.07452%2C302.88889%2C208&full=1",
+          "north": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=48.53312%2C127%2C101.93376%2C70",
+          "maxima": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=8.53312%2C187%2C101.93376%2C70",
+          "liepojos": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=-23.46688%2C252%2C101.93376%2C70",
+          "kretingos": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=46.53312%2C252%2C101.93376%2C70",
+          "east_entrances": "https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=74.02564%2C198%2C34.94872%2C24"
+        },
+        "matched_view_height_m": 70,
+        "notes_toggle": {
+          "visible_dashed_marks": [
+            0,
+            2,
+            0
+          ],
+          "camera_unchanged": true,
+          "states": [
+            "default",
+            "on",
+            "off"
+          ]
+        },
+        "final_view": "overview",
+        "observations": [
+          "Bendrame vaizde neliko violetinių briaunų. Žemas denginys ir šiaurinio pastato kiemas lieka skirtingi.",
+          "Rytinėje ir vakarinėje parduotuvės pusėse matyti stogo kraštai ir prieigos. Abu pagalbiniai ženklai atsiranda pažymėjus langelį ir dingsta jį išvalius.",
+          "Liepojos g. 2, 4 ir 6 stogo lygius skiria subtilus tonų pokytis. Kiemo pakraščiuose matomos laiptų jungtys.",
+          "Tamsų mažąjį stogą ir šviesų slenkstį lengva atskirti. Kretingos g. 51, praėjimų ir mažosios aikštelės kontūrai liko savo vietose."
+        ]
+      }
     }
   ],
   "current_prior_stage_quality_review": {
