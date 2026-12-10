@@ -10,6 +10,8 @@ Curves/ellipses can only pass containment when their analytic enclosing box
 passes. Strokes use a conservative metric envelope; screen-space strokes,
 filters, markers and unsupported required shapes fail closed. Existing
 unchanged paint is not retroactively required to fit the new work boundary.
+An explicit exact-state appearance policy can permit a reviewed RGB-only
+transition without claiming metric containment; it is not user approval.
 """
 from __future__ import annotations
 
@@ -584,6 +586,7 @@ def _problem(report, error, **details):
 def validate_zone_metadata(svg_bytes, registry):
     report = _report()
     try:
+        _appearance_exceptions(registry)
         zones = resolve_zones(svg_bytes, registry)
         report["zone_count"] = len(zones)
         report["required_zone_count"] = sum(zone.get("enforcement") == "required" for zone in zones)
@@ -791,6 +794,162 @@ def _shapes_overlap(first, second):
     return False
 
 
+def _literal_rgb(value):
+    if not isinstance(value, str):
+        return False
+    if re.fullmatch(r"#[0-9a-fA-F]{6}", value):
+        return True
+    match = re.fullmatch(r"rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)", value)
+    return match is not None and all(int(channel) <= 255 for channel in match.groups())
+
+
+def _appearance_exceptions(registry):
+    """Parse explicit policy exceptions; an entry is not user approval.
+
+    These leases authorize one exact unzoned RGB-only transition, in either
+    permitted direction. They do not prove containment of screen-space paint.
+    Complete SVG hashes bind all inherited state, metadata and definitions.
+    """
+    policies = registry.get("exact_appearance_exceptions", [])
+    if not isinstance(policies, list):
+        raise ZoneError("zone_appearance_policy", "Appearance exceptions must be a list")
+    identities = set()
+    required = {"id", "type", "reason", "source_sha256", "candidate_sha256", "allow_reverse", "changes"}
+    for policy in policies:
+        if not isinstance(policy, dict) or set(policy) != required:
+            raise ZoneError("zone_appearance_policy", "Invalid exact appearance exception fields")
+        if (not isinstance(policy["id"], str) or not policy["id"].strip() or policy["id"] in identities
+                or policy["type"] != "exact_unzoned_path_recolour"
+                or not isinstance(policy["reason"], str) or not policy["reason"].strip()
+                or not isinstance(policy["allow_reverse"], bool)):
+            raise ZoneError("zone_appearance_policy", "Invalid or duplicate exact appearance exception")
+        identities.add(policy["id"])
+        for field in ("source_sha256", "candidate_sha256"):
+            if not isinstance(policy[field], str) or not re.fullmatch(r"[0-9a-f]{64}", policy[field]):
+                raise ZoneError("zone_appearance_policy", "Appearance leases require complete SVG SHA-256 values")
+        if policy["source_sha256"] == policy["candidate_sha256"]:
+            raise ZoneError("zone_appearance_policy", "An appearance exception must change its exact candidate")
+        changes, targets = policy["changes"], set()
+        if not isinstance(changes, list) or not 1 <= len(changes) <= 20:
+            raise ZoneError("zone_appearance_policy", "An appearance exception requires 1–20 exact leaf changes")
+        for change in changes:
+            if not isinstance(change, dict) or set(change) != {"object_id", "target", "before", "after"}:
+                raise ZoneError("zone_appearance_policy", "Invalid exact stroke change fields")
+            identity, target = change["object_id"], change["target"]
+            if (not isinstance(identity, str) or not identity.strip() or identity.startswith("svg:")
+                    or not isinstance(target, list) or not target or len(target) > 20
+                    or any(type(index) is not int or index < 0 for index in target)):
+                raise ZoneError("zone_appearance_policy", "A stroke exception requires an object and exact child path")
+            key = identity, tuple(target)
+            if key in targets:
+                raise ZoneError("zone_appearance_policy", "Duplicate exact stroke exception target")
+            targets.add(key)
+            for field in ("before", "after"):
+                colours = change[field]
+                if (not isinstance(colours, dict) or set(colours) not in ({"stroke"}, {"stroke", "fill"})
+                        or not all(_literal_rgb(value) for value in colours.values())):
+                    raise ZoneError("zone_appearance_policy", "Only literal opaque RGB stroke/fill colours are eligible")
+            if (change["before"].keys() != change["after"].keys()
+                    or any(value == change["after"][key] for key, value in change["before"].items())):
+                raise ZoneError("zone_appearance_policy", "Every listed paint attribute must change only its RGB value")
+    return policies
+
+
+def _exact_appearance_exception(before_bytes, after_bytes, before, after, policies, request):
+    """Return a narrowly leased policy exception, never a metric-bound claim.
+
+    Rebuilding only the listed colour attributes independently proves that
+    every other source byte, including ancestors and resource definitions,
+    is unchanged. The hash pair also prevents unrelated edits from sharing
+    this exception. Normal patch approval, locks and metadata gates still run.
+    """
+    if not policies or request.get("zone_id") is not None:
+        return None
+    if isinstance(before_bytes, str):
+        before_bytes = before_bytes.encode("utf-8")
+    if isinstance(after_bytes, str):
+        after_bytes = after_bytes.encode("utf-8")
+    hashes = hashlib.sha256(before_bytes).hexdigest(), hashlib.sha256(after_bytes).hexdigest()
+    for policy in policies:
+        forward = hashes == (policy["source_sha256"], policy["candidate_sha256"])
+        reverse = policy["allow_reverse"] and hashes == (policy["candidate_sha256"], policy["source_sha256"])
+        if not forward and not reverse:
+            continue
+        old_field, new_field = ("before", "after") if forward else ("after", "before")
+        expected = [{"op": "set_attributes", "object_id": change["object_id"], "target": change["target"],
+                     "attributes": change[new_field]} for change in policy["changes"]]
+        operations = request.get("operations", [])
+        # A rollback has exact inverse bytes plus the durable ledger's owners;
+        # all ordinary requests must use only these concrete attribute edits.
+        rollback = [{"op": "rollback", "object_id": change["object_id"]} for change in policy["changes"]]
+        canonical = lambda items: sorted(json.dumps(item, sort_keys=True) for item in items)
+        if not isinstance(operations, list) or (canonical(operations) != canonical(expected)
+                and not (reverse and canonical(operations) == canonical(rollback))):
+            continue
+        # Import locally to avoid a module-level dependency cycle. _build only
+        # reconstructs bytes; it does not approve, validate or write a map.
+        from .patches import _build
+        rebuilt, _ = _build(before_bytes, {"title": "Exact appearance policy verification",
+                                          "reason": policy["reason"], "operations": expected})
+        if rebuilt != after_bytes:
+            continue
+        inverse = [{**operation, "attributes": change[old_field]}
+                   for operation, change in zip(expected, policy["changes"])]
+        restored, _ = _build(after_bytes, {"title": "Exact appearance byte-preservation verification",
+                                           "reason": policy["reason"], "operations": inverse})
+        if restored != before_bytes:
+            continue  # Attribute quote/whitespace normalization is not RGB-only.
+        keys, referenced_ids = set(), set()
+        eligible = True
+        for change in policy["changes"]:
+            for document, field in ((before, old_field), (after, new_field)):
+                node = document.objects.get(change["object_id"])
+                for index in change["target"]:
+                    node = node[index] if node is not None and index < len(node) else None
+                record = next((record for record in document.records if record.element is node), None)
+                if (record is None or local_name(node.tag) != "path" or len(node)
+                        or any(node.get(name) != value or record.style.get(name) != value
+                               for name, value in change[field].items())
+                        or not record.visible
+                        or (record.style.get("fill", "black") != "none" and not _literal_rgb(record.style.get("fill")))
+                        or record.style.get("vector-effect") != "non-scaling-stroke"
+                        or record.style.get("stroke-dasharray", "none") != "none"
+                        or _number(record.style.get("stroke-width", "1")) <= 0
+                        or _number(record.style.get("stroke-opacity", "1")) <= 0
+                        or ("fill" in change[field] and _number(record.style.get("fill-opacity", "1")) <= 0)
+                        or any(effect != "clip-path" for effect, _ in record.effects)):
+                    eligible = False
+                    break
+                # This exception handles existing straight projection strokes,
+                # not unsupported or newly inserted graphical primitives.
+                if not _linear_paths(node.get("d", "")):
+                    eligible = False
+                    break
+                keys.add(record.key)
+                while node is not None:
+                    if node.get("id"):
+                        referenced_ids.add(node.get("id"))
+                    if document.contexts[node][1].get("mix-blend-mode", "normal") != "normal":
+                        eligible = False
+                    node = document.parents.get(node)
+            if not eligible:
+                break
+        # A recoloured shape (or ancestor) reused as a luminance mask, filter
+        # input, paint server or <use> source could change another support.
+        for document in (before, after):
+            for node in document.root.iter():
+                for attribute, value in node.attrib.items():
+                    refs = set(re.findall(_URL.pattern, value, re.I))
+                    if local_name(attribute) == "href" and value.startswith("#"):
+                        refs.add(value[1:])
+                    if refs & referenced_ids:
+                        eligible = False
+        if eligible and len(keys) == len(policy["changes"]):
+            return {"policy_id": policy["id"], "direction": "forward" if forward else "reverse",
+                    "keys": keys, "all_other_svg_bytes_preserved": True, "containment_proved": False}
+    return None
+
+
 def validate_zone_change(before_bytes, after_bytes, registry, request):
     """Mandatory draft/check guard, including omitted-zone and ancestor edits.
 
@@ -800,6 +959,7 @@ def validate_zone_change(before_bytes, after_bytes, registry, request):
     """
     report = _report()
     try:
+        appearance_policies = _appearance_exceptions(registry)
         before, after = _Document(before_bytes), _Document(after_bytes)
         old_zones, zones = _resolved(before, registry), _resolved(after, registry)
         required = [zone for zone in zones if zone.get("enforcement") == "required"]
@@ -835,6 +995,11 @@ def validate_zone_change(before_bytes, after_bytes, registry, request):
         new = {record.key: record for record in after.records}
         changed = {key for key in old.keys() | new.keys()
                    if key not in old or key not in new or before.signature(old[key]) != after.signature(new[key])}
+        appearance = _exact_appearance_exception(before_bytes, after_bytes, before, after,
+                                                appearance_policies, request)
+        # Never let a matching pair excuse another changed leaf or dependency.
+        if appearance and changed != appearance["keys"]:
+            appearance = None
         footprint_ids = {identity for zone in required for identity in zone.get("protected_footprint_ids", [])}
         old_footprints, new_footprints = {}, {}
         for identity in footprint_ids:
@@ -849,6 +1014,8 @@ def validate_zone_change(before_bytes, after_bytes, registry, request):
         affected = set()
         conservative = set()
         for key in sorted(changed):
+            if appearance and key in appearance["keys"]:
+                continue
             for label, records in (("before", old), ("after", new)):
                 record = records.get(key)
                 if record is None or not record.visible:
@@ -904,6 +1071,14 @@ def validate_zone_change(before_bytes, after_bytes, registry, request):
         report.update(selected_zone_id=selected["id"] if selected else None,
                       affected_zone_ids=sorted(affected), changed_shape_count=len(changed),
                       required_zone_count=len(required))
+        if appearance:
+            report["affected_zones_evaluated"] = False
+            report["exact_appearance_exception"] = {key: value for key, value in appearance.items() if key != "keys"}
+            report["warnings"].append({"code": "zone_exact_appearance_exception",
+                "message": "Explicit appearance permission in the registry covers only this exact unzoned RGB transition. "
+                           "All other SVG bytes are unchanged; screen-space containment and affected zones were not inferred. "
+                           "The ordinary patch approval gate still applies.",
+                "policy_id": appearance["policy_id"]})
         if conservative:
             report["warnings"].append({"code": "zone_conservative_envelope",
                                        "message": "Analytic enclosing rectangles or stroke envelopes were used; passing proves containment of that enclosure.",
