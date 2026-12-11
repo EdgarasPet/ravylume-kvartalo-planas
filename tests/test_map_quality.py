@@ -55,6 +55,26 @@ class QualityTests(unittest.TestCase):
         self.assertEqual(report["coverage"]["door_symbols"], 1)
         self.assertEqual([issue["objects"] for issue in report["issues"]], [["door-6"]])
 
+    def test_opening_axis_must_fit_the_same_wall_at_both_ends(self):
+        plan = '<g data-object-id="wall" data-kind="building"><path d="M0 0H5V5H0Z"/></g>'
+        opening = '<g data-object-id="opening" data-door-axis="{}" data-host-building="wall" data-door-profile="{}"><rect width="1" height=".2"/></g>'
+        for axis, kind, expected in [('0 2 0 3', 'plain', []), ('1 0 0 1', 'plain', ['access.mount']),
+                                     ('0 2 0 2', 'plain', ['access.axis']), ('0 2 0 3', '?', ['access.profile'])]:
+            result = audit(svg(plan + opening.format(axis, kind)))
+            self.assertEqual([x['code'] for x in result['issues']], expected)
+
+        valid = opening.format('0 2 0 3', 'plain')
+        self.assertEqual(audit(svg('<g transform="rotate(15)">' + plan + valid + '</g>'))['errors'], 0)
+        shifted = '<g transform="translate(2 0)">' + plan + '</g>'
+        self.assertEqual(audit(svg(shifted + valid))['issues'][0]['code'], 'access.mount')
+
+    def test_an_unstyled_physical_door_is_flagged_but_an_editor_note_is_ignored(self):
+        plan = svg('<g data-object-id="first" data-door-axis="0 0 1 0" data-door-profile="plain"/>'
+                   '<g data-object-id="missing" data-kind="door"><rect width="1" height=".2"/></g>'
+                   '<g data-object-id="note-door" data-kind="annotation"><circle r="1"/></g>')
+        issues = audit(plan)["issues"]
+        self.assertEqual([(i["code"], i["objects"]) for i in issues], [("access.axis_missing", ["missing"])])
+
     def test_lone_door_and_duplicate_paint(self):
         data = svg('<g data-object-id="block" data-kind="building"><path fill="#555" d="M0 0L5 0L5 5L0 5Z"/></g>'
                    '<g data-object-id="door-1"><circle cx="9" cy="2" r=".1"/></g>' +

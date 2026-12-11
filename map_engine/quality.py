@@ -13,6 +13,72 @@ GROUPS = {"edge": "Bortai", "surface": "Dangos", "parking": "Stovėjimas",
           "access": "Pastatai ir prieigos", "drawing": "Brėžinys", "marking": "Linijos ir simboliai"}
 
 
+def check_opening_axes(root, emit):
+    """Check the same jamb-to-jamb axis used to display a door."""
+    from .geometry import IDENTITY, compose, parse_transform, transform_point
+    from .zones import ZoneError, _linear_paths, _point_segment_distance
+
+    groups = {g.get("data-object-id"): g for g in root.iter() if g.get("data-object-id")}
+    adopted = any("data-door-axis" in g.attrib or "data-door-profile" in g.attrib for g in groups.values())
+    if not adopted:
+        return 0
+    parents = {child: parent for parent in root.iter() for child in parent}
+    def world_matrix(node):
+        matrix = IDENTITY
+        while node is not None:
+            matrix = compose(parse_transform(node.get("transform")), matrix)
+            node = parents.get(node)
+        return matrix
+
+    walls = {}
+    count = 0
+    for key, group in groups.items():
+        raw, profile = group.get("data-door-axis"), group.get("data-door-profile")
+        if raw is None and profile is None:
+            role = group.get("data-render-role", "")
+            physical = (group.get("data-kind") in ("door", "entrance")
+                        or key.endswith("-door") or role in ("schematic-sliding-entrance",
+                        "schematic-service-opening", "schematic-loading-opening", "schematic-technical-threshold"))
+            if physical and group.get("data-kind") != "annotation" and group.get("display") != "none":
+                box = element_bounds(group) or (0, 0)
+                emit("access.axis_missing", [key], box[0], box[1], "Anga dar neturi bendros staktos ašies.", "error")
+            continue
+        try:
+            x, y, x2, y2 = map(float, (raw or "").split())
+            if not all(map(math.isfinite, (x, y, x2, y2))) or math.hypot(x2-x, y2-y) <= 0:
+                raise ValueError
+        except ValueError:
+            box = element_bounds(group) or (0, 0)
+            emit("access.axis", [key], box[0], box[1], "Durų ašiai reikia dviejų skirtingų staktos galų.", "error")
+            continue
+        matrix = world_matrix(group)
+        (x, y), (x2, y2) = (transform_point(matrix, p) for p in ((x, y), (x2, y2)))
+        mid = ((x+x2)/2, (y+y2)/2)
+        if profile not in ("plain", "covered", "sliding", "loading") or group.get("data-door-arrow-side", "1") not in ("1", "-1"):
+            emit("access.profile", [key], *mid, "Neatpažintas angos vaizdavimo būdas.", "error")
+            continue
+        count += 1
+        host = group.get("data-host-building")
+        if host is None:
+            continue
+        if host not in walls:
+            building = groups.get(host)
+            path = next((p for p in building if p.tag.rsplit("}", 1)[-1] == "path"), None) if building is not None else None
+            try:
+                rings = _linear_paths(path.get("d", "")) if path is not None else []
+            except ZoneError:
+                rings = []
+            matrix = world_matrix(path)
+            walls[host] = [(transform_point(matrix, a), transform_point(matrix, b))
+                           for points, closed in rings if closed
+                           for a, b in zip(points, points[1:] + points[:1]) if a != b]
+        # Both ends must lie on the same segment, including at a corner.
+        if not any(max(_point_segment_distance(point, a, b) for point in [(x, y), (x2, y2)]) <= .012
+                   for a, b in walls[host]):
+            emit("access.mount", [key, host], *mid, "Durų staktos galai nesutampa su pasirinkta pastato siena.", "error")
+    return count
+
+
 def check_objects(root, emit, registry):
     """Use only untransformed, simple footprints as access references."""
     from shapely.geometry import Point, Polygon
@@ -114,6 +180,7 @@ def audit(data, registry=None):
                                x=x, y=y, message=message, severity=severity)
 
     coverage = check_objects(root, emit, (registry or {}).get("objects", {}))
+    coverage["opening_axes"] = check_opening_axes(root, emit)
     coverage["paint_shapes"] = check_paint(root, emit)
     for name, module in (("edge", edge_quality), ("surface", surface_quality), ("parking", parking_quality)):
         coverage[name] = module.scan(root, emit)

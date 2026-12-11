@@ -1,0 +1,153 @@
+{
+  "map_sha256": "1e159913032e4bdfd71277d5ab9c916474478e06f74007a0583488708e9be5ec",
+  "positions_and_widths": {
+    "east-service-a-door": [
+      91.256,
+      209.637,
+      1.223,
+      "plain"
+    ],
+    "east-service-b-door": [
+      90.891,
+      215.129,
+      1.656,
+      "plain"
+    ],
+    "door-19": [
+      88.801,
+      196.601,
+      1.2,
+      "plain"
+    ],
+    "door-21": [
+      91.734,
+      196.796,
+      0.67,
+      "plain"
+    ],
+    "door-2": [
+      23.314,
+      240.045,
+      2.14,
+      "sliding"
+    ],
+    "door-7": [
+      27.928,
+      204.022,
+      2.78,
+      "sliding"
+    ],
+    "service-yard-staff-door": [
+      61.068,
+      229.961,
+      1.0,
+      "plain"
+    ],
+    "door-37": [
+      63.802,
+      230.143,
+      3.04,
+      "loading"
+    ],
+    "roof-ce1-access-east-door": [
+      86.191,
+      229.216,
+      0.9,
+      "covered"
+    ],
+    "roof-ce1-access-west-door": [
+      72.062,
+      242.172,
+      0.9,
+      "covered"
+    ],
+    "door-081E37ED": [
+      84.657,
+      267.925,
+      1.05,
+      "plain"
+    ]
+  },
+  "view_boxes": [
+    [
+      82,
+      194,
+      20,
+      24
+    ],
+    [
+      89,
+      207.5,
+      4,
+      4
+    ],
+    [
+      87.7,
+      194.87,
+      5.3,
+      4
+    ],
+    [
+      20.7,
+      238.1,
+      5.3,
+      4
+    ],
+    [
+      59.0,
+      228.5,
+      7,
+      5.25
+    ],
+    [
+      25.3,
+      202.1,
+      5.3,
+      4
+    ],
+    [
+      83.45,
+      227.25,
+      5.3,
+      4
+    ],
+    [
+      81.9,
+      266,
+      5.3,
+      4
+    ],
+    [
+      69.5,
+      240,
+      5.3,
+      4
+    ]
+  ],
+  "coverage": {
+    "door_symbols": 10,
+    "simple_footprints": 15,
+    "opening_axes": 11,
+    "paint_shapes": 335,
+    "edge": {
+      "lines": 265,
+      "free_ends": 85
+    },
+    "surface": {
+      "polygons": 239,
+      "objects": 154
+    },
+    "parking": {
+      "row_surfaces": 15,
+      "marked_rows": 14,
+      "separators": 154,
+      "explicit_bays": 12
+    },
+    "walk_profiles": 130
+  },
+  "errors": 0,
+  "retained_review_ids": [
+    "852ac39daf6d74873fb8",
+    "b8be4291f8e3bbfb3128"
+  ]
+}

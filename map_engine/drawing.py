@@ -267,6 +267,15 @@ def _wall_threshold(group, spec, svg, registry):
         raise DrawingError("The complete door opening must fit on the selected wall")
     dx, dy = end[0] - start[0], end[1] - start[1]
     center = (start[0] + dx * offset / length, start[1] + dy * offset / length)
+    profile = spec.get("opening_type", "plain")
+    if profile not in ("plain", "sliding", "covered", "loading"):
+        raise DrawingError("Unsupported opening_type")
+    wall_frame = _frame(center, math.degrees(math.atan2(dy, dx)))
+    jambs = [wall_frame(-width / 2, 0), wall_frame(width / 2, 0)]
+    group.set("data-door-axis", " ".join(_fmt(v) for point in jambs for v in point))
+    group.set("data-door-profile", profile)
+    if profile == "sliding":
+        group.set("data-door-arrow-side", str(outside))
     face = outside * ((shape.straight_radius if shape.straight_radius is not None else shape.radius) + .105)
     center = (center[0] - dy * face / length, center[1] + dx * face / length)
     frame = _frame(center, math.degrees(math.atan2(dy, dx)))
@@ -291,7 +300,7 @@ def make_request(repo: Path, spec: dict) -> dict:
         raise DrawingError("Drawing spec field names must be strings")
     shape = spec.get("type")
     fields = {
-        "wall-threshold": {"building", "wall_start", "wall_end", "offset", "width"},
+        "wall-threshold": {"building", "wall_start", "wall_end", "offset", "width", "opening_type"},
         "polygon": {"points", "material_id", "stroke", "stroke_width"},
         "polyline": {"points", "stroke", "stroke_width"},
         "rectangle": {"center", "width", "depth", "angle", "material_id", "stroke", "stroke_width"},

@@ -413,6 +413,35 @@ test('Kerb T junctions preserve the crossbar and ignore gaps, forks and crossing
 
 
 
+test('Door profiles share a metric frame, respect the axis and render once per map load', () => {
+  function element(tag, attrs = {}) {
+    return {tag, attrs, children: [],
+      setAttribute(k,v) { this.attrs[k]=String(v); },
+      getAttribute(k) { return this.attrs[k] ?? null; },
+      appendChild(n) { this.children.push(n); },
+      replaceChildren(n) { this.children=[n]; },
+      querySelector(q) { return q === '[data-door-symbol]' ? this.children.find(n => n.attrs[q.slice(1,-1)]) : null; }
+    };
+  }
+  const code = source.slice(source.indexOf('function drawOpenings('), source.indexOf('const finishKerbs ='));
+  const draw = vm.runInNewContext(code+'; drawOpenings', {document:{createElementNS:(_,tag)=>element(tag)}});
+  for (const profile of ['plain','sliding','covered','loading']) {
+    const owner=element('g', {'data-door-axis':'1 2 1 4','data-door-profile':profile,'data-door-arrow-side':'-1'});
+    const svg={querySelectorAll:()=>[owner]};
+    draw(svg);
+    const symbol=owner.children[0];
+    assert.equal(symbol.attrs.transform, 'translate(1 2) rotate(90)');
+    assert.deepEqual(symbol.children.slice(0,4).map(n=>n.attrs.width), ['2','1.89','0.055','0.055']);
+    assert.equal(symbol.children.filter(n=>n.tag==='path').length, {plain:0,sliding:2,covered:1,loading:1}[profile]);
+    if (profile==='covered') assert.ok(symbol.children.at(-1).attrs['stroke-dasharray']);
+    draw(svg);
+    assert.equal(owner.children[0],symbol);
+  }
+  const invalid=element('g', {'data-door-axis':'0 0 0 0','data-door-profile':'plain'});
+  draw({querySelectorAll:()=>[invalid]});
+  assert.equal(invalid.children.length,0);
+});
+
 (async () => {
   const controls = template.split('<div class="rv-controls"')[1].split('</div>')[0];
   assert.equal((controls.match(/<button /g) || []).length, 5, 'Zoom, overview, zones and quality');

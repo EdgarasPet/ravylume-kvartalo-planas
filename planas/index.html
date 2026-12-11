@@ -180,6 +180,57 @@
     // Preserve assistive names without a browser tooltip over the drawing.
     // K18. Finish only identical two-way endpoints of paired concrete strokes.
     // Never close a gap across an entrance, invent a branch or move a boundary.
+    // A door axis runs from jamb to jamb in the object's metric coordinates.
+    function drawOpenings(svg) {
+      const ns = 'http://www.w3.org/2000/svg';
+      const profiles = new Set(['plain', 'sliding', 'covered', 'loading']);
+      for (const owner of svg.querySelectorAll?.('g[data-door-axis]') || []) {
+        const profile = owner.getAttribute('data-door-profile');
+        const axis = owner.getAttribute('data-door-axis').trim().split(/\s+/).map(Number);
+        if (!profiles.has(profile) || axis.length !== 4 || !axis.every(Number.isFinite)) continue;
+        const [x, y, x2, y2] = axis;
+        const width = Math.hypot(x2 - x, y2 - y);
+        if (width <= 0 || owner.querySelector('[data-door-symbol]')) continue;
+        const group = document.createElementNS(ns, 'g');
+        group.setAttribute('data-door-symbol', profile);
+        group.setAttribute('transform', `translate(${x} ${y}) rotate(${Math.atan2(y2 - y, x2 - x) * 180 / Math.PI})`);
+        function part(tag, attrs) {
+          const node = document.createElementNS(ns, tag);
+          for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+          group.appendChild(node);
+        }
+        const ink = '#364b49';
+        const jamb = Math.min(.055, width / 8);
+        const inside = width - 2 * jamb;
+        const panel = profile === 'sliding' ? '#c1d9d4' : '#c1c6bb';
+        // All widths include both jambs. The frame stays within the declared opening.
+        part('rect', {x: 0, y: -.10, width, height: .20, fill: ink});
+        part('rect', {x: jamb, y: -.062, width: inside, height: .124, fill: panel});
+        for (const end of [0, width - jamb]) {
+          part('rect', {x: end, y: -.133, width: jamb, height: .266, fill: ink});
+        }
+        if (profile === 'sliding') {
+          part('rect', {x: (width-jamb)/2, y: -.08, width: jamb, height: .16, fill: ink});
+          const side = owner.getAttribute('data-door-arrow-side') === '-1' ? -1 : 1;
+          const head = Math.min(.085, inside / 10);
+          const level = side * .22;
+          for (const sign of [-1, 1]) {
+            const start = width/2 + sign * .10 * inside;
+            const tip = width/2 + sign * .36 * inside;
+            part('path', {d: `M${start} ${level}H${tip}m${-sign*head} ${-head*.55}l${sign*head} ${head*.55}l${-sign*head} ${head*.55}`,
+              fill: 'none', stroke: ink, 'stroke-width': .035, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'});
+          }
+        } else if (profile === 'loading' || profile === 'covered') {
+          const rail = {d: `M${jamb} 0H${width-jamb}`, fill: 'none', stroke: ink, 'stroke-width': .035};
+          if (profile === 'covered') rail['stroke-dasharray'] = '.12 .09';
+          part('path', rail);
+        }
+        const title = owner.querySelector('title')?.textContent?.trim() || owner.getAttribute('data-name');
+        if (title) owner.setAttribute('aria-label', title);
+        owner.replaceChildren(group);
+      }
+    }
+
     const finishKerbs = svg => {
       if (svg.querySelector?.('[data-kerb-joint]')) return;
       const nodes = new Map();
@@ -516,6 +567,7 @@
 
     const prepareDrawing = svg => {
       finishKerbs(svg);
+      drawOpenings(svg);
       for (const title of svg.querySelectorAll?.('title') || []) {
         const owner = title.parentElement;
         if (owner && !owner.hasAttribute('aria-label')) {

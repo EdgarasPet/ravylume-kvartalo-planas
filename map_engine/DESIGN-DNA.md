@@ -233,6 +233,8 @@ koordinatės automatiškai nekonvertuojamos.
 | `wall-threshold` | `kind="door"`, `building`, `wall_start`, `wall_end`, `offset`, `width` | Abu galai turi sutapti su vienos tiesios pastato sienos viršūnėmis. Atstumas iki durų vidurio matuojamas nuo pirmo galo. Slenkstis glaudžiamas iš lauko pusės. |
 | `parking-row` | `center`, sveikas `count`, privalomas paprastas `footprint`; pasirinktinai `width`, `depth`, `line_width`, `angle` | Numatytoji medžiaga `parking-pavers`; baltas ženklinimas. |
 
+Dabartiniame plane kiekvienos fizinės angos staktos galai apibrėžti metrine `data-door-axis` ašimi. Bendras 2D simbolis braižomas ties ant tos ašies nurodytais galais. `wall-threshold` šią ašį apskaičiuoja iš pastato sienos, angos pločio ir atstumo nuo kampo. Pasirinktinis `opening_type` nurodo paprastą angą (`plain`), slankiąsias duris (`sliding`), po stogu rodomas duris (`covered`) arba krovos vartus (`loading`). Numatytoji paprasta anga tinka ir kai varstymas nežinomas. Stogelių ir rampos pusę žyminčios slinkimo rodyklės lieka lygiagrečios fasadui. Istorinė geometrija, aprašas ir šaltinio statusas saugomi SVG. Peržiūroje visus keturis variantus sukuria viena funkcija, įkeliant planą arba jam atsinaujinus.
+
 `angle` matuojamas laipsniais pagal laikrodžio rodyklę SVG sistemoje, kurioje
 `y` didėja žemyn. Be pasukimo eilė auga išilgai `x`, vietų gylis eina išilgai
 `y`; atvira stovėjimo eilės pusė yra teigiamos vietinės `y` kryptimi.

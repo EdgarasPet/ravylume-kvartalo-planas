@@ -85,13 +85,19 @@ class DrawingTests(unittest.TestCase):
         for start, end, offset in [([1, 1], [4, 5], 2), ([4, 5], [1, 1], 3)]:
             _, group = self.result(dict(spec, wall_start=start, wall_end=end, offset=offset))
             self.assertEqual(group.get("data-host-building"), "host")
+            self.assertEqual(group.get("data-door-profile"), "plain")
+            x, y, x2, y2 = map(float, group.get("data-door-axis").split())
+            self.assertAlmostEqual((x + x2) / 2, 2.2)
+            self.assertAlmostEqual((y + y2) / 2, 2.6)
+            self.assertAlmostEqual(abs(x2 - x), .72)
+            self.assertAlmostEqual(abs(y2 - y), .96)
             corners = [tuple(map(float, s.split(","))) for s in group[0].get("points").split()]
             self.assertAlmostEqual(sum(x for x, _ in corners) / 4, 2.284)
             self.assertAlmostEqual(sum(y for _, y in corners) / 4, 2.537)
             self.assertAlmostEqual(abs(corners[1][0] - corners[0][0]), .72)
             self.assertAlmostEqual(abs(corners[1][1] - corners[0][1]), .96)
         for changes in [dict(offset=.2), dict(offset=4.8), dict(wall_end=[2, 2]),
-                        dict(building="existing"), dict(kind="parking")]:
+                        dict(building="existing"), dict(kind="parking"), dict(opening_type="guessed")]:
             with self.subTest(changes=changes), self.assertRaises(DrawingError):
                 make_request(self.repo, dict(spec, **changes))
 
