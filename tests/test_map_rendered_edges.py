@@ -65,6 +65,21 @@ class BrowserAuditTests(unittest.TestCase):
         self.expected.update(required_pairs=[], scanner_only=['b'])
         self.assertFalse(self.report()['errors'])
 
+    def test_release_checks_real_frames_even_when_door_counts_match(self):
+        door = dict(id='a', profile='plain', axis=[10, 4, 12, 4], depth=.2)
+        manifest = dict(map_hash='ok')
+        quality = dict(manifest, ok=True, openings=[dict(door, mounted=True, status='ok')])
+        def check(*items):
+            return release_errors(dict(openings=items), quality, manifest, {})
+        self.assertEqual(check(door), [])
+        self.assertIn(['a','missing-door'], check())
+        self.assertIn(['a','unexpected-door'], check(door, door))
+        for change in (dict(profile='covered'), dict(axis=[10, 4, 11.99, 4]), dict(axis=[10,4,12,None])):
+            self.assertIn(['a','door-frame-mismatch'], check(dict(door, **change)))
+        self.assertIn(['a','door-frame-depth'], check(dict(door, depth=.15)))
+        quality['openings'][0]['status'] = 'unsupported'
+        self.assertIn(['a','door-approach-unchecked'], check(door))
+
     def test_release_requires_matching_notes_and_measurement_coverage(self):
         manifest = dict(map_hash="v1")
         note = dict(id="a", code="edge_gap", severity="review", note="Reviewed")

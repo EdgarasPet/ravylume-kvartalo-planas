@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K43–K45 · Vejos ir dviračių tako sandūros, bortų liestinės, gatvių ir perėjų patikra",
+  "current_task": "K46 · Visų pažymėtų angų prieigos, šiaurinis slenkstis ir metalinių laiptų turėklai",
   "current_zone": "whole-district",
-  "next_action": "Pakartoti per visą kvartalą išskaidytų vejos kampų patikrą. Šiaurinių durų vietas tikslinti tik patvirtinus dabartinį fasadą.",
-  "checkpoint_map_hash": "2fc16aaef2d7d3e44ede03a6a45ea7d562e07b940f0d0f87343f0c47f3747ca4",
+  "next_action": "K47 · Patikrinti maršrutus nuo pažymėtų įėjimų iki perėjų ir takų, įskaitant išskaidytus vejos kampus. Šiaurinių angų padėtį keisti tik turint naujesnį šaltinį.",
+  "checkpoint_map_hash": "93094f98b8b86515eee4572e1f5584643496f4776d184289c92fcfbd7330bcd4",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,

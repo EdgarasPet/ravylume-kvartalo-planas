@@ -59,6 +59,28 @@ class QualityTests(unittest.TestCase):
             issues = audit(svg(wall + plain + bad))["issues"]
             self.assertEqual([i["code"] for i in issues], [code])
 
+    def test_door_intervals_are_measured_on_common_host_after_transform(self):
+        wall = '<g data-object-id="wall" data-kind="building"><path d="M0 0H5V5H0Z"/></g>'
+        door = '<g data-object-id="{}" data-door-axis="{}" data-door-profile="plain" data-host-building="wall"/>'
+        block = '<g transform="translate(30 12) rotate(90)">' + wall + door.format("a", "1 0 2 0")
+        valid = audit(svg(block + door.format("b", "3 0 2 0") + '</g>'))
+        self.assertEqual(valid["openings"][0]["axis"], [30, 13, 30, 14])
+        self.assertTrue(valid["openings"][0]["mounted"])
+        self.assertFalse(valid["issues"])
+        overlap = audit(svg(block + door.format("b", "3 0 1.9 .006") + '</g>'))
+        self.assertFalse(overlap["ok"])
+        self.assertEqual([(i["code"], i["objects"]) for i in overlap["issues"]], [("access.overlap", ["a","b"])])
+
+    def test_opening_provenance_and_improved_access_are_independent(self):
+        symbol = '<g data-object-id="a" data-door-axis="0 0 1 0" data-door-profile="plain" {}/>'
+        registry = {"objects":{"a":{"status":"needs-verification"}}}
+        self.assertEqual(audit(svg(symbol.format("")), registry)["openings"][0]["source"], "needs-verification")
+        known = audit(svg(symbol.format('data-source-status="historical-source"')), registry)
+        self.assertEqual(known["openings"][0]["source"], "historical-source")
+        before = {"issues": [], "coverage": {"entrances":{"gaps": 2, "checked": 3}}}
+        after = {"issues": [], "coverage": {"entrances":{"gaps": 0, "checked": 2}}}
+        self.assertEqual(compare(before, after)["coverage_reductions"], {"entrances.checked": 1})
+
     def test_same_object_duplicate_paint(self):
         stripe = '<path d="M2 7H4V7.2H2Z"/>'
         report = audit(svg('<g data-object-id="paint-road">' + stripe * 2 + '</g>'))

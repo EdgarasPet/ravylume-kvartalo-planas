@@ -3,7 +3,7 @@ from collections import defaultdict
 from hashlib import sha256
 from html import unescape
 import json
-from math import atan2, degrees, hypot
+from math import atan2, degrees, hypot, isfinite
 from pathlib import Path
 import re
 import shutil
@@ -107,6 +107,7 @@ def summarize(data, source, expected):
         for key in sorted(ids-set(expected[role])):
             errors.append([key,'unclassified-'+role])
     return dict(groups=data['groups'], scanner=len(source), paired=len(paired), junctions=junctions,
+                openings=data.get('openings', []),
                 adjusted_junctions=len(moved),
                 both=len(source & paired), scanner_only=sorted(source-paired),
                 viewer_only=sorted(paired-source), filled_candidates=sorted(ribbon_ids),
@@ -120,6 +121,23 @@ def release_errors(report, quality, manifest, minima):
     errors = []
     if quality.get('map_hash') != manifest['map_hash'] or not quality.get('ok'):
         errors.append(['quality', 'invalid-report'])
+    frames = {item['id']:item for item in quality.get('openings', [])}
+    for symbol in report.get('openings', []):
+        key = symbol['id']
+        ref = frames.pop(key, None)
+        if not ref:
+            errors.append([key, 'unexpected-door'])
+            continue
+        axis = symbol['axis']
+        if (symbol['profile'] != ref['profile'] or len(axis) != 4
+                or not all(isinstance(v, (int, float)) and isfinite(v) for v in axis)
+                or any(hypot(axis[i]-ref['axis'][i], axis[i+1]-ref['axis'][i+1]) > .001 for i in (0, 2))):
+            errors.append([key, 'door-frame-mismatch'])
+        if not isinstance(symbol['depth'], (int, float)) or not abs(symbol['depth'] - .2) < .0001:
+            errors.append([key, 'door-frame-depth'])
+        if not ref['mounted'] or ref['status'] != 'ok':
+            errors.append([key, 'door-approach-unchecked'])
+    errors.extend([key, 'missing-door'] for key in frames)
     for issue in quality.get('issues', []):
         if issue['severity'] == 'error' or not str(issue.get('note') or '').strip():
             errors.append([issue['id'], 'unreviewed-'+issue['code']])
@@ -155,6 +173,8 @@ def main():
         with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:
             print('### Bortų, takų ir gatvių patikra', file=f)
             print(f"Bendrų jungčių {report['junctions']}. Kokybės pastabų {quality['review']}.", file=f)
+            print(f"Atvaizduotų angų {len(report['openings'])}. Vientisų prieigų "
+                  f"{quality['coverage']['entrances']['connected']}.", file=f)
             counts = quality['coverage']['corridors']
             print(f"Dviračių tako pjūvių {counts['cycle_sections']}, gatvės brūkšnių "
                   f"{counts['road_dashes']}, perėjų prieigų {counts['zebra_approaches']}.", file=f)

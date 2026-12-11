@@ -13,7 +13,7 @@ GROUPS = {"edge": "Bortai", "surface": "Dangos", "parking": "Stovėjimas",
           "access": "Pastatai ir prieigos", "drawing": "Brėžinys", "marking": "Linijos ir simboliai"}
 
 
-def check_opening_axes(root, emit):
+def check_opening_axes(root, emit, records=None):
     """Check the same jamb-to-jamb axis used to display a door."""
     from .geometry import IDENTITY, compose, parse_transform, transform_point
     from .zones import ZoneError, _linear_paths, _point_segment_distance
@@ -34,6 +34,7 @@ def check_opening_axes(root, emit):
         return matrix
 
     walls = {}
+    spans = {}
     count = mounted = 0
     for key, group in groups.items():
         raw, profile = group.get("data-door-axis"), group.get("data-door-profile")
@@ -58,6 +59,9 @@ def check_opening_axes(root, emit):
         matrix = world_matrix(group)
         (x, y), (x2, y2) = (transform_point(matrix, p) for p in ((x, y), (x2, y2)))
         mid = ((x+x2)/2, (y+y2)/2)
+        if not math.isfinite(math.hypot(x2-x, y2-y)) or (x, y) == (x2, y2):
+            emit("access.axis", [key], 0, 0, "Po transformacijos neliko tinkamos durų ašies.", "error")
+            continue
         if profile not in ("plain", "covered", "sliding", "loading") or group.get("data-door-arrow-side", "1") not in ("1", "-1"):
             emit("access.profile", [key], *mid, "Neatpažintas angos vaizdavimo būdas.", "error")
             continue
@@ -67,6 +71,12 @@ def check_opening_axes(root, emit):
         recess = next((p.get("data-opening") for p in group.iter() if p.get("data-opening")), None)
         covered = profile == "covered" and recess is not None
         host = recess if covered else group.get("data-host-building")
+        if records is not None:
+            records[key] = dict(id=key, profile=profile, host=host, mounted=False,
+                                axis=[round(v, 6) for v in (x, y, x2, y2)],
+                                width=round(math.hypot(x2-x, y2-y), 4),
+                                x=round(mid[0], 5), y=round(mid[1], 5),
+                                source=group.get("data-source-status", "unverified"))
         if not host:
             if require_host:
                 emit("access.host_missing", [key], *mid, "Durys nesusietos su siena arba įėjimo įduba.", "error")
@@ -87,11 +97,28 @@ def check_opening_axes(root, emit):
                            for points, closed in rings if closed
                            for a, b in zip(points, points[1:] + points[:1]) if a != b]
         # Both ends must lie on the same segment, including at a corner.
-        if not any(max(_point_segment_distance(point, a, b) for point in [(x, y), (x2, y2)]) <= .012
-                   for a, b in walls[ref]):
+        edge = next(((a, b) for a, b in walls[ref] if
+                     max(_point_segment_distance(point, a, b) for point in [(x, y), (x2, y2)]) <= .012), None)
+        if not edge:
             emit("access.mount", [key, host], *mid, "Staktos galai nesutampa su viena sienos arba įdubos briauna.", "error")
-        else:
-            mounted += 1
+            continue
+        mounted += 1
+        if records is not None:
+            records[key]["mounted"] = True
+        # Compare metric intervals on the shared wall, even if an imported
+        # door was drawn in reverse or sits slightly off the wall centreline.
+        (ax, ay), (bx, by) = edge
+        length = math.hypot(bx-ax, by-ay)
+        dx, dy = (bx-ax)/length, (by-ay)/length
+        lo, hi = sorted((px-ax)*dx + (py-ay)*dy for px, py in [(x, y), (x2, y2)])
+        neighbours = spans.setdefault((ref, edge), [])
+        for start, end, other in neighbours:
+            left, right = max(lo, start), min(hi, end)
+            if right - left > .012:
+                pos = (left+right)/2
+                emit("access.overlap", [key, other], ax+pos*dx, ay+pos*dy,
+                     "Dvi angos užima tą pačią sienos dalį.", "error")
+        neighbours.append((lo, hi, key))
     return {"opening_axes": count, "mounted_openings": mounted}
 
 
@@ -185,7 +212,7 @@ def check_paint(root, emit):
 
 
 def audit(data, registry=None):
-    from . import (accessible_marking, corridor_quality, curve_quality, edge_quality,
+    from . import (accessible_marking, corridor_quality, curve_quality, edge_quality, entrance_quality,
                    parking_quality, path_widths, surface_quality)
 
     if re.search(br"<!\s*(DOCTYPE|ENTITY)\b", data, re.I):
@@ -205,7 +232,17 @@ def audit(data, registry=None):
                                x=x, y=y, message=message, severity=severity)
 
     coverage = check_objects(root, emit, (registry or {}).get("objects", {}))
-    coverage.update(check_opening_axes(root, emit))
+    openings, approaches = {}, []
+    coverage.update(check_opening_axes(root, emit, openings))
+    for key, entry in openings.items():
+        if entry["source"] == "unverified":
+            entry["source"] = (registry or {}).get("objects", {}).get(key, {}).get("status", "unverified")
+    coverage["entrances"] = entrance_quality.scan(root, emit, approaches)
+    coverage["stair_rails"] = entrance_quality.scan_rails(root, emit)
+    for approach in approaches:
+        if approach.key in openings:
+            openings[approach.key].update(status=approach.status, detail=approach.detail,
+                                          surfaces=list(approach.surfaces))
     coverage["paint_shapes"] = check_paint(root, emit)
     coverage["accessible_symbols"] = accessible_marking.scan(root, emit)
     for name, module in (("edge", edge_quality), ("surface", surface_quality), ("parking", parking_quality),
@@ -223,7 +260,7 @@ def audit(data, registry=None):
     return {"ok": not counts["error"], "map_hash": sha256(data).hexdigest(),
             "objects": sum(bool(g.get("data-object-id")) for g in root.iter()),
             "categories": GROUPS, "coverage": coverage, "errors": counts["error"],
-            "review": counts["review"], "issues": issues}
+            "review": counts["review"], "issues": issues, "openings": list(openings.values())}
 
 
 def compare(previous, current):
@@ -233,6 +270,8 @@ def compare(previous, current):
         for key, value in report.get("coverage", {}).items():
             if isinstance(value, dict):
                 for name, count in value.items():
+                    if key == "entrances" and name in {"gaps", "ambiguous", "unsupported"}:
+                        continue
                     if isinstance(count, int) and name != "free_ends":
                         yield f"{key}.{name}", count
             elif isinstance(value, int):

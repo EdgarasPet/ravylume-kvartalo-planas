@@ -318,6 +318,10 @@ test('real build embeds safely escaped metadata in its checksum and preserves au
       assert.equal(audit.map_hash, release.map_hash);
       assert.equal(audit.errors, 0);
       assert.ok(audit.coverage.edge.lines > 0 && audit.coverage.surface.polygons > 0);
+      assert.equal(audit.openings.length, audit.coverage.mounted_openings);
+      assert.ok(audit.openings.length > 0 && audit.openings.every(p => p.mounted && p.axis.length === 4));
+      assert.equal(audit.coverage.entrances.connected, audit.openings.filter(p => p.status === 'ok').length);
+      assert.ok(html.includes('data-audit-doors'));
       assert.ok(fs.readFileSync(path.join(temporary, 'public/planas/map.' + release.map_hash + '.svg')).equals(original));
       assert.ok(fs.readFileSync(path.join(temporary, 'planas/map.svg')).equals(original));
       assert.equal(fs.readFileSync(path.join(temporary, 'public/planas/index.' + release.viewer_hash + '.html'), 'utf8'), html);

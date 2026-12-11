@@ -2,7 +2,27 @@
 // real path lengths, not a second implementation of the viewer's selectors.
 (() => {
   const groups = [...canvas.querySelectorAll('g[data-object-id]')];
-  const lines = [], ribbons = [], errors = [];
+  const lines = [], ribbons = [], errors = [], openings = [];
+  // Measure the frame that Chrome actually placed, including nested SVG
+  // transforms. Convert back to the same metre grid used by the source audit.
+  const world = canvas.getCTM().inverse();
+  for (const symbol of canvas.querySelectorAll('[data-door-symbol]')) {
+    const id = symbol.closest('[data-object-id]')?.dataset.objectId;
+    const frame = symbol.firstElementChild;
+    if (!id || frame?.localName !== 'rect' || !frame.checkVisibility({opacityProperty:true, visibilityProperty:true})) {
+      errors.push([id || 'viewer','missing-door-frame']);
+      continue;
+    }
+    const m = world.multiply(frame.getCTM());
+    const project = (x,y) => {
+      const p = new DOMPoint(x,y).matrixTransform(m);
+      return [p.x,p.y];
+    };
+    const {x,y,width,height} = frame.getBBox();
+    const mid = y+height/2;
+    openings.push({id,profile:symbol.dataset.doorSymbol,depth:height,
+      axis:[...project(x,mid),...project(x+width,mid)]});
+  }
   for (const g of groups) {
     const id = g.dataset.objectId;
     const drift = g.dataset.kerbReturn ?? g.dataset.kerbProfile ?? g.dataset.kerbLead ?? g.dataset.kerbSplice;
@@ -41,6 +61,6 @@
   document.body.replaceChildren();
   const output = document.createElement('pre');
   output.id = 'edge-observations';
-  output.textContent = JSON.stringify({lines,ribbons,errors,groups:groups.length});
+  output.textContent = JSON.stringify({lines,ribbons,errors,openings,groups:groups.length});
   document.body.append(output);
 })();

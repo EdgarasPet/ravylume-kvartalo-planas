@@ -1,0 +1,616 @@
+{
+  "base_sha256": "2fc16aaef2d7d3e44ede03a6a45ea7d562e07b940f0d0f87343f0c47f3747ca4",
+  "map_sha256": "93094f98b8b86515eee4572e1f5584643496f4776d184289c92fcfbd7330bcd4",
+  "objects": [
+    "proposed-north-covered-walk-20261210",
+    "service-yard-landing-guard",
+    "service-yard-rail-0"
+  ],
+  "draft": "draft-20261211T215401Z-b821fd68448c4f98",
+  "view_boxes": [
+    [
+      83.191,
+      226.216,
+      6,
+      6
+    ],
+    [
+      69.062,
+      239.172,
+      6,
+      6
+    ],
+    [
+      85.801,
+      193.601,
+      6,
+      6
+    ],
+    [
+      88.734,
+      193.796,
+      6,
+      6
+    ],
+    [
+      88.256,
+      206.637,
+      6,
+      6
+    ],
+    [
+      87.891,
+      212.129,
+      6,
+      6
+    ],
+    [
+      81.657,
+      264.925,
+      6,
+      6
+    ],
+    [
+      58.068,
+      226.961,
+      6,
+      6
+    ],
+    [
+      20.314,
+      237.045,
+      6,
+      6
+    ],
+    [
+      24.928,
+      201.022,
+      6,
+      6
+    ],
+    [
+      60.802,
+      227.143,
+      6,
+      6
+    ],
+    [
+      67,
+      223,
+      25,
+      25
+    ],
+    [
+      78,
+      193,
+      25,
+      25
+    ],
+    [
+      72,
+      257,
+      25,
+      25
+    ],
+    [
+      55,
+      223,
+      15,
+      15
+    ],
+    [
+      3,
+      226,
+      28,
+      28
+    ],
+    [
+      16,
+      193,
+      22,
+      22
+    ],
+    [
+      -2,
+      175,
+      108,
+      108
+    ],
+    [
+      -51.121,
+      114.075,
+      208,
+      208
+    ],
+    [
+      58.2,
+      228.5,
+      5,
+      5
+    ],
+    [
+      59,
+      227.5,
+      9,
+      9
+    ]
+  ],
+  "hidden_canopy_requested_boxes": [
+    [
+      25.93,
+      202,
+      4,
+      4
+    ],
+    [
+      22,
+      200,
+      11,
+      11
+    ]
+  ],
+  "hidden_canopy_effective_boxes": [
+    [
+      25.43,
+      201.5,
+      5,
+      5
+    ],
+    [
+      22,
+      200,
+      11,
+      11
+    ]
+  ],
+  "coverage": {
+    "door_symbols": 10,
+    "simple_footprints": 15,
+    "opening_axes": 11,
+    "mounted_openings": 11,
+    "entrances": {
+      "axes": 11,
+      "checked": 11,
+      "connected": 11,
+      "gaps": 0,
+      "ambiguous": 0,
+      "unsupported": 0
+    },
+    "stair_rails": {
+      "rails": 4,
+      "joints": 2,
+      "joined": 2
+    },
+    "paint_shapes": 341,
+    "accessible_symbols": 2,
+    "edge": {
+      "lines": 263,
+      "free_ends": 83,
+      "pairs": 255
+    },
+    "surface": {
+      "polygons": 239,
+      "objects": 154
+    },
+    "parking": {
+      "row_surfaces": 15,
+      "marked_rows": 14,
+      "separators": 154,
+      "explicit_bays": 12
+    },
+    "curves": {
+      "junctions": 191,
+      "straight_returns": 14,
+      "compact_returns": 2
+    },
+    "corridors": {
+      "cycle_profiles": 1,
+      "cycle_sections": 125,
+      "cycle_dashes": 42,
+      "cycle_intervals": 40,
+      "road_dashes": 35,
+      "road_intervals": 31,
+      "zebras": 3,
+      "zebra_bars": 24,
+      "zebra_approaches": 6
+    },
+    "walk_profiles": 126
+  },
+  "errors": 0,
+  "changes": {
+    "coverage_reductions": {},
+    "added": [],
+    "resolved": [
+      "7d8ea1b1dd383e0ecfa8",
+      "bd30130fc5f03f4e3a04",
+      "fc82dd398bff730adb27"
+    ],
+    "remaining": 2
+  },
+  "retained_reviews": {
+    "852ac39daf6d74873fb8": "Gale matomas vientisas išorinis bortas. Papildomas skersinis bortas čia kirstų taką.",
+    "b8be4291f8e3bbfb3128": "Viršutinė trinkelių danga vientisa. Ties šia jungtimi persidengia po ja esantis aikštelės sluoksnis."
+  },
+  "openings": [
+    {
+      "id": "roof-ce1-access-east-door",
+      "profile": "covered",
+      "host": "roof-ce1-access-east",
+      "mounted": true,
+      "axis": [
+        86.1575,
+        229.665,
+        86.225,
+        228.768
+      ],
+      "width": 0.8995,
+      "x": 86.19125,
+      "y": 229.2165,
+      "source": "needs-verification",
+      "status": "ok",
+      "detail": "Takas susijungia su įėjimo įduba.",
+      "surfaces": [
+        "roof-ce1-access-east",
+        "annex-pave0"
+      ]
+    },
+    {
+      "id": "roof-ce1-access-west-door",
+      "profile": "covered",
+      "host": "roof-ce1-access-west",
+      "mounted": true,
+      "axis": [
+        72.0285,
+        242.62,
+        72.096,
+        241.723
+      ],
+      "width": 0.8995,
+      "x": 72.06225,
+      "y": 242.1715,
+      "source": "needs-verification",
+      "status": "ok",
+      "detail": "Takas susijungia su įėjimo įduba.",
+      "surfaces": [
+        "roof-ce1-access-west",
+        "annex-pave0"
+      ]
+    },
+    {
+      "id": "door-19",
+      "profile": "plain",
+      "host": "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+      "mounted": true,
+      "axis": [
+        89.399689,
+        196.64065,
+        88.202338,
+        196.560946
+      ],
+      "width": 1.2,
+      "x": 88.80101,
+      "y": 196.6008,
+      "source": "historical-source",
+      "status": "ok",
+      "detail": "Tako danga siekia slenkstį.",
+      "surfaces": [
+        "facade-paving-ebd56251-7e6f-5cb8-b856-2edc111e3851",
+        "be351347-ce0f-419a-9a55-614a2d6ddb37"
+      ]
+    },
+    {
+      "id": "door-21",
+      "profile": "plain",
+      "host": "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+      "mounted": true,
+      "axis": [
+        92.068258,
+        196.818288,
+        91.399737,
+        196.773787
+      ],
+      "width": 0.67,
+      "x": 91.734,
+      "y": 196.79604,
+      "source": "historical-source",
+      "status": "ok",
+      "detail": "Tako danga siekia slenkstį.",
+      "surfaces": [
+        "facade-paving-ebd56251-7e6f-5cb8-b856-2edc111e3851",
+        "be351347-ce0f-419a-9a55-614a2d6ddb37"
+      ]
+    },
+    {
+      "id": "east-service-a-door",
+      "profile": "plain",
+      "host": "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+      "mounted": true,
+      "axis": [
+        91.296692,
+        209.026417,
+        91.215462,
+        210.246959
+      ],
+      "width": 1.2232,
+      "x": 91.25608,
+      "y": 209.63669,
+      "source": "historical-source",
+      "status": "ok",
+      "detail": "Tako danga siekia slenkstį.",
+      "surfaces": [
+        "facade-paving-ebd56251-7e6f-5cb8-b856-2edc111e3851",
+        "be351347-ce0f-419a-9a55-614a2d6ddb37"
+      ]
+    },
+    {
+      "id": "east-service-b-door",
+      "profile": "plain",
+      "host": "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+      "mounted": true,
+      "axis": [
+        90.945538,
+        214.302717,
+        90.835538,
+        215.955534
+      ],
+      "width": 1.6565,
+      "x": 90.89054,
+      "y": 215.12913,
+      "source": "historical-source",
+      "status": "ok",
+      "detail": "Tako danga siekia slenkstį.",
+      "surfaces": [
+        "facade-paving-ebd56251-7e6f-5cb8-b856-2edc111e3851",
+        "be351347-ce0f-419a-9a55-614a2d6ddb37"
+      ]
+    },
+    {
+      "id": "door-081E37ED",
+      "profile": "plain",
+      "host": "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3",
+      "mounted": true,
+      "axis": [
+        85.181032,
+        267.95687,
+        84.132971,
+        267.893091
+      ],
+      "width": 1.05,
+      "x": 84.657,
+      "y": 267.92498,
+      "source": "historical-source",
+      "status": "ok",
+      "detail": "Tako danga siekia slenkstį.",
+      "surfaces": [
+        "facade-paving-c637a063-3168-516f-9294-14629afb0cd9",
+        "a851f9a6-cf2a-449a-8802-b460b4f1b665"
+      ]
+    },
+    {
+      "id": "service-yard-staff-door",
+      "profile": "plain",
+      "host": "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+      "mounted": true,
+      "axis": [
+        60.569477,
+        229.927843,
+        61.566983,
+        229.994255
+      ],
+      "width": 0.9997,
+      "x": 61.06823,
+      "y": 229.96105,
+      "source": "historical-source",
+      "status": "ok",
+      "detail": "Aikštelė, laiptai ir takas sujungti.",
+      "surfaces": [
+        "service-yard-stairs",
+        "service-yard-side-landing",
+        "be351347-ce0f-419a-9a55-614a2d6ddb37"
+      ]
+    },
+    {
+      "id": "door-2",
+      "profile": "sliding",
+      "host": "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+      "mounted": true,
+      "axis": [
+        23.38547,
+        238.977389,
+        23.243283,
+        241.112661
+      ],
+      "width": 2.14,
+      "x": 23.31438,
+      "y": 240.04503,
+      "source": "historical-source",
+      "status": "ok",
+      "detail": "Tako danga siekia slenkstį.",
+      "surfaces": [
+        "facade-paving-ebd56251-7e6f-5cb8-b856-2edc111e3851-verge0",
+        "maxima-covered-entry-apron"
+      ]
+    },
+    {
+      "id": "door-7",
+      "profile": "sliding",
+      "host": "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+      "mounted": true,
+      "axis": [
+        26.54107,
+        203.929666,
+        29.31493,
+        204.114334
+      ],
+      "width": 2.78,
+      "x": 27.928,
+      "y": 204.022,
+      "source": "needs-verification",
+      "status": "ok",
+      "detail": "Tako danga siekia slenkstį.",
+      "surfaces": [
+        "proposed-north-covered-walk-20261210"
+      ]
+    },
+    {
+      "id": "door-37",
+      "profile": "loading",
+      "host": "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+      "mounted": true,
+      "axis": [
+        62.285354,
+        230.042082,
+        65.318639,
+        230.244032
+      ],
+      "width": 3.04,
+      "x": 63.802,
+      "y": 230.14306,
+      "source": "historical-source",
+      "status": "ok",
+      "detail": "Įvažos danga siekia vartus.",
+      "surfaces": [
+        "service-yard-apron",
+        "267159c3-5fa7-4ecb-9237-4b5a52f8a1cf"
+      ]
+    }
+  ],
+  "rendered_frames": [
+    {
+      "id": "roof-ce1-access-east-door",
+      "profile": "covered",
+      "depth": 0.20000000298023224,
+      "axis": [
+        86.15750122070311,
+        229.6649932861328,
+        86.22500120679369,
+        228.7679933424985
+      ]
+    },
+    {
+      "id": "roof-ce1-access-west-door",
+      "profile": "covered",
+      "depth": 0.20000000298023224,
+      "axis": [
+        72.02850341796874,
+        242.61999511718744,
+        72.09600340405932,
+        241.72299517355313
+      ]
+    },
+    {
+      "id": "door-19",
+      "profile": "plain",
+      "depth": 0.20000000298023224,
+      "axis": [
+        89.39968872070311,
+        196.64065551757812,
+        88.20233784223402,
+        196.56095166017744
+      ]
+    },
+    {
+      "id": "door-21",
+      "profile": "plain",
+      "depth": 0.20000000298023224,
+      "axis": [
+        92.06826019287108,
+        196.8182830810547,
+        91.39973931356639,
+        196.77378212017945
+      ]
+    },
+    {
+      "id": "east-service-a-door",
+      "profile": "plain",
+      "depth": 0.20000000298023224,
+      "axis": [
+        91.29669189453124,
+        209.0264129638672,
+        91.21546190764744,
+        210.24695496991953
+      ]
+    },
+    {
+      "id": "east-service-b-door",
+      "profile": "plain",
+      "depth": 0.20000000298023224,
+      "axis": [
+        90.94554138183592,
+        214.30271911621094,
+        90.83554136227426,
+        215.95553602069106
+      ]
+    },
+    {
+      "id": "door-081E37ED",
+      "profile": "plain",
+      "depth": 0.20000000298023224,
+      "axis": [
+        85.18103027343749,
+        267.9568786621094,
+        84.13296926808687,
+        267.8930995229794
+      ]
+    },
+    {
+      "id": "service-yard-staff-door",
+      "profile": "plain",
+      "depth": 0.20000000298023224,
+      "axis": [
+        60.569477081298814,
+        229.92784118652344,
+        61.56698305032537,
+        229.99425318278568
+      ]
+    },
+    {
+      "id": "door-2",
+      "profile": "sliding",
+      "depth": 0.20000000298023224,
+      "axis": [
+        23.385469436645494,
+        238.97738647460938,
+        23.243282306604236,
+        241.1126584316059
+      ]
+    },
+    {
+      "id": "door-7",
+      "profile": "sliding",
+      "depth": 0.20000000298023224,
+      "axis": [
+        26.541069030761733,
+        203.92967224121094,
+        29.31492895803356,
+        204.1143402417146
+      ]
+    },
+    {
+      "id": "door-37",
+      "profile": "loading",
+      "depth": 0.20000000298023224,
+      "axis": [
+        62.2853546142578,
+        230.04208374023438,
+        65.31863953582433,
+        230.24403373961167
+      ]
+    }
+  ],
+  "viewer_hash": "f27fb4dec76801152c499a772c51cee670120c6520b425e92122d1d31b1b00fc",
+  "tested_viewports_px": [
+    [
+      1330,
+      850
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      844,
+      390
+    ]
+  ]
+}
