@@ -1,0 +1,40 @@
+// Executed only in a disposable copy of the built viewer. Use the browser's
+// real path lengths, not a second implementation of the viewer's selectors.
+(() => {
+  const groups = [...canvas.querySelectorAll('g[data-object-id]')];
+  const lines = [], ribbons = [], errors = [];
+  for (const g of groups) {
+    const id = g.dataset.objectId;
+    const drift = g.dataset.kerbReturn ?? g.dataset.kerbProfile;
+    if (drift !== undefined && !(+drift >= 0 && +drift <= .055))
+      errors.push([id,'drift']);
+    for (const p of g.children) {
+      if (p.hasAttribute('data-kerb-face')) {
+        const size = p.getTotalLength();
+        if (!(size > 0) || p.getAttribute('d') !== p.previousElementSibling?.getAttribute('d'))
+          errors.push([id,'mismatched-pair']);
+        const ends = [0,size].map(s => {
+          const at = d => p.getPointAtLength(s ? size-d : d);
+          const a = at(0), b = at(Math.min(.045,size/3));
+          return [a.x,a.y,b.x-a.x,b.y-a.y];
+        });
+        lines.push({id,ends,fit:g.hasAttribute('data-kerb-return')?'return':
+          g.hasAttribute('data-kerb-profile')?'profile':null});
+      }
+      // Material hints are only candidates. A filled strip is not proof
+      // of a vertical barrier. Do not infer a kerb across an entrance.
+      const fill = (p.getAttribute('fill')||'').replace(/\s/g,'').toLowerCase();
+      if (p.localName === 'path' && !id.startsWith('facade-edge-') &&
+          ['#bcb9ae','#b4b1a8','rgb(180,177,168)','rgb(169,168,159)'].includes(fill)) {
+        const b = p.getBBox();
+        if (Math.max(b.width,b.height) >= .4)
+          ribbons.push({id,box:[b.x,b.y,b.width,b.height]});
+      }
+    }
+  }
+  document.body.replaceChildren();
+  const output = document.createElement('pre');
+  output.id = 'edge-observations';
+  output.textContent = JSON.stringify({lines,ribbons,errors,groups:groups.length});
+  document.body.append(output);
+})();

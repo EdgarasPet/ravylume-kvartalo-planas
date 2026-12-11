@@ -1,0 +1,46 @@
+{
+  "fits": {
+    "profile": [
+      "08ab4ce6-2b58-456e-a767-422fd17b1721",
+      "2fae2fcd-ebd8-4a62-b36b-d4cc665fd3a1",
+      "37d11eec-a63b-43f2-b78e-ab42f8f5038e",
+      "7f6e6e22-5d6c-4349-9e66-8a9673bcae15",
+      "7fbb4b96-ba32-4b33-b5d7-cb5f99250ae6",
+      "95895147-8c76-4b8c-b82d-1fa0247a4218",
+      "c42fbb7f-9cd3-41c5-85e3-3d39c8fe981c",
+      "fab73808-9d78-4ff1-ab5f-9eeb58f3d247",
+      "fc09108c-2c9d-4327-9862-f3b88127e17d"
+    ],
+    "return": [
+      "1c1652a3-6dda-46da-a7ae-9db699d05099",
+      "91374cab-2f4d-4f42-b1e1-2a942a24bf7e",
+      "e4dee12d-a42a-43ea-807d-c6ae7c39189a",
+      "f31619fb-d0f1-47c4-aa91-cf0d808dac8d",
+      "fe3e77e1-d26c-4a60-915e-7defd490a512"
+    ]
+  },
+  "scanner_only": [
+    "court-concrete-north",
+    "stage-b-north-walk-curbs"
+  ],
+  "viewer_only": [
+    "island-kerb-joint-16"
+  ],
+  "filled_outside_both": [
+    "annex-lawn-edge0",
+    "annex-outer-edge0",
+    "court-concrete-east",
+    "court-concrete-west",
+    "court-contour-south-lawn",
+    "court-north-flush-return",
+    "court-redesign-row-east",
+    "court-redesign-row-west",
+    "court-west-planted-edging",
+    "k18-court-tangent-edges",
+    "k18-east-continuous-returns"
+  ],
+  "required_pairs": [
+    "court-redesign-east-garden",
+    "k17-house2-turf"
+  ]
+}

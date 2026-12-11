@@ -29,6 +29,8 @@ jobs:
       - name: Validate the authoritative drawing
         run: python -m map_engine.cli validate
       - run: python scripts/build_pages.py
+      - name: Compare source rules with the rendered plan in Chrome
+        run: python scripts/audit_rendered_edges.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

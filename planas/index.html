@@ -186,9 +186,15 @@
       const colours = new Set(['#bcb9ae', 'rgb(188, 185, 174)', 'rgb(225, 207, 173)', 'rgb(201, 186, 161)']);
       const key = p => [Math.fround(p.x), Math.fround(p.y)].join(',');
       for (const group of svg.querySelectorAll?.('g[data-object-id]') || []) {
-        if ((group.children.length !== 2 && !(group.getAttribute?.('data-kind') === 'kerb' && group.children.length === 4)) || group.closest('[transform],defs,clipPath,mask,[data-kind="reference-line"]')) continue;
-        for (let offset=0;offset<group.children.length;offset+=2) {
+        if (group.closest('[transform],defs,clipPath,mask,[data-kind="reference-line"]')) continue;
+        // Mixed groups can contain grass, pavers and several independent
+        // kerbs. Require a matching physical pair, never infer it from order alone.
+        const mixed = group.children.length !== 2;
+        if (mixed && group.getAttribute('data-kind') === 'surface-restoration') continue;
+        for (let offset=0;offset+1<group.children.length;offset++) {
           const rim=group.children[offset], face=group.children[offset+1];
+          if (mixed && (rim.localName!=='path' || rim.getAttribute('stroke')!=='#74736c' ||
+              face.getAttribute('stroke')!=='#bcb9ae')) continue;
           if (face.localName !== 'path' || !colours.has(face.getAttribute('stroke')) ||
               face.getAttribute('fill') !== 'none' || rim.getAttribute('fill') !== 'none' ||
               face.hasAttribute('transform') || rim.hasAttribute('transform')) continue;
@@ -202,6 +208,30 @@
           face.setAttribute('data-kerb-face','');
           face.style.strokeDasharray = pitch > .35 ? (pitch - .018) + ' .018' : 'none';
           face.style.strokeDashoffset = String((pitch - .018) / 2);
+          // Authored cross joints already split the concrete. A second
+          // repeating dash can land on a vertex or beside an existing joint.
+          const seams = group.children[offset+2];
+          if (seams?.getAttribute('stroke')==='#807e75' &&
+              (seams.getAttribute('d')||'').split('M').length>2) {
+            seams.setAttribute('data-kerb-seams','');
+            face.style.strokeDasharray='none';
+          } else if (/^M[-.\d\s]+(?:L[-.\d\s]+){2,16}$/.test(d)) {
+            const points=d.slice(1).split('L').map(v=>v.trim().split(/\s+/).map(Number));
+            const gaps=[];
+            let base=0;
+            for (let i=1;i<points.length;i++) {
+              const [x,y]=points[i], [u,v]=points[i-1];
+              const span=Math.hypot(x-u,y-v), n=Math.max(1,Math.round(span));
+              if (span>.35) for (let j=0;j<n;j++) gaps.push(base+span*(j+.5)/n);
+              base+=span;
+            }
+            if (Math.abs(base-length)<.001 && gaps.length) {
+              const pattern=gaps.flatMap((s,i)=>[s-(gaps[i-1]??-.009)-.018,.018]);
+              pattern.push(length-gaps[gaps.length-1],1);
+              face.style.strokeDasharray=pattern.join(' ');
+              face.style.strokeDashoffset='0';
+            }
+          }
           rim.style.strokeLinecap = face.style.strokeLinecap = 'butt';
           for (const start of [true,false]) {
             const p = face.getPointAtLength(start ? 0 : length);

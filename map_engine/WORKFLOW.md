@@ -1,6 +1,10 @@
 # RAVYLUME Map Engine 1.0
 
-Ši sistema skirta asistentui tiksliai redaguoti dabartinį 2D kvartalo brėžinį. Edgaras naudojasi tik peržiūra ir pokalbiu. Reikia Python 3.12 arba naujesnio; engine nenaudoja trečiųjų šalių Python bibliotekų. Publikavimo ir peržiūros testams naudojamas Node.js.
+Ši sistema skirta asistentui tiksliai redaguoti dabartinį 2D kvartalo brėžinį. Edgaras naudojasi tik peržiūra ir pokalbiu. Reikia Python 3.12 arba naujesnio; erdvinėms patikroms naudojama requirements.txt nurodyta Shapely versija. Publikavimo ir peržiūros testams naudojamas Node.js.
+
+## Prieš plečiant taisykles
+
+Vadovaukis [miesto taisyklių tyrimu](CITY-RULES.md). Kiekvienam naujam taisyklės tipui pirmiausia patikrink esamą kodą ir naujausius pirminius šaltinius internete. Užrašyk, ką pritaikei ir ko negalima spręsti automatiškai. Pasikeitus tik duomenims pakanka pakartoti patikras. Po `python scripts/build_pages.py` vykdyk `python scripts/audit_rendered_edges.py` su Chrome arba Chromium. Naujas neklasifikuotas atvejis turi būti ištirtas prieš keičiant lūkesčių failą. Niekada jo negeneruok iš naujo vien tam, kad testai praeitų.
 
 ## Kas yra originalas
 

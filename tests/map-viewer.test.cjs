@@ -365,6 +365,14 @@ test('Kerb T junctions preserve the crossbar and ignore gaps, forks and crossing
   }
   assert.equal(garden.children[3].attrs.d,'M10 0 L14 0');
   assert.match(garden.children[1].attrs.d,/ L8 0$/);
+  const mixed = group([element(),...pair(20,24),element(),...pair(26,30),element()]);
+  mixed.attrs['data-kind']='lawn';
+  const repair = group([element(),...pair(31,35)]);
+  repair.attrs['data-kind']='surface-restoration';
+  finish({querySelectorAll:q=>q==='g[data-object-id]'?[mixed,repair]:[]});
+  assert.deepEqual(mixed.children.map(p=>p.hasAttribute('data-kerb-face')),
+    [false,false,true,false,false,true,false]);
+  assert.equal(repair.children[2].hasAttribute('data-kerb-face'),false);
   const short = group(pair(0,2,'M0 0 Q1 0 2 0'));
   const shortRun = [group(pair(-4,0)),short,group(pair(2,6))];
   finish({querySelectorAll:q=>q==='g[data-object-id]'?shortRun:[]});
