@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K33 · Liepojos dvipusis takas, atšaka, pėsčiųjų tako plotis, pervažos ir trys eismo juostų sekos",
+  "current_task": "K34 · Trys dviračių pervažų jungtys seka gatvės kontūrą iki asfalto",
   "current_zone": "whole-district",
-  "next_action": "Patikrinti srautą, greitį, vertikalias kliūtis ir septynias mažo spindulio vietas pagal K33 matavimus. Lieka K32 dangų analizė ir ortofoto ties 85.371,264.727.",
-  "checkpoint_map_hash": "d1582e70de2f05e99b9bba7807ebad876ae81a8ec71f9ac97b4bb8b34836eb72",
+  "next_action": "Patikrinti kitas kvartalo dangų jungtis pagal gatvės krašto kriterijų. Iš K33 lieka septynių mažo spindulio intervalų ir vietos sąlygų patikra.",
+  "checkpoint_map_hash": "67acf8a62362d5c411ca5e7109c5d80865485ea69df85e0b7ebe9c43e49a5358",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,

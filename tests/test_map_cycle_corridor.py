@@ -5,12 +5,13 @@ import unittest
 from math import cos, sin
 from pathlib import Path
 
-from shapely import LineString
+from shapely import LineString, Point, Polygon
 
 from map_engine.cycle_corridor import (
     WIDTH,
     dashes,
     measurements,
+    mouth,
     profile,
     proposal,
     rectangle,
@@ -39,9 +40,29 @@ class CycleCorridorTests(unittest.TestCase):
         self.assertAlmostEqual(widths[50], 2.75, delta=0.051)
         self.assertAlmostEqual(rectangle((1, 3), (0.6, 0.8), 0.5, 0.5).area, 0.25)
 
+    def test_crossing_reuses_the_street_arc_and_ends_at_its_outer_face(self):
+        track = Polygon([(0, 0), (2, 0), (2, 3), (0, 3)])
+        for dy in (-0.12, 0.12):
+            street = Polygon(
+                [(0, 0), (1, dy), (2, 0), (3, 0), (3, -3), (-1, -3), (-1, 0)]
+            )
+            for ends in [[(0, 0), (2, 0)], [(2, 0), (0, 0)]]:
+                finish, seam, old_gap = mouth(track, ends, street)
+                self.assertEqual(len(seam.coords), 3)
+                self.assertAlmostEqual(old_gap, 0.12)
+                self.assertTrue(finish.covers(seam))
+                self.assertTrue(finish.covers(Point(1, dy - 0.06)))
+                self.assertFalse(finish.covers(Point(1, dy - 0.09)))
+                self.assertTrue(finish.covers(Point(1, 2.9)))
+            with self.assertRaises(ValueError):
+                mouth(track, [(0, 0.04), (2, 0)], street)
+
     def test_published_corridor(self):
         svg = (Path(__file__).resolve().parents[1] / "planas/map.svg").read_bytes()
         req, metrics = proposal(svg)
+        self.assertEqual(
+            sorted(j["arc_points"] for j in metrics["crossing_edges"]), [2, 3, 13]
+        )
         self.assertEqual(metrics["squares"], [20, 13])
         self.assertEqual(metrics["cycle_dashes"], 42)
         self.assertEqual(sum(r["count"] for r in metrics["road_runs"]), 34)

@@ -286,6 +286,69 @@ def preserve_footway(track, walk, footprint, road):
     return axis, strip, ports
 
 
+KERB_WIDTH_M = 0.15  # width of the existing concrete kerb in the drawing
+
+
+def mouth(strip, port, road):
+    """Replace a straight cut with the *shared* road arc between the two anchors."""
+    # Select one local ring, never bridge a gap between two carriageways.
+    a, b = map(Point, port)
+    candidates = [
+        ring
+        for ring in get_parts(road.boundary)
+        if max(ring.distance(a), ring.distance(b)) < 0.003
+    ]
+    if len(candidates) != 1:
+        raise ValueError("Ambiguous crossing mouth")
+    ring = candidates[0]
+    coords = list(ring.coords)[:-1]
+    i, j = [min(range(len(coords)), key=lambda k: dist(coords[k], p)) for p in port]
+    if max(dist(coords[i], port[0]), dist(coords[j], port[1])) > 0.003:
+        raise ValueError("Unmatched crossing anchors")
+
+    def between(points, i, j):
+        return points[i : j + 1] if i <= j else points[i:] + points[: j + 1]
+
+    arc = min(
+        (between(coords, i, j), between(coords, j, i)[::-1]),
+        key=lambda q: LineString(q).length,
+    )
+    seam = LineString(arc)
+    chord = LineString(port)
+    if seam.length > 1.2 * chord.length or seam.hausdorff_distance(chord) > 0.35:
+        raise ValueError("Check road curvature at crossing")
+    outer = list(strip.exterior.coords)[:-1]
+    i, j = [min(range(len(outer)), key=lambda k: dist(outer[k], p)) for p in port]
+    if max(dist(outer[i], port[0]), dist(outer[j], port[1])) > 0.04:
+        raise ValueError("Check end of cycle track")
+    if i == j:
+        raise ValueError("Degenerate crossing cut")
+    if LineString(between(outer, i, j)).length > strip.exterior.length / 2:
+        i, j = j, i
+        arc.reverse()
+    old = LineString(between(outer, i, j))
+    if old.hausdorff_distance(chord) > 0.04:
+        raise ValueError("Unexpected geometry at end of cycle track")
+    rest = between(outer, j, i)[1:-1]
+    fitted = Polygon(arc + rest, strip.interiors)
+    if not fitted.is_valid or not fitted.boundary.covers(seam):
+        raise ValueError("Unconnected crossing")
+    # Road traces the middle of a 15 cm concrete kerb. At the flush opening
+    # continue the two cycle side lines to its road-facing edge.
+    chain = LineString([arc[-1], *rest, arc[0]])
+    a, b = map(np.asarray, (arc[0], arc[-1]))
+    ua = a - np.array(chain.interpolate(chain.length - 0.28).coords[0])
+    ub = b - np.array(chain.interpolate(0.28).coords[0])
+    extension = Polygon([*arc, b + ub * 4, a + ua * 4])
+    lip = extension.intersection(road).difference(
+        road.buffer(-KERB_WIDTH_M / 2, quad_segs=12)
+    )
+    finish = fitted.union(lip)
+    if finish.geom_type != "Polygon" or not finish.is_valid:
+        raise ValueError("Disconnected flush finish")
+    return finish, seam, round(seam.hausdorff_distance(chord), 4)
+
+
 def routes(sw, mid, north):
     start = (sw[0], sw[114])
     end = (sw[57], sw[60])
@@ -392,6 +455,22 @@ def proposal(data):
     walks = [geom(prefix) for prefix in ("60887bca-", "07edf9ec-", "cf44fbd4-")]
     for i in (1, 2):
         tracks[i] = preserve_footway(tracks[i], walks[i], Polygon(src[i]), road)
+    mouths = []
+    joins = []
+    for index, port_no in ((0, 1), (0, 2), (1, 0)):
+        axis, strip, ports = tracks[index]
+        strip, seam, delta = mouth(strip, ports[port_no], road)
+        tracks[index] = (axis, strip, ports)
+        joins.append(
+            {
+                "route": index,
+                "port": port_no,
+                "arc_points": len(seam.coords),
+                "previous_gap_m": delta,
+                "length_m": round(seam.length, 4),
+            }
+        )
+        mouths.append(seam)
     bridge = geom("4e877112-")
     for port in (tracks[1][2][1], tracks[2][2][0]):
         if not bridge.boundary.buffer(0.001).covers(LineString(port)):
@@ -399,14 +478,24 @@ def proposal(data):
     bridge_axis = LineString([tracks[1][0].coords[-1], tracks[2][0].coords[0]])
     main = LineString([*tracks[1][0].coords, *tracks[2][0].coords])
     paint_runs = [list(dashes(tracks[0][0])), list(dashes(main))]
+    near = union_all([seam.buffer(0.45) for seam in mouths])
+    keep = road.buffer(KERB_WIDTH_M / 2 + 0.001).intersection(near)
+    street = road.difference(near).union(road.buffer(-KERB_WIDTH_M / 2))
     elements.append(area(bridge, RED))
     for i, ((axis, strip, ports), old) in enumerate(zip(tracks, src)):
         footprint = Polygon(old)
-        caps = union_all([LineString(port) for port in ports])
+        caps = union_all(
+            [
+                LineString(port)
+                for j, port in enumerate(ports)
+                if not any(x["route"] == i and x["port"] == j for x in joins)
+            ]
+        )
         # Only replace the old finish within the seam allowance. Preserve
         # the real carriageway beyond all end cuts, and the original apron.
         apron = footprint.buffer(0.105).difference(caps.buffer(0.13, cap_style="flat"))
-        apron = apron.union(footprint).union(strip)
+        # Leave the sidewalk kerb intact on both sides of each opening.
+        apron = apron.union(footprint).union(strip).difference(road.union(keep))
         walk = walks[i]
         if i == 0:
             # Carry the footway past the spur without the old pointed dead end.
@@ -433,7 +522,12 @@ def proposal(data):
                 )
             )
         # A flat dividing strip outside the cycle width, no raised kerb at ports.
-        band = strip.buffer(0.085).difference(caps.buffer(0.105)).union(strip)
+        band = (
+            strip.buffer(0.085)
+            .difference(caps.buffer(0.105))
+            .difference(street)
+            .union(strip)
+        )
         elements.append(area(band, "#bcb9ae"))
         elements.append(area(strip, RED))
         strokes = [
@@ -481,6 +575,9 @@ def proposal(data):
     # Tallies and road obstacles are derived from the actual drawing.
 
     zebra = union_all([geom(k) for k in row("02a492", "5ee5f6")])
+    street_finish = union_all([t[1] for t in tracks]).intersection(road)
+    if street_finish.intersection(zebra).area > 1e-8:
+        raise ValueError("Crossing finish covers zebra stripes")
     crossings = []
     for j, (keys, u, start, n, spacing) in enumerate(
         [
@@ -499,6 +596,8 @@ def proposal(data):
                 sq = rectangle(p, u, 0.5, 0.5)
                 if not road.contains(sq) or sq.distance(zebra) < 0.03:
                     continue
+                if sq.intersection(street_finish).area > 1e-8:
+                    raise ValueError("Crossing finish covers a square")
                 painted.append(sq)
         if len(painted) < len(keys):
             raise ValueError(f"Crossing {j} lacks space for existing marks")
@@ -569,11 +668,12 @@ def proposal(data):
                     }
                 )
     return {
-        "title": "K33 · Dviračių trasos profilis ir ženklinimas",
+        "title": "K34 · Bendros dviračių pervažų ir gatvės ribos",
         "reason": source,
         "operations": ops,
     }, {
         "routes": report,
+        "crossing_edges": joins,
         "road_runs": lanes,
         "squares": crossings,
         "bridge_m": round(bridge_axis.length, 3),
