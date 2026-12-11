@@ -12,6 +12,9 @@ import numpy as np
 from shapely import LineString, Point, Polygon, get_parts, union_all
 from shapely.ops import substring
 
+from .cycle_driveway import fit_boundary_end, fit_driveway
+from .cycle_terminals import full_width_mouth
+from .cycle_verge import lawn_infill
 from .zones import _linear_paths
 
 SIMPLIFY_M = 0.002
@@ -444,6 +447,17 @@ def observed_dashes(axis):
             yield substring(axis, s - 0.5, s + 0.5)
 
 
+def west_branch_axis(main_axis, branch):
+    # The west port lies outside the crop. Preserve its position and merge
+    # gently into the traced route before the first visible cross-section.
+    target, _ = frame(main_axis, 5.7)
+    origin = np.mean(branch, axis=0)
+    v = np.subtract(branch[1], branch[0])
+    inbound = np.array([-v[1], v[0]]) / np.linalg.norm(v)
+    inbound *= 1 if inbound @ (target - origin) > 0 else -1
+    return smooth(LineString([origin, origin + 0.75 * inbound, target]), 0.55)
+
+
 def routes(sw, mid, north):
     start = (sw[0], sw[114])
     end = (sw[57], sw[60])
@@ -460,14 +474,8 @@ def routes(sw, mid, north):
         ),
         1.17,
     )
-    # The west port lies outside the crop. Preserve its position and merge
-    # gently into the traced route before the first visible cross-section.
-    target, tangent = frame(a, 5.7)
-    origin = np.mean(branch, axis=0)
-    v = np.subtract(branch[1], branch[0])
-    inbound = np.array([-v[1], v[0]]) / np.linalg.norm(v)
-    inbound *= 1 if inbound @ (target - origin) > 0 else -1
-    b = smooth(LineString([origin, origin + 0.75 * inbound, target]), 0.55)
+    b = west_branch_axis(a, branch)
+    target = np.array(b.coords[-1])
     _, tangent = frame(b, b.length)
     half = WIDTH * 0.5 * np.array([-tangent[1], tangent[0]])
     fork = ribbon(a, start, end).union(
@@ -565,23 +573,44 @@ def proposal(data):
             raise ValueError(
                 "The cycle path extends into the road away from a crossing"
             )
+    tracks[0], south_cut = fit_boundary_end(tracks[0], 0)
+    tracks[2], north_cut = fit_boundary_end(tracks[2], 1)
+    tracks[1], tracks[2], bridge, drive_masks, drive_report = fit_driveway(
+        tracks[1], tracks[2], geom("4e877112-"), lawns[1], lawns[2], WIDTH
+    )
+    zebra_keys = row("02a492", "5ee5f6")
+    zebra = union_all([geom(k) for k in zebra_keys])
     mouths = []
     joins = []
     for index, port_no in ((0, 1), (0, 2), (1, 0)):
         axis, strip, ports = tracks[index]
-        strip, seam, delta = mouth(strip, ports[port_no], road)
+        approach = (
+            west_branch_axis(axis, ports[port_no])
+            if index == 0 and port_no == 2
+            else axis
+        )
+        protected_lawn = lawns[index] if index in lawns else geom("14f07b01-")
+        strip, seam, width_report = full_width_mouth(
+            strip,
+            ports[port_no],
+            road,
+            approach,
+            lawn=protected_lawn,
+            paint=zebra,
+            kerb_width=KERB_WIDTH_M,
+            width=WIDTH,
+        )
         tracks[index] = (axis, strip, ports)
         joins.append(
             {
                 "route": index,
                 "port": port_no,
                 "arc_points": len(seam.coords),
-                "previous_gap_m": delta,
+                **width_report,
                 "length_m": round(seam.length, 4),
             }
         )
         mouths.append(seam)
-    bridge = geom("4e877112-")
     for port in (tracks[1][2][1], tracks[2][2][0]):
         if not bridge.boundary.buffer(0.001).covers(LineString(port)):
             raise ValueError("Driveway connection moved")
@@ -591,6 +620,12 @@ def proposal(data):
     near = union_all([seam.buffer(0.45) for seam in mouths])
     keep = road.buffer(KERB_WIDTH_M / 2 + 0.001).intersection(near)
     street = road.difference(near).union(road.buffer(-KERB_WIDTH_M / 2))
+    asphalt = {
+        "street": "url(#site-finish-pavement-_2362717a)",
+        "parking": "url(#site-finish-pavement-_234c5c64)",
+    }
+    for mask, side in drive_masks:
+        elements.append(area(mask, asphalt[side]))
     elements.append(area(bridge, RED))
     for i, ((axis, strip, ports), old) in enumerate(zip(tracks, src)):
         footprint = Polygon(old)
@@ -622,6 +657,9 @@ def proposal(data):
         if i in lawns:
             apron = apron.difference(lawns[i])
         elements.append(area(apron, PAVING))
+        if i in lawns:
+            infill = lawn_infill(lawns[i], footprint, strip, walks[i], road)
+            elements.append(area(infill, "url(#surveyed-turf-819a78)"))
         # A flat dividing strip outside the cycle width, no raised kerb at ports.
         band = (
             strip.buffer(0.085)
@@ -692,8 +730,6 @@ def proposal(data):
         elements.append(area(markings, PAINT))
     # Tallies and road obstacles are derived from the actual drawing.
 
-    zebra_keys = row("02a492", "5ee5f6")
-    zebra = union_all([geom(k) for k in zebra_keys])
     street_finish = union_all([t[1] for t in tracks]).intersection(road)
     if street_finish.intersection(zebra).area > 1e-8:
         raise ValueError("Crossing finish covers zebra stripes")
@@ -776,7 +812,7 @@ def proposal(data):
             }
         )
     label = "Liepojos dvipusis takas, pervažos ir gretimi paviršiai"
-    source = "Matomas pietinis vingis ir gretimos pervažos ženklinimas pagal vietos nuotrauką. Gretimų ruožų dangos apribotos pirminiais vejos kontūrais. Vakarinė jungtis iš ankstesnio plano. Matmenys vietoje netikrinti."
+    source = "Matomas pietinis vingis ir gretimos pervažos ženklinimas pagal vietos nuotrauką. Išvažiavimų plotis matuojamas statmenai važiavimo krypčiai iki gatvės krašto. Gretimų ruožų dangos ribojamos pagal veją. Vakarinė jungtis iš ankstesnio plano. Matmenys vietoje netikrinti."
     attrs = f'data-object-id="{NAME}" data-name="{label}" data-kind="surface-restoration" data-source-status="proposal" data-source="{source}"'
     xml = f"<g {attrs}>{''.join(elements)}</g>"
     if NAME not in groups:
@@ -808,12 +844,14 @@ def proposal(data):
                     }
                 )
     return {
-        "title": "K36 · Dviračių takas palei vejos ribą",
+        "title": "K37 · Vienodo pločio dviračių tako išvažiavimai ir vejos kraštai",
         "reason": source,
         "operations": ops,
     }, {
         "routes": report,
         "crossing_edges": joins,
+        "driveway": drive_report,
+        "boundary_cuts": [south_cut, north_cut],
         "photo_fit_max_m": round(photo_registration()[1], 3),
         "photo_axis_max_m": round(
             max(tracks[0][0].distance(Point(p)) for p in from_photo(PHOTO_AXIS)), 3

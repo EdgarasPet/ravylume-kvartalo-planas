@@ -65,9 +65,13 @@ class CycleCorridorTests(unittest.TestCase):
     def test_published_corridor(self):
         svg = (Path(__file__).resolve().parents[1] / "planas/map.svg").read_bytes()
         req, metrics = proposal(svg)
-        self.assertEqual(
-            sorted(j["arc_points"] for j in metrics["crossing_edges"]), [2, 3, 13]
-        )
+        self.assertEqual(len(metrics["crossing_edges"]), 3)
+        for opening in metrics["crossing_edges"]:
+            self.assertGreaterEqual(opening["arc_points"], 2)
+            self.assertAlmostEqual(
+                opening["approach_width_m"], opening["mouth_width_m"], delta=0.01
+            )
+            self.assertGreaterEqual(opening["mouth_width_m"], WIDTH - 0.001)
         self.assertEqual(metrics["squares"], [11, 13])
         self.assertEqual(metrics["adjacent_zebra_bars"], 10)
         self.assertLess(metrics["photo_fit_max_m"], 0.10)
@@ -100,6 +104,8 @@ class CycleCorridorTests(unittest.TestCase):
             )
             protected.append(Polygon(coords(lawn[0])))
         for node in group:
+            if node.get("fill") == "url(#surveyed-turf-819a78)":
+                continue
             shape = Polygon()
             for points, closed in _linear_paths(node.get("d")):
                 self.assertTrue(closed)

@@ -1,0 +1,345 @@
+{
+  "routes": [
+    {
+      "length": 16.909,
+      "before": [
+        2.4995,
+        5.6657,
+        52
+      ],
+      "after": [
+        2.5,
+        5.4251,
+        52
+      ],
+      "dashes": 4,
+      "walk": {
+        "samples": 52,
+        "min_m": 1.57,
+        "under_1_50_m": []
+      },
+      "min_radius": 7.98,
+      "review_radius_under_12m": [
+        [
+          5.9,
+          10.37
+        ]
+      ],
+      "added": 4.703,
+      "removed": 2.907
+    },
+    {
+      "length": 63.228,
+      "before": [
+        2.4778,
+        2.6798,
+        237
+      ],
+      "after": [
+        2.5,
+        2.5004,
+        237
+      ],
+      "dashes": 16,
+      "walk": {
+        "samples": 229,
+        "min_m": 1.53,
+        "under_1_50_m": []
+      },
+      "min_radius": 3.28,
+      "review_radius_under_12m": [
+        [
+          1.12,
+          2.56
+        ],
+        [
+          6.87,
+          9.11
+        ],
+        [
+          56.43,
+          59.71
+        ],
+        [
+          61.07,
+          63.23
+        ]
+      ],
+      "lawn_before_m2": 4.5856,
+      "lawn_after_m2": 0.0,
+      "added": 1.283,
+      "removed": 6.374
+    },
+    {
+      "length": 83.054,
+      "before": [
+        2.417,
+        2.6911,
+        317
+      ],
+      "after": [
+        2.5,
+        2.5,
+        317
+      ],
+      "dashes": 21,
+      "walk": {
+        "samples": 311,
+        "min_m": 1.58,
+        "under_1_50_m": []
+      },
+      "min_radius": 4.36,
+      "review_radius_under_12m": [
+        [
+          0.0,
+          2.16
+        ],
+        [
+          5.52,
+          7.43
+        ],
+        [
+          61.23,
+          62.59
+        ]
+      ],
+      "lawn_before_m2": 2.8408,
+      "lawn_after_m2": 0.0,
+      "added": 6.705,
+      "removed": 12.166
+    }
+  ],
+  "crossing_edges": [
+    {
+      "route": 0,
+      "port": 1,
+      "arc_points": 6,
+      "sections": [
+        {
+          "to_gate_m": 2.0,
+          "paved_m": 2.7036,
+          "paved_with_fork_m": 2.7036,
+          "across_road_cut_m": 0.0
+        },
+        {
+          "to_gate_m": 1.5,
+          "paved_m": 2.7035,
+          "paved_with_fork_m": 2.7035,
+          "across_road_cut_m": 0.0
+        },
+        {
+          "to_gate_m": 1.0,
+          "paved_m": 2.7035,
+          "paved_with_fork_m": 2.7035,
+          "across_road_cut_m": 0.0
+        },
+        {
+          "to_gate_m": 0.75,
+          "paved_m": 2.7035,
+          "paved_with_fork_m": 2.7035,
+          "across_road_cut_m": 0.0
+        },
+        {
+          "to_gate_m": 0.5,
+          "paved_m": 2.5947,
+          "paved_with_fork_m": 2.5947,
+          "across_road_cut_m": 0.1089
+        },
+        {
+          "to_gate_m": 0.25,
+          "paved_m": 2.0688,
+          "paved_with_fork_m": 2.0688,
+          "across_road_cut_m": 0.6347
+        },
+        {
+          "to_gate_m": 0.1,
+          "paved_m": 1.726,
+          "paved_with_fork_m": 1.726,
+          "across_road_cut_m": 0.9775
+        },
+        {
+          "to_gate_m": 0.0,
+          "paved_m": 1.4965,
+          "paved_with_fork_m": 1.4965,
+          "across_road_cut_m": 1.207
+        }
+      ],
+      "face_width_m": 2.7046,
+      "previous_width_m": 2.2143,
+      "approach_width_m": 2.7035,
+      "mouth_width_m": 2.7051,
+      "side_shift_m": 0.0,
+      "edge_chord_gap_m": 0.0305,
+      "length_m": 2.9811
+    },
+    {
+      "route": 0,
+      "port": 2,
+      "arc_points": 4,
+      "sections": [
+        {
+          "to_gate_m": 2.0,
+          "paved_m": 2.5,
+          "paved_with_fork_m": 2.9,
+          "across_road_cut_m": 0.0
+        },
+        {
+          "to_gate_m": 1.5,
+          "paved_m": 2.5,
+          "paved_with_fork_m": 2.5,
+          "across_road_cut_m": 0.0
+        },
+        {
+          "to_gate_m": 1.0,
+          "paved_m": 2.5,
+          "paved_with_fork_m": 2.5,
+          "across_road_cut_m": 0.0
+        },
+        {
+          "to_gate_m": 0.75,
+          "paved_m": 2.5,
+          "paved_with_fork_m": 2.5,
+          "across_road_cut_m": 0.0
+        },
+        {
+          "to_gate_m": 0.5,
+          "paved_m": 2.5,
+          "paved_with_fork_m": 2.5,
+          "across_road_cut_m": 0.0
+        },
+        {
+          "to_gate_m": 0.25,
+          "paved_m": 2.5,
+          "paved_with_fork_m": 2.5,
+          "across_road_cut_m": 0.0
+        },
+        {
+          "to_gate_m": 0.1,
+          "paved_m": 2.5,
+          "paved_with_fork_m": 2.5,
+          "across_road_cut_m": 0.0
+        },
+        {
+          "to_gate_m": 0.0,
+          "paved_m": 2.3792,
+          "paved_with_fork_m": 2.3792,
+          "across_road_cut_m": 0.1208
+        }
+      ],
+      "face_width_m": 2.5,
+      "previous_width_m": 2.3748,
+      "approach_width_m": 2.5,
+      "mouth_width_m": 2.5001,
+      "side_shift_m": 0.0,
+      "edge_chord_gap_m": 0.0,
+      "length_m": 2.5055
+    },
+    {
+      "route": 1,
+      "port": 0,
+      "arc_points": 17,
+      "sections": [
+        {
+          "to_gate_m": 2.0,
+          "paved_m": 2.5,
+          "paved_with_fork_m": 2.5,
+          "across_road_cut_m": 0.0
+        },
+        {
+          "to_gate_m": 1.5,
+          "paved_m": 2.5,
+          "paved_with_fork_m": 2.5,
+          "across_road_cut_m": 0.0
+        },
+        {
+          "to_gate_m": 1.0,
+          "paved_m": 2.5,
+          "paved_with_fork_m": 2.5,
+          "across_road_cut_m": 0.0
+        },
+        {
+          "to_gate_m": 0.75,
+          "paved_m": 2.5,
+          "paved_with_fork_m": 2.5,
+          "across_road_cut_m": 0.0
+        },
+        {
+          "to_gate_m": 0.5,
+          "paved_m": 2.5,
+          "paved_with_fork_m": 2.5,
+          "across_road_cut_m": 0.0
+        },
+        {
+          "to_gate_m": 0.25,
+          "paved_m": 2.2605,
+          "paved_with_fork_m": 2.2605,
+          "across_road_cut_m": 0.2395
+        },
+        {
+          "to_gate_m": 0.1,
+          "paved_m": 1.9896,
+          "paved_with_fork_m": 1.9896,
+          "across_road_cut_m": 0.5104
+        },
+        {
+          "to_gate_m": 0.0,
+          "paved_m": 1.7938,
+          "paved_with_fork_m": 1.7938,
+          "across_road_cut_m": 0.7062
+        }
+      ],
+      "face_width_m": 2.5009,
+      "previous_width_m": 2.0832,
+      "approach_width_m": 2.5,
+      "mouth_width_m": 2.5005,
+      "side_shift_m": -0.05,
+      "edge_chord_gap_m": 0.1712,
+      "length_m": 2.6839
+    }
+  ],
+  "driveway": {
+    "width_m": 2.5,
+    "axis_shift_m": 0.05,
+    "old_area_m2": 16.7762,
+    "new_area_m2": 15.9456
+  },
+  "boundary_cuts": [
+    {
+      "projected_before_m": 2.5036,
+      "projected_after_m": 2.5
+    },
+    {
+      "projected_before_m": 2.7357,
+      "projected_after_m": 2.5
+    }
+  ],
+  "photo_fit_max_m": 0.068,
+  "photo_axis_max_m": 0.141,
+  "road_runs": [
+    {
+      "count": 12,
+      "width": 0.12,
+      "length": 2,
+      "gap": 6
+    },
+    {
+      "count": 3,
+      "width": 0.12,
+      "length": 3,
+      "gap": 1
+    },
+    {
+      "count": 19,
+      "width": 0.12,
+      "length": 2,
+      "gap": 6
+    }
+  ],
+  "squares": [
+    11,
+    13
+  ],
+  "adjacent_zebra_bars": 10,
+  "bridge_m": 6.378,
+  "cycle_dashes": 42
+}
