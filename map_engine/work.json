@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K37 · Pilno pločio išvažiavimai į Liepojos gatvę ir per įvažą, vejos kraštai",
+  "current_task": "K37 · Pilno pločio išvažiavimai iki asfalto, tikslus abiejų įvažos kraštų atkūrimas",
   "current_zone": "whole-district",
   "next_action": "Patikrinti šešėlyje esančią vakarinės pervažos atšaką pagal kitą nuotraukos kampą.",
-  "checkpoint_map_hash": "9a77e7c2d32494fb9a1005f44a5179fd7bb89decde27f237e3c78997d6879f28",
+  "checkpoint_map_hash": "5f61b9dd68dbcb711788af1a588335e59626ac3716d9d06ce25c707514013e73",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,

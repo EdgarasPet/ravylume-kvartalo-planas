@@ -135,7 +135,9 @@ def fit_driveway(middle, north, original, middle_lawn, north_lawn, width=2.5):
     )
     bridge = patch.intersection(near).difference(far)
     left_side = _half_plane(a, side, size)
-    removed = original.difference(bridge)
+    # Subtract the continuous stripe before either end is clipped. Cutting it
+    # twice on the same oblique gate can leave an almost zero-width spike.
+    removed = original.difference(patch)
     masks = [
         (removed.intersection(left_side), "parking"),
         (removed.difference(left_side), "street"),

@@ -1,6 +1,6 @@
 # Dviračių tako plotis ties gatve ir įvaža
 
-2026-12-11. Kairėje ankstesnis planas, dešinėje versija `9a77e7c2d32494fb9a1005f44a5179fd7bb89decde27f237e3c78997d6879f28`. [Plotis, pjūviai ir nuokrypiai metrais](metrics37.json). [12 palyginimo kamerų](poses37.json).
+2026-12-11. Kairėje ankstesnis planas, dešinėje versija `5f61b9dd68dbcb711788af1a588335e59626ac3716d9d06ce25c707514013e73`. [Plotis, pjūviai ir nuokrypiai metrais](metrics37.json). [12 palyginimo kamerų](poses37.json).
 
 ![Tako galas ties gatve ir zebru](proof37-0.jpg)
 ![Vejos ir dviračių tako sandūra posūkyje](proof37-1.jpg)
