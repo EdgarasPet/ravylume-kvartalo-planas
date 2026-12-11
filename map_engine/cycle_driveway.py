@@ -21,7 +21,7 @@ def _frame(axis, station):
     )
 
 
-def _cubic(p, u, q, v):
+def tangent_cubic(p, u, q, v):
     distance = np.linalg.norm(q - p)
     t = np.linspace(0, 1, max(3, int(np.ceil(distance / 0.04)) + 1))[:, None]
     r = 1 - t
@@ -103,8 +103,8 @@ def fit_driveway(middle, north, original, middle_lawn, north_lawn, width=2.5):
             raise ValueError("Driveway seam missing from the source")
     for offset in np.arange(0, 0.301, 0.01):
         a, b = p + offset * side, q + offset * side
-        left, t1 = _cubic(start, incoming, a, through)
-        right, t2 = _cubic(b, through, finish, outgoing)
+        left, t1 = tangent_cubic(start, incoming, a, through)
+        right, t2 = tangent_cubic(b, through, finish, outgoing)
         patch = _strip(np.vstack([left, right]), np.vstack([t1, t2]), width)
         if patch.intersection(keep_lawn).area < 1e-10:
             break
@@ -172,7 +172,7 @@ def fit_boundary_end(track, index, width=2.5):
     cut_depth = max(abs((np.array(p) - endpoint) @ v) for p in gate) + 0.10
     if reach <= cut_depth + 0.25:
         raise ValueError("No room to align the terminal at the clipping line")
-    points, directions = _cubic(anchor, u, endpoint - cut_depth * v, v)
+    points, directions = tangent_cubic(anchor, u, endpoint - cut_depth * v, v)
     points = np.vstack([points, endpoint])
     directions = np.vstack([directions, v])
     extended = np.vstack([points, endpoint + 4 * width * v])

@@ -1,0 +1,67 @@
+{
+  "ortho_2024": "https://maps.klaipeda.lt/arcgis/rest/services/Ortofoto_2024_WM/MapServer/export?bbox=319472.4235013104%2C6181171.058791141%2C319496.4235013104%2C6181194.058791141&bboxSR=3346&imageSR=3346&size=720%2C690&format=jpg&f=image",
+  "city_atlas": {
+    "url": "https://maps.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A42.5%2C%22scale%22%3A145%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351694.695964222%2C%22y%22%3A7505158.635940709%2C%22z%22%3A14%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22latestWkid%22%3A3857%2C%22wkid%22%3A102100%7D%2C%22x%22%3A2351726.695964222%2C%22y%22%3A7505123.635940709%2C%22z%22%3A55%7D%2C%22heading%22%3A317.5%2C%22tilt%22%3A33%7D%7D",
+    "viewpoint": {
+      "rotation": 42.5,
+      "scale": 145,
+      "targetGeometry": {
+        "spatialReference": {
+          "latestWkid": 3857,
+          "wkid": 102100
+        },
+        "x": 2351694.695964222,
+        "y": 7505158.635940709,
+        "z": 14
+      },
+      "camera": {
+        "position": {
+          "spatialReference": {
+            "latestWkid": 3857,
+            "wkid": 102100
+          },
+          "x": 2351726.695964222,
+          "y": 7505123.635940709,
+          "z": 55
+        },
+        "heading": 317.5,
+        "tilt": 33
+      }
+    }
+  },
+  "topographic_boundaries": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/1/query?geometry=319472.4235013104%2C6181171.058791141%2C319496.4235013104%2C6181194.058791141&geometryType=esriGeometryEnvelope&inSR=3346&outSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&f=json&where=1%3D1",
+  "geometry_measurements": {
+    "before": {
+      "length_m": 4.5749162570670725,
+      "end_deflection_deg": 54.172675469271454,
+      "entry_deflection_deg": 3.807333742849849,
+      "min_axis_radius_m": 3.511629072533379
+    },
+    "after": {
+      "length_m": 6.59790156000147,
+      "end_deflection_deg": 0.37293717823617306,
+      "entry_deflection_deg": 0.31478164316560253,
+      "min_axis_radius_m": 3.0748047765904354
+    }
+  },
+  "views_before_after": [
+    [
+      -46,
+      236,
+      21,
+      14.28
+    ],
+    [
+      -42.5,
+      241.5,
+      10,
+      6.8
+    ],
+    [
+      -41.5,
+      243.5,
+      6.6,
+      4.488
+    ]
+  ]
+}

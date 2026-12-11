@@ -14,6 +14,7 @@ from map_engine.cycle_corridor import (
     WIDTH,
     coords,
     dashes,
+    fork_axis,
     measurements,
     mouth,
     profile,
@@ -61,6 +62,28 @@ class CycleCorridorTests(unittest.TestCase):
                 self.assertTrue(finish.covers(Point(1, 2.9)))
             with self.assertRaises(ValueError):
                 mouth(track, [(0, 0.04), (2, 0)], street)
+
+    def test_fork_joins_in_travel_direction_and_preserves_a_reversed_gate(self):
+        from shapely.affinity import rotate
+
+        main = LineString([(0, 0), (25, 0)])
+        gate = LineString([(11.25, 5), (13.75, 5)])
+        for angle in (0, 63):
+            axis = rotate(main, angle, origin=(0, 0))
+            ends = list(rotate(gate, angle, origin=(0, 0)).coords)
+            for towards_start in (True, False):
+                curve = fork_axis(axis, ends, WIDTH, towards_start=towards_start)
+                other = fork_axis(axis, ends[::-1], WIDTH, towards_start=towards_start)
+                self.assertLess(curve.hausdorff_distance(other), 1e-8)
+                self.assertLess(curve.interpolate(0).distance(LineString(ends).centroid), 1e-8)
+                endpoint = curve.interpolate(curve.length)
+                self.assertLess(endpoint.distance(axis), 1e-8)
+                # The last five centimetres already follow the through route.
+                upstream = curve.interpolate(curve.length - 0.05)
+                self.assertLess(upstream.distance(axis), 0.001)
+                self.assertEqual(axis.project(upstream) > axis.project(endpoint), towards_start)
+        with self.assertRaises(ValueError):
+            fork_axis(main, [(0, 5), (2, 5)], WIDTH, towards_start=True)
 
     def test_published_corridor(self):
         svg = (Path(__file__).resolve().parents[1] / "planas/map.svg").read_bytes()

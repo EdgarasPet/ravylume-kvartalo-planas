@@ -401,3 +401,7 @@ anotacija su išsaugota vidine geometrija, galutiniame vaizde paslėpta.
 [D peržiūra](reviews/D-north-building-2026-12-09.md) saugo pritaikymo,
 geometrijos, išsaugojimo ir vietinių patikrų įrodymus.
 D publikavimo priėmimas užbaigtas: vieši SVG baitai ir gyvas Chrome sutampa su patikrintu D šaltiniu.
+
+## Dviračių tako atšakos
+
+Ortofotografija ir atlasas padeda nustatyti gatvės angą, kliūtis ir važiavimo kryptis. Tikslią projektuojamo posūkio formą apskaičiuojame pagal tako plotį ir gretimų trasų kryptis. Prie pervažos ašis statmena angai, o įsiliejimo gale jos liestinė sutampa su pagrindinio tako važiavimo kryptimi. Abiejų kraštų posūkyje reikia tiek vietos, kad jie nesusikirstų. Ties gatvės briauna matuojamas plotis statmenai judėjimui. Jei vietos trūksta, generatorius pažymi konfliktą peržiūrai. [Vakarinės atšakos pavyzdys](reviews/K38-2026-12-11/README.md).

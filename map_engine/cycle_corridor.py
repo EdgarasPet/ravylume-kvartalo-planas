@@ -12,7 +12,7 @@ import numpy as np
 from shapely import LineString, Point, Polygon, get_parts, union_all
 from shapely.ops import substring
 
-from .cycle_driveway import fit_boundary_end, fit_driveway
+from .cycle_driveway import fit_boundary_end, fit_driveway, tangent_cubic
 from .cycle_terminals import full_width_mouth
 from .cycle_verge import lawn_infill
 from .zones import _linear_paths
@@ -447,15 +447,28 @@ def observed_dashes(axis):
             yield substring(axis, s - 0.5, s + 0.5)
 
 
-def west_branch_axis(main_axis, branch):
-    # The west port lies outside the crop. Preserve its position and merge
-    # gently into the traced route before the first visible cross-section.
-    target, _ = frame(main_axis, 5.7)
-    origin = np.mean(branch, axis=0)
-    v = np.subtract(branch[1], branch[0])
-    inbound = np.array([-v[1], v[0]]) / np.linalg.norm(v)
-    inbound *= 1 if inbound @ (target - origin) > 0 else -1
-    return smooth(LineString([origin, origin + 0.75 * inbound, target]), 0.55)
+def fork_axis(main_axis, gate, width, *, towards_start):
+    """Connect a street opening to a through route in its intended travel direction."""
+    origin = np.mean(gate, axis=0)
+    edge = np.subtract(gate[1], gate[0])
+    if hypot(*edge) <= 0 or width <= 0:
+        raise ValueError("A cycle fork requires a gate and a positive width")
+    entry = np.array([-edge[1], edge[0]]) / hypot(*edge)
+    side = -1 if towards_start else 1
+    foot = main_axis.project(Point(origin))
+    lead = max(width, main_axis.distance(Point(origin)))
+    station = foot + side * lead
+    if not 0 < station < main_axis.length:
+        raise ValueError("Not enough through route for a tangent cycle junction")
+    target, tangent = frame(main_axis, station)
+    if entry @ (target - origin) < 0:
+        entry = -entry
+    points, tangents = tangent_cubic(origin, entry, target, side * tangent)
+    normals = np.column_stack((-tangents[:, 1], tangents[:, 0]))
+    offsets = normals * (width / 2)
+    if not Polygon([*(points + offsets), *(points - offsets)[::-1]]).is_valid:
+        raise ValueError("Cycle fork too tight for its design width")
+    return LineString(points)
 
 
 def routes(sw, mid, north):
@@ -474,7 +487,7 @@ def routes(sw, mid, north):
         ),
         1.17,
     )
-    b = west_branch_axis(a, branch)
+    b = fork_axis(a, branch, WIDTH, towards_start=True)
     target = np.array(b.coords[-1])
     _, tangent = frame(b, b.length)
     half = WIDTH * 0.5 * np.array([-tangent[1], tangent[0]])
@@ -585,7 +598,7 @@ def proposal(data):
     for index, port_no in ((0, 1), (0, 2), (1, 0)):
         axis, strip, ports = tracks[index]
         approach = (
-            west_branch_axis(axis, ports[port_no])
+            fork_axis(axis, ports[port_no], WIDTH, towards_start=True)
             if index == 0 and port_no == 2
             else axis
         )
@@ -812,7 +825,7 @@ def proposal(data):
             }
         )
     label = "Liepojos dvipusis takas, pervažos ir gretimi paviršiai"
-    source = "Matomas pietinis vingis ir gretimos pervažos ženklinimas pagal vietos nuotrauką. Išvažiavimų plotis matuojamas statmenai važiavimo krypčiai iki gatvės krašto. Gretimų ruožų dangos ribojamos pagal veją. Vakarinė jungtis iš ankstesnio plano. Matmenys vietoje netikrinti."
+    source = "Matomas pietinis vingis ir gretimos pervažos ženklinimas pagal vietos nuotrauką. Išvažiavimų plotis matuojamas statmenai važiavimo krypčiai iki gatvės krašto. Gretimų ruožų dangos ribojamos pagal veją. Vakarinės jungties kryptis patikrinta Klaipėdos 2024 m. ortofotografijoje ir 3D atlase. Posūkis skaičiuojamas pagal išvažiavimo ir pagrindinio tako kryptis. Matmenys vietoje netikrinti."
     attrs = f'data-object-id="{NAME}" data-name="{label}" data-kind="surface-restoration" data-source-status="proposal" data-source="{source}"'
     xml = f"<g {attrs}>{''.join(elements)}</g>"
     if NAME not in groups:
@@ -844,7 +857,7 @@ def proposal(data):
                     }
                 )
     return {
-        "title": "K37 · Vienodo pločio dviračių tako išvažiavimai ir vejos kraštai",
+        "title": "K38 · Sklandus vakarinės dviračių atšakos posūkis",
         "reason": source,
         "operations": ops,
     }, {
