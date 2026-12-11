@@ -365,6 +365,17 @@ test('Kerb T junctions preserve the crossbar and ignore gaps, forks and crossing
   }
   assert.equal(garden.children[3].attrs.d,'M10 0 L14 0');
   assert.match(garden.children[1].attrs.d,/ L8 0$/);
+  const short = group(pair(0,2,'M0 0 Q1 0 2 0'));
+  const shortRun = [group(pair(-4,0)),short,group(pair(2,6))];
+  finish({querySelectorAll:q=>q==='g[data-object-id]'?shortRun:[]});
+  assert.equal(short.getAttribute('data-kerb-return'),'0.00000');
+  const survey = group(pair(0,6,Array.from({length:31},(_,i)=>(i?'L':'M')+(i/5)+' 0').join(' ')));
+  for (const part of survey.children)
+    part.getPointAtLength=x=>({x,y:.018*Math.sin(x*Math.PI)});
+  finish({querySelectorAll:q=>q==='g[data-object-id]'?[survey]:[]});
+  assert.ok(Number(survey.getAttribute('data-kerb-profile'))>.003);
+  assert.equal(survey.children[0].attrs.d,survey.children[1].attrs.d);
+  assert.match(survey.children[0].attrs.d,/^M0 0 C/);
   function draw(lines) {
     const parent={}, joins=[];
     const groups=lines.map(([x,y,X,Y]) => {

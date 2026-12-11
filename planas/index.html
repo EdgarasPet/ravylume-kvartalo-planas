@@ -25,6 +25,19 @@
     #rv-simple-plan[data-kerb-detail="false"] #rv-plan-canvas [data-kerb-face] {
       stroke-dasharray: none !important;
     }
+    #rv-simple-plan[data-kerb-detail="false"] #rv-plan-canvas :is(
+      [data-kerb-seams], [data-object-id^="court-concrete-"] > path[stroke="rgb(105, 105, 98)"]
+    ) { display: none; }
+    /* Let the existing asphalt underlap the concrete at the narrow tips.
+       Its ends are hidden below the neighbouring surfaces. */
+    #rv-plan-canvas [data-object-id="annex-road0"] > path {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(1.25);
+      stroke: rgb(99, 115, 125);
+      stroke-width: .06;
+      stroke-linejoin: round;
+    }
     /* K16. Only legacy pairs of open strokes, never filled polygons. */
     #rv-plan-canvas g[data-object-id]:not([data-kind="reference-line"]):has(> path:last-child:nth-of-type(2)[fill="none"][vector-effect="non-scaling-stroke"]:is([stroke="rgb(225, 207, 173)"],[stroke="rgb(201, 186, 161)"])) > path[fill="none"] {
       vector-effect: none;
@@ -207,15 +220,16 @@
           const d = edge.face.getAttribute('d');
           if (!/^M[-.\d\s]+(?:Q[-.\d\s]+){1,8}$/.test(d) ||
               !/^M[-.\d\s]+L[-.\d\s]+$/.test(next.face.getAttribute('d')) ||
-              edge.length < 3 || edge.length > 22 || next.length < 2.5 ||
+              edge.length < 1.5 || edge.length > 22 || next.length < 2.5 ||
               parseFloat(edge.face.getAttribute('stroke-width')) !== .134) continue;
           if (!returns.has(edge.face)) returns.set(edge.face, []);
           returns.get(edge.face)[edge.start ? 0 : 1] = {edge,next};
         }
       }
-      for (const [face, ends] of returns) {
-        if (!ends[0] || !ends[1]) continue;
-        const length = ends[0].edge.length;
+      // K31. Survey polylines keep their end stations. Short returns
+      // borrow the adjoining straight runs to remove the tangent breaks.
+      const str = p => p.x+' '+p.y;
+      const fair = (face,length,ends) => {
         const count = Math.ceil(length / .22);
         const step = length / count;
         const add = (a,b,f=1) => ({x:a.x+f*b.x, y:a.y+f*b.y});
@@ -223,16 +237,16 @@
         const norm = a => Math.hypot(a.x,a.y);
         const scaled = (a,f) => ({x:a.x*f,y:a.y*f});
         const raw = Array.from({length:count+1},(_,i)=>face.getPointAtLength(i*step));
-        const dir = ends.map(({edge,next},i)=>{
+        const dir = ends ? ends.map(({edge,next},i)=>{
           const v = delta(edge.p,next.face.getPointAtLength(next.start ? .25 : next.length-.25));
           return scaled(v,(i ? -step : step)/norm(v));
-        });
+        }) : [delta(raw[1],raw[0]), delta(raw[count],raw[count-1])];
         if (dir.some((v,i)=>!Number.isFinite(v.x) ||
-            norm(delta(v,i ? delta(raw[count],raw[count-1]) : delta(raw[1],raw[0]))) > .34*step)) continue;
+            norm(delta(v,i ? delta(raw[count],raw[count-1]) : delta(raw[1],raw[0]))) > (length<3 ? .82 : .34)*step)) return null;
         // Minimise total squared displacement plus changes of the second
         // difference over the entire return. Fix three stations at both
         // ends so the cubic B-spline meets each straight at zero curvature.
-        const pad = 6;
+        const pad = ends ? 6 : 1;
         const sample = i => i < 0 ? add(raw[0],dir[0],i) :
           i > count ? add(raw[count],dir[1],i-count) : face.getPointAtLength(i*step);
         const stations = Array.from({length:count+1+2*pad},(_,i)=>sample(i-pad));
@@ -278,9 +292,9 @@
           }
           return controls;
         };
-        const str = p => p.x+' '+p.y;
+
         let path, drift, pts;
-        for (const radius of [.85,.60,.40]) {
+        for (const radius of [.85,.60,.40,.26,.16]) {
           const controls=fit(radius);
           pts=controls.slice(1,-1).map((p,i)=>
             add(p,add(delta(controls[i],p),delta(controls[i+2],p)),1/6));
@@ -299,17 +313,27 @@
           }
           if (drift <= .055) break;
         }
-        if (!(drift <= .055)) continue;
+        if (!(drift <= .055)) return null;
+        return {path,drift,pts};
+      };
+      const retired = [];
+
+      const update = (arm,d) => {
+        for (const part of [arm.rim,arm.face]) part.setAttribute('d',d);
+        const measured = arm.face.getTotalLength();
+        const pitch = measured / Math.round(measured);
+        arm.face.style.strokeDasharray = (pitch-.018)+' .018';
+        arm.face.style.strokeDashoffset = String((pitch-.018)/2);
+        for (const list of nodes.values()) for (const e of list)
+          if (e.face===arm.face) e.length = measured;
+      };
+      for (const [face, ends] of returns) {
+        if (!ends[0] || !ends[1]) continue;
+        const result=fair(face,ends[0].edge.length,ends);
+        if (!result) continue;
+        const {path,drift,pts}=result;
+        retired.push(...ends.map(({edge})=>edge.p));
         const group = ends[0].edge.group;
-        const update = (arm,d) => {
-          for (const part of [arm.rim,arm.face]) part.setAttribute('d',d);
-          const measured = arm.face.getTotalLength();
-          const pitch = measured / Math.round(measured);
-          arm.face.style.strokeDasharray = (pitch-.018)+' .018';
-          arm.face.style.strokeDashoffset = String((pitch-.018)/2);
-          for (const list of nodes.values()) for (const e of list)
-            if (e.face===arm.face) e.length = measured;
-        };
         // The garden fill can be painted after the original return.
         // Keep the short run-outs on the same plane as the later kerb.
         const last = ends.reduce((node,{next})=>
@@ -375,7 +399,36 @@
         return [-1,1].map(sign=>({...e,p:e.at(s),at:r=>e.at(s+sign*r)}));
       };
       const capKey = p => [Math.round(p.x*10000),Math.round(p.y*10000)].join(',');
-      const finished = new Set();
+      const finished = new Set(retired.map(capKey));
+      // Preserve interior connections and deliberate corners. Inspect the
+      // original segments before replacing either member of a stroke pair.
+      const reserved = new Set();
+      for (const list of nodes.values()) if (list.length===1)
+        for (const arm of interiorArms(list[0])) reserved.add(arm.face);
+      for (const list of nodes.values()) for (const e of list) {
+        if (!e.start || reserved.has(e.face) || e.length<3 || e.length>32 ||
+            parseFloat(e.face.getAttribute('stroke-width'))!==.134) continue;
+        const d=e.face.getAttribute('d');
+        if (!/^M[-.\d\s]+(?:L[-.\d\s]+){24,}$/.test(d)) continue;
+        const points=d.slice(1).split('L').map(p=>p.trim().split(/\s+/).map(Number));
+        let previous, valid=true;
+        for (let i=1;i<points.length;i++) {
+          const dx=points[i][0]-points[i-1][0], dy=points[i][1]-points[i-1][1];
+          const size=Math.hypot(dx,dy);
+          if (size<.003) continue;
+          const u=[dx/size,dy/size];
+          if (size>.45 || (previous && previous[0]*u[0]+previous[1]*u[1]<.94)) {
+            valid=false;
+            break;
+          }
+          previous=u;
+        }
+        if (!valid) continue;
+        const result=fair(e.face,e.length,null);
+        if (!result || result.drift<.003) continue;
+        update(e,result.path);
+        e.group.setAttribute('data-kerb-profile',result.drift.toFixed(5));
+      }
       for (const [k, ends] of nodes) {
         if (ends.some(e=>e.length<.24 || e.group.parentNode!==ends[0].group.parentNode)) continue;
         let pair;
@@ -404,6 +457,19 @@
         if (ends.length !== 2) joint.setAttribute('data-kerb-tee','');
         ends[ends.length-1].group.after(joint);
         finished.add(capKey(ends[0].p));
+      }
+      // Retire mismatched seam density on old solid ribbons at overview.
+      // Preserve the continuous longitudinal edges and the detailed view.
+      for (const outline of svg.querySelectorAll?.('g[data-kind="surface-restoration"] > path[stroke="#797973"]') || []) {
+        const parts=(outline.getAttribute('d')||'').split('M').filter(Boolean);
+        const edges=parts.filter(d=>d.split('L').length>2);
+        if (!edges.length || edges.length===parts.length) continue;
+        const seams=outline.cloneNode(false);
+        seams.removeAttribute('id');
+        seams.setAttribute('data-kerb-seams','');
+        seams.setAttribute('d',parts.filter(d=>!edges.includes(d)).map(d=>'M'+d).join(' '));
+        outline.setAttribute('d',edges.map(d=>'M'+d).join(' '));
+        outline.after(seams);
       }
       // Retire only matched legacy cap triples. Leave unrelated repairs intact.
       for (const cap of svg.querySelectorAll?.('g[data-object-id="k5-kerb-joints-20261210"] > circle') || []) {
