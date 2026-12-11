@@ -4,11 +4,15 @@ import itertools
 import unittest
 from math import cos, sin
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 from shapely import LineString, Point, Polygon
 
 from map_engine.cycle_corridor import (
+    NAME,
+    RED,
     WIDTH,
+    coords,
     dashes,
     measurements,
     mouth,
@@ -18,6 +22,7 @@ from map_engine.cycle_corridor import (
     ribbon,
     same_finish,
 )
+from map_engine.zones import _linear_paths
 
 
 class CycleCorridorTests(unittest.TestCase):
@@ -70,6 +75,10 @@ class CycleCorridorTests(unittest.TestCase):
         self.assertEqual(metrics["routes"][0]["dashes"], 4)
         self.assertEqual(metrics["cycle_dashes"], 42)
         self.assertEqual(sum(r["count"] for r in metrics["road_runs"]), 34)
+        for route in metrics["routes"][1:]:
+            self.assertEqual(route["lawn_after_m2"], 0)
+            self.assertAlmostEqual(route["after"][0], WIDTH, delta=0.001)
+            self.assertAlmostEqual(route["after"][1], WIDTH, delta=0.001)
         for route in metrics["routes"]:
             self.assertGreater(route["walk"]["samples"], 45)
             self.assertGreaterEqual(route["walk"]["min_m"], 1.50)
@@ -77,6 +86,28 @@ class CycleCorridorTests(unittest.TestCase):
         self.assertEqual(
             [(op["object_id"], op.get("target")) for op in req["operations"]], []
         )
+
+    def test_exported_cycle_finish_respects_each_lawn(self):
+        svg = ET.parse(Path(__file__).resolve().parents[1] / "planas/map.svg")
+        group = svg.find(f".//*[@data-object-id='{NAME}']")
+        self.assertIsNotNone(group)
+        protected = []
+        for prefix in ("cdbdbc66-", "ee215abf-"):
+            lawn = next(
+                node
+                for node in svg.iter()
+                if node.get("data-object-id", "").startswith(prefix)
+            )
+            protected.append(Polygon(coords(lawn[0])))
+        for node in group:
+            shape = Polygon()
+            for points, closed in _linear_paths(node.get("d")):
+                self.assertTrue(closed)
+                shape = shape.symmetric_difference(Polygon(points).buffer(0))
+            for lawn in protected:
+                # The SVG simplifies curves to 2 mm. Paint has a tighter bound.
+                limit = 1e-8 if node.get("fill") == RED else 0.0005
+                self.assertLess(shape.intersection(lawn).area, limit)
 
     def test_finish_precision_does_not_hide_a_short_spike_or_lost_hole(self):
         def path(edge):

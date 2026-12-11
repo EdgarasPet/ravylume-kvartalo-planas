@@ -1,0 +1,164 @@
+{
+  "routes": [
+    {
+      "length": 16.909,
+      "before": [
+        2.4995,
+        5.6657,
+        52
+      ],
+      "after": [
+        2.6705,
+        5.4251,
+        52
+      ],
+      "dashes": 4,
+      "walk": {
+        "samples": 52,
+        "min_m": 1.57,
+        "under_1_50_m": []
+      },
+      "min_radius": 7.98,
+      "review_radius_under_12m": [
+        [
+          5.9,
+          10.37
+        ]
+      ],
+      "added": 4.21,
+      "removed": 2.845
+    },
+    {
+      "length": 63.191,
+      "before": [
+        2.4778,
+        2.6798,
+        237
+      ],
+      "after": [
+        2.5,
+        2.5,
+        237
+      ],
+      "dashes": 16,
+      "walk": {
+        "samples": 228,
+        "min_m": 1.53,
+        "under_1_50_m": []
+      },
+      "min_radius": 3.85,
+      "review_radius_under_12m": [
+        [
+          1.12,
+          2.56
+        ],
+        [
+          6.88,
+          9.12
+        ],
+        [
+          56.39,
+          59.75
+        ],
+        [
+          60.87,
+          62.31
+        ]
+      ],
+      "lawn_before_m2": 4.5856,
+      "lawn_after_m2": 0.0,
+      "added": 0.801,
+      "removed": 6.387
+    },
+    {
+      "length": 83.023,
+      "before": [
+        2.4172,
+        2.6911,
+        317
+      ],
+      "after": [
+        2.4999,
+        2.5,
+        317
+      ],
+      "dashes": 21,
+      "walk": {
+        "samples": 311,
+        "min_m": 1.58,
+        "under_1_50_m": []
+      },
+      "min_radius": 5.74,
+      "review_radius_under_12m": [
+        [
+          1.04,
+          2.24
+        ],
+        [
+          5.52,
+          7.44
+        ],
+        [
+          61.19,
+          62.63
+        ]
+      ],
+      "lawn_before_m2": 2.8408,
+      "lawn_after_m2": 0.0,
+      "added": 6.574,
+      "removed": 11.916
+    }
+  ],
+  "crossing_edges": [
+    {
+      "route": 0,
+      "port": 1,
+      "arc_points": 3,
+      "previous_gap_m": 0.0165,
+      "length_m": 2.4302
+    },
+    {
+      "route": 0,
+      "port": 2,
+      "arc_points": 2,
+      "previous_gap_m": 0.001,
+      "length_m": 2.3808
+    },
+    {
+      "route": 1,
+      "port": 0,
+      "arc_points": 13,
+      "previous_gap_m": 0.1189,
+      "length_m": 2.236
+    }
+  ],
+  "photo_fit_max_m": 0.068,
+  "photo_axis_max_m": 0.141,
+  "road_runs": [
+    {
+      "count": 12,
+      "width": 0.12,
+      "length": 2,
+      "gap": 6
+    },
+    {
+      "count": 3,
+      "width": 0.12,
+      "length": 3,
+      "gap": 1
+    },
+    {
+      "count": 19,
+      "width": 0.12,
+      "length": 2,
+      "gap": 6
+    }
+  ],
+  "squares": [
+    11,
+    13
+  ],
+  "adjacent_zebra_bars": 10,
+  "bridge_m": 6.373,
+  "cycle_dashes": 42
+}

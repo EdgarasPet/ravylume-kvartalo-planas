@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K35 · Pietinio tako kryptis ir pervažos ženklinimas pagal vietos nuotrauką",
+  "current_task": "K36 · Liepojos tako posūkiai ties veja ir įvaža",
   "current_zone": "whole-district",
-  "next_action": "Patikrinti vakarinę jungtį pagal platesnį vietos vaizdą. Iš K33 lieka septynių mažo spindulio intervalų ir vietos sąlygų patikra.",
-  "checkpoint_map_hash": "d706e476cfc72d364111b691f0688f720bcb9784c214781f0f82ebed06f10aee",
+  "next_action": "Sulyginti vakarinės pervažos atšakos kraštus su platesne ortofotografija.",
+  "checkpoint_map_hash": "fda376a74755ff2dc3e3c0cbcc0a6ffee3935d33e6104d031abd61329b42fb25",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,

@@ -286,6 +286,53 @@ def preserve_footway(track, walk, footprint, road):
     return axis, strip, ports
 
 
+def fit_beside_lawn(track, lawn, walk, footprint):
+    """Fit the two-way cycle surface between the mapped lawn and the clear footway."""
+    axis, original, ports = track
+    stations = np.linspace(0, axis.length, ceil(axis.length / 0.08) + 1)
+    points = np.array([axis.interpolate(s).coords[0] for s in stations])
+    tangents = np.gradient(points, axis=0)
+    tangents /= np.linalg.norm(tangents, axis=1)[:, None]
+    towards_walk = np.column_stack((-tangents[:, 1], tangents[:, 0]))
+    clearance = np.array([Point(point).distance(lawn) for point in points])
+    # Reserve room for the flush dividing strip on the paved side. A soft
+    # transition upstream and downstream avoids kinks at surveyed vertices.
+    needed = np.maximum(0, WIDTH / 2 + 0.055 - clearance)
+    offset = needed.copy()
+    step = stations[1]
+    for i in range(1, min(len(offset), ceil(1.6 / step) + 1)):
+        weight = np.exp(-0.5 * (i * step / 0.95) ** 2)
+        offset[i:] = np.maximum(offset[i:], needed[:-i] * weight)
+        offset[:-i] = np.maximum(offset[:-i], needed[i:] * weight)
+    window = np.exp(-0.5 * (np.arange(-12, 13) / 5) ** 2)
+    offset = np.convolve(
+        np.pad(offset, 12, mode="edge"), window / window.sum(), "valid"
+    )
+    taper = np.clip(np.minimum(stations, axis.length - stations) / 1.8, 0, 1)
+    offset *= taper**2 * (3 - 2 * taper)
+    fitted = smooth(LineString(points + towards_walk * offset[:, None]), 0.48)
+    # Oblique fixed mouths have non-normal end cuts. Intersect their short
+    # transitions with the same lawn polygon used to render the other finishes.
+    reserved = lawn
+    for port in ports:
+        corner = min(map(Point, port), key=lawn.distance)
+        if corner.distance(lawn) < 1.0:
+            # Carry the lawn-side edge to its fixed end on the driveway. Using
+            # just the lawn polygon leaves a notch around its pointed tip.
+            tip = lawn.intersection(corner.buffer(1.8))
+            reserved = reserved.union(tip.union(corner).convex_hull)
+    surface = ribbon(fitted, *ports, width=WIDTH).difference(reserved)
+    if (
+        surface.geom_type != "Polygon"
+        or not surface.is_valid
+        or any(not surface.buffer(0.001).covers(LineString(port)) for port in ports)
+    ):
+        raise ValueError("Check the fixed cycle ports beside the lawn")
+    if walk_sections(fitted, surface, walk.union(footprint))["under_1_50_m"]:
+        raise ValueError("No clear footway beside the protected lawn")
+    return (fitted, surface, ports), original.intersection(lawn).area
+
+
 KERB_WIDTH_M = 0.15  # width of the existing concrete kerb in the drawing
 
 
@@ -508,8 +555,16 @@ def proposal(data):
     tracks = routes(*src)
     road = Polygon(coords(groups["267159c3-5fa7-4ecb-9237-4b5a52f8a1cf"][0])).buffer(0)
     walks = [geom(prefix) for prefix in ("60887bca-", "07edf9ec-", "cf44fbd4-")]
-    for i in (1, 2):
-        tracks[i] = preserve_footway(tracks[i], walks[i], Polygon(src[i]), road)
+    lawns = {1: geom("cdbdbc66-"), 2: geom("ee215abf-")}
+    overlaps = {}
+    for i, lawn in lawns.items():
+        footprint = Polygon(src[i])
+        candidate = preserve_footway(tracks[i], walks[i], footprint, road)
+        tracks[i], overlaps[i] = fit_beside_lawn(candidate, lawn, walks[i], footprint)
+        if tracks[i][1].intersection(road).area > 0.001:
+            raise ValueError(
+                "The cycle path extends into the road away from a crossing"
+            )
     mouths = []
     joins = []
     for index, port_no in ((0, 1), (0, 2), (1, 0)):
@@ -564,18 +619,9 @@ def proposal(data):
                 ]
             )
             walk = walk.union(side)
+        if i in lawns:
+            apron = apron.difference(lawns[i])
         elements.append(area(apron, PAVING))
-        if i:
-            grass = geom("cdbdbc66-" if i == 1 else "ee215abf-")
-            bank = LineString(old[2:101] if i == 1 else old[2:12])
-            elements.append(
-                area(
-                    apron.intersection(
-                        grass.union(bank.buffer(0.45, cap_style="flat"))
-                    ),
-                    "url(#surveyed-turf-819a78)",
-                )
-            )
         # A flat dividing strip outside the cycle width, no raised kerb at ports.
         band = (
             strip.buffer(0.085)
@@ -583,6 +629,11 @@ def proposal(data):
             .difference(street)
             .union(strip)
         )
+        if i in lawns:
+            band = band.difference(lawns[i])
+            occupied = union_all([strip, apron, band]).intersection(lawns[i]).area
+            if occupied > 1e-8:
+                raise ValueError("A cycle finish covers the protected lawn")
         elements.append(area(band, "#bcb9ae"))
         elements.append(area(strip, RED))
         strokes = [
@@ -606,6 +657,14 @@ def proposal(data):
                     [round(float(a), 2), round(float(b), 2)]
                     for a, b in zip(starts, ends)
                 ],
+                **(
+                    {
+                        "lawn_before_m2": round(overlaps[i], 4),
+                        "lawn_after_m2": round(occupied, 8),
+                    }
+                    if i in lawns
+                    else {}
+                ),
                 "added": round(strip.difference(footprint).area, 3),
                 "removed": round(footprint.difference(strip).area, 3),
             }
@@ -717,7 +776,7 @@ def proposal(data):
             }
         )
     label = "Liepojos dvipusis takas, pervažos ir gretimi paviršiai"
-    source = "Matomas pietinis vingis ir gretimos pervažos ženklinimas pagal vietos nuotrauką. Vakarinė jungtis iš ankstesnio plano. Matmenys vietoje netikrinti."
+    source = "Matomas pietinis vingis ir gretimos pervažos ženklinimas pagal vietos nuotrauką. Gretimų ruožų dangos apribotos pirminiais vejos kontūrais. Vakarinė jungtis iš ankstesnio plano. Matmenys vietoje netikrinti."
     attrs = f'data-object-id="{NAME}" data-name="{label}" data-kind="surface-restoration" data-source-status="proposal" data-source="{source}"'
     xml = f"<g {attrs}>{''.join(elements)}</g>"
     if NAME not in groups:
@@ -749,7 +808,7 @@ def proposal(data):
                     }
                 )
     return {
-        "title": "K35 · Tako kryptis ir pervažos ženklinimas pagal vietos nuotrauką",
+        "title": "K36 · Dviračių takas palei vejos ribą",
         "reason": source,
         "operations": ops,
     }, {
