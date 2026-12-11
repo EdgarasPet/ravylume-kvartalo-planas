@@ -14,6 +14,7 @@ from shapely.ops import substring
 
 from .zones import _linear_paths
 
+SIMPLIFY_M = 0.002
 WIDTH = 2.5
 PAINT = "#faf2dd"
 PAVING = "url(#walkway-bond)"
@@ -31,9 +32,37 @@ def path(points, close=False):
     )
 
 
+def same_finish(a, b):
+    """Compare even-odd outlines across GEOS builds at the precision used by area()."""
+    if a == b:
+        return True
+    if {k: v for k, v in a.items() if k != "d"} != {
+        k: v for k, v in b.items() if k != "d"
+    }:
+        return False
+
+    def region(d):
+        shape = Polygon()
+        for pts, closed in _linear_paths(d):
+            if not closed:
+                raise ValueError("Open cycle finish contour")
+            shape = shape.symmetric_difference(Polygon(pts).buffer(0))
+        return shape
+
+    left, right = region(a["d"]), region(b["d"])
+    # Each independently simplified edge can move by 2 mm. Allow another
+    # 0.02 mm for coordinate rounding, and at most 0.2 mm mean displacement.
+    tol = 2 * SIMPLIFY_M + 0.00002
+    return (
+        left.symmetric_difference(right).area <= 0.0002 * min(left.length, right.length)
+        and left.boundary.buffer(tol).covers(right.boundary)
+        and right.boundary.buffer(tol).covers(left.boundary)
+    )
+
+
 def area(geom, fill):
     pieces = []
-    for poly in get_parts(geom.simplify(0.002, preserve_topology=True)):
+    for poly in get_parts(geom.simplify(SIMPLIFY_M, preserve_topology=True)):
         if poly.geom_type == "Polygon" and poly.area > 0.00001:
             for ring in [poly.exterior, *poly.interiors]:
                 pieces.append(path(list(ring.coords)[:-1], True))
@@ -530,7 +559,7 @@ def proposal(data):
         if len(groups[NAME]) != len(children):
             raise ValueError("Layer structure changed. Review generated elements")
         for i, (a, b) in enumerate(zip(groups[NAME], children)):
-            if a.attrib != b.attrib:
+            if not same_finish(a.attrib, b.attrib):
                 ops.append(
                     {
                         "op": "set_attributes",

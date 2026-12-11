@@ -4,12 +4,10 @@ import itertools
 import unittest
 from math import cos, sin
 from pathlib import Path
-from xml.etree import ElementTree as ET
 
-from shapely import LineString, Polygon
+from shapely import LineString
 
 from map_engine.cycle_corridor import (
-    NAME,
     WIDTH,
     dashes,
     measurements,
@@ -17,8 +15,8 @@ from map_engine.cycle_corridor import (
     proposal,
     rectangle,
     ribbon,
+    same_finish,
 )
-from map_engine.zones import _linear_paths
 
 
 class CycleCorridorTests(unittest.TestCase):
@@ -51,28 +49,18 @@ class CycleCorridorTests(unittest.TestCase):
             self.assertGreater(route["walk"]["samples"], 45)
             self.assertGreaterEqual(route["walk"]["min_m"], 1.50)
             self.assertGreaterEqual(route["after"][0], WIDTH - 0.001)
-        # GEOS on Linux and Windows may order equivalent rings differently.
-        # An actual change to paint or to any surface must still fail the build.
-        layer = ET.fromstring(svg).find(f".//*[@data-object-id='{NAME}']")
-        self.assertIsNotNone(layer)
-        for op in req["operations"]:
-            self.assertEqual(op["op"], "set_attributes")
-            self.assertEqual(op["object_id"], NAME)
-            current = layer[op["target"][0]].attrib
-            new = op["attributes"]
-            self.assertEqual(
-                {k: v for k, v in current.items() if k != "d"},
-                {k: v for k, v in new.items() if k != "d"},
-            )
+        self.assertEqual(
+            [(op["object_id"], op.get("target")) for op in req["operations"]], []
+        )
 
-            def geometry(d):
-                region = Polygon()
-                for points, closed in _linear_paths(d):
-                    self.assertTrue(closed)
-                    region = region.symmetric_difference(Polygon(points).buffer(0))
-                return region
+    def test_finish_precision_does_not_hide_a_short_spike_or_lost_hole(self):
+        def path(edge):
+            return {"d": "M0 0 L100 0 L100 1 " + edge + " L0 1 Z", "fill": "red"}
 
-            self.assertLess(
-                geometry(current["d"]).symmetric_difference(geometry(new["d"])).area,
-                0.0002,
-            )
+        base = path("L50 1")
+        self.assertTrue(same_finish(base, path("L50.1 1 L50 1.001 L49.9 1")))
+        self.assertFalse(same_finish(base, path("L50.1 1 L50 1.01 L49.9 1")))
+        self.assertFalse(same_finish(base, dict(base, fill="green")))
+        self.assertFalse(
+            same_finish(base, dict(base, d=base["d"] + " M1 .5 L1.1 .5 L1.1 .6 Z"))
+        )
