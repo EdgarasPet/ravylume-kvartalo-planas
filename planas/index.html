@@ -169,28 +169,106 @@
       const colours = new Set(['#bcb9ae', 'rgb(188, 185, 174)', 'rgb(225, 207, 173)', 'rgb(201, 186, 161)']);
       const key = p => [Math.fround(p.x), Math.fround(p.y)].join(',');
       for (const group of svg.querySelectorAll?.('g[data-object-id]') || []) {
-        if (group.children.length !== 2 || group.closest('[transform],defs,clipPath,mask,[data-kind="reference-line"]')) continue;
-        const [rim, face] = group.children;
-        if (face.localName !== 'path' || !colours.has(face.getAttribute('stroke')) ||
-            face.getAttribute('fill') !== 'none' || rim.getAttribute('fill') !== 'none' ||
-            face.hasAttribute('transform') || rim.hasAttribute('transform')) continue;
-        const d = face.getAttribute('d') || '';
-        if (rim.getAttribute('d') !== d || !/^M[^MmZz]+$/.test(d)) continue;
-        const length = face.getTotalLength();
-        if (!(length > 0)) continue;
-        // Fit whole modules between ends, keeping the narrow transverse seam
-        // away from corners. A short cut stone needs no extra seam.
-        const pitch = length / Math.max(1, Math.round(length));
-        face.style.strokeDasharray = pitch > .35 ? (pitch - .018) + ' .018' : 'none';
-        face.style.strokeDashoffset = String((pitch - .018) / 2);
-        rim.style.strokeLinecap = face.style.strokeLinecap = 'butt';
-        for (const start of [true,false]) {
-          const p = face.getPointAtLength(start ? 0 : length);
-          const k = key(p);
-          if (!nodes.has(k)) nodes.set(k, []);
-          nodes.get(k).push({p,face,group,length,start});
+        if ((group.children.length !== 2 && !(group.getAttribute?.('data-kind') === 'kerb' && group.children.length === 4)) || group.closest('[transform],defs,clipPath,mask,[data-kind="reference-line"]')) continue;
+        for (let offset=0;offset<group.children.length;offset+=2) {
+          const rim=group.children[offset], face=group.children[offset+1];
+          if (face.localName !== 'path' || !colours.has(face.getAttribute('stroke')) ||
+              face.getAttribute('fill') !== 'none' || rim.getAttribute('fill') !== 'none' ||
+              face.hasAttribute('transform') || rim.hasAttribute('transform')) continue;
+          const d = face.getAttribute('d') || '';
+          if (rim.getAttribute('d') !== d || !/^M[^MmZz]+$/.test(d)) continue;
+          const length = face.getTotalLength();
+          if (!(length > 0)) continue;
+          // Fit whole modules between ends, keeping the narrow transverse seam
+          // away from corners. A short cut stone needs no extra seam.
+          const pitch = length / Math.max(1, Math.round(length));
+          face.style.strokeDasharray = pitch > .35 ? (pitch - .018) + ' .018' : 'none';
+          face.style.strokeDashoffset = String((pitch - .018) / 2);
+          rim.style.strokeLinecap = face.style.strokeLinecap = 'butt';
+          for (const start of [true,false]) {
+            const p = face.getPointAtLength(start ? 0 : length);
+            const k = key(p);
+            if (!nodes.has(k)) nodes.set(k, []);
+            nodes.get(k).push({p,rim,face,group,length,start});
+          }
         }
       }
+      // Short compound returns. Fair the visible concrete inside the width
+      // of the original stroke. Keep surface polygons and the outer tie-in points fixed.
+      const returns = new Map();
+      for (const ends of nodes.values()) {
+        if (ends.length !== 2 || ends[0].group.parentNode !== ends[1].group.parentNode) continue;
+        for (const [edge,next] of [ends, [ends[1],ends[0]]]) {
+          const d = edge.face.getAttribute('d');
+          if (!/^M[-.\d\s]+(?:Q[-.\d\s]+){2,6}$/.test(d) ||
+              !/^M[-.\d\s]+L[-.\d\s]+$/.test(next.face.getAttribute('d')) ||
+              edge.length < 3 || edge.length > 22 || next.length < 2.5 ||
+              parseFloat(edge.face.getAttribute('stroke-width')) !== .134) continue;
+          if (!returns.has(edge.face)) returns.set(edge.face, []);
+          returns.get(edge.face)[edge.start ? 0 : 1] = {edge,next};
+        }
+      }
+      for (const [face, ends] of returns) {
+        if (!ends[0] || !ends[1]) continue;
+        const length = ends[0].edge.length;
+        const count = Math.ceil(length / .32);
+        const step = length / count;
+        const add = (a,b,f=1) => ({x:a.x+f*b.x, y:a.y+f*b.y});
+        const delta = (a,b) => add(a,b,-1);
+        const norm = a => Math.hypot(a.x,a.y);
+        const scaled = (a,f) => ({x:a.x*f,y:a.y*f});
+        const raw = Array.from({length:count+1},(_,i)=>face.getPointAtLength(i*step));
+        const dir = ends.map(({edge,next},i)=>{
+          const v = delta(edge.p,next.face.getPointAtLength(next.start ? .25 : next.length-.25));
+          return scaled(v,(i ? -step : step)/norm(v));
+        });
+        if (dir.some((v,i)=>!Number.isFinite(v.x) ||
+            norm(delta(v,i ? delta(raw[count],raw[count-1]) : delta(raw[1],raw[0]))) > .34*step)) continue;
+        // Include three stations on each adjoining straight. Filtering the
+        // bend alone would force a second, opposite turn beside the joint.
+        const sample = i => i < 0 ? add(raw[0],dir[0],i) :
+          i > count ? add(raw[count],dir[1],i-count) : face.getPointAtLength(i*step);
+        const pts = Array.from({length:count+7},(_,i)=>
+          [1,4,6,4,1].reduce((q,w,j)=>add(q,sample(i+j-5),w/16),{x:0,y:0}));
+        const tangent = pts.map((p,i)=>i===0 ? dir[0] : i===pts.length-1 ? dir[1] :
+          scaled(delta(pts[i+1],pts[i-1]),.5));
+        const str = p => p.x+' '+p.y;
+        let path = 'M'+str(pts[0]), drift = 0;
+        for (let i=0;i<pts.length-1;i++) {
+          const a=pts[i], b=add(a,tangent[i],1/3), z=pts[i+1], c=add(z,tangent[i+1],-1/3);
+          path+=' C'+str(b)+' '+str(c)+' '+str(z);
+          for (let j=0;j<8;j++) {
+            const t=j/8, s=1-t;
+            const q=add(add(add(scaled(a,s*s*s),b,3*s*s*t),c,3*s*t*t),z,t*t*t);
+            drift=Math.max(drift,norm(delta(q,sample(i+t-3))));
+          }
+        }
+        if (!(drift <= .055)) continue;
+        const group = ends[0].edge.group;
+        const update = (arm,d) => {
+          for (const part of [arm.rim,arm.face]) part.setAttribute('d',d);
+          const measured = arm.face.getTotalLength();
+          const pitch = measured / Math.round(measured);
+          arm.face.style.strokeDasharray = (pitch-.018)+' .018';
+          arm.face.style.strokeDashoffset = String((pitch-.018)/2);
+          for (const list of nodes.values()) for (const e of list)
+            if (e.face===arm.face) e.length = measured;
+        };
+        // The garden fill can be painted after the original return.
+        // Keep the short run-outs on the same plane as the later kerb.
+        const last = ends.reduce((node,{next})=>
+          node.compareDocumentPosition(next.group) & 4 ? next.group : node,group);
+        if (last !== group) last.after(group);
+        update(ends[0].edge,path);
+        ends.forEach(({edge,next},i)=>{
+          const join = i ? pts[pts.length-1] : pts[0];
+          const far = next.face.getPointAtLength(next.start ? next.length : 0);
+          update(next,'M'+str(next.start ? join : far)+' L'+str(next.start ? far : join));
+          edge.p = next.p = join;
+        });
+        group.setAttribute('data-kerb-return',drift.toFixed(5));
+      }
+
       // K22. Continue the main kerb over a perpendicular branch. Distances
       // are in plan metres. No bridging of free ends across open space.
       const tJunction = arms => {

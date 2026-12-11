@@ -332,6 +332,25 @@ test('Kerb T junctions preserve the crossbar and ignore gaps, forks and crossing
     appendChild(child) { this.children.push(child); }
   });
   const finish = vm.runInNewContext(code+'; finishKerbs', {document:{createElementNS:element}});
+  // Two concrete pairs in a single garden group must keep the opening.
+  const parent = {};
+  function pair(x, end, d='M'+x+' 0 L'+end+' 0') {
+    return ['#74736c','#bcb9ae'].map(stroke=>({
+      ...element(), attrs:{d,fill:'none',stroke,'stroke-width':'0.134'},
+      getTotalLength:()=>end-x,getPointAtLength:v=>({x:x+v,y:0})
+    }));
+  }
+  const group = children=>({...element(),children,parentNode:parent,closest:()=>null,
+    attrs:{'data-kind':'kerb'},after:()=>{},compareDocumentPosition:()=>0});
+  const curve = group(pair(0,4,'M0 0 Q1 0 2 0 Q3 0 4 0'));
+  const garden = group([...pair(4,8),...pair(10,14)]);
+  const groups = [group(pair(-4,0)),curve,garden];
+  finish({querySelectorAll:q=>q==='g[data-object-id]'?groups:[]});
+  assert.equal(curve.getAttribute('data-kerb-return'),'0.00000');
+  assert.match(curve.children[0].attrs.d,/ C/);
+  assert.equal(curve.children[0].attrs.d,curve.children[1].attrs.d);
+  assert.equal(garden.children[3].attrs.d,'M10 0 L14 0');
+  assert.match(garden.children[1].attrs.d,/ L8 0$/);
   function draw(lines) {
     const parent={}, joins=[];
     const groups=lines.map(([x,y,X,Y]) => {
