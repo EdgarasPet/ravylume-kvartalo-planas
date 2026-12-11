@@ -1,0 +1,552 @@
+"""Regenerate the Liepojos cycle finish from survey strips, not the previous finish.
+
+The reference footprint and its ports stay in the SVG. All offsets are in metres.
+This generates a reviewable draft, never a survey or a traffic approval.
+"""
+
+import itertools
+from math import ceil, dist, hypot
+from xml.etree import ElementTree as ET
+
+import numpy as np
+from shapely import LineString, Point, Polygon, get_parts, union_all
+from shapely.ops import substring
+
+from .zones import _linear_paths
+
+WIDTH = 2.5
+PAINT = "#faf2dd"
+PAVING = "url(#walkway-bond)"
+RED = "url(#site-finish-pavement-_23df846c)"
+NAME = "liepojos-cycle-profile-v1"
+
+
+def coords(node):
+    return _linear_paths(node.get("d"))[0][0]
+
+
+def path(points, close=False):
+    return (
+        "M" + " L".join(f"{x:.5f} {y:.5f}" for x, y in points) + (" Z" if close else "")
+    )
+
+
+def area(geom, fill):
+    pieces = []
+    for poly in get_parts(geom.simplify(0.002, preserve_topology=True)):
+        if poly.geom_type == "Polygon" and poly.area > 0.00001:
+            for ring in [poly.exterior, *poly.interiors]:
+                pieces.append(path(list(ring.coords)[:-1], True))
+    if not pieces:
+        return ""
+    return f'<path d="{" ".join(pieces)}" fill="{fill}" fill-rule="evenodd" stroke="none"/>'
+
+
+def smooth(line, sigma=1.15):
+    """Gaussian smoothing in metres, reflected endpoints to preserve the ports."""
+    count = ceil(line.length / 0.08)
+    p = np.array(
+        [
+            line.interpolate(i / count, normalized=True).coords[0]
+            for i in range(count + 1)
+        ]
+    )
+    r = min(count - 1, ceil(3 * sigma * count / line.length))
+    kernel = np.exp(-0.5 * (np.arange(-r, r + 1) * line.length / count / sigma) ** 2)
+    ext = np.pad(p, ((r, r), (0, 0)), mode="reflect", reflect_type="odd")
+    return LineString(
+        np.stack(
+            [np.convolve(col, kernel / kernel.sum(), "valid") for col in ext.T], axis=1
+        )
+    )
+
+
+def frame(axis, s):
+    a, b = (axis.interpolate(t) for t in (max(0, s - 0.06), min(axis.length, s + 0.06)))
+    dx, dy = b.x - a.x, b.y - a.y
+    return np.array(axis.interpolate(s).coords[0]), np.array([dx, dy]) / hypot(dx, dy)
+
+
+def median(left, right):
+    """Refine the first estimate with normals through both measured edges."""
+    l, r = LineString(left), LineString(right)
+    n = ceil((l.length + r.length) / 0.60)
+    pts = np.array(
+        [
+            [side.interpolate(i / n, normalized=True).coords[0] for side in (l, r)]
+            for i in range(n + 1)
+        ]
+    ).mean(axis=1)
+    axis = smooth(LineString(pts), 2.15)
+    for _ in range(2):
+        for i in range(1, n):
+            p, u = frame(axis, axis.length * i / n)
+            v = np.array([-u[1], u[0]])
+            ray = LineString([p - 3 * v, p + 3 * v])
+            a, b = ray.intersection(l), ray.intersection(r)
+            if all(q.geom_type == "Point" and not q.is_empty for q in (a, b)):
+                pts[i] = (np.array(a.coords[0]) + np.array(b.coords[0])) / 2
+        axis = smooth(LineString(pts), 2.15)
+    return axis
+
+
+def profile(axis):
+    """PDT table 9 scenario, 20 km/h, flush edge. Report sub-table radii for review."""
+    stations = np.linspace(0, axis.length, ceil(axis.length / 0.08) + 1)
+    pts = np.array([axis.interpolate(s).coords[0] for s in stations])
+    w = min(10, (len(stations) - 1) // 2)
+    a, b, c = pts[: -2 * w], pts[w:-w], pts[2 * w :]
+    lengths = lambda v: np.linalg.norm(v, axis=1)
+    cross = np.abs((b - a)[:, 0] * (c - b)[:, 1] - (b - a)[:, 1] * (c - b)[:, 0])
+    r = lengths(b - a) * lengths(c - b) * lengths(c - a) / np.maximum(2 * cross, 1e-12)
+    radius = np.pad(r, w, mode="edge")
+    # Round upward at the survey precision. A smooth envelope keeps the
+    # widening across the bend, tapering it into adjacent straights.
+    extra = (
+        np.ceil(np.interp(radius, [12, 15, 20, 25], [0.35, 0.25, 0.15, 0]) * 20) / 20
+    )
+    envelope = extra.copy()
+    for i in range(1, min(32, len(extra))):
+        t = i / 32
+        k = 1 - t * t * (3 - 2 * t)
+        envelope[i:] = np.maximum(envelope[i:], k * extra[:-i])
+        envelope[:-i] = np.maximum(envelope[:-i], k * extra[i:])
+    envelope = np.convolve(np.pad(envelope, 5, mode="edge"), np.ones(11) / 11, "valid")
+    return stations, radius, WIDTH + envelope
+
+
+def ribbon(axis, start, end, width=None):
+    """Two offsets of one axis. Blend into fixed oblique mouths only near ends."""
+    edges = [[], []]
+    n = ceil(axis.length / 0.08)
+    widths = profile(axis)[2] if width is None else [width] * (n + 1)
+    for i in range(n + 1):
+        s = axis.length * i / n
+        p, u = frame(axis, s)
+        normal = np.array([-u[1], u[0]]) * widths[i] / 2
+        port = start if s < axis.length / 2 else end
+        target = (np.array(port[1]) - port[0]) / 2
+        if normal @ target < 0:
+            target = -target
+        t = min(1, min(s, axis.length - s) / 1.85)
+        normal += (target - normal) * (1 - t) ** 2 * (1 + 2 * t)
+        for j in (0, 1):
+            edges[j].append(p + (2 * j - 1) * normal)
+    poly = Polygon(edges[0] + edges[1][::-1])
+    if not poly.is_valid or not axis.is_simple:
+        raise ValueError("Cycle offset folds over itself")
+    return poly
+
+
+def rectangle(p, u, length, width):
+    p, u = np.asarray(p), np.asarray(u)
+    v = np.array([-u[1], u[0]])
+    return Polygon(
+        [
+            p + i * u * length / 2 + j * v * width / 2
+            for i, j in [(-1, -1), (1, -1), (1, 1), (-1, 1)]
+        ]
+    )
+
+
+def dashes(axis, margin=0.65):
+    n = int((axis.length - 2 * margin - 1) // 4) + 1
+    for i in range(n):
+        s = (axis.length - 4 * (n - 1)) / 2 + 4 * i
+        yield substring(axis, s - 0.5, s + 0.5)
+
+
+def glyph(axis, s, sign):
+    """Diagrammatic bicycle in local path coordinates, facing the direction of travel."""
+    p, u = frame(axis, s)
+    u *= sign
+    v = np.array([-u[1], u[0]])
+
+    def xy(x, y):
+        return p + 0.61 * v + x * v + y * u
+
+    def chain(*ps):
+        return LineString([xy(*q) for q in ps]).buffer(0.026)
+
+    parts = [
+        Point(xy(x, -0.20)).buffer(0.18).boundary.buffer(0.023) for x in (-0.30, 0.30)
+    ]
+    parts.extend(
+        [
+            chain(
+                (-0.30, -0.20),
+                (-0.15, 0.09),
+                (0.16, 0.09),
+                (-0.02, -0.20),
+                (-0.30, -0.20),
+            ),
+            chain((-0.02, -0.20), (-0.18, 0.20)),
+            chain((-0.27, 0.20), (-0.10, 0.20)),
+            chain((0.30, -0.20), (0.12, 0.24), (0.23, 0.24), (0.25, 0.19)),
+        ]
+    )
+    return union_all(parts)
+
+
+def measurements(axis, poly, margin=2):
+    values = []
+    for s in np.arange(margin, axis.length - margin, 0.25):
+        p, u = frame(axis, s)
+        v = np.array([-u[1], u[0]])
+        parts = get_parts(LineString([p - 4 * v, p + 4 * v]).intersection(poly))
+        hit = [piece for piece in parts if piece.distance(Point(p)) < 0.001]
+        if len(hit) != 1:
+            raise ValueError(f"Unmatched section at {s}")
+        values.append(hit[0].length)
+    return [round(min(values), 4), round(max(values), 4), len(values)]
+
+
+def walk_sections(axis, strip, walk, *, raw=False):
+    """Clear distance to the outside of the mapped pavement. Exclude open forecourts."""
+    limits = walk.union(strip).buffer(0.002)
+    result = []
+    for s in np.arange(2, axis.length - 2, 0.25):
+        p, u = frame(axis, s)
+        ray = LineString([p, p + np.array([-u[1], u[0]]) * 7])
+        pieces = [
+            x
+            for x in get_parts(ray.intersection(limits))
+            if x.distance(Point(p)) < 0.001
+        ]
+        if len(pieces) == 1 and pieces[0].length < 6.99:
+            width = pieces[0].length - ray.intersection(strip).length - 0.087
+            if width > 0.02:
+                result.append((round(float(s), 2), round(width, 2)))
+    if raw:
+        return result
+    return {
+        "samples": len(result),
+        "min_m": min((x[1] for x in result), default=None),
+        "under_1_50_m": [s for s, w in result if w < 1.50],
+    }
+
+
+def preserve_footway(track, walk, footprint, road):
+    """Use normal clearances to slide a bend gently away from the footway."""
+    axis, strip, ports = track
+    for _ in range(3):
+        sections = walk_sections(axis, strip, walk.union(footprint), raw=True)
+        tight = [(s, 1.57 - w) for s, w in sections if w < 1.53]
+        if not tight:
+            break
+        stations = np.linspace(0, axis.length, len(axis.coords))
+        offsets = np.max(
+            [d * np.exp(-0.5 * ((stations - s) / 3.4) ** 2) for s, d in tight], axis=0
+        )
+        if max(offsets) > 0.55:
+            raise ValueError("Footway conflict exceeds local adjustment limit")
+        offsets *= np.minimum(1, np.minimum(stations, axis.length - stations) / 3) ** 2
+        pts = []
+        for station, offset in zip(stations, offsets):
+            p, u = frame(axis, station)
+            pts.append(p + offset * np.array([u[1], -u[0]]))
+        axis = smooth(LineString(pts), 0.75)
+        strip = ribbon(axis, *ports)
+        if (
+            strip.intersection(road).area > 0.001
+            or axis.hausdorff_distance(track[0]) > 0.55
+        ):
+            raise ValueError("Reserved road or survey envelope violated")
+    if walk_sections(axis, strip, walk.union(footprint))["under_1_50_m"]:
+        raise ValueError("Check cycle offsets and clear footway before applying")
+    return axis, strip, ports
+
+
+def routes(sw, mid, north):
+    start = (sw[0], sw[114])
+    end = (sw[57], sw[60])
+    branch = (sw[13], sw[14])
+    a = smooth(
+        LineString(
+            [
+                np.mean(start, axis=0),
+                (-38.24, 249.38),
+                (-37.05, 247.10),
+                (-36.41, 245.81),
+                (-34.62, 244.61),
+                (-31.43, 243.57),
+                np.mean(end, axis=0),
+            ]
+        ),
+        0.97,
+    )
+    b = LineString([np.mean(branch, axis=0), (-36.72, 246.25)])
+    fork = ribbon(a, start, end).union(
+        ribbon(b, branch, ((-37.60, 247.13), (-35.84, 245.37)), WIDTH)
+    )
+    # Round the two internal junctions without rounding the three ports.
+    fork = fork.buffer(0.68, quad_segs=32, join_style="round").buffer(
+        -0.68, quad_segs=32
+    )
+    m = median(mid[1:102], mid[102:176][::-1])
+    n = median(north[1:183], north[183:][::-1])
+    if dist(n.coords[0], np.mean([north[1], north[0]], axis=0)) > 0.001:
+        raise ValueError("North anchor changed")
+    return [
+        (a, fork, [start, end, branch]),
+        (
+            m,
+            ribbon(m, (mid[1], mid[175]), (mid[101], mid[102])),
+            [(mid[1], mid[175]), (mid[101], mid[102])],
+        ),
+        (
+            n,
+            ribbon(n, (north[1], north[0]), (north[182], north[183])),
+            [(north[1], north[0]), (north[182], north[183])],
+        ),
+    ]
+
+
+# Previously surveyed lane runs, in geometric order. Keep the interpolated
+# west dash and the separate approach rhythm. No extrapolation into a junction.
+RUNS = (
+    ("2fb52 f7eb6 894e4 9d846 970e5 - b3f47 b9873 5e1f6 ebd49 a0cde c9574", 2),
+    ("e08d0 19d5c 16781", 3),
+    (
+        "e4562 0750e ec495 8d65d 1676d 21cee ef926 99f8e a1886 4f8e6 f037b a5ee7 2a24a 1ff57 8c9cc a1dd0 97144 9c3e4 b1ca7",
+        2,
+    ),
+)
+
+
+def proposal(data):
+    groups = {
+        n.get("data-object-id"): n
+        for n in ET.fromstring(data).iter()
+        if n.get("data-object-id")
+    }
+
+    def key(prefix):
+        ids = [k for k in groups if k.startswith(prefix)]
+        if len(ids) != 1:
+            raise ValueError(f"Expected one source for {prefix}")
+        return ids[0]
+
+    def pts(prefix):
+        return coords(groups[key(prefix)][0])
+
+    def geom(prefix):
+        return Polygon(pts(prefix)).buffer(0)
+
+    ops = []
+
+    def paint(k, poly):
+        d = path(list(poly.exterior.coords)[:-1], True)
+        if groups[k][0].get("d") != d:
+            ops.append(
+                {
+                    "op": "set_attributes",
+                    "object_id": k,
+                    "target": [0],
+                    "attributes": {"d": d},
+                }
+            )
+
+    def row(first, last):
+        ids = list(groups)
+        return ids[
+            ids.index(key("paint-" + first)) : ids.index(key("paint-" + last)) + 1
+        ]
+
+    src = [pts(x) for x in ("2d21d63c-", "6fb1e8e5-", "6d242168-")]
+    if list(map(len, src)) != [120, 187, 397] or src[0][13] != (-40.424, 244.47):
+        raise ValueError("Recheck the surveyed cycle ports")
+    report = []
+    elements = []
+    tracks = routes(*src)
+    road = Polygon(coords(groups["267159c3-5fa7-4ecb-9237-4b5a52f8a1cf"][0])).buffer(0)
+    walks = [geom(prefix) for prefix in ("60887bca-", "07edf9ec-", "cf44fbd4-")]
+    for i in (1, 2):
+        tracks[i] = preserve_footway(tracks[i], walks[i], Polygon(src[i]), road)
+    bridge = geom("4e877112-")
+    for port in (tracks[1][2][1], tracks[2][2][0]):
+        if not bridge.boundary.buffer(0.001).covers(LineString(port)):
+            raise ValueError("Driveway connection moved")
+    bridge_axis = LineString([tracks[1][0].coords[-1], tracks[2][0].coords[0]])
+    main = LineString([*tracks[1][0].coords, *tracks[2][0].coords])
+    paint_runs = [list(dashes(tracks[0][0])), list(dashes(main))]
+    elements.append(area(bridge, RED))
+    for i, ((axis, strip, ports), old) in enumerate(zip(tracks, src)):
+        footprint = Polygon(old)
+        caps = union_all([LineString(port) for port in ports])
+        # Only replace the old finish within the seam allowance. Preserve
+        # the real carriageway beyond all end cuts, and the original apron.
+        apron = footprint.buffer(0.105).difference(caps.buffer(0.13, cap_style="flat"))
+        apron = apron.union(footprint).union(strip)
+        walk = walks[i]
+        if i == 0:
+            # Carry the footway past the spur without the old pointed dead end.
+            lawn = geom("14f07b01-")
+            side = strip.buffer(1.655, quad_segs=32).intersection(lawn)
+            border = side.difference(strip.buffer(1.585, quad_segs=32))
+            elements.extend(
+                [
+                    area(side.buffer(0.14).intersection(strip.buffer(1.65)), PAVING),
+                    area(border, "#bcb9ae"),
+                ]
+            )
+            walk = walk.union(side)
+        elements.append(area(apron, PAVING))
+        if i:
+            grass = geom("cdbdbc66-" if i == 1 else "ee215abf-")
+            bank = LineString(old[2:101] if i == 1 else old[2:12])
+            elements.append(
+                area(
+                    apron.intersection(
+                        grass.union(bank.buffer(0.45, cap_style="flat"))
+                    ),
+                    "url(#surveyed-turf-819a78)",
+                )
+            )
+        # A flat dividing strip outside the cycle width, no raised kerb at ports.
+        band = strip.buffer(0.085).difference(caps.buffer(0.105)).union(strip)
+        elements.append(area(band, "#bcb9ae"))
+        elements.append(area(strip, RED))
+        strokes = [
+            line
+            for line in paint_runs[int(i > 0)]
+            if strip.covers(line.interpolate(0.5, normalized=True))
+        ]
+        stations, radii, _widths = profile(axis)
+        tight = stations[radii < 12]
+        starts = tight[np.r_[True, np.diff(tight) > 0.1]] if len(tight) else []
+        ends = tight[np.r_[np.diff(tight) > 0.1, True]] if len(tight) else []
+        report.append(
+            {
+                "length": round(axis.length, 3),
+                "before": measurements(axis, footprint),
+                "after": measurements(axis, strip),
+                "dashes": len(strokes),
+                "walk": walk_sections(axis, strip, walk.union(apron)),
+                "min_radius": round(float(min(radii)), 2),
+                "review_radius_under_12m": [
+                    [round(float(a), 2), round(float(b), 2)]
+                    for a, b in zip(starts, ends)
+                ],
+                "added": round(strip.difference(footprint).area, 3),
+                "removed": round(footprint.difference(strip).area, 3),
+            }
+        )
+    for i, lines in enumerate(paint_runs):
+        markings = union_all([line.buffer(0.06, cap_style="flat") for line in lines])
+        cover = (
+            tracks[0][1] if not i else union_all([bridge, tracks[1][1], tracks[2][1]])
+        )
+        if i:
+            for axis, _, _ in tracks[1:]:
+                for station, direction in [
+                    (4, 1),
+                    (8, -1),
+                    (axis.length - 8, 1),
+                    (axis.length - 4, -1),
+                ]:
+                    markings = markings.union(glyph(axis, station, direction))
+        if not cover.buffer(0.001).contains(markings):
+            raise ValueError("Paint outside cycle surface")
+        elements.append(area(markings, PAINT))
+    # Tallies and road obstacles are derived from the actual drawing.
+
+    zebra = union_all([geom(k) for k in row("02a492", "5ee5f6")])
+    crossings = []
+    for j, (keys, u, start, n, spacing) in enumerate(
+        [
+            (row("6cc872", "a9683a"), (0.68360, -0.72984), (-29.80, 240.375), 11, 2.38),
+            (row("1a5792", "77f7a6"), (-0.74, -0.67260687), (-39.12, 242.45), 8, 2.38),
+        ]
+    ):
+        if len(keys) != n or any(not k.startswith("paint-") for k in keys):
+            raise ValueError("Crossing source sequence changed")
+        u = np.array(u) / hypot(*u)
+        v = np.array([-u[1], u[0]]) * (1 if j == 0 else -1)
+        painted = []
+        for side in (0, 1):
+            for index in range(n):
+                p = np.array(start) + u * index + side * v * spacing
+                sq = rectangle(p, u, 0.5, 0.5)
+                if not road.contains(sq) or sq.distance(zebra) < 0.03:
+                    continue
+                painted.append(sq)
+        if len(painted) < len(keys):
+            raise ValueError(f"Crossing {j} lacks space for existing marks")
+        for k, sq in zip(keys, painted):
+            paint(k, sq)
+        elements.append(area(union_all(painted[len(keys) :]), PAINT))
+        crossings.append(len(painted))
+    lanes = []
+    for prefixes, length in RUNS:
+        centers = []
+        for short in prefixes.split():
+            k = key("liepojos-west-interpolated" if short == "-" else "paint-" + short)
+            poly = geom(k)
+            centers.append(poly.centroid)
+            corners = list(poly.minimum_rotated_rectangle.exterior.coords)
+            u = max(
+                (np.subtract(b, a) for a, b in itertools.pairwise(corners)),
+                key=lambda q: hypot(*q),
+            )
+            if abs(hypot(*u) - length) > 0.002:
+                raise ValueError(f"Unexpected lane stripe {k}")
+            if abs(poly.area / length - 0.12) < 0.00002:
+                continue
+            if u[0] < 0:
+                u = -u
+            bar = rectangle(poly.centroid.coords[0], u / hypot(*u), length, 0.12)
+            if not road.contains(bar):
+                raise ValueError("Marking off road")
+            paint(k, bar)
+        pitch = 8 if length == 2 else 4
+        if any(
+            abs(a.distance(b) - pitch) > 0.002 for a, b in itertools.pairwise(centers)
+        ):
+            raise ValueError("Lane dash spacing has drifted from the axis")
+        lanes.append(
+            {
+                "count": len(centers),
+                "width": 0.12,
+                "length": length,
+                "gap": pitch - length,
+            }
+        )
+    label = "Liepojos dvipusis takas, pervažos ir gretimi paviršiai"
+    source = "Scheminis profilis pagal pradinius tako kontūrus ir KET 1.5, 1.14. Srautas, matomumas ir vietos matmenys nepatvirtinti."
+    attrs = f'data-object-id="{NAME}" data-name="{label}" data-kind="surface-restoration" data-source-status="proposal" data-source="{source}"'
+    xml = f"<g {attrs}>{''.join(elements)}</g>"
+    if NAME not in groups:
+        ops.append(
+            {
+                "op": "add_object",
+                "object_id": NAME,
+                "xml": xml,
+                "before": "j-cycle-mark-20261210",
+            }
+        )
+    else:
+        children = ET.fromstring(xml)
+        if len(groups[NAME]) != len(children):
+            raise ValueError("Layer structure changed. Review generated elements")
+        for i, (a, b) in enumerate(zip(groups[NAME], children)):
+            if a.attrib != b.attrib:
+                ops.append(
+                    {
+                        "op": "set_attributes",
+                        "object_id": NAME,
+                        "target": [i],
+                        "attributes": b.attrib,
+                    }
+                )
+    return {
+        "title": "K33 · Dviračių trasos profilis ir ženklinimas",
+        "reason": source,
+        "operations": ops,
+    }, {
+        "routes": report,
+        "road_runs": lanes,
+        "squares": crossings,
+        "bridge_m": round(bridge_axis.length, 3),
+        "cycle_dashes": sum(map(len, paint_runs)),
+    }

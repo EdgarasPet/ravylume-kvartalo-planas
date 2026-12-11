@@ -37,7 +37,8 @@
     "court-redesign-row-west",
     "court-west-planted-edging",
     "k18-court-tangent-edges",
-    "k18-east-continuous-returns"
+    "k18-east-continuous-returns",
+    "liepojos-cycle-profile-v1"
   ],
   "required_pairs": [
     "court-redesign-east-garden",

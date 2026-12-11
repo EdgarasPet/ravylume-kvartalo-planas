@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K32 · Šaltinio ir naršyklės bortų aprėptis, mišrios grupės ir patikra prieš skelbimą",
+  "current_task": "K33 · Liepojos dvipusis takas, atšaka, pėsčiųjų tako plotis, pervažos ir trys eismo juostų sekos",
   "current_zone": "whole-district",
-  "next_action": "Klasifikuoti 11 užpildų grupių. Pirmas bandymas – annex-outer-edge0 ir annex-lawn-edge0. Išlieka ortofoto patikra ties 85.371,264.727.",
-  "checkpoint_map_hash": "0b1cc7084c738d4560c882e1d2056724e4a991f9b56351f42013a1b89403b2ac",
+  "next_action": "Patikrinti srautą, greitį, vertikalias kliūtis ir septynias mažo spindulio vietas pagal K33 matavimus. Lieka K32 dangų analizė ir ortofoto ties 85.371,264.727.",
+  "checkpoint_map_hash": "d1582e70de2f05e99b9bba7807ebad876ae81a8ec71f9ac97b4bb8b34836eb72",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,

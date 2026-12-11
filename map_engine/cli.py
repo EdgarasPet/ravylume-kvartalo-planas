@@ -84,6 +84,10 @@ def run(args):
     repo = Path(args.repo).resolve()
     command = args.command
     if command == "quality":
+        if args.cycle_request or args.cycle_profile:
+            from .cycle_corridor import proposal
+            result = proposal((repo / "planas/map.svg").read_bytes())
+            return result[0 if args.cycle_request else 1]
         if args.walk_widths:
             from xml.etree import ElementTree
             from .path_widths import profiles
@@ -238,6 +242,8 @@ def parser():
     quality = sub.add_parser("quality", help="Audit the drawing or a pending candidate")
     modes = quality.add_mutually_exclusive_group()
     modes.add_argument("--draft", metavar="DRAFT_ID")
+    modes.add_argument("--cycle-profile", action="store_true", help="Measure cycle, footway and curve profiles")
+    modes.add_argument("--cycle-request", action="store_true", help="Propose a refreshed Liepojos cycle corridor")
     modes.add_argument("--walk-widths", action="store_true", help="Measure opposing kerb lines on pedestrian surfaces")
     modes.add_argument("--turn-request", action="store_true", help="Propose shared tangent turns for matched surfaces and kerbs")
     modes.add_argument("--kerb-request", action="store_true", help="Only propose short kerb joins")
