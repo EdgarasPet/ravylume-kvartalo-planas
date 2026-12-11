@@ -9,7 +9,7 @@ from math import ceil, dist, hypot
 from xml.etree import ElementTree as ET
 
 import numpy as np
-from shapely import LineString, Point, Polygon, get_parts, union_all
+from shapely import LineString, Point, Polygon, get_parts, normalize, set_precision, union_all
 from shapely.ops import substring
 
 from .cycle_driveway import fit_boundary_end, fit_driveway, tangent_cubic
@@ -685,6 +685,9 @@ def proposal(data):
             occupied = union_all([strip, apron, band]).intersection(lawns[i]).area
             if occupied > 1e-8:
                 raise ValueError("A cycle finish covers the protected lawn")
+        # Fix the ring start and the precision of the merged separator before
+        # simplifying it, so different GEOS builds retain the same bend vertices.
+        band = normalize(set_precision(band, 0.00001))
         elements.append(area(band, "#bcb9ae"))
         elements.append(area(strip, RED))
         strokes = [
