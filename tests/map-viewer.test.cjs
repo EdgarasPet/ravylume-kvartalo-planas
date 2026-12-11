@@ -212,6 +212,16 @@ test('shared view and immediate pagehide preserve the latest camera', async () =
   assert.ok(invalid.canvas.getAttribute('viewBox').split(' ').every(value => Number.isFinite(Number(value))));
 });
 
+test('old and new audit links open the same junction even with a saved camera', async () => {
+  for (const box of ['-24.67,230.05,6,4','-24.67,229.55,6,5']) {
+    const f = fixture([manifest(oldHash)], { url: 'https://example.test/planas/#view='+box,
+      storage: {'ravylume-simple-plan-camera': JSON.stringify({x:0,y:0,span:208})} });
+    await settle();
+    const [x,y] = f.root.dataset.viewCenter.split(',').map(Number);
+    close(x,-21.67); close(y,232.05); close(Number(f.root.dataset.viewSpan),5);
+  }
+});
+
 test('zone-only links fit the pilot and expose clear Lithuanian labels', async () => {
   const f = fixture([manifest(oldHash)], { url: 'https://example.test/planas/#zone=KL-Z001' }); await settle();
   assert.equal(f.root.dataset.zoneCode, pilot.code); assert.equal(f.control('select').value, pilot.code); assert.equal(f.control('panel').hidden, false);

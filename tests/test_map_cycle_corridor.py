@@ -10,8 +10,10 @@ from shapely import LineString, Point, Polygon
 
 from map_engine.cycle_corridor import (
     NAME,
+    PAVING,
     RED,
     WIDTH,
+    area,
     coords,
     dashes,
     fork_axis,
@@ -118,6 +120,7 @@ class CycleCorridorTests(unittest.TestCase):
         svg = ET.parse(Path(__file__).resolve().parents[1] / "planas/map.svg")
         group = svg.find(f".//*[@data-object-id='{NAME}']")
         self.assertIsNotNone(group)
+        driveway = Polygon(coords(next(node for node in group if node.get("fill") == RED)))
         protected = []
         for prefix in ("cdbdbc66-", "ee215abf-"):
             lawn = next(
@@ -132,11 +135,25 @@ class CycleCorridorTests(unittest.TestCase):
             shape = Polygon()
             for points, closed in _linear_paths(node.get("d")):
                 self.assertTrue(closed)
+                self.assertTrue(Polygon(points).is_valid)
                 shape = shape.symmetric_difference(Polygon(points).buffer(0))
+            if node.get("fill") in {PAVING, "#bcb9ae"}:
+                # The flat trim must stop at the edge, never stripe the crossing.
+                self.assertLess(shape.intersection(driveway).area, 0.00001)
             for lawn in protected:
                 # The SVG simplifies curves to 2 mm. Paint has a tighter bound.
                 limit = 1e-8 if node.get("fill") == RED else 0.0005
                 self.assertLess(shape.intersection(lawn).area, limit)
+
+    def test_rounding_an_acute_tip_does_not_export_a_retraced_edge(self):
+        source = Polygon([(0, 0), (3, 0), (3, 2), (1.000001, 2), (1, 4), (1, 2), (0, 2)])
+        self.assertTrue(source.is_valid)
+        finish = ET.fromstring(area(source, RED))
+        shape = Polygon(coords(finish))
+        self.assertTrue(shape.is_valid)
+        self.assertEqual(shape.bounds, (0.0, 0.0, 3.0, 2.0))
+        previous = dict(finish.attrib, d="M0 0 L3 0 L3 2 L1 2 L1 4 L1 2 L0 2 Z")
+        self.assertFalse(same_finish(previous, finish.attrib))
 
     def test_finish_precision_does_not_hide_a_short_spike_or_lost_hole(self):
         def path(edge):

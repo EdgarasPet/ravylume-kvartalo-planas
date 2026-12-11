@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K42 · Aikštelių sandūros, ženklai ir visų angų atramų patikra",
+  "current_task": "K43–K45 · Vejos ir dviračių tako sandūros, bortų liestinės, gatvių ir perėjų patikra",
   "current_zone": "whole-district",
-  "next_action": "Patikrinti dviračių tako ir vejos sandūrą ties x −21,67 ir y 232,05. Šiaurinių durų vietas tikslinti tik patvirtinus dabartinį fasadą.",
-  "checkpoint_map_hash": "a9bbfed2cdd5e8551cef46c450169b8207426b746cd577cb20725aefdd2b67d9",
+  "next_action": "Pakartoti per visą kvartalą išskaidytų vejos kampų patikrą. Šiaurinių durų vietas tikslinti tik patvirtinus dabartinį fasadą.",
+  "checkpoint_map_hash": "2fc16aaef2d7d3e44ede03a6a45ea7d562e07b940f0d0f87343f0c47f3747ca4",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,

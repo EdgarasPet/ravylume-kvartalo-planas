@@ -1,0 +1,721 @@
+{
+  "base_sha256": "a9bbfed2cdd5e8551cef46c450169b8207426b746cd577cb20725aefdd2b67d9",
+  "map_sha256": "2fc16aaef2d7d3e44ede03a6a45ea7d562e07b940f0d0f87343f0c47f3747ca4",
+  "objects": [
+    "13afb239-35f4-4fc7-bc29-c457cb32758d",
+    "3ec074c8-91c7-4148-b44f-18e80b13ff23",
+    "48e20c78-f7a2-4733-a223-2f3bf1a3bbc2",
+    "liepojos-cycle-profile-v1"
+  ],
+  "view_boxes": {
+    "tip": [
+      -24.27,
+      229.45,
+      5.2,
+      5.2
+    ],
+    "drive_west": [
+      17.75,
+      186.1,
+      5.2,
+      5.2
+    ],
+    "drive_east": [
+      22.09,
+      179.75,
+      5.2,
+      5.2
+    ],
+    "north_tip": [
+      62.5,
+      131.65,
+      5.2,
+      5.2
+    ],
+    "lawn": [
+      47.1,
+      279,
+      5,
+      5
+    ],
+    "west": [
+      -29,
+      223,
+      19,
+      19
+    ],
+    "crossing": [
+      14,
+      177,
+      22,
+      22
+    ],
+    "south": [
+      -44,
+      218,
+      40,
+      40
+    ],
+    "garden": [
+      25,
+      274,
+      45,
+      45
+    ],
+    "north": [
+      54,
+      121,
+      25,
+      25
+    ],
+    "court": [
+      85.46,
+      289.58,
+      10,
+      10
+    ],
+    "walk": [
+      64.84,
+      267.32,
+      10,
+      10
+    ],
+    "district": [
+      -51.121,
+      114.075,
+      208,
+      208
+    ]
+  },
+  "lead_views": [
+    [
+      11,
+      305,
+      9,
+      9
+    ],
+    [
+      26.5,
+      310,
+      5,
+      5
+    ],
+    [
+      8,
+      302,
+      24,
+      24
+    ]
+  ],
+  "coverage": {
+    "door_symbols": 10,
+    "simple_footprints": 15,
+    "opening_axes": 11,
+    "mounted_openings": 11,
+    "paint_shapes": 341,
+    "accessible_symbols": 2,
+    "edge": {
+      "lines": 263,
+      "free_ends": 83,
+      "pairs": 255
+    },
+    "surface": {
+      "polygons": 239,
+      "objects": 154
+    },
+    "parking": {
+      "row_surfaces": 15,
+      "marked_rows": 14,
+      "separators": 154,
+      "explicit_bays": 12
+    },
+    "curves": {
+      "junctions": 191,
+      "straight_returns": 14,
+      "compact_returns": 2
+    },
+    "corridors": {
+      "cycle_profiles": 1,
+      "cycle_sections": 125,
+      "cycle_dashes": 42,
+      "cycle_intervals": 40,
+      "road_dashes": 35,
+      "road_intervals": 31,
+      "zebras": 3,
+      "zebra_bars": 24,
+      "zebra_approaches": 6
+    },
+    "walk_profiles": 126
+  },
+  "errors": 0,
+  "changes": {
+    "coverage_reductions": {
+      "edge.lines": 2,
+      "edge.pairs": 2,
+      "walk_profiles": 4
+    },
+    "added": [],
+    "resolved": [
+      "8c73698fd065a03b13ac",
+      "cbaf9f4dc6e746832298"
+    ],
+    "remaining": 2
+  },
+  "retained_reviews": {
+    "852ac39daf6d74873fb8": "Gale matomas vientisas išorinis bortas. Papildomas skersinis bortas čia kirstų taką.",
+    "b8be4291f8e3bbfb3128": "Viršutinė trinkelių danga vientisa. Ties šia jungtimi persidengia po ja esantis aikštelės sluoksnis."
+  },
+  "viewer_sha256": "53311bc441679e9964b4554c6e3eef4271ee1a2880b76d4908aed8b15e5bc122",
+  "browser": {
+    "paired": 259,
+    "both": 258,
+    "junctions": 208,
+    "adjusted_junctions": 21,
+    "errors": [],
+    "review_turns": [
+      {
+        "ids": [
+          "7da79535-828f-42f1-a63c-361d40f3ed71",
+          "db8f9e03-e603-4f2f-a1b7-09198684a31a"
+        ],
+        "degrees": 50.97,
+        "view": [
+          46.91,
+          177.242,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "8c780abd-360a-42c8-8907-cfb3e1e94351",
+          "adad15e3-7e0a-44bb-94c4-b4ecf2b1235f"
+        ],
+        "degrees": 49.89,
+        "view": [
+          78.151,
+          142.599,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "db014926-763c-407f-83b4-09dd09501c2e",
+          "fab73808-9d78-4ff1-ab5f-9eeb58f3d247"
+        ],
+        "degrees": 46.49,
+        "view": [
+          10.477,
+          262.626,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "8af3c4e6-3834-4e4a-a7e0-d82dfa0b3cb3",
+          "aca719a2-a8ea-4dd1-ac3c-f1c9532f3799"
+        ],
+        "degrees": 45.33,
+        "view": [
+          8.554,
+          300.331,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "60949968-ab3e-4e08-8c84-8acaa342158d",
+          "a7da81ee-2e4a-4cc1-8a53-90120664439b"
+        ],
+        "degrees": 45.21,
+        "view": [
+          9.922,
+          296.342,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "161d38cf-bd60-4e94-ace0-9d7a17491f85",
+          "6277648c-12e6-4eb2-ad1c-34c0c6bd593e"
+        ],
+        "degrees": 44.31,
+        "view": [
+          91.437,
+          193.437,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "36feebe4-58ce-432f-8b2d-a8ffe9b1b880",
+          "e7c29103-8698-465b-9ccf-97031c0183dd"
+        ],
+        "degrees": 42.92,
+        "view": [
+          72.381,
+          118.262,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "2b0699e7-7efa-4f17-b898-a59b875efd61",
+          "2fae2fcd-ebd8-4a62-b36b-d4cc665fd3a1"
+        ],
+        "degrees": 39.73,
+        "view": [
+          6.768,
+          219.705,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "22c8f110-f154-4a13-ab3f-6d01c487ce45",
+          "56458585-04bb-4bd2-9724-ede048fb3cdf"
+        ],
+        "degrees": 39.06,
+        "view": [
+          97.025,
+          130.538,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "7d7cf078-47ac-4f80-8fdd-0ea1be64b1e0",
+          "db8f9e03-e603-4f2f-a1b7-09198684a31a"
+        ],
+        "degrees": 35.05,
+        "view": [
+          43.317,
+          174.769,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "a819d00f-32ff-492d-90b1-15271d57ee11",
+          "ff419974-ad49-4cb4-80d4-698637edb83e"
+        ],
+        "degrees": 32.02,
+        "view": [
+          99.572,
+          133.944,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "5fd0728a-4b95-4923-ba88-cccb7627f35b",
+          "ae2e1fd3-df66-4568-b9e8-67043f4aa217"
+        ],
+        "degrees": 30.87,
+        "view": [
+          -19.27,
+          233.027,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "40a07b5e-9a72-4d3d-9046-7796c71cc2fc",
+          "815371ff-5532-4c0f-b6e7-103e551953de"
+        ],
+        "degrees": 30.55,
+        "view": [
+          128.81,
+          185.9,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "37b15973-3bb8-4843-8f8a-989a17277672",
+          "5d002ecd-2cf7-4ae9-8f02-2e5f78861771"
+        ],
+        "degrees": 29.38,
+        "view": [
+          -24.678,
+          229.595,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "4c854f6f-6e7c-4bfb-a1b5-cc9bce89bcc3",
+          "88b1e5ed-0765-45dc-96ee-fade27e35de1"
+        ],
+        "degrees": 28.82,
+        "view": [
+          -34.132,
+          199.79,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "8dbc8e6c-9817-480d-a36e-6c1f34bea568",
+          "de7ad722-389f-4089-a96e-03e9dbacf27d"
+        ],
+        "degrees": 28.13,
+        "view": [
+          16.887,
+          203.673,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "c4d6949f-a62f-4a3f-87ba-6ef2f1cc1e90",
+          "f9c05129-294c-43b0-b9db-5c5180d95228"
+        ],
+        "degrees": 26.47,
+        "view": [
+          129.181,
+          181.029,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "870d495e-9f70-4a79-8ecc-8c9ec22c081c",
+          "d3c6fbd5-9866-45c9-b89b-1056f6f22654"
+        ],
+        "degrees": 25.74,
+        "view": [
+          36.874,
+          184.919,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "1f7ff3d2-fe91-465e-bfdc-7b564b46a10d",
+          "cbc2efda-0b2b-4ae9-b18e-0f9c7fd63397"
+        ],
+        "degrees": 25.0,
+        "view": [
+          97.522,
+          256.035,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "093c739f-36e8-4d51-833f-8f65e72f4bfa",
+          "56941c8e-908d-4f1d-aa82-f150eddc2672"
+        ],
+        "degrees": 23.99,
+        "view": [
+          82.371,
+          262.227,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "88b1e5ed-0765-45dc-96ee-fade27e35de1",
+          "e45a8a90-2609-42db-be1e-4e385bc14928"
+        ],
+        "degrees": 20.08,
+        "view": [
+          -26.569,
+          203.191,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "cbae0ed4-fc14-4aa6-9ee7-259735161c2d",
+          "e8517428-9246-4f66-be03-84ab83ce01e8"
+        ],
+        "degrees": 19.3,
+        "view": [
+          90.69,
+          292.373,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "8dbc8e6c-9817-480d-a36e-6c1f34bea568",
+          "d4ddfe62-aeca-47ef-b05d-f0b770aebced"
+        ],
+        "degrees": 17.14,
+        "view": [
+          17.264,
+          204.929,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "aa2a7064-e9ab-4546-b195-690e17df79e0",
+          "c79cd2c7-1966-45f3-9319-c2c6f430f775"
+        ],
+        "degrees": 12.82,
+        "view": [
+          -42.027,
+          245.724,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "51857c32-220c-40eb-8c92-1de8ad9e82b0",
+          "84438312-2bb3-4597-a2bf-5382fc8fe424"
+        ],
+        "degrees": 10.72,
+        "view": [
+          -40.169,
+          238.866,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "ac0b9df2-e04c-4323-b1ef-f1e080551c17",
+          "c42fbb7f-9cd3-41c5-85e3-3d39c8fe981c"
+        ],
+        "degrees": 10.03,
+        "view": [
+          -15.421,
+          239.428,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "7fbb4b96-ba32-4b33-b5d7-cb5f99250ae6",
+          "ec4d4d8b-1143-4e7f-aee0-443573806f9e"
+        ],
+        "degrees": 9.82,
+        "view": [
+          -10.122,
+          253.191,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "4532f9c0-1e69-40a2-95b1-e471dcc1ae13",
+          "62d52943-29fc-49a9-8c7b-bcf2975b7a17"
+        ],
+        "degrees": 9.2,
+        "view": [
+          -34.433,
+          242.422,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "0cbf9873-241c-4b87-8b6d-549b4cef19ae",
+          "4532f9c0-1e69-40a2-95b1-e471dcc1ae13"
+        ],
+        "degrees": 8.12,
+        "view": [
+          -33.373,
+          241.892,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "1ade34f8-b932-4d80-9d0d-705b22f6a606",
+          "c32b4604-e687-4370-96ff-fb71c3149cb5"
+        ],
+        "degrees": 7.54,
+        "view": [
+          -25.576,
+          229.429,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "665d99c2-74fc-40cc-8378-1906cc8a00e0",
+          "7bc530da-483e-4a4d-8825-df2ba82f4e6d"
+        ],
+        "degrees": 7.44,
+        "view": [
+          139.604,
+          251.005,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "1ade34f8-b932-4d80-9d0d-705b22f6a606",
+          "5fd0728a-4b95-4923-ba88-cccb7627f35b"
+        ],
+        "degrees": 7.31,
+        "view": [
+          -23.165,
+          232.779,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "0fd7d141-4485-4122-8fd8-653b0c4f4c3d",
+          "476531a7-1889-41a4-ae74-9796eb01e738"
+        ],
+        "degrees": 6.83,
+        "view": [
+          123.039,
+          265.797,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "870d495e-9f70-4a79-8ecc-8c9ec22c081c",
+          "de7ad722-389f-4089-a96e-03e9dbacf27d"
+        ],
+        "degrees": 6.61,
+        "view": [
+          34.204,
+          184.52,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "899bb3ca-7db7-43a7-a84a-3a10ce68a5ac",
+          "e640e8dc-9dd7-4bfd-bfd6-887f9b0bc461"
+        ],
+        "degrees": 6.15,
+        "view": [
+          17.637,
+          187.681,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "435bcb76-4f00-4638-95bd-1c9bfa3df805",
+          "e6a9d183-13ec-4b73-a61e-bd25df43d2c2"
+        ],
+        "degrees": 5.8,
+        "view": [
+          137.491,
+          252.121,
+          6,
+          5
+        ]
+      },
+      {
+        "ids": [
+          "2bd6b587-6e81-4f26-8bbe-bf14b0295851",
+          "36feebe4-58ce-432f-8b2d-a8ffe9b1b880"
+        ],
+        "degrees": 5.25,
+        "view": [
+          49.211,
+          142.016,
+          6,
+          5
+        ]
+      }
+    ]
+  },
+  "arc_views": [
+    [
+      -23.883,
+      222.324,
+      5,
+      5
+    ],
+    [
+      17.764,
+      204.929,
+      5,
+      5
+    ],
+    [
+      60.652,
+      131.893,
+      5,
+      5
+    ],
+    [
+      94.404,
+      296.238,
+      5,
+      5
+    ],
+    [
+      -41.527,
+      245.724,
+      5,
+      5
+    ],
+    [
+      -34.127,
+      239.578,
+      5,
+      5
+    ],
+    [
+      -23.197,
+      222.74,
+      5,
+      5
+    ],
+    [
+      21.287,
+      175.722,
+      5,
+      5
+    ],
+    [
+      -41.421,
+      243.923,
+      5,
+      5
+    ],
+    [
+      -33.846,
+      243.961,
+      5,
+      5
+    ]
+  ]
+}

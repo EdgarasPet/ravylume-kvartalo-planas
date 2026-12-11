@@ -181,6 +181,14 @@ Prieš draft patikrink, ar joins.json turi operacijų. Užklausa parengia tik ab
 
 Kiekviena pataisos patikra lygina ankstesnį ir siūlomą brėžinį. Rodomi nauji bei išnykę radiniai ir sumažėjusi patikros aprėptis. Pilna leidinio patikra stabdo skelbimą dėl aiškiai deklaruotų vietų kiekio neatitikimo arba atskirų vietų persidengimo. Atskiro vertinimo reikalaujantys radiniai matomi plane pasirinkus **Patikra**. Išvados saugomos quality_reviews.json pagal viso brėžinio SHA-256 ir radinio ID. Žyma nepanaikina radinio ir neatleidžia nuo privalomų patikrų.
 
+### K43–K45 · Viso kvartalo jungtys
+
+`quality --kerb-request` taip pat siūlo trumpą sklandų lanką tarp dviejų tiesių. Keičiamos abi to paties borto linijos kartu. Jeigu keičiama atraminė tiesė, lanko pasiūlymas atidedamas iki kitos patikros. `quality --cycle-request` atskiria siaurą plokščią juostą nuo senos vejos ribos. Anksčiau naudota ašis lieka istoriniam palyginimui. Prieš tvirtinant variantą reikia patikrinti abu nuovažos kraštus.
+
+Įprasta `quality` patikra apima bortų sluoksnius, trumpus posūkius, dviračių tako pjūvius ir brūkšnius, gatvių ženklinimo žingsnį bei perėjų prieigas. Po `python scripts/build_pages.py` paleisti `python scripts/audit_rendered_edges.py`. „Chrome“ palygina tas pačias jungtis prieš bei po vaizdo paruošimo. Ataskaita saugoma `.map-work/rendered-edges.json`. Siūlomų apžiūrėti posūkių sąrašas apima ir sąmoningus kampus.
+
+Prieš skelbiant „GitHub Pages“ tikrinamas brėžinio kontrolinis kodas, privalomos jungtys, mažiausia patikros aprėptis ir visų pastabų vertinimas. Jei keičiama pati schema, pirmiausia palyginti dingusių matavimų vietas ir paskirtį. Tik pagrindus pakeitimą atnaujinti `edge_expectations.json` bei išsaugoti palyginimą. Vertinimas `quality_reviews.json` galioja konkrečiam brėžiniui ir radiniui. Kritinės klaidos pastaba neuždaro.
+
 Atpažinimo ribos
 
 - Bortai tikrinami pagal metrines ašis. Vienas laisvas galas savaime nėra klaida.

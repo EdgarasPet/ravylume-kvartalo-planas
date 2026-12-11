@@ -18,6 +18,15 @@ def audit(*paths, extra=""):
 
 
 class EdgeQualityTest(unittest.TestCase):
+    def test_pair_mismatch_is_caught_before_the_viewer_skips_it(self):
+        pair = ('<g data-object-id="a"><path fill="none" stroke="#74736c" stroke-width=".15" d="M0 0 L1 0"/>'
+                '<path fill="none" stroke="rgb(188, 185, 174)" stroke-width="0.134px" d="M0 0 L1 0" {}/></g>')
+        self.assertFalse(audit(extra=pair.format("")))
+        seam = pair.format('transform="translate(0 .08)"').replace('".15"', '".018"')
+        self.assertFalse(audit(extra=seam))
+        err, = audit(extra=pair.format('transform="translate(0 .08)"'))
+        self.assertEqual((err[0],err[-1]), ("edge.pair_geometry","error"))
+
     def test_actual_access_and_intentional_joints_are_open(self):
         for distance in (0, .018, 1.8, 3.5):
             self.assertFalse(audit("M0 0 L1 0", f"M{1+distance} 0 H6"))

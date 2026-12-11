@@ -103,6 +103,34 @@ def _lines(node, owner=None, kind=None, matrix=IDENTITY, inherited=None):
         yield from _lines(child, owner, kind, matrix, style)
 
 
+def _check_pairs(root, emit):
+    """A rim and the concrete on it must share the same SVG path.
+
+    Check before the viewer skips a mismatched pair. Do not treat narrow
+    seams, standalone infills, or lines across openings as physical pairs.
+    """
+    count = 0
+    for group in root.iter():
+        key = group.get("data-object-id")
+        if not key or group.get("data-kind") == "reference-line" or group.get("display") == "none":
+            continue
+        for rim, face in zip(group, group[1:]):
+            if (rim.get("stroke", "").lower().replace(" ", "") not in RIMS or
+                    face.get("stroke", "").lower().replace(" ", "") not in {"#bcb9ae", "rgb(188,185,174)"} or
+                    rim.get("stroke-width", "").removesuffix("px") not in {".15", "0.15"} or
+                    face.get("stroke-width", "").removesuffix("px") not in {".134", "0.134"} or
+                    any(local_name(node.tag) != "path" or node.get("fill") != "none"
+                        or node.get("display") == "none" for node in (rim, face))):
+                continue
+            count += 1
+            if rim.get("d") != face.get("d") or rim.get("transform") != face.get("transform"):
+                from .geometry import element_bounds
+                x, y = (element_bounds(group) or (0, 0))[:2]
+                emit("edge.pair_geometry", [key], x, y,
+                     "Borto kontūras ir betono danga turi naudoti tą pačią ašį.", "error")
+    return count
+
+
 def scan(root, emit):
     """Report candidates only. Compound repairs can cover underlying strokes."""
     edges = list(_lines(root))
@@ -182,4 +210,4 @@ def scan(root, emit):
             continue
         report("edge_gap", a, b, LineString([p, q]).interpolate(.5, normalized=True),
                f"Bortų galai prasilenkia {distance*100:.1f} cm. Patikrinti jungtį ir dangos ribą.")
-    return {"lines": len(lines), "free_ends": len(free)}
+    return {"lines": len(lines), "free_ends": len(free), "pairs": _check_pairs(root, emit)}

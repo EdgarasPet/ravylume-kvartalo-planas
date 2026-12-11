@@ -1,11 +1,29 @@
 import unittest
 
-from shapely import Point, Polygon, box
+from shapely import LineString, Point, Polygon, box
 
-from map_engine.cycle_verge import lawn_infill
+from map_engine.cycle_verge import lawn_infill, verge_returns
 
 
 class CycleVergeTests(unittest.TestCase):
+    def test_only_the_superseded_terminal_edge_retires(self):
+        lawn = box(0, -2, 8, 0)
+        former = box(-2, 0, 10, 2.5)
+        cycle = box(-2, 0.18, 10, 2.68)
+        kerbs = [
+            ("old", LineString([(0, 0), (2, 0)])),
+            ("return", LineString([(0, 0), (0, -1)])),
+            ("cross", LineString([(0, 0), (1, 1)])),
+            ("other", LineString([(2, 0), (5, 0)])),
+        ]
+        keep, extension, retired = verge_returns(lawn, former, cycle, kerbs)
+        self.assertEqual(retired, ["old"])
+        self.assertTrue(keep.covers(Point(0, -1)))
+        self.assertTrue(extension.covers(Point(0, 0.10)))
+        self.assertTrue(extension.covers(Point(8, 0.10)))
+        self.assertFalse(extension.covers(Point(8, 0.16)))
+        self.assertEqual(extension.intersection(lawn).area, 0)
+
     def test_infill_uses_shared_bank_and_keeps_paths_clear(self):
         lawn = box(0, -2, 8, 0)
         former = box(-2, 0, 10, 2.5)

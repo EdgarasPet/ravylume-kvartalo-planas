@@ -1,6 +1,43 @@
 """Close small paving wedges along a surveyed cycle-track/grass boundary."""
 
-from shapely import LineString, Polygon, get_parts, line_merge, union_all
+from shapely import LineString, Point, Polygon, get_parts, line_merge, union_all
+
+
+def verge_returns(lawn, former_track, cycle_surface, kerbs, *, width=0.15):
+    """Keep the incoming footway kerb intact through a changed verge edge.
+
+    Only paired concrete edges coincident with an entire retired bank segment
+    and ending at its terminal can be retired. A crossing edge or a return
+    sharing just the end point must stay in the plan.
+    """
+    bank = line_merge(lawn.boundary.intersection(former_track.boundary))
+    if bank.is_empty:
+        return Polygon(), Polygon(), []
+    tolerance = bank.buffer(0.012)
+    ends = bank.boundary
+    retired = [
+        key for key, edge in kerbs
+        if ends.distance(edge.boundary) < 0.002 and tolerance.covers(edge)
+    ]
+    returns = line_merge(lawn.boundary.difference(bank))
+    # Continue the final tangent through the flat dividing strip. Limit the
+    # extension to the former cycle surface and to one concrete unit width.
+    extensions = []
+    for line in get_parts(returns):
+        for side in (line, line.reverse()):
+            end = Point(side.coords[-1])
+            if ends.distance(end) > 0.002:
+                continue
+            start = side.interpolate(-min(width, side.length))
+            dx, dy = end.x - start.x, end.y - start.y
+            tip = LineString([end, (end.x + dx, end.y + dy)])
+            if tip.distance(cycle_surface) <= 0.085:
+                extensions.append(tip.buffer(width / 2, cap_style="flat"))
+    return (
+        returns.buffer(width / 2, cap_style="flat"),
+        union_all(extensions).intersection(former_track),
+        retired,
+    )
 
 
 def lawn_infill(lawn, former_track, cycle_surface, footway, road, *, limit=0.45):

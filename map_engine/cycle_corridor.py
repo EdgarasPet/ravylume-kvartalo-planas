@@ -14,7 +14,8 @@ from shapely.ops import substring
 
 from .cycle_driveway import fit_boundary_end, fit_driveway, tangent_cubic
 from .cycle_terminals import full_width_mouth
-from .cycle_verge import lawn_infill
+from .cycle_verge import lawn_infill, verge_returns
+from .edge_quality import _lines
 from .zones import _linear_paths
 
 SIMPLIFY_M = 0.002
@@ -49,10 +50,17 @@ def same_finish(a, b):
         for pts, closed in _linear_paths(d):
             if not closed:
                 raise ValueError("Open cycle finish contour")
-            shape = shape.symmetric_difference(Polygon(pts).buffer(0))
+            polygon = Polygon(pts)
+            if not polygon.is_valid:
+                # A collapsed return can have zero area but still leave a
+                # metre-long stroke in the actual serialized outline.
+                return None
+            shape = shape.symmetric_difference(polygon)
         return shape
 
     left, right = region(a["d"]), region(b["d"])
+    if left is None or right is None:
+        return False
     # Each independently simplified edge can move by 2 mm. Allow another
     # 0.02 mm for coordinate rounding, and at most 0.2 mm mean displacement.
     tol = 2 * SIMPLIFY_M + 0.00002
@@ -65,7 +73,10 @@ def same_finish(a, b):
 
 def area(geom, fill):
     pieces = []
-    for poly in get_parts(geom.simplify(SIMPLIFY_M, preserve_topology=True)):
+    simplified = geom.simplify(SIMPLIFY_M, preserve_topology=True)
+    if not set_precision(simplified, 0.00001, mode="pointwise").is_valid:
+        simplified = set_precision(simplified, 0.00001)
+    for poly in get_parts(simplified):
         if poly.geom_type == "Polygon" and poly.area > 0.00001:
             for ring in [poly.exterior, *poly.interiors]:
                 pieces.append(path(list(ring.coords)[:-1], True))
@@ -530,9 +541,10 @@ RUNS = (
 
 
 def proposal(data):
+    root = ET.fromstring(data)
     groups = {
         n.get("data-object-id"): n
-        for n in ET.fromstring(data).iter()
+        for n in root.iter()
         if n.get("data-object-id")
     }
 
@@ -588,8 +600,10 @@ def proposal(data):
             )
     tracks[0], south_cut = fit_boundary_end(tracks[0], 0)
     tracks[2], north_cut = fit_boundary_end(tracks[2], 1)
+    driveway = geom("4e877112-")
+    kerbs = list(_lines(root))
     tracks[1], tracks[2], bridge, drive_masks, drive_report = fit_driveway(
-        tracks[1], tracks[2], geom("4e877112-"), lawns[1], lawns[2], WIDTH
+        tracks[1], tracks[2], driveway, lawns[1], lawns[2], WIDTH
     )
     zebra_keys = row("02a492", "5ee5f6")
     zebra = union_all([geom(k) for k in zebra_keys])
@@ -668,7 +682,30 @@ def proposal(data):
             )
             walk = walk.union(side)
         if i in lawns:
-            apron = apron.difference(lawns[i])
+            returns, extensions, retired = verge_returns(
+                lawns[i], footprint, strip, kerbs, width=KERB_WIDTH_M
+            )
+            for key_id in retired:
+                # Never reclassify a composite object on the strength of a
+                # single matching segment. Both paths must describe one kerb.
+                curb = groups[key_id]
+                if len(curb) != 2 or not curb[0].get("d") or curb[0].get("d") != curb[1].get("d"):
+                    raise ValueError(f"Check verge edge group {key_id}")
+                ops.append(
+                    {
+                        "op": "set_attributes",
+                        "object_id": key_id,
+                        "attributes": {
+                            "data-kind": "reference-line",
+                            "data-physical-role": "nonphysical-historical-line",
+                        },
+                    }
+                )
+            # Retain the old paving up to the driveway gate, but never let
+            # the extra survey allowance project beyond that oblique cut.
+            gate = footprint.boundary.intersection(driveway.boundary)
+            apron = apron.difference(gate.buffer(0.13)).union(footprint).union(strip)
+            apron = apron.difference(road.union(keep)).difference(lawns[i]).difference(returns)
         elements.append(area(apron, PAVING))
         if i in lawns:
             infill = lawn_infill(lawns[i], footprint, strip, walks[i], road)
@@ -681,7 +718,8 @@ def proposal(data):
             .union(strip)
         )
         if i in lawns:
-            band = band.difference(lawns[i])
+            lip = gate.buffer(KERB_WIDTH_M / 2, cap_style="flat").difference(bridge)
+            band = band.union(lip).union(extensions).difference(lawns[i])
             occupied = union_all([strip, apron, band]).intersection(lawns[i]).area
             if occupied > 1e-8:
                 raise ValueError("A cycle finish covers the protected lawn")
@@ -860,7 +898,7 @@ def proposal(data):
                     }
                 )
     return {
-        "title": "K38 · Sklandus vakarinės dviračių atšakos posūkis",
+        "title": "K43 · Dviračių tako vejos kraštai ir nuovažos jungtys",
         "reason": source,
         "operations": ops,
     }, {

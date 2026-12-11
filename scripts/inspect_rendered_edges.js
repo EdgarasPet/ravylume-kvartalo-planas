@@ -5,7 +5,7 @@
   const lines = [], ribbons = [], errors = [];
   for (const g of groups) {
     const id = g.dataset.objectId;
-    const drift = g.dataset.kerbReturn ?? g.dataset.kerbProfile;
+    const drift = g.dataset.kerbReturn ?? g.dataset.kerbProfile ?? g.dataset.kerbLead ?? g.dataset.kerbSplice;
     if (drift !== undefined && !(+drift >= 0 && +drift <= .055))
       errors.push([id,'drift']);
     for (const p of g.children) {
@@ -15,10 +15,16 @@
           errors.push([id,'mismatched-pair']);
         const ends = [0,size].map(s => {
           const at = d => p.getPointAtLength(s ? size-d : d);
-          const a = at(0), b = at(Math.min(.045,size/3));
+          // A 45 mm chord reads as a kink on small tangent returns.
+          const a = at(0), b = at(Math.min(.008,size/3));
           return [a.x,a.y,b.x-a.x,b.y-a.y];
         });
-        lines.push({id,ends,fit:g.hasAttribute('data-kerb-return')?'return':
+        const original = originalEnds.get(p);
+        if (!original || !ends.flat().every(Number.isFinite) ||
+            ends.some(([, ,dx,dy])=>Math.hypot(dx,dy)<1e-6)) errors.push([id,'invalid-station']);
+        lines.push({id,ends,original,fit:g.hasAttribute('data-kerb-splice')?'splice':
+          g.hasAttribute('data-kerb-lead')?'lead':
+          g.hasAttribute('data-kerb-return')?'return':
           g.hasAttribute('data-kerb-profile')?'profile':null});
       }
       // Material hints are only candidates. A filled strip is not proof

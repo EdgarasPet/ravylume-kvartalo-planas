@@ -121,8 +121,14 @@ def propose(data, protected=()):
             d = d[:start] + target + d[end:]
         for child in (0, 1):
             operations.append(dict(op="set_attributes", object_id=key, target=[child], attributes={"d": d}))
+    # Defer a bend if its supporting straight is changing in this draft.
+    # A subsequent pass can then use the newly verified directions.
+    from .curve_quality import propose as tangent_returns
+    bends = tangent_returns(data, locked.union(edits))
+    operations.extend(bends)
     return {"title": "Trumpų borto sandūrų sujungimas",
             "reason": f"Jungčių skaičius {len(pairs)}. Tarpai iki 7,5 cm dalijami pusiau, "
                       "tiesūs kampai suvedami pagal ašis, T šakos ribojamos ties borto kraštu. "
+                      f"Trumpų lankų suvestomis liestinėmis skaičius {len(bends)//2}. "
                       "Prieš taikant tikrinti gretimas dangas ir zonų ribas.",
             "operations": operations}

@@ -402,8 +402,8 @@
       const update = (arm,d) => {
         for (const part of [arm.rim,arm.face]) part.setAttribute('d',d);
         const measured = arm.face.getTotalLength();
-        const pitch = measured / Math.round(measured);
-        arm.face.style.strokeDasharray = (pitch-.018)+' .018';
+        const pitch = measured / Math.max(1,Math.round(measured));
+        arm.face.style.strokeDasharray = pitch > .35 ? (pitch-.018)+' .018' : 'none';
         arm.face.style.strokeDashoffset = String((pitch-.018)/2);
         for (const list of nodes.values()) for (const e of list)
           if (e.face===arm.face) e.length = measured;
@@ -486,6 +486,103 @@
       const reserved = new Set();
       for (const list of nodes.values()) if (list.length===1)
         for (const arm of interiorArms(list[0])) reserved.add(arm.face);
+      // Short sampled turns sometimes have a straight lead and finish at
+      // a chamfer. Fit one quadratic across that joint only. Keep the
+      // entire change under the concrete face and split at the midpoint.
+      const softenLead = (bend, run) => {
+        const read = e => {
+          const d = e.face.getAttribute('d');
+          if (reserved.has(e.face) || e.group.children.length!==2 ||
+              parseFloat(e.face.getAttribute('stroke-width'))!==.134 ||
+              !/^M[-.\d\s]+(?:L[-.\d\s]+)+$/.test(d)) return [];
+          const ps=d.slice(1).split('L').map(pair=>pair.trim().split(/\s+/).map(Number));
+          if (ps.some(p=>p.length!==2 || !p.every(Number.isFinite))) return [];
+          const pts=ps.map(([x,y])=>({x,y}));
+          return e.start ? pts : pts.reverse();
+        };
+        const arc=read(bend);
+        if (arc.length<8 || bend.length>2 || run.length<1) return;
+        const line=read(run);
+        if (line.length!==2) return;
+        const length=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+        const lead=length(arc[0],arc[1]);
+        if (lead<.32 || lead>.85) return;
+        const direction=(a,b)=>({x:(b.x-a.x)/length(a,b), y:(b.y-a.y)/length(a,b)});
+        const u=direction(arc[0],arc[1]), v=direction(line[0],line[1]);
+        const cosine=-(u.x*v.x+u.y*v.y);
+        if (cosine<.5 || cosine>.94) return;
+        let last=u;
+        for (let i=2;i<arc.length;i++) {
+          const len=length(arc[i-1],arc[i]), next=direction(arc[i-1],arc[i]);
+          if (!(len>.003 && len<.09 && last.x*next.x+last.y*next.y>.99)) return;
+          last=next;
+        }
+        const p=arc[0], trim=Math.min(.27,lead*.7,.20/Math.hypot(u.x+v.x,u.y+v.y));
+        const at=(d,t)=>({x:p.x+d.x*t,y:p.y+d.y*t});
+        const join=at({x:u.x+v.x,y:u.y+v.y},trim/4);
+        const drift=length(p,join);
+        if (!(drift<=.051)) return;
+        for (const [e,pts,d] of [[bend,arc,u],[run,line,v]]) {
+          const tail=[at(d,trim),...pts.slice(1)], ctrl=str(at(d,trim/2));
+          const path=e.start ? 'M'+str(join)+' Q'+ctrl+' '+tail.map(str).join(' L') :
+            'M'+tail.reverse().map(str).join(' L')+' Q'+ctrl+' '+str(join);
+          update(e,path);
+          e.p=join;
+        }
+        finished.add(capKey(p));
+        bend.group.setAttribute('data-kerb-lead',drift.toFixed(5));
+      };
+      // When two simple surveyed arcs meet, keep both quadratics outside
+      // the transition. de Casteljau subdivision gives exact tangent
+      // controls at each cut. A long straight can act as the second arc.
+      const softenArcJoint = pair => {
+        const mix=(p,q,t)=>({x:p.x+t*(q.x-p.x),y:p.y+t*(q.y-p.y)});
+        const arms=[];
+        for (const e of pair) {
+          if (reserved.has(e.face) || e.group.children.length!==2 ||
+              parseFloat(e.face.getAttribute('stroke-width'))!==.134) return;
+          const d=e.face.getAttribute('d');
+          if (!/^M[-.\d\s]+[LQ][-.\d\s]+$/.test(d)) return;
+          const arc=d.includes('Q'), nums=d.slice(1).trim().split(/[\sLQ]+/).map(Number);
+          if (nums.length!==(arc?6:4) || !nums.every(Number.isFinite)) return;
+          const point=i=>({x:nums[i],y:nums[i+1]});
+          const p=point(e.start?0:nums.length-2), far=point(e.start?nums.length-2:0);
+          const control=arc ? point(2) : mix(p,far,.5);
+          const length=Math.hypot(control.x-p.x,control.y-p.y);
+          if (length<.85 || Math.hypot(far.x-p.x,far.y-p.y)<1.5) return;
+          arms.push({e,arc,p,control,far,length,ux:(control.x-p.x)/length,uy:(control.y-p.y)/length});
+        }
+        const [a,b]=arms;
+        if ((!a.arc && !b.arc) || a.p.x!==b.p.x || a.p.y!==b.p.y) return;
+        const turn=Math.hypot(a.ux+b.ux,a.uy+b.uy);
+        if (turn<.14 || turn>.35) return;
+        const reach=Math.min(.40,.096/turn,.22*a.length,.22*b.length);
+        for (const arm of arms) {
+          const t=reach/arm.length;
+          arm.near=mix(arm.p,arm.control,t);
+          arm.rest=mix(arm.control,arm.far,t);
+          arm.cut=mix(arm.near,arm.rest,t);
+        }
+        const join=mix(a.near,b.near,.5);
+        const drift=Math.hypot(join.x-a.p.x,join.y-a.p.y);
+        if (!(drift<=.049)) return;
+        for (const {e,arc,near,cut,rest,far} of arms) {
+          const tail=arc ? ' Q'+str(rest)+' ' : ' L';
+          const splice=' Q'+str(near)+' ';
+          update(e,e.start ? 'M'+str(join)+splice+str(cut)+tail+str(far)
+                           : 'M'+str(far)+tail+str(cut)+splice+str(join));
+          e.p=join;
+          e.group.setAttribute('data-kerb-splice',drift.toFixed(5));
+        }
+        finished.add(capKey(a.p));
+      };
+      for (const ends of nodes.values()) {
+        if (ends.length!==2 || ends[0].group===ends[1].group ||
+            ends[0].group.parentNode!==ends[1].group.parentNode) continue;
+        softenLead(ends[0],ends[1]);
+        softenLead(ends[1],ends[0]);
+        softenArcJoint(ends);
+      }
       for (const list of nodes.values()) for (const e of list) {
         if (!e.start || reserved.has(e.face) || e.length<3 || e.length>32 ||
             parseFloat(e.face.getAttribute('stroke-width'))!==.134) continue;
@@ -944,7 +1041,9 @@
       const fragment = new URLSearchParams(location.hash.slice(1));
       const value = fragment.get('view');
       const box = value ? value.split(',').map(Number) : [];
-      const validView = box.length === 4 && box.every(Number.isFinite) && box[2] > 0 && box[3] >= minSpan && box[3] <= maxSpan;
+      // Older audit links describe a 6 × 4 m detail. Keep the centre even
+      // when the requested view is closer than the camera can zoom.
+      const validView = box.length === 4 && box.every(Number.isFinite) && box[2] > 0 && box[3] > 0 && box[3] <= maxSpan;
       if (fragment.has('zone')) {
         const previousZone = selectedZone?.code;
         selectedZone = zonesByCode.get(fragment.get('zone')) || null;
@@ -953,7 +1052,7 @@
       } else if (validView) selectedZone = null;
       renderZone();
       if (validView) {
-        camera = { x: box[0] + box[2] / 2, y: box[1] + box[3] / 2, span: box[3] };
+        camera = { x: box[0] + box[2] / 2, y: box[1] + box[3] / 2, span: clamp(box[3]) };
         isFull = fragment.get('full') === '1';
         isZoneFit = false;
       } else if (fragment.has('zone') && selectedZone) fitZone();

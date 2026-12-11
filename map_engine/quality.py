@@ -185,7 +185,8 @@ def check_paint(root, emit):
 
 
 def audit(data, registry=None):
-    from . import accessible_marking, edge_quality, parking_quality, path_widths, surface_quality
+    from . import (accessible_marking, corridor_quality, curve_quality, edge_quality,
+                   parking_quality, path_widths, surface_quality)
 
     if re.search(br"<!\s*(DOCTYPE|ENTITY)\b", data, re.I):
         raise ValueError("Unsafe SVG declaration")
@@ -207,7 +208,8 @@ def audit(data, registry=None):
     coverage.update(check_opening_axes(root, emit))
     coverage["paint_shapes"] = check_paint(root, emit)
     coverage["accessible_symbols"] = accessible_marking.scan(root, emit)
-    for name, module in (("edge", edge_quality), ("surface", surface_quality), ("parking", parking_quality)):
+    for name, module in (("edge", edge_quality), ("surface", surface_quality), ("parking", parking_quality),
+                         ("curves", curve_quality), ("corridors", corridor_quality)):
         coverage[name] = module.scan(root, emit)
     walks = path_widths.profiles(root)
     coverage["walk_profiles"] = len(walks)

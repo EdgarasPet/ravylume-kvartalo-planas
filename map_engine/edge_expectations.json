@@ -1,5 +1,44 @@
 {
+  "minimum_coverage": {
+    "viewer.junctions": 208,
+    "viewer.paired": 259,
+    "quality.edge.pairs": 255,
+    "quality.walk_profiles": 126,
+    "quality.mounted_openings": 11,
+    "quality.parking.marked_rows": 14,
+    "quality.curves.junctions": 191,
+    "quality.corridors.road_dashes": 35,
+    "quality.corridors.road_intervals": 31,
+    "quality.corridors.zebra_bars": 24,
+    "quality.corridors.zebra_approaches": 6,
+    "quality.corridors.cycle_dashes": 42,
+    "quality.corridors.cycle_intervals": 40,
+    "quality.corridors.cycle_sections": 125
+  },
   "fits": {
+    "splice": [
+      "15f5ba89-78a6-4ae8-a71d-87c5c936c3be",
+      "37a08716-9fe9-4381-9745-f2f2dcca9a8e",
+      "37f7da48-9af4-4537-90ce-86d806a494bf",
+      "5d002ecd-2cf7-4ae9-8f02-2e5f78861771",
+      "5f38c947-4cf8-4d1a-a9e6-c2fd236903b9",
+      "7039e1da-8952-466e-815f-c1e9993fa6db",
+      "77d60bab-857c-4485-b215-0211a2611e23",
+      "7daaf726-5f26-46be-ad50-1da5a41c9397",
+      "9dea3cee-4034-44b6-9ea6-a05d91fd6b42",
+      "9f47688e-3132-4b64-ab23-5189e4dda817",
+      "a40d54ad-1f6b-441e-9260-9f88ef94f5a2",
+      "b545c656-db06-4d1b-adfe-b227e92a9836",
+      "becc107e-dc03-4371-b876-6372e9abd23d",
+      "c32b4604-e687-4370-96ff-fb71c3149cb5",
+      "c79cd2c7-1966-45f3-9319-c2c6f430f775",
+      "cbae0ed4-fc14-4aa6-9ee7-259735161c2d"
+    ],
+    "lead": [
+      "4bf45c09-864e-49a7-b97e-ff46ba22f50c",
+      "769d45fa-28a9-41e9-99f7-791ce0d1cffc",
+      "f4d8e3be-6e22-49cd-8a77-c52319be42cf"
+    ],
     "profile": [
       "08ab4ce6-2b58-456e-a767-422fd17b1721",
       "2fae2fcd-ebd8-4a62-b36b-d4cc665fd3a1",
