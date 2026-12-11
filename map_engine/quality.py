@@ -24,7 +24,10 @@ def check_objects(root, emit, registry):
         if not key:
             continue
         kind = group.get("data-kind") or registry.get(key, {}).get("kind")
-        if kind in {"door", "entrance"} or key.startswith("door-") or key.endswith("-door"):
+        role = group.get("data-render-role")
+        door_symbol = kind in {"door", "entrance"} or key.startswith("door-") or key.endswith("-door")
+        if (door_symbol and kind != "annotation" and role not in {"editor-annotation", "schematic-loading-opening"}
+                and group.get("display") != "none" and group.get("visibility") != "hidden"):
             bounds = element_bounds(group)
             if bounds:
                 x, y, x1, y1 = bounds
@@ -92,7 +95,7 @@ def check_paint(root, emit):
 
 
 def audit(data, registry=None):
-    from . import edge_quality, parking_quality, surface_quality
+    from . import edge_quality, parking_quality, path_widths, surface_quality
 
     if re.search(br"<!\s*(DOCTYPE|ENTITY)\b", data, re.I):
         raise ValueError("Unsafe SVG declaration")
@@ -114,6 +117,13 @@ def audit(data, registry=None):
     coverage["paint_shapes"] = check_paint(root, emit)
     for name, module in (("edge", edge_quality), ("surface", surface_quality), ("parking", parking_quality)):
         coverage[name] = module.scan(root, emit)
+    walks = path_widths.profiles(root)
+    coverage["walk_profiles"] = len(walks)
+    for profile in walks:
+        for step in profile["width_steps"]:
+            emit("surface.walk_width_step", [profile["edge"], step["opposite_before"], step["opposite_after"]],
+                 *step["at"], f"Tako plotis ties jungtimi keičiasi nuo {step['before']:.2f} iki "
+                 f"{step['after']:.2f} m. Patikrinkite, ar praplatėjimas numatytas.")
     issues = sorted(findings.values(), key=lambda i: (i["severity"], i["category"], i["y"], i["x"], i["id"]))
     counts = Counter(i["severity"] for i in issues)
     return {"ok": not counts["error"], "map_hash": sha256(data).hexdigest(),

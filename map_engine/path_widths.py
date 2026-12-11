@@ -3,12 +3,14 @@ from math import ceil, hypot
 from shapely import LineString, STRtree, prepare, union_all
 from .edge_quality import _lines
 from .surface_quality import _sheets
+from .walk_junctions import width_steps
 
 
 def profiles(root, interval=.35):
     """Sample perpendicular sections, dropping branches and unmatched ends.
 
-    Widths are centre-to-centre, not clearances or statutory minima.
+    Widths are centre-to-centre, not clearances or statutory minima. Local
+    width_steps are review locations; a deliberate transition can trigger one.
     """
     if interval <= 0:
         raise ValueError("Sampling interval must be positive")
@@ -56,6 +58,7 @@ def profiles(root, interval=.35):
                 if not runs or runs[-1][-1][0] != j-1:
                     runs.append([])
                 runs[-1].append((j,width,k,p,q))
+            steps = width_steps(runs, edges)
             for run in runs:
                 span = (len(run)-1)*line.length/count
                 if span < 1.4:
@@ -64,5 +67,6 @@ def profiles(root, interval=.35):
                 result.append(dict(edge=key, opposite=sorted({edges[x[2]][0] for x in run}),
                                    start=list(run[0][3].coords[0]), end=list(run[-1][3].coords[0]),
                                    span=round(span,3), samples=len(run), minimum=round(min(widths),3),
-                                   maximum=round(max(widths),3), variation=round(max(widths)-min(widths),3)))
+                                   maximum=round(max(widths),3), variation=round(max(widths)-min(widths),3),
+                                   width_steps=[steps[x[0]] for x in run if x[0] in steps]))
     return sorted(result,key=lambda r:-r['variation'])

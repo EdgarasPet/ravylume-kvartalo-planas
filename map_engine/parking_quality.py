@@ -155,6 +155,7 @@ def _check_end_strips(rows, buildings, drives, paving, emit):
 def scan(root, emit):
     """Audit row footprints, declared bays and local spacing, ignoring access hatching."""
     from shapely import STRtree
+    from .surface_quality import court_bond_use
 
     rows, paint, bays = [], [], []
     buildings, drives, paving = [], [], []
@@ -168,13 +169,15 @@ def scan(root, emit):
         for node in group:
             role = node.get("data-part")
             colour = node.get("fill") if node.get("fill") != "none" else node.get("stroke")
+            bonded = node.get("fill") == "url(#court-bond)"
+            bonded_use = court_bond_use(group.get("data-kind"), role) if bonded else None
             if role == "court-footprint" or colour == "url(#court-weave)":
                 drives.extend(_parts(node))
-            elif colour == "url(#walkway-bond)" and node.get("fill-rule") != "evenodd":
+            elif (colour == "url(#walkway-bond)" or bonded_use == "walk") and node.get("fill-rule") != "evenodd":
                 paving.extend(_parts(node))
             elif (key.startswith("auto-building-") or group.get("data-kind") == "building") and node is group[0]:
                 buildings.extend((key, poly) for poly in _parts(node))
-            surface = role == "parking-surface" or (not role and node.get("fill") == "url(#court-bond)")
+            surface = role == "parking-surface" or (not role and bonded_use == "parking")
             stripe = role == "separator" or colour in {"#faf4df", "rgb(250, 244, 223)"}
             if not surface and not stripe and role != "bay-surface":
                 continue

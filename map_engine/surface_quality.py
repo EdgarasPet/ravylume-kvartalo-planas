@@ -20,7 +20,7 @@ from .zones import _linear_paths
 MIN_WIDTH, MAX_WIDTH = .012, .18
 MIN_RUN = .65
 MATERIAL = {
-    "walkway-bond": "walk", "court-bond": "parking", "court-weave": "drive",
+    "walkway-bond": "walk", "court-weave": "drive",
     "site-finish-pavement-_2362717a": "road",
     "site-finish-pavement-_234c5c64": "drive",
     "site-finish-pavement-_23df846c": "cycleway",
@@ -40,12 +40,21 @@ class Sheet:
     shape: Polygon
 
 
-def _kind(fill, kind):
+def court_bond_use(kind, part=None):
+    """The same laid paver is also used for walk inlays. Old rows only declare the fill."""
+    if part == "parking-surface":
+        return "parking"
+    return KINDS.get(kind, "parking")
+
+
+def _kind(fill, kind, part=None):
     pattern = fill.removeprefix("url(#").removesuffix(")")
     if pattern.startswith(("site-finish-lawn-", "surveyed-turf-")):
         return "lawn"
     if pattern.startswith("north-observed-slabs-"):
         return "walk"
+    if pattern == "court-bond":
+        return court_bond_use(kind, part)
     if pattern in MATERIAL:
         return MATERIAL[pattern]
     # Restrict fallback to plain ground colours, not symbols, shadows or rims.
@@ -140,7 +149,7 @@ def _sheets(root, masks):
                 masks.extend(_masks(n, matrix, fill))
             except ValueError:
                 pass
-        material = _kind(fill, kind)
+        material = _kind(fill, kind, n.get("data-part"))
         if key and material and n.get("fill-opacity") != "0":
             try:
                 shape = _shape(n, matrix)

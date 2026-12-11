@@ -33,6 +33,20 @@ class ParkingQualityTests(unittest.TestCase):
         self.assertEqual(audit(lot + drive), [])
         self.assertEqual(audit(lot + wall.replace('15.5', '18') + drive), [])
 
+    def test_bonded_pavers_preserve_declared_use_and_legacy_rows(self):
+        from map_engine.surface_quality import _sheets
+
+        for kind, part, expected in (("", "", "parking"), ("parking", "", "parking"),
+                                     ("paved-surface", "", "walk"),
+                                     ("paved-surface", "parking-surface", "parking")):
+            with self.subTest(kind=kind, part=part):
+                root = ET.fromstring(f'<svg><g data-object-id="a" data-kind="{kind}">'
+                                     f'<path data-part="{part}" fill="url(#court-bond)" '
+                                     'd="M0 0H15V5H0Z"/></g></svg>')
+                metrics = scan(root, lambda *args, **kwargs: self.fail(args))
+                self.assertEqual(metrics["row_surfaces"], int(expected == "parking"))
+                self.assertEqual([sheet.kind for sheet in _sheets(root, [])], [expected])
+
     def test_uniform_row_leaves_open_ends_alone(self):
         self.assertEqual(audit(row(2.5, 5, 7.5, 10, 12.5)), [])
 

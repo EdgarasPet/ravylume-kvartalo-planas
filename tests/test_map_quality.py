@@ -39,6 +39,22 @@ class QualityTests(unittest.TestCase):
         self.assertFalse(result["ok"])
         self.assertEqual(result["errors"], 2)
 
+    def test_access_scan_respects_the_mapped_use_of_legacy_door_ids(self):
+        symbols = [
+            ("door-1", 'data-kind="annotation"'),
+            ("door-2", 'data-render-role="editor-annotation"'),
+            ("door-3", 'data-render-role="schematic-loading-opening"'),
+            ("door-4", 'display="none"'),
+            ("door-5", 'visibility="hidden"'),
+            ("door-6", 'data-render-role="schematic-sliding-entrance"'),
+        ]
+        data = svg('<g data-object-id="wall" data-kind="building"><path d="M0 0L5 0L5 5L0 5Z"/></g>'
+                   + ''.join(f'<g data-object-id="{key}" {attrs}><circle cx="9" cy="2" r=".1"/></g>'
+                             for key, attrs in symbols))
+        report = audit(data)
+        self.assertEqual(report["coverage"]["door_symbols"], 1)
+        self.assertEqual([issue["objects"] for issue in report["issues"]], [["door-6"]])
+
     def test_lone_door_and_duplicate_paint(self):
         data = svg('<g data-object-id="block" data-kind="building"><path fill="#555" d="M0 0L5 0L5 5L0 5Z"/></g>'
                    '<g data-object-id="door-1"><circle cx="9" cy="2" r=".1"/></g>' +

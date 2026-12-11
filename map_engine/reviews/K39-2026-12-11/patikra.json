@@ -1,0 +1,170 @@
+{
+  "map_sha256": "46353614e76dea83aed2870353be11af0a401c00f090b5976373b4beda1db898",
+  "overview_and_detail": [
+    [
+      -22,
+      227,
+      49,
+      33.32
+    ],
+    [
+      -13,
+      235,
+      10,
+      6.8
+    ],
+    [
+      16,
+      237,
+      10,
+      6.8
+    ]
+  ],
+  "district_overview_and_samples": [
+    [
+      -56,
+      108,
+      222,
+      221
+    ],
+    [
+      -30,
+      176,
+      154,
+      104.72
+    ],
+    [
+      -9,
+      217,
+      98,
+      66.64
+    ],
+    [
+      16,
+      230,
+      18,
+      12.24
+    ],
+    [
+      36,
+      163,
+      53,
+      36.04
+    ],
+    [
+      24,
+      113,
+      80,
+      54.4
+    ],
+    [
+      54,
+      260,
+      55,
+      37.4
+    ],
+    [
+      -14,
+      252,
+      62,
+      42.16
+    ],
+    [
+      87,
+      197,
+      35,
+      23.8
+    ]
+  ],
+  "courtyard_review": [
+    [
+      51,
+      266,
+      52,
+      35.36
+    ],
+    [
+      87.96,
+      292.9,
+      5,
+      3.4
+    ],
+    [
+      67.34,
+      270.62,
+      5,
+      3.4
+    ],
+    [
+      55,
+      254,
+      36,
+      24.48
+    ],
+    [
+      8,
+      84,
+      54,
+      36.72
+    ],
+    [
+      101,
+      223,
+      56,
+      38.08
+    ]
+  ],
+  "quality": {
+    "door_symbols": 8,
+    "simple_footprints": 15,
+    "paint_shapes": 335,
+    "edge": {
+      "lines": 265,
+      "free_ends": 85
+    },
+    "surface": {
+      "polygons": 239,
+      "objects": 154
+    },
+    "parking": {
+      "row_surfaces": 15,
+      "marked_rows": 14,
+      "separators": 154,
+      "explicit_bays": 12
+    },
+    "walk_profiles": 130
+  },
+  "errors": 0,
+  "reviewed_findings": [
+    {
+      "id": "852ac39daf6d74873fb8",
+      "category": "edge",
+      "code": "edge_short_return",
+      "objects": [
+        "court-redesign-east-garden",
+        "e8517428-9246-4f66-be03-84ab83ce01e8"
+      ],
+      "x": 90.46,
+      "y": 294.586,
+      "message": "Borto galas iki skersinio borto ašies nesiekia 12.0 cm.",
+      "severity": "review",
+      "note": "Gale matomas vientisas išorinis bortas. Papildomas skersinis bortas čia kirstų taką."
+    },
+    {
+      "id": "b8be4291f8e3bbfb3128",
+      "category": "surface",
+      "code": "surface_overlap",
+      "objects": [
+        "court-redesign-walk-network",
+        "f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0"
+      ],
+      "x": 69.842,
+      "y": 272.323,
+      "message": "Dangų persidengimas apie 11.2 cm, ruožas 1.80 m.",
+      "severity": "review",
+      "note": "Viršutinė trinkelių danga vientisa. Ties šia jungtimi persidengia po ja esantis aikštelės sluoksnis."
+    }
+  ],
+  "walk_profiles": 130,
+  "sustained_width_steps": 0
+}

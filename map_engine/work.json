@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K38 · Vakarinės dviračių tako atšakos liestinė ir bendroji jungimo taisyklė",
+  "current_task": "K39 · Pėsčiųjų kelias iki Maximos įėjimo ir kvartalo patikrų kalibravimas",
   "current_zone": "whole-district",
-  "next_action": "Patikrinti, kurioms pėsčiųjų takų jungtims tinka toks pat liestinės principas.",
-  "checkpoint_map_hash": "a1b5c18272ed7d494555ae18695869ea8f6919388b7820f23f4375189a90d6de",
+  "next_action": "Patikrinti pastatų prieigas, pradedant tikslintinais rytinio aptarnavimo fasado įėjimais.",
+  "checkpoint_map_hash": "46353614e76dea83aed2870353be11af0a401c00f090b5976373b4beda1db898",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,
