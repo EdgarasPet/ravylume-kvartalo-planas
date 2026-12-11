@@ -21,7 +21,10 @@ def check_opening_axes(root, emit):
     groups = {g.get("data-object-id"): g for g in root.iter() if g.get("data-object-id")}
     adopted = any("data-door-axis" in g.attrib or "data-door-profile" in g.attrib for g in groups.values())
     if not adopted:
-        return 0
+        return {"opening_axes": 0, "mounted_openings": 0}
+    # A standalone symbol sheet has no walls. In a plan which uses host
+    # references, dropping the reference must not silently disable the check.
+    require_host = any("data-host-building" in g.attrib for g in groups.values())
     parents = {child: parent for parent in root.iter() for child in parent}
     def world_matrix(node):
         matrix = IDENTITY
@@ -31,7 +34,7 @@ def check_opening_axes(root, emit):
         return matrix
 
     walls = {}
-    count = 0
+    count = mounted = 0
     for key, group in groups.items():
         raw, profile = group.get("data-door-axis"), group.get("data-door-profile")
         if raw is None and profile is None:
@@ -39,7 +42,8 @@ def check_opening_axes(root, emit):
             physical = (group.get("data-kind") in ("door", "entrance")
                         or key.endswith("-door") or role in ("schematic-sliding-entrance",
                         "schematic-service-opening", "schematic-loading-opening", "schematic-technical-threshold"))
-            if physical and group.get("data-kind") != "annotation" and group.get("display") != "none":
+            if (physical and group.get("data-kind") != "annotation" and group.get("display") != "none"
+                    and group.get("visibility") != "hidden"):
                 box = element_bounds(group) or (0, 0)
                 emit("access.axis_missing", [key], box[0], box[1], "Anga dar neturi bendros staktos ašies.", "error")
             continue
@@ -58,25 +62,37 @@ def check_opening_axes(root, emit):
             emit("access.profile", [key], *mid, "Neatpažintas angos vaizdavimo būdas.", "error")
             continue
         count += 1
-        host = group.get("data-host-building")
-        if host is None:
+        # A covered entrance meets the *inner* edge of the porch/stair,
+        # not the roof perimeter. Reuse its existing data-opening link.
+        recess = next((p.get("data-opening") for p in group.iter() if p.get("data-opening")), None)
+        covered = profile == "covered" and recess is not None
+        host = recess if covered else group.get("data-host-building")
+        if not host:
+            if require_host:
+                emit("access.host_missing", [key], *mid, "Durys nesusietos su siena arba įėjimo įduba.", "error")
             continue
-        if host not in walls:
+        ref = (host, covered)
+        if ref not in walls:
             building = groups.get(host)
+            if covered and building is not None:
+                building = next((p for p in building.iter() if p.get("data-hidden-part")
+                                 in {"recess", "coveredStair"}), None)
             path = next((p for p in building if p.tag.rsplit("}", 1)[-1] == "path"), None) if building is not None else None
             try:
                 rings = _linear_paths(path.get("d", "")) if path is not None else []
             except ZoneError:
                 rings = []
             matrix = world_matrix(path)
-            walls[host] = [(transform_point(matrix, a), transform_point(matrix, b))
+            walls[ref] = [(transform_point(matrix, a), transform_point(matrix, b))
                            for points, closed in rings if closed
                            for a, b in zip(points, points[1:] + points[:1]) if a != b]
         # Both ends must lie on the same segment, including at a corner.
         if not any(max(_point_segment_distance(point, a, b) for point in [(x, y), (x2, y2)]) <= .012
-                   for a, b in walls[host]):
-            emit("access.mount", [key, host], *mid, "Durų staktos galai nesutampa su pasirinkta pastato siena.", "error")
-    return count
+                   for a, b in walls[ref]):
+            emit("access.mount", [key, host], *mid, "Staktos galai nesutampa su viena sienos arba įdubos briauna.", "error")
+        else:
+            mounted += 1
+    return {"opening_axes": count, "mounted_openings": mounted}
 
 
 def check_objects(root, emit, registry):
@@ -85,6 +101,7 @@ def check_objects(root, emit, registry):
     from shapely.strtree import STRtree
 
     buildings, doors = [], []
+    aligned_symbols = 0
     for group in root.iter():
         key = group.get("data-object-id")
         if not key:
@@ -94,8 +111,11 @@ def check_objects(root, emit, registry):
         door_symbol = kind in {"door", "entrance"} or key.startswith("door-") or key.endswith("-door")
         if (door_symbol and kind != "annotation" and role not in {"editor-annotation", "schematic-loading-opening"}
                 and group.get("display") != "none" and group.get("visibility") != "hidden"):
-            bounds = element_bounds(group)
-            if bounds:
+            # The viewer replaces imported geometry with the jamb axis.
+            # A hidden legacy symbol is not evidence of the rendered position.
+            if group.get("data-door-axis"):
+                aligned_symbols += 1
+            elif bounds := element_bounds(group):
                 x, y, x1, y1 = bounds
                 doors.append((key, Point((x+x1)/2, (y+y1)/2)))
         if kind == "building" and "transform" not in group.attrib:
@@ -123,18 +143,22 @@ def check_objects(root, emit, registry):
             if dist > 1.0:
                 emit("access.detached", [key], point.x, point.y,
                      f"Iki artimiausio atpažinto pastato {dist:.2f} m. Patikrinkite įėjimo vietą.")
-    return {"door_symbols": len(doors), "simple_footprints": len(buildings)}
+    return {"door_symbols": len(doors) + aligned_symbols, "simple_footprints": len(buildings)}
 
 
 def check_paint(root, emit):
     """Screen paint independently of parking assignment, including cycle strips."""
     from shapely import STRtree
+    from . import accessible_marking
     from .parking_quality import _groups, _parts
 
     shapes = []
     for group in _groups(root):
         owner = group.get("data-object-id")
         for node in group:
+            if accessible_marking.is_part(node):
+                shapes.extend((owner, part) for part in accessible_marking.paint_parts(node))
+                continue
             if not (node.get("data-paint-id") or group.get("data-kind") == "marking"
                     or owner.startswith("paint-")):
                 continue
@@ -150,7 +174,7 @@ def check_paint(root, emit):
     for i, (key, poly) in enumerate(shapes):
         for j in tree.query(poly, predicate="intersects"):
             other, shape = shapes[j]
-            if j <= i or key == other:
+            if j <= i:
                 continue
             shared = poly.intersection(shape)
             if shared.area >= .90 * max(poly.area, shape.area):
@@ -161,7 +185,7 @@ def check_paint(root, emit):
 
 
 def audit(data, registry=None):
-    from . import edge_quality, parking_quality, path_widths, surface_quality
+    from . import accessible_marking, edge_quality, parking_quality, path_widths, surface_quality
 
     if re.search(br"<!\s*(DOCTYPE|ENTITY)\b", data, re.I):
         raise ValueError("Unsafe SVG declaration")
@@ -180,8 +204,9 @@ def audit(data, registry=None):
                                x=x, y=y, message=message, severity=severity)
 
     coverage = check_objects(root, emit, (registry or {}).get("objects", {}))
-    coverage["opening_axes"] = check_opening_axes(root, emit)
+    coverage.update(check_opening_axes(root, emit))
     coverage["paint_shapes"] = check_paint(root, emit)
+    coverage["accessible_symbols"] = accessible_marking.scan(root, emit)
     for name, module in (("edge", edge_quality), ("surface", surface_quality), ("parking", parking_quality)):
         coverage[name] = module.scan(root, emit)
     walks = path_widths.profiles(root)

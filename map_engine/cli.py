@@ -93,14 +93,16 @@ def run(args):
             from .path_widths import profiles
             return {"units": "m", "measurement": "kerb centre lines", "profiles":
                     profiles(ElementTree.parse(repo / "planas/map.svg").getroot())}
+        if args.turn_request or args.kerb_request:
+            zones = json.loads((repo / "map_engine/registry.json").read_bytes())["zones"]
+            locked = {key for z in zones for field in ("protected_object_ids", "protected_footprint_ids")
+                      for key in z.get(field, [])}
         if args.turn_request:
             from .shared_turns import request
-            zones = json.loads((repo / "map_engine/registry.json").read_bytes())["zones"]
-            locked = {key for z in zones for key in z.get("protected_object_ids", [])}
             return request((repo / "planas/map.svg").read_bytes(), locked)
         if args.kerb_request:
             from .kerb_repair import propose
-            return propose((repo / "planas/map.svg").read_bytes())
+            return propose((repo / "planas/map.svg").read_bytes(), locked)
         from .quality import run as audit
         return audit(repo, args.draft)
     from .catalog import load_catalog, find_objects, inspect_object, context_for_bbox
@@ -246,7 +248,7 @@ def parser():
     modes.add_argument("--cycle-request", action="store_true", help="Propose a refreshed Liepojos cycle corridor")
     modes.add_argument("--walk-widths", action="store_true", help="Measure opposing kerb lines on pedestrian surfaces")
     modes.add_argument("--turn-request", action="store_true", help="Propose shared tangent turns for matched surfaces and kerbs")
-    modes.add_argument("--kerb-request", action="store_true", help="Only propose short kerb joins")
+    modes.add_argument("--kerb-request", action="store_true", help="Propose metric kerb joins, straight corners and T cuts")
     find = sub.add_parser("find")
     find.add_argument("query", nargs="?", default="")
     find.add_argument("--zone")

@@ -1,0 +1,122 @@
+{
+  "base_sha256": "1e159913032e4bdfd71277d5ab9c916474478e06f74007a0583488708e9be5ec",
+  "map_sha256": "a9bbfed2cdd5e8551cef46c450169b8207426b746cd577cb20725aefdd2b67d9",
+  "objects": [
+    "28cf9fa6-2ec8-4a6e-abf9-d81b21c87bd8",
+    "383bc0cb-3ff4-46b7-837e-2ae25462326f",
+    "44b0ff02-0267-4b4c-b9c7-313986bf3c7e",
+    "b4475cf2-f5d1-4c23-9a63-0521a65e74ee",
+    "door-081E37ED",
+    "door-7",
+    "fada1695-9fdd-4505-871a-4ff7cfea8a8b",
+    "ff419974-ad49-4cb4-80d4-698637edb83e",
+    "north-inner-slabs-d2-20261209",
+    "paint-b06bc0e1-5778-50ed-8eeb-34f49e0b89d8"
+  ],
+  "view_boxes": {
+    "garden": [
+      84.2,
+      291.2,
+      6,
+      6
+    ],
+    "west_bend": [
+      -26.57,
+      202.69,
+      6,
+      6
+    ],
+    "crop_edge": [
+      6.525,
+      305.189,
+      6,
+      6
+    ],
+    "parking_T": [
+      69,
+      173.24,
+      6,
+      6
+    ],
+    "parking_corner": [
+      79.563,
+      122.212,
+      6,
+      6
+    ],
+    "north_lawn": [
+      99.48,
+      135.531,
+      6,
+      6
+    ],
+    "west_symbol": [
+      17.74,
+      210.18,
+      8,
+      8
+    ],
+    "district": [
+      -51.121,
+      114.075,
+      208,
+      208
+    ],
+    "north_facade": [
+      77.2,
+      192,
+      17,
+      17
+    ]
+  },
+  "atlas": {
+    "north": "https://maps.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A177.61583464111695%2C%22scale%22%3A155%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351918.135709317%2C%22y%22%3A7505252.1480812915%2C%22z%22%3A17%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351919.291827889%2C%22y%22%3A7505279.915651092%2C%22z%22%3A24%7D%2C%22heading%22%3A182.38416535888305%2C%22tilt%22%3A65.90733601641887%7D%7D",
+    "northall": "https://maps.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A180.94058060277342%2C%22scale%22%3A155%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351879.6080178353%2C%22y%22%3A7505253.390057175%2C%22z%22%3A17%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351878.4419098715%2C%22y%22%3A7505324.41752957%2C%22z%22%3A32%7D%2C%22heading%22%3A179.05941939722658%2C%22tilt%22%3A69.44983880179016%7D%7D",
+    "ne": "https://maps.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A140.54777559965868%2C%22scale%22%3A155%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351918.135709317%2C%22y%22%3A7505252.1480812915%2C%22z%22%3A17%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351937.2126447926%2C%22y%22%3A7505275.329610541%2C%22z%22%3A25%7D%2C%22heading%22%3A219.45222440034132%2C%22tilt%22%3A64.70091948502075%7D%7D",
+    "lower": "https://maps.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A177.61583464111695%2C%22scale%22%3A155%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351918.135709317%2C%22y%22%3A7505252.1480812915%2C%22z%22%3A13%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351919.291827889%2C%22y%22%3A7505289.915651092%2C%22z%22%3A25%7D%2C%22heading%22%3A182.38416535888305%2C%22tilt%22%3A61%7D%7D",
+    "near": "https://maps.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A177.61583464111695%2C%22scale%22%3A155%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351918.135709317%2C%22y%22%3A7505252.1480812915%2C%22z%22%3A12%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351919.291827889%2C%22y%22%3A7505276.915651092%2C%22z%22%3A22%7D%2C%22heading%22%3A182.38416535888305%2C%22tilt%22%3A55%7D%7D",
+    "angle": "https://maps.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A153%2C%22scale%22%3A155%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351918.135709317%2C%22y%22%3A7505252.1480812915%2C%22z%22%3A12%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351929%2C%22y%22%3A7505274%2C%22z%22%3A22%7D%2C%22heading%22%3A207%2C%22tilt%22%3A54%7D%7D",
+    "line": "https://maps.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A177.6%2C%22scale%22%3A155%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351918.135709317%2C%22y%22%3A7505252.1480812915%2C%22z%22%3A12%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351914%2C%22y%22%3A7505277%2C%22z%22%3A22%7D%2C%22heading%22%3A182.4%2C%22tilt%22%3A55%7D%7D"
+  },
+  "coverage": {
+    "door_symbols": 10,
+    "simple_footprints": 15,
+    "opening_axes": 11,
+    "mounted_openings": 11,
+    "paint_shapes": 341,
+    "accessible_symbols": 2,
+    "edge": {
+      "lines": 265,
+      "free_ends": 81
+    },
+    "surface": {
+      "polygons": 239,
+      "objects": 154
+    },
+    "parking": {
+      "row_surfaces": 15,
+      "marked_rows": 14,
+      "separators": 154,
+      "explicit_bays": 12
+    },
+    "walk_profiles": 130
+  },
+  "errors": 0,
+  "changes": {
+    "coverage_reductions": {},
+    "added": [],
+    "resolved": [
+      "42c5d1abdc74bd9ad8e6",
+      "5c929c7fb8de94eadb78",
+      "6cb52772a47b3c1d4385",
+      "833eed1427c6531ccf23",
+      "a9b774a23dd02e2bad47",
+      "f9d16c8d031595890962"
+    ],
+    "remaining": 2
+  },
+  "retained_reviews": {
+    "852ac39daf6d74873fb8": "Gale matomas vientisas išorinis bortas. Papildomas skersinis bortas čia kirstų taką.",
+    "b8be4291f8e3bbfb3128": "Viršutinė trinkelių danga vientisa. Ties šia jungtimi persidengia po ja esantis aikštelės sluoksnis."
+  }
+}

@@ -292,10 +292,37 @@ def _reverse_turns(ring):
                 yield pts[(start+1+len(run)//2) % len(edges)]
 
 
+def _shared_spikes(sheets, emit):
+    """Two independent ground layers copying the same small return.
+
+    An isolated taper is common at the end of a planted strip. Require the
+    three points in both layers, in either winding, to the nearest millimetre.
+    """
+    spikes = {}
+    for sheet in sheets:
+        for ring in (sheet.shape.exterior, *sheet.shape.interiors):
+            pts = list(ring.coords)[:-1]
+            for b, (x, y) in enumerate(pts):
+                a, c = pts[b-1], pts[(b+1) % len(pts)]
+                i, j = a[0]-x, a[1]-y
+                u, v = c[0]-x, c[1]-y
+                if not (.025 < hypot(i, j) <= .15 and .025 < hypot(u, v) <= .15
+                        and hypot(i-u, j-v) <= .075
+                        and abs(degrees(atan2(i*v-j*u, i*u+j*v))) < 40):
+                    continue
+                triplet = tuple((round(px, 3), round(py, 3)) for px, py in (a, (x, y), c))
+                spikes.setdefault(min(triplet, triplet[::-1]), set()).add(sheet.key)
+    for (_, (x, y), _), keys in spikes.items():
+        if len(keys) >= 2:
+            emit("surface.shared_spike", sorted(keys), x, y,
+                 "Keliose dangose sutampa trumpa atgal užlinkusi briauna. Patikrinkite kampą.")
+
+
 def scan(root, emit):
     """Return coverage counts and emit local review pins without editing objects."""
     masks = []
     sheets = list(_sheets(root, masks))
+    _shared_spikes(sheets, emit)
     _lawn_wedges(sheets, masks, emit)
     covers = STRtree(masks)
     tree = STRtree([s.shape for s in sheets])

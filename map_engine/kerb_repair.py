@@ -26,13 +26,75 @@ def _pair(group):
     return d, [(m, tuple(map(float, m.groups()))) for m in (points[0], points[-1])]
 
 
-def propose(data):
+def _junction(code, ids, groups, end):
+    """Propose cuts only for unambiguous straight, metric kerb pairs."""
+    from shapely import LineString, Point
+
+    lines = {}
+    for key in ids:
+        pair = _pair(groups[key])
+        if not pair or pair[0].count("L") != 1 or re.search("[QC]", pair[0]):
+            return []
+        pts = pair[1]
+        if math.dist(pts[0][1], pts[1][1]) < 2 * edge_quality.LIMIT:
+            return []
+        lines[key] = sorted(pts, key=lambda e: math.dist(e[1], end))
+    first, second = sorted(ids, key=lambda k: math.dist(lines[k][0][1], end))
+    (m, p), (_, a) = lines[first]
+    (n, q), (_, b) = lines[second]
+    if math.dist(p, end) > 1e-6:
+        return []
+    branch, main = LineString([a, p]), LineString([q, b])
+    u = (complex(*p) - complex(*a)) / branch.length
+    v = (complex(*q) - complex(*b)) / main.length
+    if abs((u / v).real) > .5:  # Avoid tapers and acute junctions.
+        return []
+    if code == "edge_overrun":
+        hit = branch.intersection(main)
+        if hit.geom_type != "Point" or hit.is_empty or not branch.crosses(main):
+            return []
+        # Stop just inside the concrete face, keeping 4 mm of overlap
+        # along its normal so zooming cannot expose an antialias seam.
+        setback = (.075 - .004) / abs((u / v).imag)
+        target = branch.interpolate(branch.project(hit) - setback)
+        return [(first, m, target.coords[0])]
+
+    if math.dist(p, q) > edge_quality.LIMIT:
+        return []
+    def extend(start, tip, direction):
+        z = complex(*tip) + edge_quality.LIMIT * direction
+        return LineString([start, (z.real, z.imag)])
+
+    hit = extend(a, p, u).intersection(extend(b, q, v))
+    if hit.is_empty or hit.geom_type != "Point":
+        return []
+    if max(hit.distance(Point(p)), hit.distance(Point(q))) > edge_quality.LIMIT:
+        return []
+    return [(first, m, hit.coords[0]), (second, n, hit.coords[0])]
+
+
+def propose(data, protected=()):
     root = ET.fromstring(data)
     groups = {n.get("data-object-id"): n for n in root.iter() if n.get("data-object-id")}
+    # Scan in world space, but only offer edits where local coordinates
+    # are identical. Never change just one face of a protected pair.
+    locked = set(protected)
+    for node in root.iter():
+        if node.get("transform"):
+            locked.update(n.get("data-object-id") for n in node.iter() if n.get("data-object-id"))
     edits = {}
     pairs = []
 
     def consider(code, ids, x, y, message, severity="review"):
+        if locked.intersection(ids):
+            return
+        if code in ("edge_corner", "edge_overrun") and len(ids) == 2:
+            joint = _junction(code, ids, groups, (x, y))
+            for key, match, (tx, ty) in joint:
+                edits.setdefault(key, []).append((match.start(), match.end(), f"{tx:.8f} {ty:.8f}"))
+            if joint:
+                pairs.append((x, y))
+            return
         if code != "edge_gap" or len(ids) != 2:
             return
         a, b = (_pair(groups[key]) for key in ids)
@@ -52,12 +114,15 @@ def propose(data):
     edge_quality.scan(root, consider)
     operations = []
     for key, changes in sorted(edits.items()):
+        if len({start for start, _, _ in changes}) != len(changes):
+            raise ValueError(f"Ambiguous kerb endpoint on {key}")
         d = groups[key][0].get("d")
         for start, end, target in sorted(changes, reverse=True):
             d = d[:start] + target + d[end:]
         for child in (0, 1):
             operations.append(dict(op="set_attributes", object_id=key, target=[child], attributes={"d": d}))
     return {"title": "Trumpų borto sandūrų sujungimas",
-            "reason": f"{len(pairs)} poros. Abiejų galų poslinkis iki 3,75 cm. "
+            "reason": f"Jungčių skaičius {len(pairs)}. Tarpai iki 7,5 cm dalijami pusiau, "
+                      "tiesūs kampai suvedami pagal ašis, T šakos ribojamos ties borto kraštu. "
                       "Prieš taikant tikrinti gretimas dangas ir zonų ribas.",
             "operations": operations}

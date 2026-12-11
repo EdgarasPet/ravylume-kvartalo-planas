@@ -141,6 +141,20 @@ def scan(root, emit):
                 other = lines[j]
                 along = other.project(p)
                 gap = p.distance(other)
+                # At a T, the final part of the branch may have *crossed*
+                # the through line. Distance alone cannot distinguish the
+                # two sides. Ignore the normal flush half-width contact.
+                tail = LineString([line.interpolate(LIMIT if end == 0 else -LIMIT), p])
+                if (line.length >= LIMIT and LIMIT < along < other.length - LIMIT
+                        and tail.crosses(other)):
+                    report("edge_overrun", i, j, p,
+                           f"Borto galas kerta skersinio borto ašį ir išsikiša {gap*100:.1f} cm.")
+                # A corner can have both an overhang and a gap. Such ends
+                # won't be mutual nearest neighbours in the free-end test.
+                if (.08 < gap and JOINT < min(along, other.length - along) < LIMIT
+                        and near.distance(other) > gap + .035):
+                    report("edge_corner", i, j, p,
+                           f"Prie kampo iki gretimo borto ašies liko {gap*100:.1f} cm. Patikrinkite abu galus.")
                 if (gap > .08 and LIMIT < along < other.length - LIMIT
                         and near.distance(other) > gap + .035):
                     hit = nearest_points(p, other)[1]

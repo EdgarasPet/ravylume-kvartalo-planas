@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K41 · Vienodas kvartalo durų ir vartų žymėjimas",
+  "current_task": "K42 · Aikštelių sandūros, ženklai ir visų angų atramų patikra",
   "current_zone": "whole-district",
-  "next_action": "Patikrinti šiaurinio fasado dviejų istorinių angų vietą ir paskirtį pagal fasado fotografiją.",
-  "checkpoint_map_hash": "1e159913032e4bdfd71277d5ab9c916474478e06f74007a0583488708e9be5ec",
+  "next_action": "Patikrinti dviračių tako ir vejos sandūrą ties x −21,67 ir y 232,05. Šiaurinių durų vietas tikslinti tik patvirtinus dabartinį fasadą.",
+  "checkpoint_map_hash": "a9bbfed2cdd5e8551cef46c450169b8207426b746cd577cb20725aefdd2b67d9",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,

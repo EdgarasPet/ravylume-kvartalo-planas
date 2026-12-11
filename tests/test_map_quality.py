@@ -16,6 +16,54 @@ def kerb(key, d):
 
 
 class QualityTests(unittest.TestCase):
+    def test_junction_repairs_keep_both_faces_on_their_existing_axes(self):
+        for end, through, code, target, total in [
+                ("1.90 0", "M2 -0.12 L2 2", "edge_corner", "2.00000000 0.00000000", 4),
+                ("2.03 0", "M2 -1 L2 2", "edge_overrun", "1.92900000 0.00000000", 2)]:
+            data = svg(kerb("branch", f"M0 0 L{end}") + kerb("through", through))
+            self.assertIn(code, {issue["code"] for issue in audit(data)["issues"]})
+            change = propose(data)["operations"]
+            self.assertEqual(len(change), total)
+            self.assertFalse(propose(data, {"through"})["operations"])
+            root = ET.fromstring(data)
+            for op in change:
+                self.assertIn(target, op["attributes"]["d"])
+                root.find(f'./*[@data-object-id="{op["object_id"]}"]')[op["target"][0]].attrib.update(op["attributes"])
+            fixed = ET.tostring(root)
+            self.assertFalse(propose(fixed)["operations"])
+            self.assertFalse(audit(fixed)["issues"])
+        for x in ["1.93", "2", "1.5"]:
+            data = svg(kerb("a", f"M0 0 L{x} 0") + kerb("b", "M2 -2 L2 2"))
+            self.assertFalse(propose(data)["operations"])
+
+    def test_spike_needs_two_ground_owners_and_works_in_reverse(self):
+        one = '<g data-object-id="a" data-kind="road"><path fill="#123" d="M0 0 L2 0 L2.06 .09 L2.06 0 L2.06 -2 L0 -2Z"/></g>'
+        two = '<g data-object-id="b" data-kind="walk"><path fill="#abc" d="M0 -2 L2.06 -2 L2.06 0 L2.06 .09 L2 0 L0 0Z"/></g>'
+        self.assertNotIn("surface.shared_spike", {i["code"] for i in audit(svg(one))["issues"]})
+        report = audit(svg(one + two))
+        spikes = [i["objects"] for i in report["issues"] if i["code"] == "surface.shared_spike"]
+        self.assertEqual(spikes, [["a", "b"]])
+
+    def test_recess_uses_its_inner_edge_and_ignores_historic_artwork(self):
+        wall = '<g data-object-id="wall" data-kind="building"><path d="M0 0L5 0L5 5L0 5Z"/></g>'
+        plain = ('<g data-object-id="door-a" data-door-axis="0 1 0 2" data-door-profile="plain" '
+                 'data-host-building="wall"><circle cx="30" cy="30" r=".2"/></g>')
+        recess = ('<g data-object-id="porch" transform="translate(1 1)"><g data-hidden-part="recess">'
+                  '<path d="M0 0H2V3H0Z"/></g></g><g data-object-id="door-b" data-door-profile="covered" '
+                  'data-door-axis="3 2 3 3"><g data-opening="porch"/></g>')
+        valid = audit(svg(wall + plain + recess))
+        self.assertEqual(valid["coverage"]["mounted_openings"], 2)
+        self.assertFalse(valid["issues"])
+        for bad, code in [(recess.replace("3 2", "3.1 2"), "access.mount"),
+                          (recess.replace('data-opening="porch"', ''), "access.host_missing")]:
+            issues = audit(svg(wall + plain + bad))["issues"]
+            self.assertEqual([i["code"] for i in issues], [code])
+
+    def test_same_object_duplicate_paint(self):
+        stripe = '<path d="M2 7H4V7.2H2Z"/>'
+        report = audit(svg('<g data-object-id="paint-road">' + stripe * 2 + '</g>'))
+        self.assertEqual([i["code"] for i in report["issues"]], ["marking.duplicate"])
+
     def test_two_sides_move_together_and_stop_at_a_real_gap(self):
         data = svg(kerb("a", "M0 0 L2 0") + kerb("b", "M2.06 0 L4 0"))
         changes = propose(data)["operations"]
