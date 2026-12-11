@@ -180,7 +180,16 @@ def _quadratic_roots(a: float, b: float, c: float) -> list[float]:
     return [q/a, c/q]
 
 
-def _bezier_bounds(points: list[tuple[float, float]], matrix: Matrix) -> BBox:
+def _sample_count(curvature_bound):
+    # Linear interpolation error <= max |f''| / (8 n²). This approximation
+    # is only for the walking mesh, never used to author or measure a zone.
+    n = max(1, math.ceil(math.sqrt(curvature_bound / (8 * .0005))))
+    if n > 8192:
+        raise GeometryError("Curve exceeds the metric sampling budget")
+    return n
+
+
+def _bezier_bounds(points: list[tuple[float, float]], matrix: Matrix, samples=None) -> BBox:
     transformed = [transform_point(matrix, p) for p in points]
     times = {0., 1.}
     for dimension in (0, 1):
@@ -194,25 +203,34 @@ def _bezier_bounds(points: list[tuple[float, float]], matrix: Matrix) -> BBox:
             roots = _quadratic_roots(-p0+3*p1-3*p2+p3,
                                      2*(p0-2*p1+p2), p1-p0)
         times.update(t for t in roots if 0 < t < 1)
-    evaluated = []
-    for t in times:
+
+    def evaluate(t):
         # De Casteljau evaluation avoids unnecessary cancellation.
         layer = transformed
         while len(layer) > 1:
             layer = [((1-t)*a[0]+t*b[0], (1-t)*a[1]+t*b[1])
                      for a, b in zip(layer, layer[1:])]
-        evaluated.append(layer[0])
-    return _point_bounds(evaluated)
+        return layer[0]
+
+    if samples is not None:
+        degree = len(points)-1
+        bound = degree*(degree-1)*max(math.hypot(*(a[i]-2*b[i]+c[i] for i in (0, 1)))
+                                      for a, b, c in zip(transformed, transformed[1:], transformed[2:]))
+        count = _sample_count(bound)
+        samples.extend(evaluate(j/count) for j in range(1, count+1))
+    return _point_bounds(evaluate(t) for t in times)
 
 
 def _arc_bounds(start: tuple[float, float], end: tuple[float, float],
                 rx: float, ry: float, rotation: float, large: int, sweep: int,
-                matrix: Matrix) -> BBox | None:
+                matrix: Matrix, samples=None) -> BBox | None:
     """SVG endpoint arc conversion, then analytic affine-ellipse extrema."""
     if start == end:
         return None  # SVG omits an arc whose endpoints coincide.
     rx, ry = abs(rx), abs(ry)
     if rx == 0 or ry == 0:
+        if samples is not None:
+            samples.append(transform_point(matrix, end))
         return _point_bounds(transform_point(matrix, p) for p in (start, end))
     phi = math.radians(rotation % 360)
     cosine, sine = math.cos(phi), math.sin(phi)
@@ -242,6 +260,13 @@ def _arc_bounds(start: tuple[float, float], end: tuple[float, float],
     first = (a*rx*cosine+c*rx*sine, b*rx*cosine+d*rx*sine)
     second = (-a*ry*sine+c*ry*cosine, -b*ry*sine+d*ry*cosine)
     transformed_center = transform_point(matrix, center)
+    if samples is not None:
+        count = _sample_count(delta**2 * math.hypot(*first, *second))
+        for j in range(1, count):
+            angle = theta+delta*j/count
+            samples.append(tuple(transformed_center[i]+first[i]*math.cos(angle)+second[i]*math.sin(angle)
+                                 for i in (0, 1)))
+        samples.append(transform_point(matrix, end))
     points = [transform_point(matrix, start), transform_point(matrix, end)]
     for dimension in (0, 1):
         angle = math.atan2(second[dimension], first[dimension])
@@ -285,7 +310,8 @@ class _PathReader:
         return int(char)
 
 
-def path_bounds(value: str, matrix: Matrix = IDENTITY) -> BBox | None:
+def path_bounds(value: str, matrix: Matrix = IDENTITY, *, closed_rings=None) -> BBox | None:
+    """Analytic bounds, optionally also collecting closed metric outlines."""
     reader = _PathReader(value)
     command = None
     previous = None
@@ -293,6 +319,7 @@ def path_bounds(value: str, matrix: Matrix = IDENTITY) -> BBox | None:
     start = None
     cubic_control = quadratic_control = None
     boxes = []
+    samples = None
     while reader.peek():
         if reader.peek().isalpha():
             command = reader.peek()
@@ -314,8 +341,13 @@ def path_bounds(value: str, matrix: Matrix = IDENTITY) -> BBox | None:
         if upper == "M":
             current = point()
             start = current
+            if closed_rings is not None:
+                samples = [transform_point(matrix, start)]
             command = "l" if relative else "L"
         elif upper == "Z":
+            if samples is not None:
+                closed_rings.append(samples)
+                samples = [transform_point(matrix, start)]
             boxes.append(_point_bounds(transform_point(matrix, p) for p in (current, start)))
             current = start
             command = None
@@ -329,26 +361,28 @@ def path_bounds(value: str, matrix: Matrix = IDENTITY) -> BBox | None:
                 y = reader.number()
                 end = (origin[0], y+origin[1] if relative else y)
             boxes.append(_point_bounds(transform_point(matrix, p) for p in (current, end)))
+            if samples is not None:
+                samples.append(transform_point(matrix, end))
             current = end
         elif upper in ("Q", "T"):
             control = (point() if upper == "Q" else
                        (2*current[0]-quadratic_control[0], 2*current[1]-quadratic_control[1])
                        if previous in ("Q", "T") else current)
             end = point()
-            boxes.append(_bezier_bounds([current, control, end], matrix))
+            boxes.append(_bezier_bounds([current, control, end], matrix, samples))
             quadratic_control, current = control, end
         elif upper in ("C", "S"):
             first = (point() if upper == "C" else
                      (2*current[0]-cubic_control[0], 2*current[1]-cubic_control[1])
                      if previous in ("C", "S") else current)
             second, end = point(), point()
-            boxes.append(_bezier_bounds([current, first, second, end], matrix))
+            boxes.append(_bezier_bounds([current, first, second, end], matrix, samples))
             cubic_control, current = second, end
         else:  # A / a
             rx, ry, rotation = reader.number(), reader.number(), reader.number()
             large, sweep = reader.flag(), reader.flag()
             end = point()
-            boxes.append(_arc_bounds(current, end, rx, ry, rotation, large, sweep, matrix))
+            boxes.append(_arc_bounds(current, end, rx, ry, rotation, large, sweep, matrix, samples))
             current = end
         if upper not in ("C", "S"):
             cubic_control = None

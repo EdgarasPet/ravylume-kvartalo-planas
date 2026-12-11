@@ -1,0 +1,172 @@
+{
+  "previous_commit": "3478b17522149ccfb41871d6c935df4ceafda742",
+  "map_hash": "93094f98b8b86515eee4572e1f5584643496f4776d184289c92fcfbd7330bcd4",
+  "viewer_hash": "f7df705a7557325f16a68d8d95d51ab6add3bd497b5e7666b5f3b2ef5f6ab14d",
+  "permission_date": "2026-12-10",
+  "scope": "K47 · Pėsčiųjų jungčių patikra, peržiūra ir leidimo patikros. SVG nepakeistas.",
+  "coverage": {
+    "pedestrian_starts": 10,
+    "landings": 6,
+    "linked": 10,
+    "to_crossing": 9
+  },
+  "route_review": [
+    {
+      "id": "door-7",
+      "length_m": 71.78,
+      "status": "crossing"
+    },
+    {
+      "id": "door-2",
+      "length_m": 32.63,
+      "status": "crossing"
+    },
+    {
+      "id": "door-19",
+      "length_m": 136.61,
+      "status": "crossing"
+    },
+    {
+      "id": "door-21",
+      "length_m": 139.55,
+      "status": "crossing"
+    },
+    {
+      "id": "east-service-a-door",
+      "length_m": 153.27,
+      "status": "crossing"
+    },
+    {
+      "id": "east-service-b-door",
+      "length_m": 158.77,
+      "status": "crossing"
+    },
+    {
+      "id": "service-yard-staff-door",
+      "length_m": 92.22,
+      "status": "crossing"
+    },
+    {
+      "id": "roof-ce1-access-east-door",
+      "length_m": 178.52,
+      "status": "crossing"
+    },
+    {
+      "id": "roof-ce1-access-west-door",
+      "length_m": 233.99,
+      "status": "crossing"
+    },
+    {
+      "id": "door-081E37ED",
+      "length_m": 18.17,
+      "status": "local"
+    }
+  ],
+  "probe_diameter_m": 0.6,
+  "views": [
+    {
+      "size_px": [
+        1330,
+        850
+      ],
+      "tested": 10,
+      "min_clearance_px": 61.42,
+      "covered_samples": 0
+    },
+    {
+      "size_px": [
+        820,
+        1080
+      ],
+      "tested": 10,
+      "min_clearance_px": 56.36,
+      "covered_samples": 0
+    },
+    {
+      "size_px": [
+        390,
+        844
+      ],
+      "tested": 10,
+      "min_clearance_px": 44.66,
+      "covered_samples": 0
+    },
+    {
+      "size_px": [
+        844,
+        390
+      ],
+      "tested": 10,
+      "min_clearance_px": 47.07,
+      "covered_samples": 0
+    }
+  ],
+  "landings": {
+    "crossing:paint-02a4924e-d0d8-5592-9f85-729cc81ca2e4:0": [
+      -27.30464,
+      242.98127
+    ],
+    "crossing:paint-5ee5f698-7820-5475-9bed-580e7701fb92:0": [
+      -19.82145,
+      234.82178
+    ],
+    "crossing:paint-b24dcbb6-7f04-54ac-9e36-7591f5ca7007:0": [
+      -9.24163,
+      239.0602
+    ],
+    "crossing:paint-c2d11999-5912-5cd6-bf70-fc9b68afabae:0": [
+      -15.58374,
+      233.96851
+    ],
+    "crossing:paint-e94b69c1-6622-5253-a47b-3af7b1bea99a:0": [
+      21.86643,
+      190.50367
+    ],
+    "crossing:paint-f92d270f-19ac-55c3-8244-1f3355390a3d:0": [
+      27.16769,
+      184.78474
+    ]
+  },
+  "detail_boxes": [
+    [
+      -51.121,
+      114.075,
+      208,
+      208
+    ],
+    [
+      18.1,
+      235.6,
+      9,
+      9
+    ],
+    [
+      24.4,
+      199.9,
+      7,
+      7
+    ],
+    [
+      66.7,
+      261.4,
+      9,
+      9
+    ],
+    [
+      -14.2416,
+      234.06,
+      10,
+      10
+    ],
+    [
+      55,
+      225,
+      12,
+      12
+    ]
+  ],
+  "issues": [
+    "edge_short_return",
+    "surface_overlap"
+  ]
+}

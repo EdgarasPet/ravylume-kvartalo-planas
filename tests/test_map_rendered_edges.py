@@ -93,3 +93,72 @@ class BrowserAuditTests(unittest.TestCase):
         self.assertEqual(len(check()), 3)
         note.update(note="Reviewed",severity="error")
         self.assertEqual(len(check()), 3)
+
+
+class RouteReleaseTests(unittest.TestCase):
+    def setUp(self):
+        self.manifest = dict(map_hash="plan")
+        self.counts = dict(pedestrian_starts=2, linked=2, to_crossing=1, landings=2)
+        door = dict(id="west", profile="plain", axis=[0, 0, 2, 0], depth=.2, status="ok", mounted=True)
+        self.crossing = dict(status="crossing", target="north", length=4.90,
+                             points=[[1, .1], [1, .85], [1, 5]], via=["steps"], lead_points=2)
+        self.local = dict(self.crossing, status="local", target="footway")
+        self.rows = [dict(door, route=self.crossing), dict(door, id="door-081E37ED", route=self.local),
+                     dict(door, id="gate", profile="loading")]
+        self.quality = dict(self.manifest, ok=True, coverage=dict(routes=self.counts), openings=self.rows,
+                            landings={"north": [1, 5], "unused": [2, 6]})
+
+    def check(self, minima=None):
+        return release_errors(dict(openings=self.rows), self.quality, self.manifest, minima or {})
+
+    def test_existing_local_route_can_be_upgraded_but_not_transferred(self):
+        self.assertEqual(self.check(), [])
+        self.local.update(self.crossing)
+        self.counts["to_crossing"] = 2
+        self.assertEqual(self.check(), [])
+        self.crossing.update(status="local", target="footway")
+        self.counts["to_crossing"] = 1
+        self.assertIn(["west", "unexpected-local-route"], self.check())
+
+    def test_trace_begins_at_the_actual_door_and_supports_reversed_axes(self):
+        self.rows[0]['axis'] = [2, 0, 0, 0]
+        self.assertEqual(self.check(), [])
+        self.rows[0]['axis'] = [1, 0, 3, 0]
+        self.assertIn(["west", "route-off-threshold"], self.check())
+
+    def test_missing_and_unresolved_routes_cannot_hide_behind_aggregate_totals(self):
+        self.crossing["status"] = "unresolved"
+        del self.rows[1]["route"]
+        errors = self.check()
+        self.assertIn(["west", "unresolved-route"], errors)
+        self.assertIn(["door-081E37ED", "missing-route"], errors)
+        self.assertIn(["quality.routes.linked", "route-count-mismatch"], errors)
+        self.assertIn(["quality.routes.to_crossing", "route-count-mismatch"], errors)
+
+    def test_landing_table_and_all_counters_match_actual_records(self):
+        for field in self.counts:
+            with self.subTest(field=field):
+                self.counts[field] += 1
+                self.assertIn(["quality.routes."+field, "route-count-mismatch"], self.check())
+                self.counts[field] -= 1
+        self.quality["landings"].update(north=[1, 6], unused=[2, float("inf")])
+        errors = self.check()
+        self.assertIn(["west", "invalid-route-target"], errors)
+        self.assertIn(["unused", "invalid-landing"], errors)
+
+    def test_finite_coordinates_positive_measured_length_and_valid_lead(self):
+        for change in (dict(points=[[1, 0], [1, float("nan")], [1, 5]]),
+                       dict(points=[[1, .1], [1], [1, 5]]), dict(points=[]),
+                       dict(via="steps"), dict(lead_points=True), dict(lead_points=3)):
+            self.rows[0]["route"] = dict(self.crossing, **change)
+            self.assertIn(["west", "invalid-route-geometry"], self.check())
+        for length in (4.91, -1, float("nan"), float("inf"), None, True, 4.901):
+            self.rows[0]["route"] = dict(self.crossing, length=length)
+            self.assertIn(["west", "invalid-route-length"], self.check())
+
+    def test_route_floor_cannot_be_bypassed_by_deleting_rows_and_totals(self):
+        del self.quality["coverage"]["routes"]
+        for row in self.rows:
+            row.pop("route", None)
+        self.assertEqual(self.check(), [])  # legacy fixtures
+        self.assertIn(["quality.routes", "missing-route-coverage"], self.check({"quality.routes.linked": 2}))

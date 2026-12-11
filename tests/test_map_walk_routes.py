@@ -1,0 +1,156 @@
+"""Synthetic pedestrian networks. Coordinates and clearances are in metres."""
+import unittest
+from xml.etree import ElementTree as ET
+
+from shapely import LineString, Point, box, union_all
+
+from map_engine.entrance_quality import Approach
+from map_engine.walk_routes import Mesh, ground, routes
+
+
+def slab(key, kind, x, y, w, h, extra=""):
+    return (f'<g data-object-id="{key}" data-kind="{kind}" {extra}>'
+            f'<rect fill="tan" x="{x}" y="{y}" width="{w}" height="{h}"/></g>')
+
+
+def floor(*layers):
+    return ground(ET.fromstring("<svg>" + "".join(layers) + "</svg>"))
+
+
+def entry(key="door", profile="plain", status="ok", lead=((.5, 2.), (1., 2.)), via="walk"):
+    return Approach(key, profile, status, .5, 2., ("path",), "", lead=lead, via=via)
+
+
+class GroundTests(unittest.TestCase):
+    def test_curved_garden_keeps_arc_and_quadratic_boundaries_in_plan_coordinates(self):
+        land, _, _ = floor(
+            slab("path", "walk", 0, 0, 12, 8),
+            '<g data-object-id="island" data-kind="lawn" transform="translate(2 1)">'
+            '<path fill="green" d="M1 1H4A2 2 0 0 1 6 3V5H1Q-1 3 1 1Z"/></g>',
+        )
+        self.assertFalse(land.covers(Point(7.3, 2.7)))  # Inside arc, outside chord.
+        self.assertTrue(land.covers(Point(7.9, 2.1)))
+        self.assertFalse(land.covers(Point(2.2, 4)))  # Inside the Q return.
+        self.assertTrue(land.covers(Point(1.9, 4)))
+        trace = routes(land, [], [], [entry()], {"end": (10, 4)})["door"]
+        self.assertEqual(trace["status"], "crossing")
+        self.assertTrue(land.covers(LineString(trace["points"]).buffer(.30)))
+
+    def test_only_visible_walk_wins_and_hidden_layers_do_not_block(self):
+        land, walk, _ = floor(
+            slab("path", "walk", 0, 0, 12, 4),
+            slab("green", "lawn", 2, 0, 4, 4),
+            slab("cross-path", "walk", 2, 1, 4, 1),
+            slab("cycle", "cycleway", 8, 0, 1, 4),
+            slab("hidden", "road", 0, 0, 12, 4, 'visibility="hidden"'),
+        )
+        self.assertEqual({key for key, _ in walk}, {"path", "cross-path"})
+        self.assertFalse(land.covers(Point(4, .5)))
+        self.assertTrue(land.covers(Point(4, 1.5)))
+        self.assertFalse(land.covers(Point(8.5, 1.5)))
+        self.assertAlmostEqual(land.area, 32.)
+
+    def test_structural_barriers_survive_paving_and_canopies_do_not_become_paths(self):
+        land, _, _ = floor(
+            slab("house", "building", 2, 0, 1, 4),
+            slab("bench", "bench", 4, 1, 1, 1),
+            slab("path", "walk", 0, 0, 10, 4),
+            slab("canopy", "building", 8, 0, 5, 4, 'data-entry-canopy="yes"'),
+            '<g data-object-id="edge" data-kind="kerb">'
+            '<path d="M6 0V4" stroke="gray" stroke-width=".15" fill="none"/></g>',
+        )
+        for x in (2.5, 4.5, 6.05, 11.):
+            self.assertFalse(land.covers(Point(x, 1.5)), x)
+        for x in (6.1, 9.):
+            self.assertTrue(land.covers(Point(x, 1.5)), x)
+        result = routes(land, [], [], [entry()], {"behind-house": (9, 2)})
+        self.assertEqual(result["door"]["status"], "unresolved")
+
+    def test_grade_features_describe_the_trace_without_inventing_pavement(self):
+        land, walk, features = floor(
+            slab("walk", "walk", 0, 0, 10, 4),
+            slab("slope", "ramp", 2, 0, 2, 4),
+            slab("flight", "stairs", 5, 0, 2, 4),
+            slab("detached", "stairs", 11, 0, 2, 4),
+        )
+        self.assertFalse(land.covers(Point(12, 2)))
+        result = routes(land, walk, features, [entry()], {"end": (9, 2)})["door"]
+        self.assertEqual(result["status"], "crossing")
+        self.assertEqual(set(result["via"]), {"ramp", "steps"})
+
+
+class MeshTests(unittest.TestCase):
+    def test_direct_and_hole_paths_in_both_directions(self):
+        area = box(0, 0, 10, 6).difference(box(4, 1, 6, 5))
+        mesh = Mesh(area)
+        self.assertEqual(mesh.path((1, .5), (9, .5)), [(1, .5), (9, .5)])
+        for start, end in [((1, 3), (9, 3)), ((9, 3), (1, 3))]:
+            path = mesh.path(start, end)
+            self.assertEqual((path[0], path[-1]), (start, end))
+            self.assertTrue(area.covers(LineString(path)))
+        self.assertFalse(mesh.path((1, 3), (5, 3)))
+        self.assertFalse(mesh.path((-1, 3), (1, 3)))
+
+    def test_disconnected_mesh_has_no_shortcut(self):
+        mesh = Mesh(box(0, 0, 4, 4).union(box(4.01, 0, 8, 4)))
+        self.assertFalse(mesh.path((2, 2), (6, 2)))
+
+
+class RouteTests(unittest.TestCase):
+    def test_barrier_near_sill_cannot_be_skipped_by_first_segment(self):
+        land, walk, features = floor(
+            slab("path", "walk", 0, 0, 10, 4),
+            slab("seat", "bench", .55, 2.1, .10, .45),
+        )
+        self.assertTrue(land.covers(Point((1., 2.)).buffer(.31)))
+        result = routes(land, walk, features, [entry()], {"end": (9, 2)})["door"]
+        self.assertEqual(result["status"], "unresolved")
+
+    def test_direct_route_preserves_lead_and_prefers_crossing_over_local(self):
+        land = box(0, 0, 12, 4)
+        walk = [("nearby", box(4, 0, 6, 4))]
+        goals = {"far": (11., 2.), "crossing": (9., 2.)}
+        route = routes(land, walk, [], [entry(via="recess")], goals)["door"]
+        self.assertEqual((route["status"], route["target"]), ("crossing", "crossing"))
+        self.assertEqual(route["points"], [[.5, 2.], [1., 2.], [9., 2.]])
+        self.assertEqual(route["length"], 8.5)
+        self.assertEqual(route["via"], ["recess"])
+
+    def test_loading_and_unverified_approaches_are_never_routed(self):
+        doors = [entry("freight", "loading"), entry("missing", lead=()), entry("gap", status="gap")]
+        results = routes(box(0, 0, 10, 4), [], [], doors, {"end": (9, 2)})
+        self.assertEqual(set(results), {"missing", "gap"})
+        for result in results.values():
+            self.assertEqual(result["status"], "unresolved")
+            self.assertFalse(result["points"])
+
+    def test_unreachable_crossing_falls_back_only_to_a_joined_distinct_walk(self):
+        land = box(0, 0, 8, 4).union(box(8.05, 0, 14, 4))
+        walk = [("origin", box(0, 0, 3, 4)), ("remote", box(9, 0, 14, 4))]
+        goals = {"across-gap": (9, 2)}
+        blocked = routes(land, walk, [], [entry()], goals)["door"]
+        self.assertEqual(blocked["status"], "unresolved")
+        walk.append(("linked", box(4, 0, 8, 4)))
+        local = routes(land, walk, [], [entry()], goals)["door"]
+        self.assertEqual((local["status"], local["target"]), ("local", "linked"))
+        self.assertTrue(walk[-1][1].covers(Point(local["points"][-1])))
+
+    def test_narrow_choke_cannot_be_crossed_even_along_a_clear_centre_line(self):
+        for width, expected in ((.59, "unresolved"), (.80, "crossing")):
+            with self.subTest(width=width):
+                land = union_all([box(0, 0, 3, 4), box(7, 0, 10, 4),
+                                  box(3, 2 - width/2, 7, 2 + width/2)])
+                self.assertTrue(land.covers(LineString([(1, 2), (9, 2)])))
+                result = routes(land, [], [], [entry()], {"end": (9, 2)})["door"]
+                self.assertEqual(result["status"], expected)
+
+    def test_detour_keeps_full_width_around_protected_lawn(self):
+        land, walk, features = floor(
+            slab("path", "walk", 0, 0, 10, 6),
+            slab("protected", "lawn", 4, 0, 2, 4),
+        )
+        route = routes(land, walk, features, [entry()], {"crossing": (9, 2)})["door"]
+        self.assertEqual(route["status"], "crossing")
+        trace = LineString(route["points"])
+        self.assertGreater(trace.length, 8.5)
+        self.assertTrue(land.covers(trace.buffer(.30, quad_segs=16)))

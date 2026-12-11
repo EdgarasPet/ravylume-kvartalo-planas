@@ -116,7 +116,86 @@ def summarize(data, source, expected):
                 review_turns=sorted(turns,key=lambda t:-t['degrees']), errors=errors)
 
 
-def release_errors(report, quality, manifest, minima):
+def _route_errors(quality, allowed_local):
+    """Recount the released paths, including unused crossing landings."""
+    def number(x):
+        return type(x) in (float, int) and isfinite(x)
+
+    def point(p):
+        return isinstance(p, list) and len(p) == 2 and all(number(v) for v in p)
+
+    errors = []
+    counts = quality.get('coverage', {}).get('routes')
+    if not isinstance(counts, dict):
+        return [['quality.routes', 'missing-route-coverage']]
+    landings = quality.get('landings')
+    if not isinstance(landings, dict):
+        errors.append(['quality.routes', 'missing-landings'])
+        landings = {}
+    for key, position in landings.items():
+        if not key.strip() or not point(position):
+            errors.append([key, 'invalid-landing'])
+    actual = dict(pedestrian_starts=0, linked=0, to_crossing=0, landings=len(landings))
+    seen = set()
+    for frame in quality.get('openings', []):
+        key, route = frame['id'], frame.get('route')
+        if key in seen:
+            errors.append([key, 'duplicate-route-owner'])
+            continue
+        seen.add(key)
+        if frame['profile'] == 'loading':
+            if route is not None:
+                errors.append([key, 'unexpected-vehicle-route'])
+            continue
+        actual['pedestrian_starts'] += 1
+        if not isinstance(route, dict):
+            errors.append([key, 'missing-route'])
+            continue
+        status, target = route.get('status'), route.get('target')
+        if status not in ('crossing', 'local'):
+            errors.append([key, 'unresolved-route'])
+            continue
+        actual['linked'] += 1
+        actual['to_crossing'] += int(status == 'crossing')
+        if status == 'local' and key not in allowed_local:
+            errors.append([key, 'unexpected-local-route'])
+        points, lead, via = route.get('points'), route.get('lead_points'), route.get('via')
+        if (not isinstance(points, list) or not all(point(p) for p in points)
+                or type(lead) is not int or not 2 <= lead < len(points)
+                or not isinstance(via, list) or not all(isinstance(s, str) and s.strip() for s in via)):
+            errors.append([key, 'invalid-route-geometry'])
+            continue
+        # A trace starts on the exterior face of the frame, centred on
+        # its jamb axis. Check both faces since winding can be reversed.
+        x, y, u, v = frame['axis']
+        width = hypot(u-x, v-y)
+        if width:
+            normal = (y-v)/width, (u-x)/width
+            px, py = points[0]
+            gap = min(hypot((x+u)/2+side*.1*normal[0]-px, (y+v)/2+side*.1*normal[1]-py)
+                      for side in (-1, 1))
+            if gap > .001:
+                errors.append([key, 'route-off-threshold'])
+        else:
+            errors.append([key, 'route-off-threshold'])
+        if (not isinstance(target, str) or not target.strip()
+                or (status == 'crossing' and landings.get(target) != points[-1])):
+            errors.append([key, 'invalid-route-target'])
+        length = route.get('length')
+        measured = sum(hypot(a[0]-b[0], a[1]-b[1]) for a, b in zip(points, points[1:]))
+        # A centimetre-rounded length is computed before rounding each world
+        # coordinate to 5 decimals. Allow at most one diagonal unit per leg.
+        tolerance = .005 + hypot(.00001, .00001) * (len(points)-1)
+        if (not number(length) or length <= 0 or length != round(length, 2)
+                or not isfinite(measured) or abs(length-measured) > tolerance):
+            errors.append([key, 'invalid-route-length'])
+    for field, value in actual.items():
+        if type(counts.get(field)) is not int or counts[field] != value:
+            errors.append(['quality.routes.'+field, 'route-count-mismatch'])
+    return errors
+
+
+def release_errors(report, quality, manifest, minima, allowed_local=None):
     """Block lost measurement coverage and unreviewed regressions in Pages."""
     errors = []
     if quality.get('map_hash') != manifest['map_hash'] or not quality.get('ok'):
@@ -138,11 +217,16 @@ def release_errors(report, quality, manifest, minima):
         if not ref['mounted'] or ref['status'] != 'ok':
             errors.append([key, 'door-approach-unchecked'])
     errors.extend([key, 'missing-door'] for key in frames)
+    if ('routes' in quality.get('coverage', {}) or any('route' in row for row in quality.get('openings', []))
+            or any(name.startswith('quality.routes.') for name in minima)):
+        if allowed_local is None:
+            allowed_local = json.loads((ROOT/'map_engine/edge_expectations.json').read_bytes())['allowed_local_routes']
+        errors.extend(_route_errors(quality, allowed_local))
     for issue in quality.get('issues', []):
         if issue['severity'] == 'error' or not str(issue.get('note') or '').strip():
             errors.append([issue['id'], 'unreviewed-'+issue['code']])
     for key, floor in minima.items():
-        value = {'viewer': report, 'quality': quality['coverage']}
+        value = {'viewer': report, 'quality': quality.get('coverage', {})}
         for field in key.split('.'):
             value = value.get(field, {}) if isinstance(value, dict) else None
         if not isinstance(value, int) or value < floor:
@@ -161,7 +245,8 @@ def main():
     expected = json.loads((ROOT/'map_engine/edge_expectations.json').read_bytes())
     report = summarize(data,source,expected)
     quality = json.loads((folder / f"quality.{manifest['map_hash']}.json").read_bytes())
-    report['errors'].extend(release_errors(report, quality, manifest, expected['minimum_coverage']))
+    report['errors'].extend(release_errors(report, quality, manifest, expected['minimum_coverage'],
+                                           expected['allowed_local_routes']))
     report['version'] = manifest
     target = ROOT/'.map-work/rendered-edges.json'
     target.parent.mkdir(exist_ok=True)

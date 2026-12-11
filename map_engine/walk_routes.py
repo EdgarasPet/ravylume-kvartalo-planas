@@ -1,0 +1,291 @@
+"""Rebuild pedestrian corridors from the current drawing, in metres.
+
+The 60 cm strip is the project's geometric continuity probe. A trace ends
+on the approach, never in traffic. It does not assert step-free access.
+"""
+import itertools
+from heapq import heappop, heappush
+from math import dist
+
+from shapely import (
+    LineString,
+    Point,
+    STRtree,
+    constrained_delaunay_triangles,
+    get_parts,
+    prepare,
+    union_all,
+)
+
+from . import crossing_ports, edge_quality, route_obstacles
+from .surface_quality import _polygons, _sheets
+
+RADIUS = .30
+MARGIN = .01
+
+
+def ground(root, registry=None, *, layers=None):
+    """Topmost ground material wins. A canopy is not a walking surface."""
+    if layers is None:
+        masks = []
+        sheets = list(_sheets(root, masks, routing=True))
+    else:
+        sheets, masks = layers
+    tree = STRtree([s.shape for s in sheets])
+    walk = []
+    for i, sheet in enumerate(sheets):
+        if sheet.kind != "walk":
+            continue
+        above = [sheets[j].shape for j in tree.query(sheet.shape, predicate="intersects")
+                 if j > i and sheets[j].kind != "walk"]
+        geom = sheet.shape.difference(union_all(above)) if above else sheet.shape
+        if not geom.is_empty:
+            walk.append((sheet.key, geom))
+    features, barriers = [], []
+    for key, role, geom in route_obstacles.obstacles(root, registry):
+        if role in {"ramp", "steps"}:
+            features.append((role, geom))
+        else:
+            barriers.append(geom)
+    kerbs = union_all(masks + [line.buffer(.075, cap_style="flat") for _, line in edge_quality._lines(root)])
+    fixed = union_all(barriers, grid_size=.0001)
+    free = union_all([g for _, g in walk], grid_size=.0001)
+    free = free.difference(fixed.union(kerbs))
+    # A verified raised flight can pass above a ground-level kerb. It
+    # cannot bypass a fixture or a railing, even on the first step.
+    flights = union_all([g for role, g in features if role == "steps"])
+    features.extend([("barrier", fixed), ("kerb", kerbs), ("ground_kerb", kerbs.difference(flights))])
+    return free, walk, features
+
+
+def _cross(a, b, c):
+    return (b[0]-a[0])*(c[1]-a[1]) - (c[0]-a[0])*(b[1]-a[1])
+
+
+def _string_pull(start, end, gates):
+    """Funnel a taut line through oriented triangle gates (left, right).
+
+    Track the limits of the visible wedge. If a new edge shuts it, its
+    opposite limit is the next bend. Restart there, strictly advancing.
+    """
+    path = [start]
+    gates = [*gates, (end, end)]
+    first = 0
+    while first < len(gates):
+        apex = path[-1]
+        limits = [apex, apex]
+        indices = [first, first]
+        for i in range(first, len(gates)):
+            turn = None
+            for side, sign in ((0, 1), (1, -1)):
+                p = gates[i][side]
+                if p == apex or sign * _cross(apex, limits[side], p) > 0:
+                    continue
+                other = 1-side
+                if sign * _cross(apex, limits[other], p) < 0:
+                    turn = other
+                    break
+                limits[side], indices[side] = p, i
+            if turn is not None:
+                path.append(limits[turn])
+                first = indices[turn]+1
+                break
+        else:
+            break
+    if path[-1] != end:
+        path.append(end)
+    return path
+
+
+def _shorten(vertices, area):
+    """Remove redundant turns only when the entire shortcut stays inside."""
+    if len(vertices) < 3:
+        return vertices
+    result = [vertices[0]]
+    i = 0
+    while i < len(vertices)-1:
+        # Exponential search followed by local refinement. A longer visible
+        # chord might exist beyond a bend, but never accept an untested chord.
+        low, high = i+1, min(i+2, len(vertices)-1)
+        while high > low and area.covers(LineString([vertices[i], vertices[high]])):
+            low, high = high, min(i + 2*(high-i), len(vertices)-1)
+        while high-low > 1:
+            middle = (low+high)//2
+            if area.covers(LineString([vertices[i], vertices[middle]])):
+                low = middle
+            else:
+                high = middle
+        result.append(vertices[low])
+        i = low
+    return result
+
+
+class Mesh:
+    """One cache per walk component. Adjacent triangles must share an edge."""
+
+    def __init__(self, area):
+        self.area = area
+        prepare(area)
+        self.index = None
+
+    def _build(self):
+        triangles = get_parts(constrained_delaunay_triangles(self.area))
+        self.index = STRtree(triangles)
+        self.links = [[] for _ in triangles]
+        self.centres = []
+        seen = {}
+        for i, tri in enumerate(triangles):
+            self.centres.append(tri.centroid.coords[0])
+            ring = list(tri.exterior.coords)
+            for p, q in itertools.pairwise(ring):
+                edge = tuple(sorted((p, q)))
+                if edge not in seen:
+                    seen[edge] = i
+                    continue
+                j = seen.pop(edge)
+                mid = ((p[0]+q[0])/2, (p[1]+q[1])/2)
+                cost = dist(self.centres[i], mid) + dist(mid, self.centres[j])
+                gate = (p, q) if _cross(self.centres[i], p, q) < 0 else (q, p)
+                self.links[i].append((j, gate, cost))
+                self.links[j].append((i, gate[::-1], cost))
+
+    def path(self, start, end):
+        if self.area.covers(LineString([start, end])):
+            return [start, end]
+        if self.index is None:
+            self._build()
+
+        def locate(point):
+            return min(self.index.query(Point(point), predicate="intersects"), default=None)
+
+        source, target = locate(start), locate(end)
+        if source is None or target is None:
+            return []
+        queue = [(0., 0., source)]
+        best, prev = {source: 0.}, {}
+        while queue:
+            _, cost, i = heappop(queue)
+            if cost > best[i]:
+                continue
+            if i == target:
+                gates = []
+                while i != source:
+                    i, gate = prev[i]
+                    gates.append(gate)
+                gates.reverse()
+                path = _string_pull(start, end, gates)
+                if len(path) >= 2 and self.area.covers(LineString(path)):
+                    return path
+                # Conservative interior fallback for coincident corners.
+                mids = [((a[0]+b[0])/2, (a[1]+b[1])/2) for a, b in gates]
+                return _shorten([start, *mids, end], self.area)
+            for j, gate, step in self.links[i]:
+                total = cost + step
+                if total < best.get(j, float("inf")):
+                    best[j], prev[j] = total, (i, gate)
+                    heappush(queue, (total + dist(self.centres[j], end), total, j))
+        return []
+
+
+def _components(free):
+    # Keep a 1 cm search margin for arc chords and rounding. The final
+    # sweep is always checked against the unsimplified floor.
+    inner = free.buffer(-RADIUS-MARGIN, quad_segs=12)
+    for piece in _polygons(inner):
+        if piece.area > .01:
+            yield Mesh(piece.simplify(.003))
+
+
+def _local_goals(mesh, walk, origin):
+    """On an island without a zebra, look for a distinct joined footway."""
+    point = Point(origin)
+    for key, surface in walk:
+        if key.startswith("facade-paving-") or surface.area < 5 or surface.distance(point) < 2:
+            continue
+        for part in _polygons(surface.intersection(mesh.area)):
+            if part.area >= 1:
+                yield key, part.representative_point().coords[0]
+
+
+def _trace(mesh, free, start, goals):
+    best = None
+    for key, target in sorted(goals, key=lambda g: (dist(start, g[1]), g[0])):
+        if best and dist(start, target) >= best[0]:
+            break
+        if not mesh.area.covers(Point(target)):
+            continue
+        points = mesh.path(start, target)
+        if not points:
+            continue
+        line = LineString([(round(x, 5), round(y, 5)) for x, y in points])
+        if line.length and (not best or line.length < best[0]) and free.covers(line.buffer(RADIUS, quad_segs=16)):
+            best = (line.length, key, points)
+    return best
+
+
+def routes(free, walk, features, approaches, goals):
+    """Only join a verified threshold lead to a path inside its component."""
+    meshes = list(_components(free))
+    prepare(free)
+    output = {}
+    for access in approaches:
+        if access.profile == "loading":
+            continue
+        route = output[access.key] = {"status": "unresolved", "points": [], "via": []}
+        if len(access.lead) < 2 or access.status != "ok":
+            continue
+        lead = LineString(access.lead).buffer(RADIUS, cap_style="flat")
+        blocks = {"barrier", "ground_kerb" if access.via == "steps" else "kerb"}
+        if any(lead.intersection(area).area > 1e-6 for role, area in features if role in blocks):
+            continue
+        start = access.lead[-1]
+        mesh = next((m for m in meshes if m.area.covers(Point(start))), None)
+        if mesh is None:
+            continue
+        result = _trace(mesh, free, start, goals.items())
+        status = "crossing"
+        if result is None:
+            result = _trace(mesh, free, start, _local_goals(mesh, walk, start))
+            status = "local"
+        if result is None:
+            continue
+        _, target, points = result
+        line = LineString([*access.lead[:-1], *points])
+        via = {role for role, area in features
+               if role in {"ramp", "steps"} and line.intersection(area).length > .10}
+        if access.via in {"steps", "recess"}:
+            via.add(access.via)
+        route.update(status=status, target=target, via=sorted(via), length=round(line.length, 2),
+                     points=[[round(x, 5), round(y, 5)] for x, y in line.coords],
+                     lead_points=len(access.lead))
+    return output
+
+
+def scan(root, approaches, openings, registry, emit):
+    pedestrians = [a for a in approaches if a.profile != "loading"]
+    landings, traces = {}, {}
+    if pedestrians:
+        masks = []
+        sheets = list(_sheets(root, masks, routing=True))
+        floor = ground(root, registry, layers=(sheets, masks))
+        ports = crossing_ports.ports(root, sheets=sheets)
+        landings = crossing_ports.landings(ports, floor[0])
+        for port in ports:
+            if port.key not in landings:
+                emit("access.landing_unresolved", [port.owner], *port.point,
+                     "Prie pažymėtos perėjos nepavyko patvirtinti pėsčiųjų tako. Patikrinkite dangų sandūrą.")
+        traces = routes(*floor, pedestrians, landings)
+        for a in pedestrians:
+            trace = traces[a.key]
+            if a.key in openings:
+                openings[a.key]["route"] = trace
+            if a.status == "ok" and trace["status"] == "unresolved":
+                emit("access.route_unresolved", [a.key], a.x, a.y,
+                     "Nuo slenksčio nepavyko atsekti vientiso tako. Patikrinkite dangų jungtis ir kliūtis.")
+    counts = {
+        "pedestrian_starts": len(pedestrians),
+        "landings": len(landings),
+        "linked": sum(r["status"] != "unresolved" for r in traces.values()),
+        "to_crossing": sum(r["status"] == "crossing" for r in traces.values()),
+    }
+    return counts, {k: [round(x, 5), round(y, 5)] for k, (x, y) in landings.items()}

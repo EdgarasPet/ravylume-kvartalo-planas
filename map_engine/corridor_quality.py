@@ -161,7 +161,7 @@ def _rhythm(bars, pitch, counts, emit, cycle=False):
                      f"Gretimų brūkšnių centrus skiria {gap:.2f} m, įprastas žingsnis {pitch} m.")
 
 
-def _zebras(bars, walk, counts, emit):
+def _zebra_rows(bars):
     """Group transverse bars across one potential missing stripe, in either winding."""
     points = [b.polygon.centroid for b in bars]
     tree = STRtree(points)
@@ -185,13 +185,18 @@ def _zebras(bars, walk, counts, emit):
                     stack.append(int(j))
         if len(row) < 3:
             continue
-        counts["zebras"] += 1
-        counts["zebra_bars"] += len(row)
         axis = row[0].axis
         vectors = [b.axis if (b.axis/axis).real > 0 else -b.axis for b in row]
         axis = complex(median(v.real for v in vectors), median(v.imag for v in vectors))
         axis /= abs(axis)
         row.sort(key=lambda b: (b.center/axis).imag)
+        yield row, axis
+
+
+def _zebras(bars, walk, counts, emit):
+    for row, axis in _zebra_rows(bars):
+        counts["zebras"] += 1
+        counts["zebra_bars"] += len(row)
         typical = median(b.length for b in row)
         for b in row:
             if abs(b.length-typical) > .08 or abs((b.axis/axis).imag) > .05:
@@ -216,24 +221,39 @@ def _zebras(bars, walk, counts, emit):
                      "Perėjos gale per 0,75 m nerasta tako tęsinio. Patikrinkite jungtį.")
 
 
+def _stripe_type(bar):
+    if 1.05 < bar.length < 3.2 and .35 < bar.width < .68:
+        return "zebra"
+    if 1.65 < bar.length < 3.3 and .08 < bar.width < .16:
+        return "lane"
+
+
+def _striped_groups(root):
+    for group in _groups(root):
+        if group.get("visibility") != "hidden" and group.get("opacity") != "0":
+            yield group
+
+
+def _stripes(group):
+    if group.get("data-kind") == "marking" or group.get("data-object-id").startswith("paint-"):
+        for node in group:
+            for bar in _bars(group, node):
+                yield _stripe_type(bar), bar
+
+
 def scan(root, emit):
     counts = dict(cycle_profiles=0, cycle_sections=0, cycle_dashes=0, cycle_intervals=0,
                   road_dashes=0, road_intervals=0, zebras=0, zebra_bars=0, zebra_approaches=0)
     lanes = {4: [], 8: []}
     zebras = []
-    for group in _groups(root):
-        if group.get("visibility") == "hidden" or group.get("opacity") == "0":
-            continue
+    for group in _striped_groups(root):
         if any(n.get("fill") == RED for n in group):
             _cycle(group, counts, emit)
-        if group.get("data-kind") != "marking" and not group.get("data-object-id").startswith("paint-"):
-            continue
-        for node in group:
-            for bar in _bars(group, node):
-                if 1.05 < bar.length < 3.2 and .35 < bar.width < .68:
-                    zebras.append(bar)
-                elif 1.65 < bar.length < 3.3 and .08 < bar.width < .16:
-                    lanes[8 if bar.length < 2.5 else 4].append(bar)
+        for kind, bar in _stripes(group):
+            if kind == "zebra":
+                zebras.append(bar)
+            elif kind == "lane":
+                lanes[8 if bar.length < 2.5 else 4].append(bar)
     if zebras or any(lanes.values()):
         sheets = list(_sheets(root, []))
         road = union_all([s.shape for s in sheets if s.kind in {"road", "drive"}])

@@ -21,7 +21,7 @@ SEAM = .012  # same tolerance as the jamb-to-wall audit
 WALK_DEPTH = 1.15
 GATE_DEPTH = 3.5
 CLEAR_FRACTION = .85  # omit the jambs at either edge
-SLIDING_HALF_FRAME = .10  # drawOpenings centres a 0.20 m frame on the axis
+HALF_FRAME = .10  # drawOpenings centres a 0.20 m frame on every mapped axis
 
 
 @dataclass(frozen=True)
@@ -34,6 +34,8 @@ class Approach:
     surfaces: tuple[str, ...]
     detail: str
     reversed_arrows: bool = False
+    lead: tuple[tuple[float, float], ...] = ()
+    via: str = "unknown"
 
 
 def _visible_support(strip, sheets, tree, allowed):
@@ -140,8 +142,9 @@ def inspect_approaches(root):
         ids = []
         reversed_arrows = False
 
-        def result(status, text):
-            return Approach(key, profile, status, x, y, tuple(dict.fromkeys(ids)), text, reversed_arrows)
+        def result(status, text, lead=(), via="unknown"):
+            return Approach(key, profile, status, x, y, tuple(dict.fromkeys(ids)), text,
+                            reversed_arrows, lead, via)
 
         try:
             x1, y1, x2, y2 = map(float, door.get("data-door-axis").split())
@@ -181,17 +184,20 @@ def inspect_approaches(root):
             return result("ambiguous", "Nepavyko vienareikšmiškai nustatyti išorinės angos pusės.")
         # A recess is the accessible area, while a building is the obstacle.
         side = 1 if inside[0] == covered else -1
+        # All route starts meet the exterior face of the frame. The support
+        # checks still reach the centreline except at the sliding threshold.
+        determinant = m[0]*m[3] - m[1]*m[2]
+        if not determinant or not isfinite(determinant):
+            return result("unsupported", "Negalima nustatyti durų staktos storio.")
+        tangent_scale = width / hypot(x2-x1, y2-y1)
+        frame = HALF_FRAME * abs(determinant) / tangent_scale
+        milestones = [frame]
         start = 0.
         if profile == "sliding":
             # The sign of a local normal flips under a reflected transform.
             local = door.get("data-door-arrow-side", "1")
-            determinant = m[0]*m[3] - m[1]*m[2]
-            if not determinant or not isfinite(determinant):
-                return result("unsupported", "Negalima nustatyti slankiųjų durų staktos storio.")
-            # Normal spacing scales by area scale / tangent scale under skew.
-            tangent_scale = width / hypot(x2-x1, y2-y1)
-            start = SLIDING_HALF_FRAME * abs(determinant) / tangent_scale
-            if local in {"1", "-1"} and determinant:
+            start = frame
+            if local in {"1", "-1"}:
                 reversed_arrows = int(local) * (1 if determinant > 0 else -1) != side
         if not sheets:
             return result("unsupported", "Brėžinyje nėra atpažintų dangų.")
@@ -207,6 +213,7 @@ def inspect_approaches(root):
             if section.geom_type != "LineString" or section.is_empty:
                 return result("ambiguous", "Neaiški įėjimo įdubos išorinė riba.")
             start = section.length
+            milestones.append(start)
             ids.append(link)
             if band(0, start).difference(wall.buffer(SEAM)).area > 1e-6:
                 return result("gap", "Įėjimo įduboje susiaurėja praėjimas.")
@@ -228,6 +235,7 @@ def inspect_approaches(root):
                 if end <= start or band(start, end).difference(deck.buffer(SEAM)).area > 1e-6:
                     return result("gap", "Tarp slenksčio, aikštelės ir laiptų nutrūksta praėjimas.")
                 start = end
+                milestones.append(end)
             depth = .4
         # Two measured edges can each be off by one SEAM at a join.
         strip = band(start + SEAM, start+depth)
@@ -240,13 +248,32 @@ def inspect_approaches(root):
             if profile == "loading":
                 return result("gap", "Vartų prieigoje nutrūksta įvažos danga.")
             return result("gap", "Ties įėjimu nutrūksta pėsčiųjų danga.")
-        if raised:
-            return result("ok", "Aikštelė, laiptai ir takas sujungti.")
         if profile == "loading":
             return result("ok", "Įvažos danga siekia vartus.")
+        # Keep the join to the route graph inside the tested walk strip.
+        # Raised yard steps have only 0.40 m of checked walk at their foot.
+        origin = max(start, frame)
+        offsets = (.32, .30, .35) if raised else (.75, .65, .85)
+        lead = ()
+        for offset in offsets:
+            end = origin + offset
+            if end > start+depth or any(a >= b for a, b in zip(milestones, milestones[1:])):
+                continue
+            # A millimetric seam can pass the coverage tolerance. Never put
+            # the route origin in that seam or on an overlaid lawn.
+            point = Point(at(end))
+            top = max(tree.query(point, predicate="within"), default=None)
+            if top is not None and sheets[top].kind == "walk":
+                lead = tuple(at(t) for t in (*milestones, end))
+                break
+        if not lead:
+            return result("ok", "Danga vientisa, bet maršruto pradžia nepatvirtinta.")
+        if raised:
+            return result("ok", "Aikštelė, laiptai ir takas sujungti.", lead, "steps")
         if covered:
-            return result("ok", "Takas susijungia su įėjimo įduba.")
-        return result("ok", "Tako danga siekia slenkstį.")
+            via = "steps" if host.get("data-hidden-part") == "coveredStair" else "recess"
+            return result("ok", "Takas susijungia su įėjimo įduba.", lead, via)
+        return result("ok", "Tako danga siekia slenkstį.", lead, "walk")
 
     return [inspect(g) for g in doors]
 

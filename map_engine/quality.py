@@ -213,7 +213,7 @@ def check_paint(root, emit):
 
 def audit(data, registry=None):
     from . import (accessible_marking, corridor_quality, curve_quality, edge_quality, entrance_quality,
-                   parking_quality, path_widths, surface_quality)
+                   parking_quality, path_widths, surface_quality, walk_routes)
 
     if re.search(br"<!\s*(DOCTYPE|ENTITY)\b", data, re.I):
         raise ValueError("Unsafe SVG declaration")
@@ -243,6 +243,8 @@ def audit(data, registry=None):
         if approach.key in openings:
             openings[approach.key].update(status=approach.status, detail=approach.detail,
                                           surfaces=list(approach.surfaces))
+    coverage["routes"], landings = walk_routes.scan(
+        root, approaches, openings, (registry or {}).get("objects", {}), emit)
     coverage["paint_shapes"] = check_paint(root, emit)
     coverage["accessible_symbols"] = accessible_marking.scan(root, emit)
     for name, module in (("edge", edge_quality), ("surface", surface_quality), ("parking", parking_quality),
@@ -260,7 +262,8 @@ def audit(data, registry=None):
     return {"ok": not counts["error"], "map_hash": sha256(data).hexdigest(),
             "objects": sum(bool(g.get("data-object-id")) for g in root.iter()),
             "categories": GROUPS, "coverage": coverage, "errors": counts["error"],
-            "review": counts["review"], "issues": issues, "openings": list(openings.values())}
+            "review": counts["review"], "issues": issues, "openings": list(openings.values()),
+            "landings": landings}
 
 
 def compare(previous, current):

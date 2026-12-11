@@ -149,12 +149,21 @@
       <path data-zone-outline-halo fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" vector-effect="non-scaling-stroke" opacity=".9"/>
       <path data-zone-outline fill="none" stroke="#2e7158" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
     </svg>
+    <svg id="rv-route-overlay" class="rv-zone-overlay" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" visibility="hidden"
+         fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path stroke="#102c30" stroke-width="7" vector-effect="non-scaling-stroke"/>
+      <path id="rv-route-line" stroke="#52f3c6" stroke-width="3.5" vector-effect="non-scaling-stroke"/>
+      <path data-endpoints stroke="#102c30" stroke-width="18" vector-effect="non-scaling-stroke"/>
+      <path data-start stroke="#52f3c6" stroke-width="11" vector-effect="non-scaling-stroke"/>
+      <path data-finish stroke="#ffda88" stroke-width="11" vector-effect="non-scaling-stroke"/>
+    </svg>
     <div data-audit-pin hidden aria-hidden="true"></div>
     <section id="rv-audit" data-audit-panel hidden aria-label="Plano patikra">
       <div class="rv-audit-row"><strong>Plano patikra</strong><button class="rv-control" type="button" data-audit-close aria-label="Uždaryti patikrą">×</button></div>
       <div class="rv-audit-modes" role="group" aria-label="Patikros režimas">
         <button type="button" data-audit-issues aria-pressed="true">Radiniai</button>
         <button type="button" data-audit-doors aria-pressed="false">Įėjimai</button>
+        <button type="button" data-audit-routes id="rv-audit-routes" aria-pressed="false">Maršrutai</button>
       </div>
       <p data-audit-summary role="status"></p>
       <select class="rv-zone-select" data-audit-filter aria-label="Patikros sritis"></select>
@@ -765,6 +774,7 @@
       const url = new URL(location.href);
       const fragment = new URLSearchParams(url.hash.slice(1));
       fragment.set('view', box.map(value => Number(value.toFixed(5))).join(','));
+      if (activeRoute) fragment.set('route', activeRoute); else fragment.delete('route');
       if (isFull) fragment.set('full', '1'); else fragment.delete('full');
       if (selectedZone) fragment.set('zone', selectedZone.code); else fragment.delete('zone');
       url.hash = fragment.toString();
@@ -775,7 +785,9 @@
     const auditPanel = root.querySelector('[data-audit-panel]');
     const auditButton = root.querySelector('[data-audit-toggle]');
     const auditPin = root.querySelector('[data-audit-pin]');
+    const routeOverlay = root.querySelector('#rv-route-overlay');
     let auditPoint = null;
+    let activeRoute = '', fitTrace = null;
     const movePin = () => {
       if (!auditPoint) return;
       const { w, h } = dimensions();
@@ -793,6 +805,12 @@
     const closeAudit = () => {
       if (!auditPanel) return;
       auditPanel.hidden = auditPin.hidden = true;
+      routeOverlay.setAttribute('visibility', 'hidden');
+      fitTrace = null;
+      if (activeRoute) {
+        activeRoute = '';
+        writeViewLink();
+      }
       auditPoint = null;
       auditButton.setAttribute('aria-expanded', 'false');
     };
@@ -802,7 +820,7 @@
       const summary = field('summary');
       const message = field('message');
       const back = field('back'), next = field('next');
-      const doors = field('doors'), issues = field('issues');
+      const doors = field('doors'), issues = field('issues'), routes = field('routes');
       const profile = {sliding:'Slankiosios durys', plain:'Durys', loading:'Krovos vartai', covered:'Durys po stogu'};
       // Short display names only. Position, span, inspection result and source
       // status always come from the report for the current drawing.
@@ -819,9 +837,49 @@
         ['roof-ce1-access-west-door','Priestatas · vakarų pusė'],
         ['door-081E37ED','Techninis pastatas']
       ]);
-      let data, items = [], position = 0, entrances = false, loadId = 0;
+      let data, items = [], position = 0, entrances = false, routing = false, loadId = 0;
+      const validRoute = route => route && ['crossing','local'].includes(route.status) &&
+        Number.isFinite(route.length) && route.length > 0 && Array.isArray(route.via) &&
+        Array.isArray(route.points) && route.points.length >= 2 &&
+        route.points.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite));
+      const routeCamera = points => {
+        const {width, height} = bounds();
+        const side = width >= 840 || (width >= 690 && height <= 500);
+        const right = side ? auditPanel.offsetWidth + 18 : 0;
+        const top = side ? 0 : auditPanel.offsetHeight + 18;
+        const bottom = root.querySelector('.rv-controls').offsetHeight + 18;
+        const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
+        const x1 = Math.min(...xs), x2 = Math.max(...xs), y1 = Math.min(...ys), y2 = Math.max(...ys);
+        // Include the threshold and nearby stripes, even on a short route.
+        const span = clamp(height * Math.max(
+          (x2-x1+6)/Math.max(1,width-right-72), (y2-y1+6)/Math.max(1,height-top-bottom-72)));
+        return {x:(x1+x2+right*span/height)/2, y:(y1+y2+(bottom-top)*span/height)/2, span};
+      };
+      const trace = (route, number) => {
+        const points = route.points;
+        const path = 'M' + points.join(' L');
+        const dot = p => 'M' + p + 'h0';
+        const start = dot(points[0]), finish = dot(points.at(-1));
+        routeOverlay.querySelector('path').setAttribute('d', path);
+        routeOverlay.querySelector('#rv-route-line').setAttribute('d', path);
+        routeOverlay.querySelector('[data-endpoints]').setAttribute('d', start + finish);
+        routeOverlay.querySelector('[data-start]').setAttribute('d', start);
+        routeOverlay.querySelector('[data-finish]').setAttribute('d', finish);
+        const local = route.status === 'local';
+        const via = route.via.map(key => ({steps:'laiptai', ramp:'pandusas', recess:'įduba po stogu'})[key]).filter(Boolean);
+        field('index').textContent = number + 'Apie ' + Math.round(route.length) + ' m' + (via.length ? ' · ' + via.join(', ') : '');
+        message.textContent = local ? 'Iki kiemo tako. Jungties su pažymėta perėja plane nerasta.'
+          : 'Nuo durų iki perėjos prieigos.';
+        field('source').textContent = 'Tikrinta plane. Aukščiai ir kliūtys vietoje nepatvirtinti.';
+        camera = routeCamera(points);
+        fitTrace = () => { camera = routeCamera(points); draw(); };
+        routeOverlay.setAttribute('visibility','visible');
+      };
       const showItem = step => {
         auditPoint = null;
+        activeRoute = '';
+        fitTrace = null;
+        routeOverlay.setAttribute('visibility','hidden');
         auditPin.hidden = true;
         auditPin.removeAttribute('style');
         field('source').textContent = '';
@@ -846,11 +904,19 @@
           message.textContent = issue.message + (issue.note ? ' Peržiūrėta. ' + issue.note : '');
           field('index').textContent = number + data.categories[issue.category];
         }
-        auditPoint = issue;
-        auditPin.hidden = false;
         selectedZone = null;
         renderZone();
         isFull = isZoneFit = false;
+        if (routing && validRoute(issue.route)) {
+          activeRoute = issue.id;
+          trace(issue.route, number);
+          draw();
+          saveCamera();
+          return;
+        }
+        if (routing) message.textContent = 'Vientisas maršrutas nepatvirtintas. Patikrinkite tako jungtis.';
+        auditPoint = issue;
+        auditPin.hidden = false;
         const span = clamp(Math.max(6, (issue.width || 0) * 2) / Math.min(1, aspect()));
         const {width, height} = bounds();
         const side = width >= 840 || (width >= 690 && height <= 500);
@@ -862,7 +928,6 @@
       };
       const filter = () => {
         if (entrances) {
-          items = data.openings;
           position = Math.max(0, items.findIndex(item => item.id === picker.value));
         } else {
           items = data.issues.filter(item => !picker.value || item.category === picker.value);
@@ -870,17 +935,24 @@
         }
         showItem(0);
       };
-      const switchMode = useDoors => {
+      const switchMode = (useDoors, useRoutes = false, focusId = '') => {
+        const previous = focusId || (entrances && useDoors ? picker.value : '');
         entrances = useDoors;
+        routing = useRoutes;
         issues.setAttribute('aria-pressed', String(!entrances));
-        doors.setAttribute('aria-pressed', String(entrances));
-        picker.setAttribute('aria-label', entrances ? 'Pasirinkite įėjimą arba vartus' : 'Patikros sritis');
+        doors.setAttribute('aria-pressed', String(entrances && !routing));
+        routes.setAttribute('aria-pressed', String(routing));
+        field('focus').textContent = routing ? 'Visas maršrutas' : 'Rodyti vietą';
+        picker.setAttribute('aria-label', routing ? 'Maršruto pradžia' : entrances ? 'Pasirinkite įėjimą arba vartus' : 'Patikros sritis');
         picker.replaceChildren();
         const option = (key, name) => picker.appendChild(new Option(name,key));
         if (entrances) {
-          data.openings.forEach((p,i) => option(p.id, labels.get(p.id) || profile[p.profile] + ' · ' + (i+1)));
-          const ok = data.openings.filter(p => p.status === 'ok' && p.mounted).length;
-          summary.textContent = 'Vientisos prieigos plane · ' + ok + ' iš ' + data.openings.length;
+          items = routing ? data.openings.filter(p => p.profile !== 'loading') : data.openings;
+          items.forEach((p,i) => option(p.id, labels.get(p.id) || profile[p.profile] + ' · ' + (i+1)));
+          if (items.some(p => p.id === previous)) picker.value = previous;
+          const ok = items.filter(p => routing ? validRoute(p.route) && p.route.status === 'crossing'
+            : p.status === 'ok' && p.mounted).length;
+          summary.textContent = (routing ? 'Iki perėjos veda ' : 'Vientisos prieigos plane · ') + ok + ' iš ' + items.length + (routing ? ' maršrutų.' : '');
         } else {
           for (const [key, name] of [['','Visos sritys'], ...Object.entries(data.categories)]) {
             option(key, name + ' (' + data.issues.filter(p => !key || p.category === key).length + ')');
@@ -891,6 +963,7 @@
       };
       issues.addEventListener('click', () => switchMode(false));
       doors.addEventListener('click', () => switchMode(true));
+      routes.addEventListener('click', () => switchMode(true, true));
       picker.addEventListener('change', filter);
       back.addEventListener('click', () => showItem(-1));
       next.addEventListener('click', () => showItem(1));
@@ -898,6 +971,7 @@
       field('close').addEventListener('click', () => { closeAudit(); auditButton.focus(); });
       auditButton.addEventListener('click', async () => {
         if (!auditPanel.hidden) { closeAudit(); return; }
+        const requested = new URLSearchParams(location.hash.slice(1)).get('route');
         setPanelOpen(false);
         auditPanel.hidden = false;
         auditButton.setAttribute('aria-expanded','true');
@@ -905,7 +979,7 @@
         const request = ++loadId;
         message.textContent = field('index').textContent = field('source').textContent = '';
         picker.replaceChildren();
-        doors.disabled = issues.disabled = picker.disabled = back.disabled = next.disabled = field('focus').disabled = true;
+        routes.disabled = doors.disabled = issues.disabled = picker.disabled = back.disabled = next.disabled = field('focus').disabled = true;
         const hash = root.dataset.mapHash;
         try {
           const response = await fetch(new URL('quality.' + hash + '.json?v=' + root.dataset.revision, baseUrl), {cache:'no-cache'});
@@ -923,8 +997,13 @@
             Array.isArray(p.axis) && p.axis.length === 4 && p.axis.every(Number.isFinite));
           if (valid) data.openings.sort((a,b) => rank(a)-rank(b));
           doors.disabled = !valid || !data.openings.length;
+          routes.disabled = doors.disabled || !data.openings.some(p => p.profile !== 'loading' && p.route);
           picker.disabled = issues.disabled = false;
-          switchMode(entrances && !doors.disabled);
+          if (requested && !routes.disabled && data.openings.some(p => p.id === requested && p.route)) {
+            switchMode(true, true, requested);
+          } else {
+            switchMode(entrances && !doors.disabled, routing && !routes.disabled);
+          }
         } catch {
           if (request === loadId && hash === root.dataset.mapHash) summary.textContent = 'Šios versijos patikra nepasiekiama. Atverkite iš naujo.';
         }
@@ -940,6 +1019,7 @@
       if (root.dataset.kerbDetail !== detail) root.dataset.kerbDetail = detail;
       canvas.setAttribute('viewBox', box.join(' '));
       zoneOverlay.setAttribute('viewBox', box.join(' '));
+      if (routeOverlay?.getAttribute('visibility') === 'visible') routeOverlay.setAttribute('viewBox', box.join(' '));
       root.dataset.viewBox = box.join(',');
       root.dataset.viewCenter = [camera.x, camera.y].join(',');
       root.dataset.viewSpan = String(camera.span);
@@ -1114,7 +1194,7 @@
       }
     });
     if (typeof ResizeObserver === 'function') new ResizeObserver(() => {
-      if (isFull) showFull(); else if (isZoneFit) fitZone(); else draw();
+      if (isFull) showFull(); else if (isZoneFit) fitZone(); else if (fitTrace) fitTrace(); else draw();
       beginGesture();
     }).observe(canvas);
     // Restore only the camera; the drawing always comes from the published release.
@@ -1149,11 +1229,18 @@
       } else if (fragment.has('zone') && selectedZone) fitZone();
     };
     readViewLink();
-    window.addEventListener('hashchange', () => { readViewLink(); if (isFull) showFull(); else draw(); });
+    window.addEventListener('hashchange', () => {
+      activeRoute = '';
+      closeAudit();
+      readViewLink();
+      if (isFull) showFull(); else draw();
+      if (new URLSearchParams(location.hash.slice(1)).has('route')) auditButton?.click();
+    });
     if (isFull) showFull(); else draw();
     window.addEventListener('pagehide', saveCamera);
     document.addEventListener('visibilitychange', () => { if (document.hidden) saveCamera(); });
     const baseUrl = new URL('./', location.href);
+    if (new URLSearchParams(location.hash.slice(1)).has('route')) auditButton?.click();
     // Keep the address simple after a versioned viewer has loaded.
     if (/\/index\.[a-f0-9]{64}\.html$/.test(location.pathname)) {
       history.replaceState(null, '', baseUrl.pathname + location.hash);

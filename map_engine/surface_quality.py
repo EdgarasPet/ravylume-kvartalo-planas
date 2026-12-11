@@ -13,7 +13,7 @@ from shapely import STRtree, make_valid, union_all
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import nearest_points
 
-from .geometry import IDENTITY, _numbers, compose, local_name, parse_transform, transform_point
+from .geometry import IDENTITY, _numbers, compose, local_name, parse_transform, path_bounds, transform_point
 from .zones import _linear_paths
 
 # Review tolerances in metres, not construction standards.
@@ -72,7 +72,7 @@ def _polygons(geom):
             yield from _polygons(part)
 
 
-def _shape(node, matrix):
+def _shape(node, matrix, *, sample_curves=False):
     tag = local_name(node.tag)
     if tag == "rect":
         if node.get("rx") or node.get("ry"):
@@ -85,7 +85,15 @@ def _shape(node, matrix):
         rings = [(list(zip(values[::2], values[1::2])), True)]
     elif tag == "path":
         # Do not substitute straight chords for unsupported curved paths.
-        rings = _linear_paths(node.get("d", ""))
+        try:
+            rings = _linear_paths(node.get("d", ""))
+        except ValueError:
+            if not sample_curves:
+                raise
+            samples = []
+            path_bounds(node.get("d", ""), matrix, closed_rings=samples)
+            rings = [(pts, True) for pts in samples]
+            matrix = IDENTITY  # already sampled in plan metres
     else:
         return None
     parts = []
@@ -122,7 +130,7 @@ def _masks(node, matrix, fill):
                     yield LineString(pts + pts[:int(closed)]).buffer(width/2, cap_style="flat")
 
 
-def _sheets(root, masks):
+def _sheets(root, masks, *, routing=False):
     # A clipping contour in defs is not ground. Restrict the district to its
     # inscribed approximation, avoiding pins just outside the live viewport.
     district = next((x for x in root.iter() if x.get("id") == "district"), None)
@@ -133,6 +141,8 @@ def _sheets(root, masks):
             float(circle.get("r")), quad_segs=256)
 
     def visit(n, key=None, kind=None, matrix=IDENTITY, clipped=False, fill="none"):
+        if routing and "data-entry-canopy" in n.attrib:
+            return
         if local_name(n.tag) in {"defs", "mask", "symbol", "clipPath", "pattern"}:
             return
         if n.get("display") == "none" or n.get("visibility") == "hidden" or n.get("opacity") == "0":
@@ -152,7 +162,7 @@ def _sheets(root, masks):
         material = _kind(fill, kind, n.get("data-part"))
         if key and material and n.get("fill-opacity") != "0":
             try:
-                shape = _shape(n, matrix)
+                shape = _shape(n, matrix, sample_curves=routing)
             except ValueError:
                 shape = None
             if shape is not None:

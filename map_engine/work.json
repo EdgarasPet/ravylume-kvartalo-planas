@@ -2,9 +2,9 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K46 · Visų pažymėtų angų prieigos, šiaurinis slenkstis ir metalinių laiptų turėklai",
+  "current_task": "K47 · Patikrinti ir rodyti pėsčiųjų maršrutus nuo visų pažymėtų durų iki takų bei perėjų",
   "current_zone": "whole-district",
-  "next_action": "K47 · Patikrinti maršrutus nuo pažymėtų įėjimų iki perėjų ir takų, įskaitant išskaidytus vejos kampus. Šiaurinių angų padėtį keisti tik turint naujesnį šaltinį.",
+  "next_action": "K48 · Patikrinti ilgą apėjimą nuo vakarinio priestato ir atskirti maršrutus be laiptų. Techninio pastato jungčiai per gatvę reikia naujo šaltinio.",
   "checkpoint_map_hash": "93094f98b8b86515eee4572e1f5584643496f4776d184289c92fcfbd7330bcd4",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",

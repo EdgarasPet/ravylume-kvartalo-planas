@@ -322,6 +322,15 @@ test('real build embeds safely escaped metadata in its checksum and preserves au
       assert.ok(audit.openings.length > 0 && audit.openings.every(p => p.mounted && p.axis.length === 4));
       assert.equal(audit.coverage.entrances.connected, audit.openings.filter(p => p.status === 'ok').length);
       assert.ok(html.includes('data-audit-doors'));
+      assert.ok(html.includes('id="rv-audit-routes"') && html.includes('id="rv-route-line"'));
+      const pedestrians = audit.openings.filter(p => p.profile !== 'loading');
+      assert.equal(audit.coverage.routes.linked, pedestrians.length);
+      assert.equal(audit.coverage.routes.landings, Object.keys(audit.landings).length);
+      for (const {route} of pedestrians) {
+        assert.ok(route.length > 0 && route.points.length > route.lead_points);
+        if (route.status === 'crossing') assert.deepEqual(route.points.at(-1), audit.landings[route.target]);
+        else assert.equal(route.status, 'local');
+      }
       assert.ok(fs.readFileSync(path.join(temporary, 'public/planas/map.' + release.map_hash + '.svg')).equals(original));
       assert.ok(fs.readFileSync(path.join(temporary, 'planas/map.svg')).equals(original));
       assert.equal(fs.readFileSync(path.join(temporary, 'public/planas/index.' + release.viewer_hash + '.html'), 'utf8'), html);

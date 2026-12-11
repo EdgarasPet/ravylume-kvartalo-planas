@@ -1,4 +1,5 @@
 {
+  "allowed_local_routes": ["door-081E37ED"],
   "minimum_coverage": {
     "viewer.junctions": 208,
     "viewer.paired": 259,
@@ -9,6 +10,10 @@
     "quality.entrances.connected": 11,
     "quality.stair_rails.rails": 4,
     "quality.stair_rails.joined": 2,
+    "quality.routes.pedestrian_starts": 10,
+    "quality.routes.linked": 10,
+    "quality.routes.to_crossing": 9,
+    "quality.routes.landings": 6,
     "quality.parking.marked_rows": 14,
     "quality.curves.junctions": 191,
     "quality.corridors.road_dashes": 35,

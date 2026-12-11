@@ -28,7 +28,27 @@ class ApproachTests(unittest.TestCase):
         self.assertEqual(counts["axes"], counts["checked"]+counts["ambiguous"]+counts["unsupported"])
         self.assertEqual(counts["connected"], int(expected == "ok"))
         self.assertEqual(counts["gaps"], int(expected == "gap"))
+        if expected != "ok" or items[0].profile == "loading":
+            self.assertEqual(items[0].lead, ())
+            self.assertEqual(items[0].via, "unknown")
         return items[0]
+
+    def test_lead_begins_at_frame_face_and_joins_inside_walk(self):
+        for profile in ("plain", "sliding"):
+            item = self.check(WALL + door(profile) + slab(), "ok")
+            self.assertEqual(item.lead, ((3., -.1), (3., -.85)))
+            self.assertEqual(item.via, "walk")
+        # A harmless seam is not a suitable routing anchor.
+        item = self.check(WALL + door() + slab("near", end=.847) + slab(start=.853), "ok")
+        self.assertAlmostEqual(item.lead[-1][1], -.75)
+
+    def test_lead_follows_actual_world_transform_and_clear_side(self):
+        group = '<g transform="translate(9 5) rotate(90) scale(-1 2)">' + WALL + door("sliding") + slab()
+        item = self.check(group + '</g>', "ok")
+        self.assertEqual(len(item.lead), 2)
+        for point, expected_x in zip(item.lead, (9.20, 9.95)):
+            self.assertAlmostEqual(point[0], expected_x)
+            self.assertAlmostEqual(point[1], 2.)
 
     def test_covered_walk_must_reach_exterior_face_of_sliding_frame(self):
         canopy = '<g data-object-id="canopy"><rect y="-2" width="6" height="2" fill="#999"/></g>'
@@ -67,7 +87,10 @@ class ApproachTests(unittest.TestCase):
         porch = ('<g data-object-id="porch"><g data-hidden-part="coveredStair">'
                  '<path d="M1 0H5V-1.42H1Z"/></g></g>')
         opening = porch + door("covered", content='<g data-opening="porch"/>')
-        self.check(opening + slab(start=1.42, end=3), "ok")
+        for role, via in (("coveredStair", "steps"), ("recess", "recess")):
+            item = self.check(opening.replace("coveredStair", role) + slab(start=1.42, end=3), "ok")
+            self.assertEqual(item.via, via)
+            self.assertEqual(item.lead, ((3., -.1), (3., -1.42), (3., -2.17)))
         self.check(opening + slab(start=1.73, end=3), "gap", "access.approach_gap")
 
     def test_service_landing_and_stair_must_join_before_the_walk(self):
@@ -76,6 +99,11 @@ class ApproachTests(unittest.TestCase):
         stairs = slab("steps", "detail", 1, 1.9, role="staffStair")
         item = self.check(entry + landing + stairs, "ok")
         self.assertEqual(set(item.surfaces), {"deck", "steps", "walk"})
+        self.assertEqual(item.via, "steps")
+        self.assertEqual(len(item.lead), 4)
+        for (x, y), depth in zip(item.lead, (.10, 1., 1.90, 2.22)):
+            self.assertAlmostEqual(x, 3.)
+            self.assertAlmostEqual(y, -depth)
         self.check(entry + landing, "gap", "access.approach_gap")
         hidden = '<g display="none">' + landing + '</g>'
         self.check(entry + hidden + stairs, "gap", "access.approach_gap")
