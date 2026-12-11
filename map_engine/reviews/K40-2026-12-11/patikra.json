@@ -1,0 +1,54 @@
+{
+  "map_sha256": "d873d3dd9ff5d9f114cab4927294a43ca6fb86497cccf0d78cf7e9677a4359c3",
+  "plan_viewboxes": [
+    [
+      76,
+      196,
+      40,
+      27.2
+    ],
+    [
+      88,
+      207.5,
+      8,
+      5.44
+    ],
+    [
+      88,
+      212.4,
+      8,
+      5.44
+    ]
+  ],
+  "atlas_views": {
+    "east": "https://maps.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A95.56585225444786%2C%22scale%22%3A155%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351923.4104973497%2C%22y%22%3A7505223.226326965%2C%22z%22%3A18%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351955.198041587%2C%22y%22%3A7505226.323996829%2C%22z%22%3A26%7D%2C%22heading%22%3A264.43414774555214%2C%22tilt%22%3A66.07025902395318%7D%7D",
+    "north": "https://maps.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A139.40963032508543%2C%22scale%22%3A155%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351923.263710769%2C%22y%22%3A7505226.773994575%2C%22z%22%3A18%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351946.9436248336%2C%22y%22%3A7505254.411224264%2C%22z%22%3A28%7D%2C%22heading%22%3A220.59036967491457%2C%22tilt%22%3A64.01677663553143%7D%7D"
+  },
+  "ground_floor_sheet": {
+    "pdf_page": 10,
+    "detail_clip_pdf_points": [
+      410,
+      800,
+      540,
+      1270
+    ],
+    "scale": 2,
+    "wall_end_y_px": [
+      930,
+      7
+    ],
+    "opening_centres_y_px": [
+      426,
+      210
+    ],
+    "estimated_widths_px": [
+      48,
+      65
+    ]
+  },
+  "errors": 0,
+  "reviewed_findings": [
+    "852ac39daf6d74873fb8",
+    "b8be4291f8e3bbfb3128"
+  ]
+}

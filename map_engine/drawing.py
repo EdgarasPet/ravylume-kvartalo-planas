@@ -232,6 +232,50 @@ def _stroke(spec, kind, filled=False):
     return {"stroke": stroke, "stroke-width": _fmt(width), "stroke-linecap": "round", "stroke-linejoin": "round"}
 
 
+def _wall_threshold(group, spec, svg, registry):
+    """Place a schematic sill on a named straight footprint edge in map metres."""
+    from .zones import ZoneError, _Document, _area, _linear_paths, _shape
+
+    owner = _text(spec.get("building"), "building")
+    start = _point(spec.get("wall_start"), "wall_start")
+    end = _point(spec.get("wall_end"), "wall_end")
+    try:
+        document = _Document(ET.tostring(svg))
+        building = document.objects.get(owner)
+        if building is None or (building.get("data-kind") or registry.get("objects", {}).get(owner, {}).get("kind")) != "building":
+            raise DrawingError("building must refer to a mapped building")
+        path = next((child for child in building if child.tag.rsplit("}", 1)[-1] == "path"), None)
+        record = next((r for r in document.records if r.element is path), None)
+        if record is None or record.matrix != (1, 0, 0, 1, 0, 0):
+            raise DrawingError("Building requires a footprint in map coordinates")
+        rings = _linear_paths(path.get("d", ""))
+        shape = _shape(record)
+    except ZoneError as exc:
+        raise DrawingError("Building requires a measurable straight footprint edge") from exc
+    if not shape or len(rings) != 1 or not rings[0][1]:
+        raise DrawingError("Building requires one visible closed footprint")
+    ring = rings[0][0]
+    edges = list(zip(ring, ring[1:] + ring[:1]))
+    if (start, end) not in edges and (end, start) not in edges:
+        raise DrawingError("Wall endpoints must select one existing footprint edge")
+    # Account for ring winding and caller direction when placing the exterior sill.
+    outside = -1 if (_area(ring) > 0) == ((start, end) in edges) else 1
+    length = math.dist(start, end)
+    offset = _number(spec.get("offset"), "offset")
+    width = _number(spec.get("width"), "width", positive=True)
+    if not length or offset - width / 2 < 0 or offset + width / 2 > length:
+        raise DrawingError("The complete door opening must fit on the selected wall")
+    dx, dy = end[0] - start[0], end[1] - start[1]
+    center = (start[0] + dx * offset / length, start[1] + dy * offset / length)
+    face = outside * ((shape.straight_radius if shape.straight_radius is not None else shape.radius) + .105)
+    center = (center[0] - dy * face / length, center[1] + dx * face / length)
+    frame = _frame(center, math.degrees(math.atan2(dy, dx)))
+    half = width / 2
+    group.set("data-host-building", owner)
+    _polygon(group, _rect(frame, -half, -.105, half, .105), "#465453", **{"data-part": "threshold"})
+    _polygon(group, _rect(frame, -.90 * half, -.035, .90 * half, .035), "#bcc3bd")
+
+
 def make_request(repo: Path, spec: dict) -> dict:
     """Return a JSON-serializable add_object request; perform no writes.
 
@@ -247,13 +291,14 @@ def make_request(repo: Path, spec: dict) -> dict:
         raise DrawingError("Drawing spec field names must be strings")
     shape = spec.get("type")
     fields = {
+        "wall-threshold": {"building", "wall_start", "wall_end", "offset", "width"},
         "polygon": {"points", "material_id", "stroke", "stroke_width"},
         "polyline": {"points", "stroke", "stroke_width"},
         "rectangle": {"center", "width", "depth", "angle", "material_id", "stroke", "stroke_width"},
         "parking-row": {"center", "width", "depth", "angle", "count", "line_width", "footprint", "material_id"},
     }
     if not isinstance(shape, str) or shape not in fields:
-        raise DrawingError("type must be polygon, polyline, rectangle or parking-row")
+        raise DrawingError("Unsupported drawing type: " + str(shape))
     common = {"type", "id", "name", "kind", "source", "status", "title", "reason", "units"}
     unknown = set(spec) - common - fields[shape]
     if unknown:
@@ -279,7 +324,11 @@ def make_request(repo: Path, spec: dict) -> dict:
     group = ET.Element("g", {"data-object-id": object_id, "data-name": name,
         "data-kind": kind, "data-source-status": status, "data-source": source})
     details = ""
-    if shape in {"polygon", "polyline"}:
+    if shape == "wall-threshold":
+        if kind != "door":
+            raise DrawingError("wall-threshold must have kind door")
+        _wall_threshold(group, spec, svg, registry)
+    elif shape in {"polygon", "polyline"}:
         points = _points(spec.get("points"), "points", polygon=shape == "polygon")
         if shape == "polygon":
             _polygon(group, points, _material(registry, svg, spec.get("material_id")), **_stroke(spec, kind, filled=True))

@@ -65,7 +65,7 @@ Eksportas nepakeičia originalo. Dėl stroke/clipping neaiškumo jis išlaiko ob
 
 ## 2. Parengti tikslų pasiūlymą
 
-`make` palaiko `polygon`, `polyline`, pasuktą `rectangle` ir projektinę `parking-row`. Visa specifikacija pateikiama metrais, su aiškiu vardu, šaltiniu ir statusu. Parkavimo eilė privalo turėti pateiktą paprastą kontūrą; netelpant matmenys ar vietų skaičius automatiškai nemažinami. `DESIGN-DNA.md` aprašo visus laukus ir patikros ribas.
+`make` palaiko `polygon`, `polyline`, pasuktą `rectangle`, pastato sienos slenkstį `wall-threshold` ir projektinę `parking-row`. Visa specifikacija pateikiama metrais, su aiškiu vardu, šaltiniu ir statusu. Parkavimo eilė privalo turėti pateiktą paprastą kontūrą; netelpant matmenys ar vietų skaičius automatiškai nemažinami. `DESIGN-DNA.md` aprašo visus laukus ir patikros ribas.
 
 ```bash
 python -m map_engine.cli --output-json .map-work/request.json make .map-work/spec.json

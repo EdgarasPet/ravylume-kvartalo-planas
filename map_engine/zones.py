@@ -603,6 +603,7 @@ class _Shape:
     radius: float
     bbox: list
     conservative: bool = False
+    straight_radius: float | None = None
 
 
 def _shape(record):
@@ -688,6 +689,7 @@ def _shape(record):
     determinant = (a*d-b*c)**2
     stretch = math.sqrt(max(0., (trace+math.sqrt(max(0., trace*trace-4*determinant)))/2))
     radius = width/2*stretch
+    straight_radius = None if approximate else radius
     if radius:
         factor = math.sqrt(2.) if style.get("stroke-linecap", "butt") == "square" else 1.
         if style.get("stroke-linejoin", "miter") == "miter" and any(len(p) > 2 for p, _, _ in result):
@@ -696,7 +698,7 @@ def _shape(record):
         approximate = True
     box = _bbox([point for points, _, _ in result for point in points])
     box = [box[0]-radius, box[1]-radius, box[2]+radius, box[3]+radius]
-    return _Shape(result, radius, box, approximate)
+    return _Shape(result, radius, box, approximate, straight_radius)
 
 
 def _shape_inside(shape, polygon):
@@ -771,6 +773,23 @@ def _polygons_overlap(first, second, eps):
     return False
 
 
+def _stroke_overlaps_fill(shape, line, closed, polygon, eps):
+    """Bound straight stroke bodies separately from joins and end caps."""
+    if not shape.radius:
+        return False
+    if any(_point_inside(p, polygon, eps, strict=True) for p in line):
+        return True
+    radius = shape.radius if shape.straight_radius is None else shape.straight_radius
+    boundary = list(_edges(polygon))
+    if any(_segment_distance(*ab, *cd, eps) < radius-eps
+           for ab in _edges(line, closed) for cd in boundary):
+        return True
+    # Extra reach from a miter or square cap is local to the vertex.
+    return shape.radius > radius and any(
+        _point_segment_distance(vertex, *cd) < shape.radius-eps
+        for vertex in line for cd in boundary)
+
+
 def _shapes_overlap(first, second):
     if not bbox_intersects(first.bbox, second.bbox):
         return False
@@ -779,13 +798,9 @@ def _shapes_overlap(first, second):
         for b, closed_b, fill_b in second.parts:
             if fill_a and fill_b and _polygons_overlap(a, b, eps):
                 return True
-            if first.radius and fill_b and (any(_point_inside(p, b, eps, strict=True) for p in a)
-                                           or any(_segment_distance(*ab, *cd, eps) < first.radius-eps
-                                                  for ab in _edges(a, closed_a) for cd in _edges(b))):
+            if fill_b and _stroke_overlaps_fill(first, a, closed_a, b, eps):
                 return True
-            if second.radius and fill_a and (any(_point_inside(p, a, eps, strict=True) for p in b)
-                                            or any(_segment_distance(*ab, *cd, eps) < second.radius-eps
-                                                   for ab in _edges(a) for cd in _edges(b, closed_b))):
+            if fill_a and _stroke_overlaps_fill(second, b, closed_b, a, eps):
                 return True
             if first.radius and second.radius and any(
                     _segment_distance(*ab, *cd, eps) < first.radius+second.radius-eps

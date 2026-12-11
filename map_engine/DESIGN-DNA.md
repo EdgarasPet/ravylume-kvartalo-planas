@@ -230,6 +230,7 @@ koordinatės automatiškai nekonvertuojamos.
 | `polygon` | `points`: bent trys paprasto poligono viršūnės | Privalomas esamas `material_id`; numatytoji kraštinė nematoma. |
 | `polyline` | `points`: bent du skirtingi gretimi taškai | `stroke`, `stroke_width`; numatytasis dažų plotis 0,12 m. |
 | `rectangle` | `center`, teigiami `width`, `depth`; pasirinktinai `angle` | Privalomas esamas `material_id`; numatytoji kraštinė nematoma. |
+| `wall-threshold` | `kind="door"`, `building`, `wall_start`, `wall_end`, `offset`, `width` | Abu galai turi sutapti su vienos tiesios pastato sienos viršūnėmis. Atstumas iki durų vidurio matuojamas nuo pirmo galo. Slenkstis glaudžiamas iš lauko pusės. |
 | `parking-row` | `center`, sveikas `count`, privalomas paprastas `footprint`; pasirinktinai `width`, `depth`, `line_width`, `angle` | Numatytoji medžiaga `parking-pavers`; baltas ženklinimas. |
 
 `angle` matuojamas laipsniais pagal laikrodžio rodyklę SVG sistemoje, kurioje

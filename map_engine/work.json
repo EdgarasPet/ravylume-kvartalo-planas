@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K39 · Pėsčiųjų kelias iki Maximos įėjimo ir kvartalo patikrų kalibravimas",
+  "current_task": "K40 · Maximos rytinio fasado durys",
   "current_zone": "whole-district",
-  "next_action": "Patikrinti pastatų prieigas, pradedant tikslintinais rytinio aptarnavimo fasado įėjimais.",
-  "checkpoint_map_hash": "46353614e76dea83aed2870353be11af0a401c00f090b5976373b4beda1db898",
+  "next_action": "Patikrinti šiaurinio fasado angas prie stovėjimo aikštelės.",
+  "checkpoint_map_hash": "d873d3dd9ff5d9f114cab4927294a43ca6fb86497cccf0d78cf7e9677a4359c3",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,

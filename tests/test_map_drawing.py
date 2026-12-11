@@ -76,6 +76,39 @@ class DrawingTests(unittest.TestCase):
         self.assertEqual(group[0].get("stroke-width"), "0.134")
         self.assertNotIn("vector-effect", group[0].attrib)
 
+    def test_wall_threshold_follows_a_selected_edge_in_either_direction(self):
+        self.svg.write_text(self.svg.read_text().replace(
+            '<g data-object-id="existing">', '<g data-object-id="host" data-kind="building">'
+            '<path d="M1 1L4 5L0 8Z"/></g><g data-object-id="existing">'))
+        spec = dict(type="wall-threshold", id="sill", name="Durys", kind="door", source="fixture",
+                    building="host", wall_start=[1, 1], wall_end=[4, 5], offset=2, width=1.2)
+        for start, end, offset in [([1, 1], [4, 5], 2), ([4, 5], [1, 1], 3)]:
+            _, group = self.result(dict(spec, wall_start=start, wall_end=end, offset=offset))
+            self.assertEqual(group.get("data-host-building"), "host")
+            corners = [tuple(map(float, s.split(","))) for s in group[0].get("points").split()]
+            self.assertAlmostEqual(sum(x for x, _ in corners) / 4, 2.284)
+            self.assertAlmostEqual(sum(y for _, y in corners) / 4, 2.537)
+            self.assertAlmostEqual(abs(corners[1][0] - corners[0][0]), .72)
+            self.assertAlmostEqual(abs(corners[1][1] - corners[0][1]), .96)
+        for changes in [dict(offset=.2), dict(offset=4.8), dict(wall_end=[2, 2]),
+                        dict(building="existing"), dict(kind="parking")]:
+            with self.subTest(changes=changes), self.assertRaises(DrawingError):
+                make_request(self.repo, dict(spec, **changes))
+
+    def test_miter_clearance_is_local_to_corners(self):
+        from map_engine.zones import _Shape, _shapes_overlap
+
+        perimeter = _Shape([([(0, 0), (10, 0), (10, 10), (0, 10)], True, True)],
+                           .4, [-.4, -.4, 10.4, 10.4], True, .1)
+        def panel(x, y):
+            return _Shape([([(x, y), (x+.1, y), (x+.1, y+.1), (x, y+.1)], True, True)],
+                          0, [x, y, x+.1, y+.1])
+        for x, y, overlap in [(5, -.2, False), (5, -.15, True),
+                              (-.2, -.2, True), (5, 5, True), (-.5, -.5, False)]:
+            door = panel(x, y)
+            self.assertEqual(_shapes_overlap(perimeter, door), overlap)
+            self.assertEqual(_shapes_overlap(door, perimeter), overlap)
+
     def test_rectangle_rotation_is_clockwise_in_svg_coordinates(self):
         _, group = self.result(self.spec("rectangle"))
         self.assertEqual(group[0].get("points"), "11,18 11,22 9,22 9,18")
