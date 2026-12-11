@@ -349,6 +349,20 @@ test('Kerb T junctions preserve the crossbar and ignore gaps, forks and crossing
   assert.equal(curve.getAttribute('data-kerb-return'),'0.00000');
   assert.match(curve.children[0].attrs.d,/ C/);
   assert.equal(curve.children[0].attrs.d,curve.children[1].attrs.d);
+  // Adjacent cubics must agree in tangent and second derivative.
+  const [origin,...segments] = curve.children[0].attrs.d.split(' C');
+  const points = [origin.slice(1).split(' ').map(Number)];
+  for (const segment of segments) {
+    const v = segment.split(' ').map(Number);
+    assert.equal(v.length,6);
+    for (let i=0;i<6;i+=2) points.push(v.slice(i,i+2));
+  }
+  assert.ok(segments.length>1);
+  for (let i=3;i<points.length-1;i+=3) for (const axis of [0,1]) {
+    const at = n => points[i+n][axis];
+    assert.ok(Math.abs(at(0)-at(-1)-(at(1)-at(0))) < 1e-7);
+    assert.ok(Math.abs(at(-2)-2*at(-1)-at(2)+2*at(1)) < 1e-7);
+  }
   assert.equal(garden.children[3].attrs.d,'M10 0 L14 0');
   assert.match(garden.children[1].attrs.d,/ L8 0$/);
   function draw(lines) {

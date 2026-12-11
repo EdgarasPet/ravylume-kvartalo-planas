@@ -21,6 +21,10 @@
     /* A canopy fragment clipped to the old verge cannot follow its new boundary. */
     #rv-plan-canvas:has([data-part="west-planted-buffer"][fill="url(#site-finish-lawn-_23819a78)"]) [data-object-id="h-foliage-court-re-a"] { display: none; }
     #rv-simple-plan #rv-plan-canvas.rv-dragging { cursor: grabbing; }
+    /* Keep a continuous concrete face when a joint is too small to read. */
+    #rv-simple-plan[data-kerb-detail="false"] #rv-plan-canvas [data-kerb-face] {
+      stroke-dasharray: none !important;
+    }
     /* K16. Only legacy pairs of open strokes, never filled polygons. */
     #rv-plan-canvas g[data-object-id]:not([data-kind="reference-line"]):has(> path:last-child:nth-of-type(2)[fill="none"][vector-effect="non-scaling-stroke"]:is([stroke="rgb(225, 207, 173)"],[stroke="rgb(201, 186, 161)"])) > path[fill="none"] {
       vector-effect: none;
@@ -182,6 +186,7 @@
           // Fit whole modules between ends, keeping the narrow transverse seam
           // away from corners. A short cut stone needs no extra seam.
           const pitch = length / Math.max(1, Math.round(length));
+          face.setAttribute('data-kerb-face','');
           face.style.strokeDasharray = pitch > .35 ? (pitch - .018) + ' .018' : 'none';
           face.style.strokeDashoffset = String((pitch - .018) / 2);
           rim.style.strokeLinecap = face.style.strokeLinecap = 'butt';
@@ -200,7 +205,7 @@
         if (ends.length !== 2 || ends[0].group.parentNode !== ends[1].group.parentNode) continue;
         for (const [edge,next] of [ends, [ends[1],ends[0]]]) {
           const d = edge.face.getAttribute('d');
-          if (!/^M[-.\d\s]+(?:Q[-.\d\s]+){2,6}$/.test(d) ||
+          if (!/^M[-.\d\s]+(?:Q[-.\d\s]+){1,8}$/.test(d) ||
               !/^M[-.\d\s]+L[-.\d\s]+$/.test(next.face.getAttribute('d')) ||
               edge.length < 3 || edge.length > 22 || next.length < 2.5 ||
               parseFloat(edge.face.getAttribute('stroke-width')) !== .134) continue;
@@ -211,7 +216,7 @@
       for (const [face, ends] of returns) {
         if (!ends[0] || !ends[1]) continue;
         const length = ends[0].edge.length;
-        const count = Math.ceil(length / .32);
+        const count = Math.ceil(length / .22);
         const step = length / count;
         const add = (a,b,f=1) => ({x:a.x+f*b.x, y:a.y+f*b.y});
         const delta = (a,b) => add(a,b,-1);
@@ -224,24 +229,75 @@
         });
         if (dir.some((v,i)=>!Number.isFinite(v.x) ||
             norm(delta(v,i ? delta(raw[count],raw[count-1]) : delta(raw[1],raw[0]))) > .34*step)) continue;
-        // Include three stations on each adjoining straight. Filtering the
-        // bend alone would force a second, opposite turn beside the joint.
+        // Minimise total squared displacement plus changes of the second
+        // difference over the entire return. Fix three stations at both
+        // ends so the cubic B-spline meets each straight at zero curvature.
+        const pad = 6;
         const sample = i => i < 0 ? add(raw[0],dir[0],i) :
           i > count ? add(raw[count],dir[1],i-count) : face.getPointAtLength(i*step);
-        const pts = Array.from({length:count+7},(_,i)=>
-          [1,4,6,4,1].reduce((q,w,j)=>add(q,sample(i+j-5),w/16),{x:0,y:0}));
-        const tangent = pts.map((p,i)=>i===0 ? dir[0] : i===pts.length-1 ? dir[1] :
-          scaled(delta(pts[i+1],pts[i-1]),.5));
-        const str = p => p.x+' '+p.y;
-        let path = 'M'+str(pts[0]), drift = 0;
-        for (let i=0;i<pts.length-1;i++) {
-          const a=pts[i], b=add(a,tangent[i],1/3), z=pts[i+1], c=add(z,tangent[i+1],-1/3);
-          path+=' C'+str(b)+' '+str(c)+' '+str(z);
-          for (let j=0;j<8;j++) {
-            const t=j/8, s=1-t;
-            const q=add(add(add(scaled(a,s*s*s),b,3*s*s*t),c,3*s*t*t),z,t*t*t);
-            drift=Math.max(drift,norm(delta(q,sample(i+t-3))));
+        const stations = Array.from({length:count+1+2*pad},(_,i)=>sample(i-pad));
+        const fit = radius => {
+          const n=stations.length-6, penalty=(radius/step)**6;
+          const rows=Array.from({length:n},(_,i)=>{
+            const row=new Float64Array(n+2);
+            row[i]=1;
+            row[n]=stations[i+3].x;
+            row[n+1]=stations[i+3].y;
+            return row;
+          });
+          const diff=[-1,3,-3,1];
+          for (let i=0;i<stations.length-3;i++) {
+            for (let j=0;j<4;j++) {
+              const row=rows[i+j-3];
+              if (!row) continue;
+              for (let k=0;k<4;k++) {
+                const index=i+k-3, weight=penalty*diff[j]*diff[k];
+                if (rows[index]) row[index]+=weight;
+                else {
+                  row[n]-=weight*stations[i+k].x;
+                  row[n+1]-=weight*stations[i+k].y;
+                }
+              }
+            }
           }
+          // Positive definite system with three off-diagonals on each side.
+          for (let i=0;i<n;i++) {
+            const row=rows[i], pivot=row[i];
+            for (let j=i+1;j<Math.min(n,i+4);j++) {
+              const factor=rows[j][i]/pivot;
+              for (let k=i+1;k<Math.min(n,i+4);k++) rows[j][k]-=factor*row[k];
+              for (const k of [n,n+1]) rows[j][k]-=factor*row[k];
+            }
+          }
+          const controls=stations.slice();
+          for (let i=n-1;i>=0;i--) {
+            const row=rows[i];
+            let q={x:row[n],y:row[n+1]};
+            for (let j=i+1;j<Math.min(i+4,n);j++) q=add(q,controls[j+3],-row[j]);
+            controls[i+3]=scaled(q,1/row[i]);
+          }
+          return controls;
+        };
+        const str = p => p.x+' '+p.y;
+        let path, drift, pts;
+        for (const radius of [.85,.60,.40]) {
+          const controls=fit(radius);
+          pts=controls.slice(1,-1).map((p,i)=>
+            add(p,add(delta(controls[i],p),delta(controls[i+2],p)),1/6));
+          path='M'+str(pts[0]);
+          drift=0;
+          for (let i=0;i<pts.length-1;i++) {
+            const a=pts[i], z=pts[i+1];
+            const b=add(controls[i+1],delta(controls[i+2],controls[i+1]),1/3);
+            const c=add(controls[i+2],delta(controls[i+1],controls[i+2]),1/3);
+            path+=' C'+str(b)+' '+str(c)+' '+str(z);
+            for (let j=0;j<8;j++) {
+              const t=j/8, s=1-t;
+              const q=add(add(add(scaled(a,s*s*s),b,3*s*s*t),c,3*s*t*t),z,t*t*t);
+              drift=Math.max(drift,norm(delta(q,sample(i+t+1-pad))));
+            }
+          }
+          if (drift <= .055) break;
         }
         if (!(drift <= .055)) continue;
         const group = ends[0].edge.group;
@@ -544,6 +600,8 @@
       movePin();
       const { w, h } = dimensions();
       const box = [camera.x - w / 2, camera.y - h / 2, w, h];
+      const detail = String(bounds().width / w >= 100);
+      if (root.dataset.kerbDetail !== detail) root.dataset.kerbDetail = detail;
       canvas.setAttribute('viewBox', box.join(' '));
       zoneOverlay.setAttribute('viewBox', box.join(' '));
       root.dataset.viewBox = box.join(',');

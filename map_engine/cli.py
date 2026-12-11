@@ -84,6 +84,11 @@ def run(args):
     repo = Path(args.repo).resolve()
     command = args.command
     if command == "quality":
+        if args.walk_widths:
+            from xml.etree import ElementTree
+            from .path_widths import profiles
+            return {"units": "m", "measurement": "kerb centre lines", "profiles":
+                    profiles(ElementTree.parse(repo / "planas/map.svg").getroot())}
         if args.turn_request:
             from .shared_turns import request
             zones = json.loads((repo / "map_engine/registry.json").read_bytes())["zones"]
@@ -233,6 +238,7 @@ def parser():
     quality = sub.add_parser("quality", help="Audit the drawing or a pending candidate")
     modes = quality.add_mutually_exclusive_group()
     modes.add_argument("--draft", metavar="DRAFT_ID")
+    modes.add_argument("--walk-widths", action="store_true", help="Measure opposing kerb lines on pedestrian surfaces")
     modes.add_argument("--turn-request", action="store_true", help="Propose shared tangent turns for matched surfaces and kerbs")
     modes.add_argument("--kerb-request", action="store_true", help="Only propose short kerb joins")
     find = sub.add_parser("find")
