@@ -63,7 +63,11 @@ class CycleCorridorTests(unittest.TestCase):
         self.assertEqual(
             sorted(j["arc_points"] for j in metrics["crossing_edges"]), [2, 3, 13]
         )
-        self.assertEqual(metrics["squares"], [20, 13])
+        self.assertEqual(metrics["squares"], [11, 13])
+        self.assertEqual(metrics["adjacent_zebra_bars"], 10)
+        self.assertLess(metrics["photo_fit_max_m"], 0.10)
+        self.assertLess(metrics["photo_axis_max_m"], 0.20)
+        self.assertEqual(metrics["routes"][0]["dashes"], 4)
         self.assertEqual(metrics["cycle_dashes"], 42)
         self.assertEqual(sum(r["count"] for r in metrics["road_runs"]), 34)
         for route in metrics["routes"]:

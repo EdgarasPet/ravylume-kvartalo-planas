@@ -349,6 +349,54 @@ def mouth(strip, port, road):
     return finish, seam, round(seam.hausdorff_distance(chord), 4)
 
 
+# Pixel landmarks in the user's 527 x 517 aerial crop, clockwise from the
+# end squares and the end zebra bars. Plane coordinates are the accepted K34
+# marking centres. These are control points for tracing, not surveyed positions.
+PHOTO_CONTROL = [
+    (200, 264, -29.800, 240.375),
+    (364, 76, -22.964, 233.077),
+    (282, 306, -26.518, 242.082),
+    (430, 137, -20.595, 235.531),
+]
+PHOTO_AXIS = [
+    (65, 386.5),
+    (82, 378),
+    (99, 370),
+    (116, 363.5),
+    (132, 357),
+    (149, 349.5),
+    (165, 341),
+    (181, 330),
+    (195, 323),
+]
+PHOTO_DASHES = [(46, 399), (135, 356), (219, 301)]
+
+
+def photo_registration():
+    points = np.array(PHOTO_CONTROL)
+    xy = np.column_stack((points[:, :2], np.ones(len(points))))
+    fit, _, rank, _ = np.linalg.lstsq(xy, points[:, 2:], rcond=None)
+    error = np.linalg.norm(xy @ fit - points[:, 2:], axis=1)
+    if rank != 3 or max(error) > 0.15:
+        raise ValueError("Check photo landmarks before tracing pavement")
+    return fit, float(max(error))
+
+
+def from_photo(points):
+    fit, _ = photo_registration()
+    return np.column_stack((points, np.ones(len(points)))) @ fit
+
+
+def observed_dashes(axis):
+    stations = np.array([axis.project(Point(p)) for p in from_photo(PHOTO_DASHES)])
+    # Keep one metre per dash and a four-metre pitch, with the phase set
+    # by the observed paint. Do not leave a truncated dash at the crossing.
+    phase = np.median(stations - 4 * np.rint((stations - stations[1]) / 4)) % 4
+    for s in np.arange(phase, axis.length, 4):
+        if 0.58 <= s <= axis.length - 0.58:
+            yield substring(axis, s - 0.5, s + 0.5)
+
+
 def routes(sw, mid, north):
     start = (sw[0], sw[114])
     end = (sw[57], sw[60])
@@ -357,19 +405,26 @@ def routes(sw, mid, north):
         LineString(
             [
                 np.mean(start, axis=0),
-                (-38.24, 249.38),
-                (-37.05, 247.10),
-                (-36.41, 245.81),
-                (-34.62, 244.61),
-                (-31.43, 243.57),
+                (-38.65, 249.55),
+                (-37.22, 246.90),
+                *from_photo(PHOTO_AXIS),
                 np.mean(end, axis=0),
             ]
         ),
-        0.97,
+        1.17,
     )
-    b = LineString([np.mean(branch, axis=0), (-36.72, 246.25)])
+    # The west port lies outside the crop. Preserve its position and merge
+    # gently into the traced route before the first visible cross-section.
+    target, tangent = frame(a, 5.7)
+    origin = np.mean(branch, axis=0)
+    v = np.subtract(branch[1], branch[0])
+    inbound = np.array([-v[1], v[0]]) / np.linalg.norm(v)
+    inbound *= 1 if inbound @ (target - origin) > 0 else -1
+    b = smooth(LineString([origin, origin + 0.75 * inbound, target]), 0.55)
+    _, tangent = frame(b, b.length)
+    half = WIDTH * 0.5 * np.array([-tangent[1], tangent[0]])
     fork = ribbon(a, start, end).union(
-        ribbon(b, branch, ((-37.60, 247.13), (-35.84, 245.37)), WIDTH)
+        ribbon(b, branch, (target - half, target + half), WIDTH)
     )
     # Round the two internal junctions without rounding the three ports.
     fork = fork.buffer(0.68, quad_segs=32, join_style="round").buffer(
@@ -477,7 +532,7 @@ def proposal(data):
             raise ValueError("Driveway connection moved")
     bridge_axis = LineString([tracks[1][0].coords[-1], tracks[2][0].coords[0]])
     main = LineString([*tracks[1][0].coords, *tracks[2][0].coords])
-    paint_runs = [list(dashes(tracks[0][0])), list(dashes(main))]
+    paint_runs = [list(observed_dashes(tracks[0][0])), list(dashes(main))]
     near = union_all([seam.buffer(0.45) for seam in mouths])
     keep = road.buffer(KERB_WIDTH_M / 2 + 0.001).intersection(near)
     street = road.difference(near).union(road.buffer(-KERB_WIDTH_M / 2))
@@ -569,20 +624,39 @@ def proposal(data):
                     (axis.length - 4, -1),
                 ]:
                     markings = markings.union(glyph(axis, station, direction))
+        else:
+            axis = tracks[0][0]
+            station = axis.project(Point(from_photo([(204, 332)])[0]))
+            markings = markings.union(glyph(axis, station, 1))
         if not cover.buffer(0.001).contains(markings):
             raise ValueError("Paint outside cycle surface")
         elements.append(area(markings, PAINT))
     # Tallies and road obstacles are derived from the actual drawing.
 
-    zebra = union_all([geom(k) for k in row("02a492", "5ee5f6")])
+    zebra_keys = row("02a492", "5ee5f6")
+    zebra = union_all([geom(k) for k in zebra_keys])
     street_finish = union_all([t[1] for t in tracks]).intersection(road)
     if street_finish.intersection(zebra).area > 1e-8:
         raise ValueError("Crossing finish covers zebra stripes")
     crossings = []
-    for j, (keys, u, start, n, spacing) in enumerate(
+    for j, (keys, u, start, n, spacing, sides) in enumerate(
         [
-            (row("6cc872", "a9683a"), (0.68360, -0.72984), (-29.80, 240.375), 11, 2.38),
-            (row("1a5792", "77f7a6"), (-0.74, -0.67260687), (-39.12, 242.45), 8, 2.38),
+            (
+                row("6cc872", "a9683a"),
+                (0.68360, -0.72984),
+                (-29.80, 240.375),
+                11,
+                2.38,
+                (0,),
+            ),
+            (
+                row("1a5792", "77f7a6"),
+                (-0.74, -0.67260687),
+                (-39.12, 242.45),
+                8,
+                2.38,
+                (0, 1),
+            ),
         ]
     ):
         if len(keys) != n or any(not k.startswith("paint-") for k in keys):
@@ -590,7 +664,9 @@ def proposal(data):
         u = np.array(u) / hypot(*u)
         v = np.array([-u[1], u[0]]) * (1 if j == 0 else -1)
         painted = []
-        for side in (0, 1):
+        # A visible zebra-side crossing is traced as observed. The west
+        # crossing is outside the photograph and retains its previous layout.
+        for side in sides:
             for index in range(n):
                 p = np.array(start) + u * index + side * v * spacing
                 sq = rectangle(p, u, 0.5, 0.5)
@@ -641,7 +717,7 @@ def proposal(data):
             }
         )
     label = "Liepojos dvipusis takas, pervažos ir gretimi paviršiai"
-    source = "Scheminis profilis pagal pradinius tako kontūrus ir KET 1.5, 1.14. Srautas, matomumas ir vietos matmenys nepatvirtinti."
+    source = "Matomas pietinis vingis ir gretimos pervažos ženklinimas pagal vietos nuotrauką. Vakarinė jungtis iš ankstesnio plano. Matmenys vietoje netikrinti."
     attrs = f'data-object-id="{NAME}" data-name="{label}" data-kind="surface-restoration" data-source-status="proposal" data-source="{source}"'
     xml = f"<g {attrs}>{''.join(elements)}</g>"
     if NAME not in groups:
@@ -655,8 +731,13 @@ def proposal(data):
         )
     else:
         children = ET.fromstring(xml)
-        if len(groups[NAME]) != len(children):
-            raise ValueError("Layer structure changed. Review generated elements")
+        if (
+            len(groups[NAME]) != len(children)
+            or groups[NAME].get("data-source") != source
+        ):
+            ops.append({"op": "replace_object", "object_id": NAME, "xml": xml})
+            children = []
+
         for i, (a, b) in enumerate(zip(groups[NAME], children)):
             if not same_finish(a.attrib, b.attrib):
                 ops.append(
@@ -668,14 +749,19 @@ def proposal(data):
                     }
                 )
     return {
-        "title": "K34 · Bendros dviračių pervažų ir gatvės ribos",
+        "title": "K35 · Tako kryptis ir pervažos ženklinimas pagal vietos nuotrauką",
         "reason": source,
         "operations": ops,
     }, {
         "routes": report,
         "crossing_edges": joins,
+        "photo_fit_max_m": round(photo_registration()[1], 3),
+        "photo_axis_max_m": round(
+            max(tracks[0][0].distance(Point(p)) for p in from_photo(PHOTO_AXIS)), 3
+        ),
         "road_runs": lanes,
         "squares": crossings,
+        "adjacent_zebra_bars": len(zebra_keys),
         "bridge_m": round(bridge_axis.length, 3),
         "cycle_dashes": sum(map(len, paint_runs)),
     }
