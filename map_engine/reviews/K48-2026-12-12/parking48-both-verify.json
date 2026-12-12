@@ -1,0 +1,726 @@
+{
+  "ok": true,
+  "scope": "K48: two D row ends, archived F occupancy, static geometry test. No on-site traffic or legal certification.",
+  "limitations": [
+    "Three D rows and the pedestrian approach updated in F. Other objects remain those of F. D_W_N test stop moved from an occupied bay to the same aisle on arrival and departure.",
+    "All F end poses, links and intersections with both D ends and the approach replayed. Full F occupied floor and reverse permissions rechecked for changed routes.",
+    "A local parking probe begins in the aisle. Reverse allowance adds only its target plus 1.2 mm at archived F seams. Departure exactly retraces arrival forwards.",
+    "CAR is 4.50 by 1.80 m without mirrors. No simultaneous moving obstacles."
+  ],
+  "svg_sha256": "c28467b1d6aac31db1ea8cce0b505d2cb990085aa160983c91bb1a9bbc8f94cf",
+  "request_sha256": {},
+  "footprint_sha256": {
+    "proposal-d-west-parking-surface": "dd19c08c34d3cd688bb54aae086eac49db44a2e4350f1628c011da92d781d2f9",
+    "k17-northeast-terminal-bay": "a25927698bb3c562a6042147f120092a505af8a486fd89b4a716b8af07aa9415",
+    "proposal-d-north-parking-surface": "80cfbc28b667c1ed24ecef2403271bc9afc0d255acf4099a45c93c6dd0a38cc3",
+    "k48-liepojos-approach": "4104bc474d2d5707ebf42e4b6f463b1391f1bce0a8d8bbfaa63fda9b27af1c88"
+  },
+  "edits_sha256": "361cc9443eb55882333e177f84848c83cadf73522d3815c278b5a14426b5f844",
+  "step_m": 0.01,
+  "body_margin_m": 0.112,
+  "minimum_car_rear_axle_radius_m": 4.2,
+  "F_replay": {
+    "relocated_stop": {
+      "id": "D_W_N",
+      "old": [
+        77.0,
+        137.0,
+        -0.82
+      ],
+      "new": [
+        79.23586867918505,
+        139.1605139860897,
+        -0.82
+      ],
+      "shift_m": 3.109168608269731
+    },
+    "affected": {
+      "CAR-north-D_W_S-departure": {
+        "samples": 12698,
+        "distance_m": 126.589,
+        "end_delta_m": 1.156679772130055e-13,
+        "end_delta_rad": 8.881784197001252e-16,
+        "reverse_samples": 1630,
+        "within_F_occupancy": true
+      },
+      "CAR-north-D_W_N-arrival": {
+        "samples": 15934,
+        "distance_m": 159.042,
+        "end_delta_m": 2.6950090739747174e-12,
+        "end_delta_rad": 1.3211653993039363e-14,
+        "reverse_samples": 0,
+        "within_F_occupancy": true
+      },
+      "CAR-north-D_W_N-departure": {
+        "samples": 17408,
+        "distance_m": 173.57,
+        "end_delta_m": 4.906347755204498e-13,
+        "end_delta_rad": 2.930988785010413e-14,
+        "reverse_samples": 442,
+        "within_F_occupancy": true
+      },
+      "CAR-north-D_N_E-arrival": {
+        "samples": 18081,
+        "distance_m": 180.493,
+        "end_delta_m": 0.0,
+        "end_delta_rad": 6.661338147750939e-16,
+        "reverse_samples": 0,
+        "within_F_occupancy": true
+      },
+      "CAR-north-D_N_E-departure": {
+        "samples": 17822,
+        "distance_m": 177.687,
+        "end_delta_m": 6.689675897143741e-13,
+        "end_delta_rad": 2.4868995751603507e-14,
+        "reverse_samples": 882,
+        "within_F_occupancy": true
+      },
+      "CAR-north-FRONT_E-departure": {
+        "samples": 14557,
+        "distance_m": 145.084,
+        "end_delta_m": 6.355287432313019e-14,
+        "end_delta_rad": 8.881784197001252e-16,
+        "reverse_samples": 575,
+        "within_F_occupancy": true
+      }
+    },
+    "sw_comparison_m": {
+      "CAR-north-D_W_S-departure": {
+        "4": 0.3809,
+        "3": 0.3809
+      },
+      "CAR-north-D_W_N-arrival": {
+        "4": 0.1541,
+        "3": 0.1541
+      },
+      "CAR-north-D_W_N-departure": {
+        "4": 0.1927,
+        "3": 0.1927
+      },
+      "CAR-north-D_N_E-arrival": {
+        "4": 0.2937,
+        "3": 0.2937
+      },
+      "CAR-north-D_N_E-departure": {
+        "4": 0.2056,
+        "3": 0.2056
+      },
+      "CAR-north-FRONT_E-departure": {
+        "4": 0.2776,
+        "3": 0.8383
+      }
+    },
+    "total_routes": 64,
+    "links": 57,
+    "total_samples": 695500,
+    "nearby_route_samples": {
+      "CAR-main-street-continuation": 6142,
+      "CAR-A-south-gate-departure": 6144,
+      "CAR-B-south-gate-departure": 5854,
+      "CAR-north-D_W_S-arrival": 2674,
+      "CAR-north-D_W_S-departure": 11848,
+      "CAR-north-D_W_N-arrival": 7936,
+      "CAR-north-D_W_N-departure": 16558,
+      "CAR-north-D_N_E-arrival": 10083,
+      "CAR-north-D_N_E-departure": 16972,
+      "CAR-north-FRONT_E-arrival": 5894,
+      "CAR-north-FRONT_E-departure": 13707,
+      "CAR-north-WEST_INNER-arrival": 583,
+      "CAR-north-WEST_INNER-departure": 7217,
+      "CAR-south-LOADING-departure": 6141,
+      "LCV-south-LOADING-departure": 6014,
+      "CAR-west-external-arrival": 4080,
+      "CAR-local-S-inbound": 6174,
+      "CAR-local-E-inbound": 6056,
+      "LCV-north-LOADING-arrival": 597,
+      "LCV-north-CONTAINERS-arrival": 597,
+      "RIGID-north-LOADING-arrival": 613,
+      "RIGID-north-CONTAINERS-arrival": 613
+    },
+    "approach": {
+      "area_m2": 11.59463,
+      "parking_overlap_m2": 0.0,
+      "nearest_F_route": {
+        "route": "CAR-north-D_N_E-departure",
+        "expanded_body_gap_m": 0.6226255344805213
+      }
+    },
+    "failures": []
+  },
+  "maneuvers": [
+    {
+      "id": "SW-1",
+      "ok": true,
+      "samples": 2746,
+      "checks": {
+        "fits_drawing": true,
+        "reverse_in_bounds": true,
+        "arrives_inside": true,
+        "returns_to_start": true,
+        "free_both_directions": true,
+        "pedestrian_approach_clear": true,
+        "other_stalls_clear": true
+      },
+      "distance_to_other_stalls_m": 0.2435,
+      "expanded_body_gap_to_approach_m": 39.42646,
+      "start_xy_rad": [
+        43.19397545826345,
+        177.7549802222604,
+        -0.8446568306688014
+      ],
+      "controls_m_inv_m": [
+        [
+          -4,
+          0
+        ],
+        [
+          -6.5973445725385655,
+          -0.23809523809523808
+        ],
+        [
+          -3.1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "SW-2",
+      "ok": true,
+      "samples": 2746,
+      "checks": {
+        "fits_drawing": true,
+        "reverse_in_bounds": true,
+        "arrives_inside": true,
+        "returns_to_start": true,
+        "free_both_directions": true,
+        "pedestrian_approach_clear": true,
+        "other_stalls_clear": true
+      },
+      "distance_to_other_stalls_m": 0.2435,
+      "expanded_body_gap_to_approach_m": 36.93244,
+      "start_xy_rad": [
+        44.85394526862834,
+        175.8856219824687,
+        -0.8446568306688014
+      ],
+      "controls_m_inv_m": [
+        [
+          -4,
+          0
+        ],
+        [
+          -6.5973445725385655,
+          -0.23809523809523808
+        ],
+        [
+          -3.1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "SW-3",
+      "ok": true,
+      "samples": 2716,
+      "checks": {
+        "fits_drawing": true,
+        "reverse_in_bounds": true,
+        "arrives_inside": true,
+        "returns_to_start": true,
+        "free_both_directions": true,
+        "pedestrian_approach_clear": true,
+        "other_stalls_clear": true
+      },
+      "distance_to_other_stalls_m": 0.2008,
+      "expanded_body_gap_to_approach_m": 34.42813,
+      "start_xy_rad": [
+        46.40175358460572,
+        173.9166655540551,
+        -0.8446568306688014
+      ],
+      "controls_m_inv_m": [
+        [
+          -4,
+          0
+        ],
+        [
+          -6.5973445725385655,
+          -0.23809523809523808
+        ],
+        [
+          -2.95,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "SW-4",
+      "ok": true,
+      "samples": 2696,
+      "checks": {
+        "fits_drawing": true,
+        "reverse_in_bounds": true,
+        "arrives_inside": true,
+        "returns_to_start": true,
+        "free_both_directions": true,
+        "pedestrian_approach_clear": true,
+        "other_stalls_clear": true
+      },
+      "distance_to_other_stalls_m": 0.2712,
+      "expanded_body_gap_to_approach_m": 31.92754,
+      "start_xy_rad": [
+        47.98694906537894,
+        171.98090852184882,
+        -0.8446568306688014
+      ],
+      "controls_m_inv_m": [
+        [
+          -4,
+          0
+        ],
+        [
+          -6.5973445725385655,
+          -0.23809523809523808
+        ],
+        [
+          -2.85,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "NE-1",
+      "ok": true,
+      "samples": 1880,
+      "checks": {
+        "fits_drawing": true,
+        "reverse_in_bounds": true,
+        "arrives_inside": true,
+        "returns_to_start": true,
+        "free_both_directions": true,
+        "pedestrian_approach_clear": true,
+        "other_stalls_clear": true
+      },
+      "distance_to_other_stalls_m": 0.1445,
+      "expanded_body_gap_to_approach_m": 11.41704,
+      "start_xy_rad": [
+        84.65828828839237,
+        134.81536748169754,
+        2.3390560104983145
+      ],
+      "controls_m_inv_m": [
+        [
+          -6.5973445725385655,
+          0.23809523809523808
+        ],
+        [
+          -2.78,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "NE-2",
+      "ok": true,
+      "samples": 1880,
+      "checks": {
+        "fits_drawing": true,
+        "reverse_in_bounds": true,
+        "arrives_inside": true,
+        "returns_to_start": true,
+        "free_both_directions": true,
+        "pedestrian_approach_clear": true,
+        "other_stalls_clear": true
+      },
+      "distance_to_other_stalls_m": 0.1445,
+      "expanded_body_gap_to_approach_m": 9.07793,
+      "start_xy_rad": [
+        82.92107630482288,
+        136.61317017502697,
+        2.3390560104983145
+      ],
+      "controls_m_inv_m": [
+        [
+          -6.5973445725385655,
+          0.23809523809523808
+        ],
+        [
+          -2.78,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "NE-3",
+      "ok": true,
+      "samples": 1880,
+      "checks": {
+        "fits_drawing": true,
+        "reverse_in_bounds": true,
+        "arrives_inside": true,
+        "returns_to_start": true,
+        "free_both_directions": true,
+        "pedestrian_approach_clear": true,
+        "other_stalls_clear": true
+      },
+      "distance_to_other_stalls_m": 0.1445,
+      "expanded_body_gap_to_approach_m": 12.64516,
+      "start_xy_rad": [
+        87.02089658604689,
+        132.37035581876953,
+        5.480648664088108
+      ],
+      "controls_m_inv_m": [
+        [
+          -6.5973445725385655,
+          -0.23809523809523808
+        ],
+        [
+          -2.78,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "NE-4",
+      "ok": true,
+      "samples": 1880,
+      "checks": {
+        "fits_drawing": true,
+        "reverse_in_bounds": true,
+        "arrives_inside": true,
+        "returns_to_start": true,
+        "free_both_directions": true,
+        "pedestrian_approach_clear": true,
+        "other_stalls_clear": true
+      },
+      "distance_to_other_stalls_m": 0.1445,
+      "expanded_body_gap_to_approach_m": 10.14589,
+      "start_xy_rad": [
+        85.2836846024774,
+        134.16815851209896,
+        5.480648664088108
+      ],
+      "controls_m_inv_m": [
+        [
+          -6.5973445725385655,
+          -0.23809523809523808
+        ],
+        [
+          -2.78,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "NE-5",
+      "ok": true,
+      "samples": 1880,
+      "checks": {
+        "fits_drawing": true,
+        "reverse_in_bounds": true,
+        "arrives_inside": true,
+        "returns_to_start": true,
+        "free_both_directions": true,
+        "pedestrian_approach_clear": true,
+        "other_stalls_clear": true
+      },
+      "distance_to_other_stalls_m": 0.1445,
+      "expanded_body_gap_to_approach_m": 3.38094,
+      "start_xy_rad": [
+        77.70944035411438,
+        142.00657825501523,
+        2.3390560104983145
+      ],
+      "controls_m_inv_m": [
+        [
+          -6.5973445725385655,
+          0.23809523809523808
+        ],
+        [
+          -2.78,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "NE-6",
+      "ok": true,
+      "samples": 1880,
+      "checks": {
+        "fits_drawing": true,
+        "reverse_in_bounds": true,
+        "arrives_inside": true,
+        "returns_to_start": true,
+        "free_both_directions": true,
+        "pedestrian_approach_clear": true,
+        "other_stalls_clear": true
+      },
+      "distance_to_other_stalls_m": 0.1445,
+      "expanded_body_gap_to_approach_m": 3.11982,
+      "start_xy_rad": [
+        75.97222837054488,
+        143.80438094834466,
+        2.3390560104983145
+      ],
+      "controls_m_inv_m": [
+        [
+          -6.5973445725385655,
+          0.23809523809523808
+        ],
+        [
+          -2.78,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "NE-7",
+      "ok": true,
+      "samples": 1880,
+      "checks": {
+        "fits_drawing": true,
+        "reverse_in_bounds": true,
+        "arrives_inside": true,
+        "returns_to_start": true,
+        "free_both_directions": true,
+        "pedestrian_approach_clear": true,
+        "other_stalls_clear": true
+      },
+      "distance_to_other_stalls_m": 0.1445,
+      "expanded_body_gap_to_approach_m": 2.738,
+      "start_xy_rad": [
+        74.23501638697537,
+        145.6021836416741,
+        2.3390560104983145
+      ],
+      "controls_m_inv_m": [
+        [
+          -6.5973445725385655,
+          0.23809523809523808
+        ],
+        [
+          -2.78,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "NE-8",
+      "ok": true,
+      "samples": 1880,
+      "checks": {
+        "fits_drawing": true,
+        "reverse_in_bounds": true,
+        "arrives_inside": true,
+        "returns_to_start": true,
+        "free_both_directions": true,
+        "pedestrian_approach_clear": true,
+        "other_stalls_clear": true
+      },
+      "distance_to_other_stalls_m": 0.2712,
+      "expanded_body_gap_to_approach_m": 0.238,
+      "start_xy_rad": [
+        72.49780440340588,
+        147.3999863350035,
+        2.3390560104983145
+      ],
+      "controls_m_inv_m": [
+        [
+          -6.5973445725385655,
+          0.23809523809523808
+        ],
+        [
+          -2.78,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "N-1",
+      "ok": true,
+      "samples": 1880,
+      "checks": {
+        "fits_drawing": true,
+        "reverse_in_bounds": true,
+        "arrives_inside": true,
+        "returns_to_start": true,
+        "free_both_directions": true,
+        "pedestrian_approach_clear": true,
+        "other_stalls_clear": true
+      },
+      "distance_to_other_stalls_m": 0.1445,
+      "expanded_body_gap_to_approach_m": 12.89923,
+      "start_xy_rad": [
+        89.90428299844669,
+        137.6222067870571,
+        0.08340204340421808
+      ],
+      "controls_m_inv_m": [
+        [
+          -6.5973445725385655,
+          0.23809523809523808
+        ],
+        [
+          -2.78,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "N-2",
+      "ok": true,
+      "samples": 1880,
+      "checks": {
+        "fits_drawing": true,
+        "reverse_in_bounds": true,
+        "arrives_inside": true,
+        "returns_to_start": true,
+        "free_both_directions": true,
+        "pedestrian_approach_clear": true,
+        "other_stalls_clear": true
+      },
+      "distance_to_other_stalls_m": 0.1445,
+      "expanded_body_gap_to_approach_m": 15.39923,
+      "start_xy_rad": [
+        92.39559316128121,
+        137.83047025614727,
+        0.08340204340421808
+      ],
+      "controls_m_inv_m": [
+        [
+          -6.5973445725385655,
+          0.23809523809523808
+        ],
+        [
+          -2.78,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "N-3",
+      "ok": true,
+      "samples": 1880,
+      "checks": {
+        "fits_drawing": true,
+        "reverse_in_bounds": true,
+        "arrives_inside": true,
+        "returns_to_start": true,
+        "free_both_directions": true,
+        "pedestrian_approach_clear": true,
+        "other_stalls_clear": true
+      },
+      "distance_to_other_stalls_m": 0.1445,
+      "expanded_body_gap_to_approach_m": 17.89923,
+      "start_xy_rad": [
+        94.88690332411572,
+        138.0387337252374,
+        0.08340204340421808
+      ],
+      "controls_m_inv_m": [
+        [
+          -6.5973445725385655,
+          0.23809523809523808
+        ],
+        [
+          -2.78,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "N-4",
+      "ok": true,
+      "samples": 1880,
+      "checks": {
+        "fits_drawing": true,
+        "reverse_in_bounds": true,
+        "arrives_inside": true,
+        "returns_to_start": true,
+        "free_both_directions": true,
+        "pedestrian_approach_clear": true,
+        "other_stalls_clear": true
+      },
+      "distance_to_other_stalls_m": 0.1445,
+      "expanded_body_gap_to_approach_m": 14.50164,
+      "start_xy_rad": [
+        89.00741133982626,
+        137.54723193818467,
+        3.224994696994011
+      ],
+      "controls_m_inv_m": [
+        [
+          -6.5973445725385655,
+          -0.23809523809523808
+        ],
+        [
+          -2.78,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "N-5",
+      "ok": true,
+      "samples": 1880,
+      "checks": {
+        "fits_drawing": true,
+        "reverse_in_bounds": true,
+        "arrives_inside": true,
+        "returns_to_start": true,
+        "free_both_directions": true,
+        "pedestrian_approach_clear": true,
+        "other_stalls_clear": true
+      },
+      "distance_to_other_stalls_m": 0.1445,
+      "expanded_body_gap_to_approach_m": 16.86723,
+      "start_xy_rad": [
+        91.49872150266079,
+        137.75549540727482,
+        3.224994696994011
+      ],
+      "controls_m_inv_m": [
+        [
+          -6.5973445725385655,
+          -0.23809523809523808
+        ],
+        [
+          -2.78,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "N-6",
+      "ok": true,
+      "samples": 1880,
+      "checks": {
+        "fits_drawing": true,
+        "reverse_in_bounds": true,
+        "arrives_inside": true,
+        "returns_to_start": true,
+        "free_both_directions": true,
+        "pedestrian_approach_clear": true,
+        "other_stalls_clear": true
+      },
+      "distance_to_other_stalls_m": 0.1445,
+      "expanded_body_gap_to_approach_m": 19.25744,
+      "start_xy_rad": [
+        93.9900316654953,
+        137.96375887636495,
+        3.224994696994011
+      ],
+      "controls_m_inv_m": [
+        [
+          -6.5973445725385655,
+          -0.23809523809523808
+        ],
+        [
+          -2.78,
+          0
+        ]
+      ]
+    }
+  ]
+}

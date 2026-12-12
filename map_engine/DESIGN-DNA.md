@@ -115,10 +115,12 @@ Vakarinis 1,80 m projektinio pločio takas jungia saugomą šiaurinę prieigą,
 A galinį rezervą, keturių vietų eilę ir seną pietinį įstrižą taką.
 Ties vakarine įvaža jo danga tęstinė; vien ši danga nereiškia pėsčiųjų
 prioriteto, pakeltos perėjos ar patvirtintų aukščių. Už įprastos vakarinės
-eilės laisvas tako ruožas yra U6,05–7,85. Pietinė lenkta jungtis prasideda
-1,80 m pločiu ir prisitaiko prie išsaugotos maždaug 1,5623 m pločio
-įstrižos trasos. 2,292 m angos ilgis palei V23 ribą nėra tako plotis.
-Seno įstrižo tako geometrija už darbo zonos nepakeista.
+eilės laisvas tako ruožas yra U6,05–7,85. Nuo aikštelės kampo iki
+pietinio tako išėjimo abu bortai eina tiesiai ir lygiagrečiai.
+K48 perkėlė angą palei tą pačią V23 ribą. Angos ilgis palei ribą
+yra 2,220 m, statmenai matuojamas tarpas tarp bortų ašių 1,453 m,
+o tarp vidinių kraštų apie 1,303 m. Išėjimo galai išsaugoti.
+Tai brėžinio matmenys. Prieinamumas vietoje nepatvirtintas.
 
 Rytinis takas U24,35–26,15 tęsiasi nuo V0,00 iki V20,20 ir turi 1,80 m
 dangos plotį už galinio borto, įskaitant visą paskutinės vietos galą.

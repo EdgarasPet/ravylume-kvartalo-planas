@@ -66,6 +66,62 @@ def add(data, shape, *, before_building=False):
     return ET.tostring(root)
 
 
+class SharedWalkReviewTests(unittest.TestCase):
+    """Use a tiny synthetic drawing so tests survive future map revisions."""
+
+    @staticmethod
+    def drawing(x, lawn=6, apex=2):
+        seam = f"M{x} 0H{x+1.453336:.6f}"
+        upper = f"M{apex} 3L{x} 0H{x+1.453336:.6f}V3L3.3 3.2L3.2 3.4L3 4H2Z"
+        lower = seam + "L3.453336 -4L2.7 -4L2 -4Z"
+        return (f'<svg xmlns="{NS}"><defs><path id="boundary" d="M0 0H10V5H0Z"/></defs>'
+                + group("walk", f'<path d="{lower}"/>')
+                + group("seam", f'<path d="{seam}" fill="none" stroke="#333" stroke-width=".024"/>')
+                + group("court-contour-south-lawn", '<path d="M5 2H6V3Z"/>' * 45 + f'<path d="{upper}"/>')
+                + group("grass", f'<path d="M{x} 0H{lawn}V-4H3.453336Z"/>')
+                + '</svg>').encode()
+
+    def audit(self, candidate=None, *, source=None, undo=False, drift=False, missing=False):
+        before = source or self.drawing(1)
+        after = candidate or self.drawing(2)
+        leaves = {"walk": [0], "seam": [0], "court-contour-south-lawn": [45], "grass": [0]}
+        policy = dict(source_sha256=hashlib.sha256(before).hexdigest(),
+                      candidate_sha256=hashlib.sha256(after).hexdigest(),
+                      zone_code="T-Z001", connection_id="walk-cut", seam_id="seam", walk_id="walk", leaves=leaves)
+        rules = registry()
+        rules["zones"][0].update(boundary_ref="boundary", protected_object_ids=["seam", "walk"],
+                                 protected_footprint_ids=[], connections=[
+                                     dict(id="walk-cut", geometry_ref="seam", neighbor_object_id="walk",
+                                          mode="pedestrian", status="proposal")])
+        rules["reviewed_walk_realign"] = policy
+        ops = [dict(object_id=k, op="set_attributes", target=v) for k, v in leaves.items()]
+        if undo:
+            before, after = after, before
+            ops = [dict(object_id=k, op="rollback") for k in reversed(leaves)]
+        if drift:
+            after += b" "
+        if missing:
+            ops.pop()
+        return validate_zone_change(before, after, rules, dict(zone_id="T-Z001", operations=ops))
+
+    def test_exact_walk_transition_and_undo(self):
+        for undo in (False, True):
+            report = self.audit(undo=undo)
+            self.assertTrue(report["ok"], report)
+            self.assertIn("reviewed_walk_realign", {w["code"] for w in report["warnings"]})
+
+    def test_changed_bytes_and_incomplete_operations_keep_original_locks(self):
+        for args in (dict(drift=True), dict(missing=True), dict(missing=True, undo=True)):
+            report = self.audit(**args)
+            self.assertIn("zone_connection_locked", {e["code"] for e in report["errors"]})
+
+    def test_matching_hashes_do_not_authorize_kinks_long_slide_or_remote_lawn_changes(self):
+        self.assertFalse(self.audit(self.drawing(2, apex=2.2))["ok"])
+        self.assertFalse(self.audit(source=self.drawing(.6))["ok"])
+        report = self.audit(self.drawing(2, lawn=6.5))
+        self.assertIn("zone_walk_review", {e["code"] for e in report["errors"]})
+
+
 class ZoneGeometryTests(unittest.TestCase):
     def report(self, after, *, request=None, rules=None, before=SVG):
         return validate_zone_change(before, after, rules or registry(), {"zone_id": "T-Z001"} if request is None else request)

@@ -1,0 +1,223 @@
+{
+  "hashes": [
+    {
+      "draft": "draft-20261212T064952Z-a03b91a75fba47c4",
+      "event": "event-20261212T065545Z-aa058f1ffd264e31",
+      "before": "93094f98b8b86515eee4572e1f5584643496f4776d184289c92fcfbd7330bcd4",
+      "after": "39c0197320b74ff3b634c3d42bcb6c7851b274a99f485df36b1862fba1c527d9",
+      "objects": 3
+    },
+    {
+      "draft": "draft-20261212T070823Z-432c327e0fae45de",
+      "event": "event-20261212T071412Z-c267eae18f504404",
+      "before": "39c0197320b74ff3b634c3d42bcb6c7851b274a99f485df36b1862fba1c527d9",
+      "after": "ebd1e5e3a2ade6ca62e410f05ce961474d9ef74785a95aeeacaf4b5d6f597432",
+      "objects": 11
+    },
+    {
+      "draft": "draft-20261212T071438Z-d61f04cf87174203",
+      "event": "event-20261212T071953Z-1b7221675a484304",
+      "before": "ebd1e5e3a2ade6ca62e410f05ce961474d9ef74785a95aeeacaf4b5d6f597432",
+      "after": "c28467b1d6aac31db1ea8cce0b505d2cb990085aa160983c91bb1a9bbc8f94cf",
+      "objects": 22
+    }
+  ],
+  "matched_camera_boxes": [
+    [
+      87.26,
+      291.386,
+      6.4,
+      6.4
+    ],
+    [
+      67.2,
+      269.65,
+      5.3,
+      5.3
+    ],
+    [
+      65,
+      135.2,
+      8.35,
+      8.35
+    ],
+    [
+      66.4,
+      122.25,
+      10,
+      10
+    ],
+    [
+      54,
+      112,
+      47,
+      47
+    ],
+    [
+      61,
+      281,
+      34,
+      34
+    ],
+    [
+      58.5,
+      118.5,
+      32,
+      32
+    ]
+  ],
+  "overview_boxes": [
+    [
+      28,
+      170,
+      14,
+      14
+    ],
+    [
+      25,
+      147,
+      35,
+      35
+    ],
+    [
+      60,
+      112,
+      42,
+      42
+    ],
+    [
+      62,
+      119,
+      19,
+      19
+    ],
+    [
+      60,
+      284,
+      24,
+      24
+    ],
+    [
+      63.2,
+      289.5,
+      10,
+      10
+    ],
+    [
+      -52,
+      110,
+      221,
+      221
+    ],
+    [
+      2,
+      234,
+      25,
+      25
+    ]
+  ],
+  "coverage": {
+    "door_symbols": 10,
+    "simple_footprints": 15,
+    "opening_axes": 11,
+    "mounted_openings": 11,
+    "entrances": {
+      "axes": 11,
+      "checked": 11,
+      "connected": 11,
+      "gaps": 0,
+      "ambiguous": 0,
+      "unsupported": 0
+    },
+    "stair_rails": {
+      "rails": 4,
+      "joints": 2,
+      "joined": 2
+    },
+    "routes": {
+      "pedestrian_starts": 10,
+      "landings": 6,
+      "linked": 10,
+      "to_crossing": 9
+    },
+    "routes_no_steps": {
+      "pedestrian_starts": 10,
+      "landings": 6,
+      "linked": 7,
+      "to_crossing": 6
+    },
+    "paint_shapes": 351,
+    "accessible_symbols": 2,
+    "edge": {
+      "lines": 263,
+      "free_ends": 83,
+      "pairs": 255
+    },
+    "surface": {
+      "polygons": 239,
+      "objects": 154
+    },
+    "parking": {
+      "row_surfaces": 14,
+      "marked_rows": 13,
+      "separators": 162,
+      "explicit_bays": 12
+    },
+    "curves": {
+      "junctions": 191,
+      "straight_returns": 14,
+      "compact_returns": 2
+    },
+    "corridors": {
+      "cycle_profiles": 1,
+      "cycle_sections": 125,
+      "cycle_dashes": 42,
+      "cycle_intervals": 40,
+      "road_dashes": 35,
+      "road_intervals": 31,
+      "zebras": 3,
+      "zebra_bars": 24,
+      "zebra_approaches": 6
+    },
+    "walk_profiles": 126
+  },
+  "errors": 0,
+  "reviews": [
+    {
+      "id": "852ac39daf6d74873fb8",
+      "category": "edge",
+      "code": "edge_short_return",
+      "objects": [
+        "court-redesign-east-garden",
+        "e8517428-9246-4f66-be03-84ab83ce01e8"
+      ],
+      "x": 90.46,
+      "y": 294.586,
+      "message": "Borto galas iki skersinio borto ašies nesiekia 12.0 cm.",
+      "severity": "review",
+      "note": "Gale matomas vientisas išorinis bortas. Papildomas skersinis bortas čia kirstų taką."
+    },
+    {
+      "id": "b8be4291f8e3bbfb3128",
+      "category": "surface",
+      "code": "surface_overlap",
+      "objects": [
+        "court-redesign-walk-network",
+        "f9bbc222-1eb7-4dc4-b981-2ea3b1bd75f0"
+      ],
+      "x": 69.842,
+      "y": 272.323,
+      "message": "Dangų persidengimas apie 11.2 cm, ruožas 1.80 m.",
+      "severity": "review",
+      "note": "Viršutinė trinkelių danga vientisa. Ties šia jungtimi persidengia po ja esantis aikštelės sluoksnis."
+    }
+  ],
+  "observed": {
+    "groups": 984,
+    "paired": 259,
+    "junctions": 208,
+    "both": 258,
+    "scanner": 260,
+    "errors": []
+  }
+}

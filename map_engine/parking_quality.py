@@ -1,9 +1,10 @@
 """Geometric QA for metre-based parking rows, including legacy paint polygons.
 
-Only infer a missing division inside a regular run, never from vacant asphalt.
+Only infer a missing division inside a marked row's surface, never from vacant asphalt.
 Tolerances are drawing consistency checks, not traffic regulations.
 """
 from collections import defaultdict
+from cmath import rect
 from math import cos, radians, isfinite
 from statistics import median
 
@@ -45,7 +46,10 @@ def _parts(node):
     if node.get("transform") or node.get("clip-path") not in (None, "url(#district)") or node.get("display") == "none":
         return
     try:
-        pieces = _linear_paths(node.get("d", ""))
+        path = node.get("d", "")
+        if node.tag.rsplit("}", 1)[-1] == "polygon":
+            path = "M" + node.get("points", "") + "Z"
+        pieces = _linear_paths(path)
     except ZoneError:
         return
     for pts, closed in pieces:
@@ -62,12 +66,80 @@ def _parts(node):
             yield poly
 
 
-def _inspect_row(row, marks, emit):
+def _check_terminal_bays(row, aligned, direction, typical, dimensions, emit):
+    """Measure terminal bays in the local paint frame, including open row ends."""
+    from shapely.geometry import LineString
+
+    key, surface, count = row
+    width, depth = dimensions
+    if len(aligned) < 2:
+        return
+
+    def minimum_depth(start, delta, span):
+        # Sample across a bay, not at a painted edge or a rounded tip. Only
+        # count the contiguous surface under the centre of each section.
+        values = []
+        for fraction in (.2, .5, .8):
+            point = (start + delta * fraction) * direction
+            a, b = point - direction * span, point + direction * span
+            ray = LineString([(a.real, a.imag), (b.real, b.imag)])
+            cut = surface.intersection(ray)
+            parts = getattr(cut, "geoms", (cut,))
+            center = ray.centroid
+            values.append(max((p.length for p in parts if p.distance(center) < 1e-6), default=0))
+        return min(values)
+
+    if count and width and depth and len(aligned) == count + 1:
+        # A parallel space has short transverse bars. Use the actual bar
+        # direction to distinguish it from a perpendicular space. Measure
+        # to outer edges at the ends, centre lines at shared separators.
+        bar = median(mark[4] for mark in aligned)
+        expected, span = min(((width, depth), (depth, width)), key=lambda pair: abs(pair[1]-bar))
+        for i, (a, b) in enumerate(zip(aligned, aligned[1:])):
+            left = a[0] - (a[5]/2 if i == 0 else 0)
+            right = b[0] + (b[5]/2 if i == count - 1 else 0)
+            pitch = right - left
+            start = complex((a[1]+b[1])/2, left)
+            measured = minimum_depth(start, 1j*pitch, span)
+            # Some legacy outer bars are centred on the pitch grid.
+            if abs(pitch - expected) > .06 + 1e-6 or measured < span - .06:
+                pos = (start + .5j*pitch) * direction
+                emit("parking.dimensions", [key], pos.real, pos.imag,
+                     f"Žingsnis {pitch:.2f} m, skersinis matmuo {measured:.2f} m. "
+                     f"Įrašyta {expected:.2f} × {span:.2f} m.")
+        return
+
+    if len(typical) < 2:
+        return
+    pitch = median(typical)
+    span = depth or median(mark[4] for mark in aligned)
+    for sign, edge, adjacent in ((-1, aligned[0], aligned[1]), (1, aligned[-1], aligned[-2])):
+        start = complex(edge[1], edge[0])
+        step = sign * pitch * 1j
+        measured = minimum_depth(start, step, span)
+        # An end stripe may bound the whole row. In that case the terminal
+        # bay is on the inside. Ignore short aprons and nonstandard gaps.
+        if not measured:
+            if abs(abs(edge[0] - adjacent[0]) - pitch) > .15:
+                continue
+            step = -step
+            measured = minimum_depth(start, step, span)
+        elif measured >= span - .20 and minimum_depth(start + step, step, span) >= span - .20:
+            pos = (start + step) * direction
+            emit("parking.end_gap", sorted({key, edge[2]}), pos.real, pos.imag,
+                 f"Už kraštinės linijos telpa dvi {pitch:.2f} m vietos. Patikrinkite skiriamąją liniją.")
+        if measured < span - .20:
+            pos = (start + step/2) * direction
+            emit("parking.end_depth", sorted({key, edge[2]}), pos.real, pos.imag,
+                 f"Kraštinės vietos gylis {measured:.2f} m, eilėje tikimasi {span:.2f} m.")
+
+
+def _inspect_row(row, marks, emit, dimensions=(None, None), closed=False):
     """Compare parallel paint locally, invariant to rotation and SVG winding."""
     row_id, surface, expected = row
-    if expected and expected > 1 and len(marks) < expected - 1:
+    if expected and (len(marks) != expected + 1 if closed else len(marks) < expected - 1):
         emit("parking.count", [row_id], surface.centroid.x, surface.centroid.y,
-             f"{expected:g} vietų eilėje rasta tik {len(marks)} skiriamųjų linijų.")
+             f"{expected:g} vietų eilėje rasta {len(marks)} skiriamųjų linijų.")
     if len(marks) < 2:
         return
     axis = marks[0][2]
@@ -81,7 +153,7 @@ def _inspect_row(row, marks, emit):
     for key, poly, v, length, width in marks:
         loc = complex(poly.centroid.x, poly.centroid.y) / direction
         if abs((v / direction).real) < cos(radians(2)):
-            if len(marks) >= 4:
+            if closed or len(marks) >= 4:
                 emit("parking.angle", [row_id, key], poly.centroid.x, poly.centroid.y,
                      "Linijos kryptis nuo eilės skiriasi daugiau kaip 2°.")
             continue
@@ -89,6 +161,7 @@ def _inspect_row(row, marks, emit):
     aligned.sort(key=lambda item: item[0])
     gaps = [b[0] - a[0] for a, b in zip(aligned, aligned[1:])]
     typical = [gap for gap in gaps if 2.1 <= gap <= 3.1]
+    _check_terminal_bays(row, aligned, direction, typical, dimensions, emit)
     for a, b, gap in zip(aligned, aligned[1:], gaps):
         p, q = a[3], b[3]
         ids = sorted({row_id, a[2], b[2]})
@@ -158,12 +231,19 @@ def scan(root, emit):
     from .surface_quality import court_bond_use
 
     rows, paint, bays = [], [], []
+    dimensions = {}
+    closed_rows = set()
     buildings, drives, paving = [], [], []
     for group in _groups(root):
         key = group.get("data-object-id")
         if group.get("data-use") == "accessible-reservation":
             continue
         count = _number(group.get("data-bay-count") or group.get("data-proposal-count"))
+        generated = group.get("data-proposal-profile") == "parking-row-v1"
+        if generated:
+            # The drawing tool also paints a transverse rear stripe, which
+            # can be as short as a divider on one- and two-space proposals.
+            rear = rect(1, radians(_number(group.get("data-proposal-angle")) or 0))
         declared = []
         raw_count = sum(node.get("data-part") == "bay-surface" for node in group)
         for node in group:
@@ -187,8 +267,15 @@ def scan(root, emit):
                     bays.append((key, poly))
                 elif surface and poly.area > 6:
                     rows.append((key, poly, count))
+                    dimensions[key] = tuple(_number(group.get(f"data-bay-{name}-m") or
+                                                   group.get(f"data-proposal-bay-{name}"))
+                                            for name in ("width", "depth"))
+                    if generated or (group.get("data-proposal-count") and all(dimensions[key])):
+                        closed_rows.add(key)
                 elif stripe and .04 <= poly.area <= 2:
                     axis, length, width = _rect(poly)
+                    if generated and abs((axis/rear).real) > cos(radians(2)):
+                        continue
                     if 1.8 <= length <= 6.8 and .035 <= width <= .28 and poly.area > .95*length*width:
                         paint.append((key, poly, axis, length, width))
         if declared:
@@ -228,6 +315,6 @@ def scan(root, emit):
                 emit("parking.outside", [rows[i][0], key], poly.centroid.x, poly.centroid.y,
                      "Didesnė skiriamosios linijos dalis yra už aikštelės dangos.")
     for i, row in enumerate(rows):
-        _inspect_row(row, assigned.get(i, []), emit)
+        _inspect_row(row, assigned.get(i, []), emit, dimensions[row[0]], row[0] in closed_rows)
     return {"row_surfaces": len(rows), "marked_rows": len(assigned),
             "separators": sum(map(len, assigned.values())), "explicit_bays": len(bays)}

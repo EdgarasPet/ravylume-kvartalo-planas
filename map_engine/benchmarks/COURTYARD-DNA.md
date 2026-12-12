@@ -113,9 +113,10 @@ posūkis 4,3°; U didėja į rytus, V į pietus. Tikslūs kontūrai skaitomi iš
 Vakarinis takas jungia saugomą šiaurinę prieigą, A galinį rezervą,
 keturių vietų eilę ir seną pietinį įstrižą taką. Ties įvaža jo danga
 tęstinė; vien ši danga nepatvirtina pėsčiųjų prioriteto ar aukščių.
-Pietinė jungtis prasideda 1,80 m pločiu ir prisitaiko prie esamos maždaug
-1,5623 m pločio įstrižos trasos. 2,292 m angos ilgis palei kontūrą nėra
-tako plotis. Išorinio įstrižo tako geometrija išlieka.
+K48 vakarinis 1,80 m takas prie aikštelės kampo pereina į tiesią
+įstrižainę iki esamo pietinio išėjimo. Abu kraštai tęsiasi viena kryptimi
+per V23 ribą. Anga palei kontūrą yra 2,220 m. Skersai tako tarp bortų
+ašių yra 1,453 m, tarp vidinių kraštų apie 1,303 m. Tai projektinė jungtis.
 
 Rytinis takas atkuria laisvą šiaurės rytų ir vidurinės rytinės jungčių
 tęsinį už parkavimo vietų. Jo pietinis posūkis jungiasi su matomu išoriniu

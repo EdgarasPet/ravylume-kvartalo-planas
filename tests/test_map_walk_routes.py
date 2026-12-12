@@ -5,7 +5,8 @@ from xml.etree import ElementTree as ET
 from shapely import LineString, Point, box, union_all
 
 from map_engine.entrance_quality import Approach
-from map_engine.walk_routes import Mesh, ground, routes
+from map_engine.route_obstacles import grade_limits
+from map_engine.walk_routes import Mesh, ground, profiles, routes
 
 
 def slab(key, kind, x, y, w, h, extra=""):
@@ -97,6 +98,49 @@ class MeshTests(unittest.TestCase):
 
 
 class RouteTests(unittest.TestCase):
+    def test_return_ramp_reverses_at_the_open_end_in_both_directions(self):
+        deck = box(0, 0, 8, 4)
+        rail = box(2, 1.95, 8, 2.05)
+        wall = box(10, -1, 11, 5)
+        anchors = [("a", "ramp", deck), ("b", "rail", rail), ("c", "building", wall)]
+        rules = [("a", "b", "c")]
+        seam, = grade_limits(anchors, rules)
+        free = box(0, 0, 10, 4).difference(rail.union(seam))
+        for y in (1, 3):
+            door = entry(lead=((9.6, y), (9., y)))
+            path = routes(free, [], [("ramp", deck)], [door], {"end": (9., 4-y)})["door"]
+            self.assertEqual(path["via"], ["ramp"])
+            line = LineString(path["points"])
+            self.assertLess(line.bounds[0], 1.7)
+            self.assertTrue(free.covers(line.buffer(.30)))
+        with self.assertRaises(ValueError):
+            list(grade_limits(anchors[:-1], rules))
+
+    def test_ramp_and_stair_choices_keep_the_same_goal_and_respect_thresholds(self):
+        area = box(0, 0, 10, 6)
+        stairs, ramp = box(4, 0, 6, 4), box(4, 4, 6, 6)
+        for via in ("walk", "steps"):
+            ordinary, level, alternative = profiles(
+                area, [], [("ramp", ramp), ("steps", stairs)], [entry(via=via)], {"end": (9., 2.)})
+            self.assertIn("ramp", ordinary["door"]["via"])
+            self.assertEqual(alternative["door"]["via"], ["steps"])
+            self.assertEqual(ordinary["door"]["target"], alternative["door"]["target"])
+            self.assertTrue(LineString(ordinary["door"]["points"]).buffer(.30).disjoint(stairs))
+            if via == "steps":
+                self.assertEqual(level["door"]["points"], [])
+                self.assertEqual(level["door"]["reason"], "threshold_steps")
+            else:
+                self.assertEqual(level["door"], ordinary["door"])
+
+    def test_no_steps_blocks_the_whole_flight_including_a_grazing_lead(self):
+        for stairs in (box(4, 0, 6, 4), box(.52, 2.25, .6, 2.6)):
+            ordinary, level, alternative = profiles(
+                box(0, 0, 10, 4), [], [("steps", stairs)], [entry()], {"end": (9., 2.)})
+            self.assertEqual(ordinary["door"]["status"], "crossing")
+            self.assertEqual(level["door"]["status"], "unresolved")
+            self.assertFalse(level["door"]["points"])
+            self.assertFalse(alternative)
+
     def test_barrier_near_sill_cannot_be_skipped_by_first_segment(self):
         land, walk, features = floor(
             slab("path", "walk", 0, 0, 10, 4),

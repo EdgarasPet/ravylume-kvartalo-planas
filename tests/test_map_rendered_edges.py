@@ -162,3 +162,53 @@ class RouteReleaseTests(unittest.TestCase):
             row.pop("route", None)
         self.assertEqual(self.check(), [])  # legacy fixtures
         self.assertIn(["quality.routes", "missing-route-coverage"], self.check({"quality.routes.linked": 2}))
+
+    def add_no_steps(self):
+        self.rows[0]["route_no_steps"] = dict(self.crossing, via=["ramp"])
+        self.rows[1]["route_no_steps"] = dict(status="unresolved", points=[], via=[])
+        self.quality["coverage"]["routes_no_steps"] = dict(self.counts, linked=1)
+
+    def test_no_steps_has_independent_totals_and_an_explicit_blocked_start(self):
+        self.add_no_steps()
+        self.assertEqual(self.check(), [])
+        counts = self.quality["coverage"]["routes_no_steps"]
+        for field in counts:
+            with self.subTest(field=field):
+                counts[field] += 1
+                self.assertIn(["quality.routes_no_steps."+field, "route-count-mismatch"], self.check())
+                counts[field] -= 1
+        counts["linked"] = True
+        self.assertIn(["quality.routes_no_steps.linked", "route-count-mismatch"], self.check())
+        counts["linked"] = 2
+        self.rows[1]["route_no_steps"] = dict(self.local, via=[])
+        self.assertEqual(self.check(), [])
+
+    def test_no_steps_rejects_stairs_and_rechecks_the_alternative_geometry(self):
+        self.add_no_steps()
+        for change, code in ((dict(via=["ramp", "steps"]), "steps-in-no-steps-route"),
+                             (dict(via="ramp"), "invalid-route-geometry"),
+                             (dict(lead_points=0), "invalid-route-geometry"),
+                             (dict(length=1), "invalid-route-length"),
+                             (dict(target="unused"), "invalid-route-target")):
+            with self.subTest(change=change):
+                self.rows[0]["route_no_steps"] = dict(self.crossing, via=["ramp"]) | change
+                self.assertIn(["west", code], self.check())
+
+    def test_no_steps_blocked_route_must_not_leak_a_stale_trace(self):
+        self.add_no_steps()
+        for change in (dict(points=[[1, 2]]), dict(via=["steps"]), dict(points=None),
+                       dict(target="north"), dict(length=0), dict(lead_points=2)):
+            with self.subTest(change=change):
+                self.rows[1]["route_no_steps"] = dict(status="unresolved", points=[], via=[]) | change
+                self.assertIn(["door-081E37ED", "invalid-blocked-route"], self.check())
+
+    def test_no_steps_coverage_cannot_be_removed_or_attached_to_a_vehicle_gate(self):
+        missing = ["quality.routes_no_steps", "missing-route-coverage"]
+        self.assertIn(missing, self.check({"quality.routes_no_steps.linked": 1}))
+        self.add_no_steps()
+        self.rows[2]["route_no_steps"] = self.rows[1].pop("route_no_steps")
+        errors = self.check()
+        self.assertIn(["door-081E37ED", "missing-route"], errors)
+        self.assertIn(["gate", "unexpected-vehicle-route"], errors)
+        del self.quality["coverage"]["routes_no_steps"]
+        self.assertIn(missing, self.check())

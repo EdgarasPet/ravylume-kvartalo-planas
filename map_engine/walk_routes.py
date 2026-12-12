@@ -42,11 +42,17 @@ def ground(root, registry=None, *, layers=None):
         if not geom.is_empty:
             walk.append((sheet.key, geom))
     features, barriers = [], []
-    for key, role, geom in route_obstacles.obstacles(root, registry):
+    footprints = list(route_obstacles.obstacles(root, registry))
+    barriers.extend(route_obstacles.grade_limits(footprints))
+    for key, role, geom in footprints:
         if role in {"ramp", "steps"}:
             features.append((role, geom))
         else:
             barriers.append(geom)
+    decks = union_all([g for role, g in features if role == "ramp"])
+    for _, role, geom in footprints:
+        if role == "rail" and geom.intersects(decks):
+            features.append(("ramp_rail", geom))
     kerbs = union_all(masks + [line.buffer(.075, cap_style="flat") for _, line in edge_quality._lines(root)])
     fixed = union_all(barriers, grid_size=.0001)
     free = union_all([g for _, g in walk], grid_size=.0001)
@@ -261,9 +267,56 @@ def routes(free, walk, features, approaches, goals):
     return output
 
 
+def _centre_turns(free, walk, features, pedestrians, landings, paths):
+    """Prefer a wider arc around ramp posts. Keep the original solution
+    on narrow runs and never change destination to gain clearance.
+    """
+    affected = [a for a in pedestrians if "ramp" in paths[a.key]["via"]]
+    rails = [g for role, g in features if role == "ramp_rail"]
+    if not affected or not rails:
+        return
+    room = free.difference(union_all(rails).buffer(.25))
+    for key, other in routes(room, walk, features, affected, landings).items():
+        path = paths[key]
+        if ("ramp" in other["via"] and path["via"] == other["via"]
+                and path["target"] == other["target"] and other["length"] <= path["length"] + 3):
+            paths[key] = other
+
+
+def profiles(free, walk, features, pedestrians, landings):
+    """Compare two meshes. A flight at a doorway is part of the trip even
+    if the route after that flight uses a ramp instead of further steps.
+    """
+    direct = routes(free, walk, features, pedestrians, landings)
+    flights = union_all([g for role, g in features if role == "steps"])
+    level = free.difference(flights) if not flights.is_empty else free
+    bypass = routes(level, walk, features, pedestrians, landings) if not flights.is_empty else direct
+    _centre_turns(level, walk, features, pedestrians, landings, bypass)
+    no_steps, stairs = {}, {}
+    for access in pedestrians:
+        key = access.key
+        alternate = bypass[key]
+        lead_steps = access.via == "steps" or (
+            len(access.lead) >= 2 and
+            LineString(access.lead).buffer(RADIUS, cap_style="flat").intersects(flights))
+        if lead_steps or "steps" in alternate["via"]:
+            no_steps[key] = {"status": "unresolved", "points": [], "via": [],
+                             "reason": "threshold_steps" if lead_steps else "steps_on_path"}
+        else:
+            no_steps[key] = alternate
+        original = direct[key]
+        if (original["status"] == alternate["status"] == "crossing"
+                and alternate["target"] == original["target"]
+                and "ramp" in alternate["via"] and "ramp" not in original["via"]
+                and "steps" in original["via"]
+                and LineString(original["points"][original["lead_points"]-1:]).intersects(flights)):
+            stairs[key], direct[key] = original, alternate
+    return direct, no_steps, stairs
+
+
 def scan(root, approaches, openings, registry, emit):
     pedestrians = [a for a in approaches if a.profile != "loading"]
-    landings, traces = {}, {}
+    landings, traces, no_steps = {}, {}, {}
     if pedestrians:
         masks = []
         sheets = list(_sheets(root, masks, routing=True))
@@ -274,18 +327,24 @@ def scan(root, approaches, openings, registry, emit):
             if port.key not in landings:
                 emit("access.landing_unresolved", [port.owner], *port.point,
                      "Prie pažymėtos perėjos nepavyko patvirtinti pėsčiųjų tako. Patikrinkite dangų sandūrą.")
-        traces = routes(*floor, pedestrians, landings)
+        traces, no_steps, stairs = profiles(*floor, pedestrians, landings)
         for a in pedestrians:
             trace = traces[a.key]
             if a.key in openings:
                 openings[a.key]["route"] = trace
+                openings[a.key]["route_no_steps"] = no_steps[a.key]
+                if a.key in stairs:
+                    openings[a.key]["route_stairs"] = stairs[a.key]
             if a.status == "ok" and trace["status"] == "unresolved":
                 emit("access.route_unresolved", [a.key], a.x, a.y,
                      "Nuo slenksčio nepavyko atsekti vientiso tako. Patikrinkite dangų jungtis ir kliūtis.")
-    counts = {
-        "pedestrian_starts": len(pedestrians),
-        "landings": len(landings),
-        "linked": sum(r["status"] != "unresolved" for r in traces.values()),
-        "to_crossing": sum(r["status"] == "crossing" for r in traces.values()),
-    }
-    return counts, {k: [round(x, 5), round(y, 5)] for k, (x, y) in landings.items()}
+    def counts(paths):
+        return {
+            "pedestrian_starts": len(pedestrians),
+            "landings": len(landings),
+            "linked": sum(r["status"] != "unresolved" for r in paths.values()),
+            "to_crossing": sum(r["status"] == "crossing" for r in paths.values()),
+        }
+
+    return counts(traces), counts(no_steps), {
+        k: [round(x, 5), round(y, 5)] for k, (x, y) in landings.items()}

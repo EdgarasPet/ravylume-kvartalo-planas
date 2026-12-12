@@ -243,7 +243,7 @@ def audit(data, registry=None):
         if approach.key in openings:
             openings[approach.key].update(status=approach.status, detail=approach.detail,
                                           surfaces=list(approach.surfaces))
-    coverage["routes"], landings = walk_routes.scan(
+    coverage["routes"], coverage["routes_no_steps"], landings = walk_routes.scan(
         root, approaches, openings, (registry or {}).get("objects", {}), emit)
     coverage["paint_shapes"] = check_paint(root, emit)
     coverage["accessible_symbols"] = accessible_marking.scan(root, emit)

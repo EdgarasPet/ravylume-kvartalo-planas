@@ -326,6 +326,33 @@ test('real build embeds safely escaped metadata in its checksum and preserves au
       const pedestrians = audit.openings.filter(p => p.profile !== 'loading');
       assert.equal(audit.coverage.routes.linked, pedestrians.length);
       assert.equal(audit.coverage.routes.landings, Object.keys(audit.landings).length);
+      assert.equal(audit.coverage.routes_no_steps.pedestrian_starts, pedestrians.length);
+      for (const {route_no_steps: route} of pedestrians) {
+        assert.ok(!route.via.includes('steps'));
+        if (route.status === 'unresolved') assert.deepEqual(route.points, []);
+      }
+      const yard = pedestrians.find(p => p.id === 'service-yard-staff-door');
+      assert.ok(yard.route.via.includes('ramp'));
+      assert.equal(yard.route_no_steps.status, 'unresolved');
+      assert.equal(yard.route_stairs.target, yard.route.target);
+      assert.deepEqual(yard.route_stairs.via, ['steps']);
+      // Intersect both polylines with a cut between the two landings.
+      // The return has to be left of the central post, the other choice
+      // inside the neighbouring flight. Neither can jump at the canopy.
+      function switches(points) {
+        const xs = [];
+        for (let i=1; i<points.length; i++) {
+          const [a,b] = points[i-1], [c,d] = points[i];
+          if ((b>245.15) === (d>245.15)) continue;
+          const x = a+(c-a)*(245.15-b)/(d-b);
+          if (x>0 && x<23) xs.push(x);
+        }
+        return xs;
+      }
+      const turn = switches(yard.route.points), flight = switches(yard.route_stairs.points);
+      assert.ok(turn.length === 1 && turn[0]>13 && turn[0]<14.68);
+      assert.ok(flight.length === 1 && flight[0]>3.4 && flight[0]<5.9);
+      assert.ok(!pedestrians.find(p => p.id === 'door-2').route.via.includes('ramp'));
       for (const {route} of pedestrians) {
         assert.ok(route.length > 0 && route.points.length > route.lead_points);
         if (route.status === 'crossing') assert.deepEqual(route.points.at(-1), audit.landings[route.target]);

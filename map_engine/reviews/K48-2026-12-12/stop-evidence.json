@@ -1,0 +1,138 @@
+{
+  "retrieved": "2026-12-12",
+  "wkid": 3346,
+  "plan_origin_EN": [
+    319522.4235013104,
+    6181425.058791141
+  ],
+  "coordinates": "metres, X = E - E0 and Y = N0 - N",
+  "records": [
+    {
+      "source": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/0/query?objectIds=226688&outFields=Kodas,OBJECTID,Medziaga&returnGeometry=true&outSR=3346&f=pjson",
+      "attributes": {
+        "Kodas": 2637,
+        "OBJECTID": 226688,
+        "Medziaga": " "
+      },
+      "localXY": [
+        [
+          69.207199,
+          131.931791
+        ],
+        [
+          72.041299,
+          129.153291
+        ],
+        [
+          71.065299,
+          128.157691
+        ],
+        [
+          68.231199,
+          130.936191
+        ],
+        [
+          69.207199,
+          131.931791
+        ]
+      ]
+    },
+    {
+      "source": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/0/query?objectIds=227333&outFields=Kodas,OBJECTID,Medziaga&returnGeometry=true&outSR=3346&f=pjson",
+      "attributes": {
+        "Kodas": 2737,
+        "OBJECTID": 227333,
+        "Medziaga": " "
+      },
+      "localXY": [
+        [
+          74.315399,
+          125.015791
+        ],
+        [
+          76.082899,
+          123.201691
+        ]
+      ]
+    },
+    {
+      "source": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/3/query?objectIds=123377&outFields=Kodas,Medziaga,GKODAS,OBJECTID,LICENCIJA&returnGeometry=true&outSR=3346&f=pjson",
+      "attributes": {
+        "Kodas": 2424,
+        "Medziaga": "trink",
+        "GKODAS": "dn2",
+        "OBJECTID": 123377,
+        "LICENCIJA": 112
+      },
+      "localXY": [
+        [
+          74.456999,
+          122.275091
+        ],
+        [
+          76.251399,
+          124.057291
+        ],
+        [
+          75.933999,
+          124.380891
+        ],
+        [
+          74.382199,
+          122.968691
+        ],
+        [
+          69.218399,
+          128.368891
+        ],
+        [
+          70.696799,
+          129.798091
+        ],
+        [
+          70.331999,
+          130.175291
+        ],
+        [
+          68.859999,
+          128.752291
+        ],
+        [
+          67.104399,
+          130.526091
+        ],
+        [
+          68.565599,
+          132.002291
+        ],
+        [
+          68.174199,
+          132.309691
+        ],
+        [
+          66.442799,
+          130.530491
+        ],
+        [
+          74.456999,
+          122.275091
+        ]
+      ]
+    },
+    {
+      "source": "https://maps.klaipeda.lt/arcgis/rest/services/Kelio_zenklai/MapServer/0/query?objectIds=68267&outFields=OBJECTID,TIPAS,KET_NR,FIKSAVIMO_DATA&returnGeometry=true&outSR=3346&f=pjson",
+      "attributes": {
+        "OBJECTID": 68267,
+        "TIPAS": "Nurodomasis",
+        "KET_NR": 548,
+        "FIKSAVIMO_DATA": 1478617951000
+      },
+      "localXY": [
+        [
+          71.839499,
+          126.901191
+        ]
+      ]
+    }
+  ]
+}

@@ -1008,6 +1008,95 @@ def _kerb_envelope(record):
     return _shape(replace(record, style={**record.style, "stroke-width": str(width), "vector-effect": "none"}))
 
 
+def _walk_realign(before_bytes, after_bytes, old, new, changed, registry, request, zone, ring):
+    """Review only the changed paint of this exact shared path and its undo.
+
+    The work ring stays fixed. The physical seam follows the same straight
+    edge within its original 76 mm kerb allowance. Both directions use the
+    same geometric proof, with the old and straight states in canonical order.
+    """
+    policy = registry.get("reviewed_walk_realign")
+    if not policy or not zone or zone.get("code") != policy["zone_code"]:
+        return None
+    pair = tuple(hashlib.sha256(data).hexdigest() for data in (before_bytes, after_bytes))
+    expected = policy["source_sha256"], policy["candidate_sha256"]
+    if pair not in (expected, expected[::-1]):
+        return None
+    reverse = pair != expected
+    ops = request.get("operations", [])
+    leaves = {(owner, index) for owner, indices in policy["leaves"].items() for index in indices}
+    if (changed != leaves or len(ops) != len(leaves)
+            or sorted(op["object_id"] for op in ops) != sorted(owner for owner, index in leaves)
+            or any(op.get("op") != ("rollback" if reverse else "set_attributes") for op in ops)
+            or (not reverse and {(op["object_id"], tuple(op.get("target", []))) for op in ops}
+                != {(owner, (index,)) for owner, index in leaves})):
+        return None
+    seam, walk = policy["seam_id"], policy["walk_id"]
+    if (not {seam, walk}.issubset(zone["protected_object_ids"])
+            or not any(c["id"] == policy["connection_id"] and c["geometry_ref"] == seam
+                       and c["neighbor_object_id"] == walk for c in zone["connections"])):
+        return None
+    try:
+        from shapely import LineString, Point, Polygon, GeometryCollection, union_all
+    except ImportError as exc:
+        raise ZoneError("zone_walk_review", "Shapely is required to verify the shared walk") from exc
+
+    source, target = (new, old) if reverse else (old, new)
+    inner = ("court-contour-south-lawn", 45)
+    def vertices(records, key):
+        paths = _linear_paths(records[key].element.get("d", ""))
+        if len(paths) != 1:
+            raise ZoneError("zone_walk_review", "Expected one walk contour")
+        return paths[0][0]
+
+    openings = [vertices(records, (seam, 0)) for records in (source, target)]
+    lower = [vertices(records, (walk, 0)) for records in (source, target)]
+    upper = [vertices(records, inner) for records in (source, target)]
+    if (any(len(p) != 2 for p in openings) or any(len(p) != 5 for p in lower)
+            or lower[0][2:] != lower[1][2:] or upper[0][-2:] != upper[1][-2:]
+            or any(p[:2] != cut for p, cut in zip(lower, openings))
+            or any(math.dist(a, b) > 1.30 for a, b in zip(*openings))):
+        return None
+    # Require the same straight supporting line and actual boundary proximity.
+    baseline = LineString(openings[0])
+    if (not Polygon(ring).boundary.buffer(.07601).covers(LineString(openings[1]))
+            or any(_point_segment_distance(p, *openings[0]) > 1.30 for p in openings[1])
+            or any(abs(_cross(*openings[0], p)) > 1e-5 * baseline.length for p in openings[1])):
+        return None
+    u, v = upper[1], lower[1]
+    if len(u) != 8 or u[1:3] != v[:2]:
+        return None
+    sides = LineString([u[0], v[4]]), LineString([u[3], v[2]])
+    if (any(side.distance(Point(p)) > 1e-6 for side, p in zip(sides, openings[1]))
+            or abs(sides[0].distance(sides[1]) - 1.453336) > 1e-5
+            or abs(_cross(u[0], v[4], v[2]) - _cross(u[0], v[4], u[3])) > 1e-5):
+        return None
+
+    def paint(record):
+        if record.matrix != IDENTITY or any(k != 'clip-path' for k, _ in record.effects) or local_name(record.element.tag) != "path":
+            raise ZoneError("zone_walk_review", "Unsupported shared walk paint")
+        paths = _linear_paths(record.element.get("d", ""))
+        if record.style.get("fill", "black") != "none":
+            return union_all([Polygon(points) for points, closed in paths if closed])
+        if record.style.get("stroke", "none") == "none":
+            return GeometryCollection()
+        radius = float(record.style["stroke-width"]) / 2
+        return union_all([LineString(points).buffer(radius) for points, _ in paths])
+
+    corridor = union_all([Polygon(p) for p in lower + upper]).buffer(.20)
+    for key in leaves:
+        if source[key].order != target[key].order or source[key].effects != target[key].effects:
+            return None
+        start, end = paint(source[key]), paint(target[key])
+        delta = start.symmetric_difference(end).difference(corridor)
+        # Recutting 6-decimal lawn edges produces submicron slivers.
+        # Only tolerate points on BOTH historical and current boundaries.
+        if not delta.is_empty and not all(p.boundary.buffer(1e-6).covers(delta) for p in (start, end)):
+            raise ZoneError("zone_walk_review", "Paint outside the reviewed corridor: " + key[0])
+    return {"anchors": {seam, walk}, "leaves": leaves, "connection": policy["connection_id"],
+            "direction": "rollback" if reverse else "forward"}
+
+
 def validate_zone_change(before_bytes, after_bytes, registry, request):
     """Mandatory draft/check guard, including omitted-zone and ancestor edits.
 
@@ -1037,22 +1126,31 @@ def validate_zone_change(before_bytes, after_bytes, registry, request):
             return report
         polygons = {zone["id"]: _boundary(before, zone) for zone in required + ([selected] if selected else [])}
         old_by_id = {zone["id"]: zone for zone in old_zones}
-        for zone in required:
-            if _boundary(before, old_by_id[zone["id"]]) != _boundary(after, zone):
-                _problem(report, ZoneError("zone_boundary_locked", "The declared work boundary is immutable"), zone_id=zone["id"])
-            for identity in set(zone.get("protected_object_ids", [])) | set(zone.get("protected_footprint_ids", [])):
-                if before.anchor_signature(identity) != after.anchor_signature(identity):
-                    _problem(report, ZoneError("zone_anchor_locked", "Protected geometry, transforms or visibility changed"), zone_id=zone["id"], object_id=identity)
-            for connection in zone.get("connections", []):
-                reference = connection["geometry_ref"]
-                if before.reference_geometry_signature(reference) != after.reference_geometry_signature(reference):
-                    _problem(report, ZoneError("zone_connection_locked", "A declared shared connection changed geometry or its world transform"),
-                             zone_id=zone["id"], connection_id=connection["id"])
-
         old = {record.key: record for record in before.records}
         new = {record.key: record for record in after.records}
         changed = {key for key in old.keys() | new.keys()
                    if key not in old or key not in new or before.signature(old[key]) != after.signature(new[key])}
+        walk = _walk_realign(before_bytes, after_bytes, old, new, changed, registry, request,
+                             selected, polygons[selected["id"]] if selected else None)
+        if walk:
+            report["warnings"].append({"code": "reviewed_walk_realign", "direction": walk["direction"],
+                                       "connection_id": walk["connection"], "changed_leaves": len(walk["leaves"])})
+        for zone in required:
+            if _boundary(before, old_by_id[zone["id"]]) != _boundary(after, zone):
+                _problem(report, ZoneError("zone_boundary_locked", "The declared work boundary is immutable"), zone_id=zone["id"])
+            for identity in set(zone.get("protected_object_ids", [])) | set(zone.get("protected_footprint_ids", [])):
+                if walk and selected["id"] == zone["id"] and identity in walk["anchors"]:
+                    continue
+                if before.anchor_signature(identity) != after.anchor_signature(identity):
+                    _problem(report, ZoneError("zone_anchor_locked", "Protected geometry, transforms or visibility changed"), zone_id=zone["id"], object_id=identity)
+            for connection in zone.get("connections", []):
+                reference = connection["geometry_ref"]
+                if walk and selected["id"] == zone["id"] and connection["id"] == walk["connection"]:
+                    continue
+                if before.reference_geometry_signature(reference) != after.reference_geometry_signature(reference):
+                    _problem(report, ZoneError("zone_connection_locked", "A declared shared connection changed geometry or its world transform"),
+                             zone_id=zone["id"], connection_id=connection["id"])
+
         appearance = _exact_appearance_exception(before_bytes, after_bytes, before, after,
                                                 appearance_policies, request)
         # Never let a matching pair excuse another changed leaf or dependency.
@@ -1092,7 +1190,7 @@ def validate_zone_change(before_bytes, after_bytes, registry, request):
                     for zone in required:
                         if _shape_intersects(shape, polygons[zone["id"]]):
                             affected.add(zone["id"])
-                    if selected and not _shape_inside(shape, polygons[selected["id"]]):
+                    if selected and not (walk and key in walk["leaves"]) and not _shape_inside(shape, polygons[selected["id"]]):
                         _problem(report, ZoneError("zone_outside_boundary", "Changed geometry or its proved paint envelope leaves the selected work boundary"),
                                  zone_id=selected["id"], object_id=record.owner, state=label)
                 except (ValueError, TypeError, ArithmeticError) as error:

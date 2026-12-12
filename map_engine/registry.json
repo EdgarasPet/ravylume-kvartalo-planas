@@ -15128,8 +15128,8 @@
           "mode": "pedestrian",
           "status": "proposal",
           "neighbor_object_id": "fb9a0582-ec81-4dbc-925e-c34b358653b5",
-          "note": "Senas išorinis įstrižas takas ir jo anga išsaugoti. Nauja lenkta jungtis per pietinę veją jį jungia su vakarinės eilės galiniu pėsčiųjų taku. Vidinė pradžia 1,80 m; jungtis prisitaiko prie esamos maždaug 1,5623 m pločio trasos. 2,292 m angos ilgis palei V23 ribą nėra tako plotis. Aukščiai ir realus prieinamumas nepatvirtinti.",
-          "functional_status": "west-rear-route-connected-to-preserved-diagonal"
+          "note": "K48. Vakarinis 1,80 m takas ties aikštele susijungia su tiesia įstrižaine iki tų pačių išorinių taškų. Tarp bortų ašių yra 1,453336 m, tarp briaunų 1,303336 m. Įstrižas pjūvis palei V23 ribą yra 2,219570 m ilgio. Projektinis sprendinys. Aukščiai ir realus prieinamumas nepatvirtinti.",
+          "functional_status": "west-rear-route-connected-to-straight-diagonal"
         }
       ],
       "policy_ids": [
@@ -16884,10 +16884,13 @@
             "rear_transfer_mode": "shared-pedestrian-route",
             "east_walk_clear_width_m": 1.8,
             "west_walk_design_width_m": 1.8,
-            "existing_south_diagonal_width_m": 1.5623,
+            "existing_south_diagonal_width_m": 1.453336,
+            "south_diagonal_clear_width_m": 1.303336,
+            "south_diagonal_seam_length_m": 2.21957,
+            "south_diagonal_source_sha256": "ebd1e5e3a2ade6ca62e410f05ce961474d9ef74785a95aeeacaf4b5d6f597432",
             "source_map_sha256": "60d00fe3e7fb40679402d9ba80e5801e99b3bba3ccac5df5fdfa151040f54604",
             "review": "map_engine/reviews/KL-Z001-concept13-2026-12-08.md",
-            "note": "A automobilio dalis ir bendras prieigos rezervas parodyti geometriškai. Galinė 3,00 m prieiga bendra su pėsčiųjų taku; tie patys plotai nesumuojami kaip atskiros juostos. Naujų takų projektinis plotis nepadidina išsaugoto siauresnio išorinio įstrižo tako. Vietų poreikis, teisinga lokacija prie aptarnaujamo įėjimo, bendros prieigos naudojimas, aukščiai, nuolydžiai ir visas prieinamas maršrutas lieka nepatvirtinti."
+            "note": "A automobilio dalis ir bendras prieigos rezervas parodyti geometriškai. Galinė 3,00 m prieiga bendra su pėsčiųjų taku. K48 tiesios pietinės įstrižainės plotis matuotas statmenai bortų ašims, laisvas plotis skaičiuotas tarp briaunų. Vietų poreikis, teisinga lokacija prie aptarnaujamo įėjimo, bendros prieigos naudojimas, aukščiai, nuolydžiai ir visas prieinamas maršrutas lieka nepatvirtinti."
           }
         },
         {
@@ -16904,6 +16907,29 @@
       "limitations": "Šaltinio registracija nepatvirtina esamo sprendimo atitikties. Skaitinės privalomos normos įvedamos tik nustačius konkretų taikomą punktą ir turint reikalingus duomenis."
     }
   ],
+  "reviewed_walk_realign": {
+    "id": "K48-20261212",
+    "source_sha256": "39c0197320b74ff3b634c3d42bcb6c7851b274a99f485df36b1862fba1c527d9",
+    "candidate_sha256": "ebd1e5e3a2ade6ca62e410f05ce961474d9ef74785a95aeeacaf4b5d6f597432",
+    "zone_code": "KL-Z001",
+    "connection_id": "KL-Z001-S-WALK",
+    "seam_id": "f7333572-7a38-4ef9-a66c-a70ec214fefd",
+    "walk_id": "fb9a0582-ec81-4dbc-925e-c34b358653b5",
+    "leaves": {
+      "fb9a0582-ec81-4dbc-925e-c34b358653b5": [0],
+      "f7333572-7a38-4ef9-a66c-a70ec214fefd": [0],
+      "64c3bc0f-fbb3-4684-b6a4-e4db969dceea": [0, 1],
+      "c727e6a8-d451-4e90-9a67-b84b684af639": [0, 1],
+      "188ef93e-6d73-4fbc-b415-6d4e097e91bf": [0],
+      "e433bc4c-565a-401f-b545-dc2fc7ca830d": [0],
+      "court-contour-south-lawn": [45],
+      "h-foliage-court-co-a": [0, 1, 3],
+      "k2-court-canopy-37-join-20261210": [0, 1],
+      "h-foliage-e433bc4c-outer": [0, 1],
+      "k18-court-tangent-edges": [0, 1, 2, 3]
+    },
+    "note": "Tik šioje poroje ir jos atšaukime tikrinamas paslinktas jungties pjūvis. Išoriniai galai ir darbo ribos nekinta. Kitoms pataisoms lieka įprasta jungties apsauga."
+  },
   "reviewed_kerb_migration": {
     "id": "K4-20261210",
     "source_sha256": "55c94cebe6d90a1dbbadf59699814c1fce87b1a5b2df0f0fe1ad76542c3e05c6",

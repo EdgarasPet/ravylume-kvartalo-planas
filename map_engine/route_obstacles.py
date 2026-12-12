@@ -5,7 +5,7 @@ parts of a path, not evidence that the route is step-free or open to the public.
 """
 from collections import defaultdict
 
-from shapely import LineString, Point, union_all
+from shapely import LineString, Point, shortest_line, union_all
 from shapely.affinity import affine_transform
 
 from .entrance_quality import SEAM
@@ -16,6 +16,37 @@ from .zones import _linear_paths
 _OVERHEAD = {"entrycanopy", "canopy", "roofmargin", "roofedge", "lowerroof",
              "schematicroofdetail", "roofdetail", "balcony", "overhead"}
 _FIXTURES = {"lighting", "litter-bin", "bench", "bicycle-rack", "container", "fixture"}
+
+# Survey relationships, not paths. Under the attached canopy the two
+# landings at the wall are on different levels. Only the return end of
+# the divider connects the runs. See K48 for evidence and limitations.
+_RETURNS = (
+    ("maxima-return-ramp-deck", "41b62e52-12ee-4018-a16f-fb15f6624cde",
+     "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f"),
+)
+
+
+def grade_limits(footprints, rules=_RETURNS):
+    """Close the high/low seam at the wall end of a return ramp.
+
+    Follow actual transformed footprints. Never project a boundary across
+    arbitrary rail ends or mark the entire canopy as impassable.
+    """
+    parts = {(key, role): area for key, role, area in footprints}
+    for deck_id, rail_id, wall_id in rules:
+        deck = parts.get((deck_id, "ramp"))
+        rail = parts.get((rail_id, "rail"))
+        wall = parts.get((wall_id, "building"))
+        if all(g is None for g in (deck, rail, wall)):
+            continue
+        if deck is None or rail is None or wall is None or not rail.intersects(deck):
+            raise ValueError(f"Missing return ramp anchors: {deck_id}, {rail_id}, {wall_id}")
+        if rail.intersects(wall):
+            continue
+        seam = shortest_line(rail, wall)
+        if seam.length > 3 or deck.distance(Point(seam.coords[0])) > .15:
+            raise ValueError(f"Detached return ramp: {deck_id}")
+        yield seam.buffer(.04)
 
 
 def _graphic(n, matrix):

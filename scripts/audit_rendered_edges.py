@@ -116,7 +116,7 @@ def summarize(data, source, expected):
                 review_turns=sorted(turns,key=lambda t:-t['degrees']), errors=errors)
 
 
-def _route_errors(quality, allowed_local):
+def _route_errors(quality, allowed_local, *, no_steps=False):
     """Recount the released paths, including unused crossing landings."""
     def number(x):
         return type(x) in (float, int) and isfinite(x)
@@ -125,12 +125,15 @@ def _route_errors(quality, allowed_local):
         return isinstance(p, list) and len(p) == 2 and all(number(v) for v in p)
 
     errors = []
-    counts = quality.get('coverage', {}).get('routes')
+    field = 'route_no_steps' if no_steps else 'route'
+    counter = 'routes_no_steps' if no_steps else 'routes'
+    prefix = 'quality.' + counter
+    counts = quality.get('coverage', {}).get(counter)
     if not isinstance(counts, dict):
-        return [['quality.routes', 'missing-route-coverage']]
+        return [[prefix, 'missing-route-coverage']]
     landings = quality.get('landings')
     if not isinstance(landings, dict):
-        errors.append(['quality.routes', 'missing-landings'])
+        errors.append([prefix, 'missing-landings'])
         landings = {}
     for key, position in landings.items():
         if not key.strip() or not point(position):
@@ -138,7 +141,7 @@ def _route_errors(quality, allowed_local):
     actual = dict(pedestrian_starts=0, linked=0, to_crossing=0, landings=len(landings))
     seen = set()
     for frame in quality.get('openings', []):
-        key, route = frame['id'], frame.get('route')
+        key, route = frame['id'], frame.get(field)
         if key in seen:
             errors.append([key, 'duplicate-route-owner'])
             continue
@@ -152,6 +155,13 @@ def _route_errors(quality, allowed_local):
             errors.append([key, 'missing-route'])
             continue
         status, target = route.get('status'), route.get('target')
+        if no_steps and status == 'unresolved':
+            # A stair-only entrance still counts as a start. Its fallback
+            # must never expose an old, traversable-looking path.
+            if (route.get('points') != [] or route.get('via') != []
+                    or any(name in route for name in ('length', 'target', 'lead_points'))):
+                errors.append([key, 'invalid-blocked-route'])
+            continue
         if status not in ('crossing', 'local'):
             errors.append([key, 'unresolved-route'])
             continue
@@ -165,6 +175,8 @@ def _route_errors(quality, allowed_local):
                 or not isinstance(via, list) or not all(isinstance(s, str) and s.strip() for s in via)):
             errors.append([key, 'invalid-route-geometry'])
             continue
+        if no_steps and any(role.strip().casefold() == 'steps' for role in via):
+            errors.append([key, 'steps-in-no-steps-route'])
         # A trace starts on the exterior face of the frame, centred on
         # its jamb axis. Check both faces since winding can be reversed.
         x, y, u, v = frame['axis']
@@ -189,9 +201,9 @@ def _route_errors(quality, allowed_local):
         if (not number(length) or length <= 0 or length != round(length, 2)
                 or not isfinite(measured) or abs(length-measured) > tolerance):
             errors.append([key, 'invalid-route-length'])
-    for field, value in actual.items():
-        if type(counts.get(field)) is not int or counts[field] != value:
-            errors.append(['quality.routes.'+field, 'route-count-mismatch'])
+    for metric, value in actual.items():
+        if type(counts.get(metric)) is not int or counts[metric] != value:
+            errors.append([prefix+'.'+metric, 'route-count-mismatch'])
     return errors
 
 
@@ -217,11 +229,18 @@ def release_errors(report, quality, manifest, minima, allowed_local=None):
         if not ref['mounted'] or ref['status'] != 'ok':
             errors.append([key, 'door-approach-unchecked'])
     errors.extend([key, 'missing-door'] for key in frames)
-    if ('routes' in quality.get('coverage', {}) or any('route' in row for row in quality.get('openings', []))
-            or any(name.startswith('quality.routes.') for name in minima)):
+    def has_routes(field, counter):
+        return (counter in quality.get('coverage', {})
+                or any(field in row for row in quality.get('openings', []))
+                or any(name.startswith('quality.' + counter + '.') for name in minima))
+
+    check_no_steps = has_routes('route_no_steps', 'routes_no_steps')
+    if check_no_steps or has_routes('route', 'routes'):
         if allowed_local is None:
             allowed_local = json.loads((ROOT/'map_engine/edge_expectations.json').read_bytes())['allowed_local_routes']
         errors.extend(_route_errors(quality, allowed_local))
+        if check_no_steps:
+            errors.extend(_route_errors(quality, allowed_local, no_steps=True))
     for issue in quality.get('issues', []):
         if issue['severity'] == 'error' or not str(issue.get('note') or '').strip():
             errors.append([issue['id'], 'unreviewed-'+issue['code']])
