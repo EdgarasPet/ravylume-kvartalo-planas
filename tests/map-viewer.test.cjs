@@ -533,6 +533,29 @@ test('Survey turf keeps local shadows clipped, preserves holes and falls back ou
   assert.equal(outside.attrs.fill,sourceFill);
 });
 
+test('Survey-cut kerbs require a unique pair of physical tips and no access or junction', () => {
+  const code=source.slice(source.indexOf('const seamPoint ='),source.indexOf('const finishKerbs ='));
+  const mate=vm.runInNewContext(code+'; seamPartner');
+  const circle={x:0,y:0,r:10};
+  const tip=(x,dir,access=false)=>({
+    p:{x,y:0},at:d=>({x:x+d*dir,y:0}),length:2,
+    group:{closest:query=>query==='[clip-path]' ? (dir<0 ? {getAttribute:()=>'url(#district)'} : null)
+      : access && query.includes('[data-cycle-passage]')},
+    face:{hasAttribute:()=>false,getAttribute:()=>'.134'},rim:{getAttribute:()=>'.15'}
+  });
+  const a=tip(10.03,1),b=tip(9.97,-1);
+  const check=(tips,arms=()=>[])=>mate(tips[0],tips,circle,arms);
+  assert.equal(check([a,b])[0].p.x,10);
+  assert.ok(!check([a,tip(9.97,-1,true)]));
+  assert.ok(!check([a,b,tip(9.85,-1)]));
+  assert.ok(!check([a,b],()=>[{}]));
+  assert.ok(!check([a,tip(9.96,-1)]));
+  assert.ok(!check([a,tip(9.97,1)]));
+  assert.ok(!check([tip(12,1),tip(11.96,-1)]));
+  assert.ok(!check([a,{...b,length:.10}]));
+  assert.ok(!check([a,{...b,rim:{getAttribute:()=>'.10'}}]));
+});
+
 test('Kerb T junctions preserve the crossbar and ignore gaps, forks and crossings', () => {
   const code = source.slice(source.indexOf('const finishKerbs ='), source.indexOf('const prepareDrawing ='));
   const element = () => ({

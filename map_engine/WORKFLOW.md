@@ -196,3 +196,14 @@ Atpažinimo ribos
 - Eilės vertinamos pagal įprastą vietinį linijų žingsnį. Ženklinimo fragmentai tikrinami pagal plotą, dubliavimą ir dydį. Tuščias asfaltas savaime nėra vieta automobiliui.
 - Įėjimų artumas vertinamas tik pagal atpažintus durų simbolius ir paprastus pastatų kontūrus. Tai neįrodo praėjimo, manevravimo ar norminės atitikties.
 - Naujiems objektams naudok aiškius data-kind, data-part, matmenų ir paskirties atributus. Pridėk teigiamą bei neigiamą testą naujai taisyklei. Prieš plėtrą įvertink aprėptį, ne vien radinių skaičių.
+
+## K63 · Tikrinimas braižant ir skelbiant
+
+1. Paleisk `python -m map_engine.cli automate`. Rezultate matysi objektų skaičius, siūlomų taisymų savininkus, peržiūros priežastis ir kameros nuorodas, kai žinoma vieta. Komanda originalo nekeičia.
+2. Įprastas `draft` automatiškai prideda aiškius taisymus prie to paties juodraščio. Pažiūrėk `automatic_repairs` ir visą skirtumą. Susijusios kampo pusės taisomos kartu. Atskiras braižytojo nepaliestas objektas neliečiamas.
+3. Ankstesnėms klaidoms panaudok `python -m map_engine.cli automate --draft`. Jei taisymų nėra, katalogas nekuriamas. Jei tiksli patikra nurodo vieną privalomą zoną, jos ID parenkamas automatiškai ir dar kartą tikrinamas. Parametras `--zone` nustato tikrinamą ribą. Jis neatrinks mažesnės taisymų grupės. Kelias ribas kertančius pasiūlymus skaidyk pagal savininkus ir peržiūrėk atskirai.
+4. Prieš siūlant pataisą ji pakartojama atmintyje. Naujas neatitikimas, likęs taisytinas objektas ar pakitęs saugomas elementas stabdo priėmimą. Tada galioja įprasti `diff`, `check`, vizualinės peržiūros, `approve` ir `apply` žingsniai. Variklio programų kontroliniai kodai taip pat įtraukti į juodraščio tapatybę.
+5. Neišsprendžiamą radinį patikrink priartinęs. Tik kai tyčinę išimtį pagrindžia vaizdas ir objekto paskirtis, į `automation_reviews.json` įrašyk to radinio `signature` su konkrečiu paaiškinimu. Pasikeitus radinio objektų geometrijai vertink iš naujo. Bendroji `quality_reviews.json` patikra toliau veikia atskirai.
+6. `python -m map_engine.cli automate --check` prieš publikavimą stabdo leidimą dėl likusių pataisų ar neįvertintų radinių. Naršyklės patikra `python scripts/audit_visual_grid.py --max-background 240 --check-new-gaps` palygina fono plyšių vietas abiejuose sektoriuose. Vienintelei peržiūrėtai rytinio stogo sandūrai leistina iki 75 pikselių tik nustatytame lange. Panaikinus tą plyšį, pašalink išimtį. Detalesnis pavyzdys saugomas [K63 apžvalgoje](reviews/K63-2026-12-12/README.md).
+
+Nauja atkūrimo taisyklė turi naudoti patikrinamą šaltinį, grąžinti ribotą operacijų sąrašą ir neaiškius atvejus. Įtrauk ją į `automation.RULES` su teigiamu, saugomos išimties bei pakartotinio vykdymo bandymais. Iš anksto patikrink ir nematomus sluoksnius, svetimų objektų ženklinimą, apkirpimą bei praėjimus.

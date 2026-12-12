@@ -23,6 +23,52 @@
     const street = faces('k62-west-edges');
     const ends = lines => lines.flatMap(p => [p.getPointAtLength(0),p.getPointAtLength(p.getTotalLength())]);
     const dist = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+    // These are two different joins at the old survey cut. Test the
+    // displayed concrete, independently of the original path endpoints.
+    const seam = [...canvas.querySelectorAll('[data-kerb-seam-join]')];
+    for (const [x,y,band] of [[-46.96913,224.03556,false],[-40.54832,253.72980,true]]) {
+      const match = seam.filter(g => {
+        const [px,py]=g.getAttribute('data-kerb-joint').split(',').map(Number);
+        return Math.hypot(px-x,py-y)<.003;
+      });
+      const g = match[0], issue = code=>errors.push(['k62-west-edges',code,x,y]);
+      if (match.length!==1 || g.children.length!==2 || g.parentNode!==canvas ||
+          g.hasAttribute('data-kerb-seam-band')!==band) {
+        issue('missing-or-duplicate-seam');
+        continue;
+      }
+      const [rim,face]=g.children;
+      if ([rim,face].some((p,i)=>getComputedStyle(p)[band?'fill':'stroke']!==
+          (i?'rgb(188, 185, 174)':'rgb(116, 115, 108)'))) issue('missing-seam-material');
+      if (!band) {
+        if (rim.getAttribute('d')!==face.getAttribute('d') ||
+            Math.abs(parseFloat(getComputedStyle(rim).strokeWidth)-.15)>.0001 ||
+            Math.abs(parseFloat(getComputedStyle(face).strokeWidth)-.134)>.0001 ||
+            !face.isPointInStroke(new DOMPoint(x,y)) ||
+            !face.isPointInStroke(new DOMPoint(-46.94592,223.98553))) issue('broken-seam-corner');
+      } else {
+        // Probe every 5 cm along the straight, measuring width at 1 mm.
+        // The narrow end matches the top painted 85 mm border. A jump on
+        // either side exposes the old hidden stroke as a tooth.
+        let previous;
+        for (let i=-1;i<=16;i++) {
+          const s=.05*i, section=[];
+          for (let j=-110;j<=110;j++) {
+            const t=j/1000;
+            if (face.isPointInFill(new DOMPoint(x+.654*s+.757*t,y-.757*s+.654*t)))
+              section.push(j);
+          }
+          if (section.length<80 || section.length>138 ||
+              (i<1 && section.length<130) || (i===16 && section.length>91) ||
+              section.length!==section.at(-1)-section[0]+1 ||
+              (previous && [0,-1].some(k=>Math.abs(section.at(k)-previous.at(k))>9))) {
+            issue('uneven-seam-band');
+            break;
+          }
+          previous=section;
+        }
+      }
+    }
     const joins = [];
     for (const [edge,x,y] of [[street,-46.96,224.02],[lip,-44.85,225.45]]) {
       const terminal = ends(edge).find(p => dist(p,{x,y}) < .10);

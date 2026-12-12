@@ -364,6 +364,90 @@
       }
     }
 
+    // At a survey cut the same curb can live in two separate clip contexts.
+    // Only the concrete face continues across the cut. Keep the road and
+    // passage geometry unchanged, and never reach further than half a face.
+    const seamPoint = (a,b,circle) => {
+      if (!circle || a.length < .24 || b.length < .24) return null;
+      const gap = Math.hypot(a.p.x-b.p.x,a.p.y-b.p.y);
+      if (gap > .067) return null;
+      const radial = e => Math.hypot(e.p.x-circle.x,e.p.y-circle.y)-circle.r;
+      if (Math.max(Math.abs(radial(a)),Math.abs(radial(b))) > .067) return null;
+      const arm = e => {
+        const q=e.at(.11);
+        return {x:(q.x-e.p.x)/.11, y:(q.y-e.p.y)/.11};
+      };
+      const u=arm(a), v=arm(b), dx=b.p.x-a.p.x, dy=b.p.y-a.p.y;
+      const dot=u.x*v.x+u.y*v.y, cross=u.x*v.y-u.y*v.x;
+      if (Math.abs(dot)>.99 && dot<0) {
+        if (dx*u.x+dy*u.y>.001 || dx*v.x+dy*v.y<-.001 ||
+            Math.max(Math.abs(dx*u.y-dy*u.x),Math.abs(dx*v.y-dy*v.x))>.014) return null;
+        return {x:(a.p.x+b.p.x)/2,y:(a.p.y+b.p.y)/2};
+      }
+      if (Math.abs(cross)<.8 || dot>.35) return null;
+      const t=(dx*v.y-dy*v.x)/cross, s=(dx*u.y-dy*u.x)/cross;
+      if (Math.max(t,s)>.008 || Math.min(t,s)<-.067) return null;
+      return {x:a.p.x+t*u.x,y:a.p.y+t*u.y};
+    };
+
+    const seamGuard = '[mask],[data-cycle-passage],[data-door-axis],[data-opening],[data-loading-gate],'+
+      '[data-internal-crossing],[data-access-side],[data-kind="entrance"],[data-kind="crossing"]';
+    const seamPartner = (a,tips,circle,interiorArms) => {
+      const eligible = e => !e.group.closest(seamGuard) &&
+        !e.face.hasAttribute('vector-effect') && parseFloat(e.face.getAttribute('stroke-width'))===.134 &&
+        parseFloat(e.rim.getAttribute('stroke-width'))===.15 &&
+        Math.abs(Math.hypot(e.p.x-circle.x,e.p.y-circle.y)-circle.r)<=.067;
+      if (a.group.closest('[clip-path]') || !eligible(a)) return;
+      const near = e => tips.filter(t=>t!==e && Math.hypot(e.p.x-t.p.x,e.p.y-t.p.y)<.15);
+      const matches = near(a);
+      if (matches.length!==1) return;
+      const b=matches[0];
+      if (!eligible(b) || near(b).length!==1 ||
+          b.group.closest('[clip-path]')?.getAttribute('clip-path')!=='url(#district)' ||
+          interiorArms(a).length || interiorArms(b).length) return;
+      const p=seamPoint(a,b,circle);
+      if (p) return [{...a,p},b];
+    };
+
+    // A later cycle profile can bury the entire surveyed stroke. Measure
+    // both visible shoulders of the concrete band before following that
+    // edge. Never trace the hidden, diverging centre line towards a gate.
+    const seamBand = (svg,a,b) => {
+      if (b.length<1) return;
+      const q=a.at(.11), u={x:(a.p.x-q.x)/.11,y:(a.p.y-q.y)/.11};
+      const along=b.at(.11);
+      if ((along.x-b.p.x)*u.x+(along.y-b.p.y)*u.y < .108) return;
+      const at=(s,t)=>new DOMPoint(a.p.x+s*u.x-t*u.y,a.p.y+s*u.y+t*u.x);
+      for (const rim of svg.querySelectorAll('g[data-kind="surface-restoration"] > path[fill="#bcb9ae"]')) {
+        const floor=rim.nextElementSibling;
+        if (floor?.getAttribute('fill')!=='url(#site-finish-pavement-_23df846c)' ||
+            rim.closest('[transform],[mask]') || !(b.face.compareDocumentPosition(rim)&4)) continue;
+        const edge = (s,inside) => {
+          let lo=-.14, hi=.14;
+          if (!inside(at(s,lo)) || inside(at(s,hi))) return NaN;
+          for (let i=0;i<12;i++) {
+            const mid=(lo+hi)/2;
+            if (inside(at(s,mid))) lo=mid; else hi=mid;
+          }
+          return (lo+hi)/2;
+        };
+        const sample = s=>[edge(s,p=>floor.isPointInFill(p)),edge(s,p=>rim.isPointInFill(p))];
+        const from=sample(.35), to=sample(.85);
+        if (![from,to].every(([l,r])=>Math.abs(l)<.025 && r-l>.06 && r-l<.11) ||
+            from.some((n,i)=>Math.abs(n-to[i])>.015)) continue;
+        const str = p=>p.x+' '+p.y;
+        return inset=>{
+          const arm=i=>{
+            const t=(i?1:-1)*(.075-inset);
+            const slope=(to[i]-from[i])/.5;
+            return [at(-.11,t),at(0,t),at(.28,t),at(.57,to[i]-.28*slope),at(.85,to[i])].map(str);
+          };
+          const [p,q,r,s,t]=arm(0), [z,y,x,w,v]=arm(1);
+          return 'M'+p+' L'+q+' C'+r+' '+s+' '+t+' L'+v+' C'+w+' '+x+' '+y+' L'+z+' Z';
+        };
+      }
+    };
+
     const finishKerbs = svg => {
       if (svg.querySelector?.('[data-kerb-joint]')) return;
       const nodes = new Map();
@@ -752,6 +836,15 @@
       // Join only mutually unambiguous nearly collinear concrete tips.
       // Keep every original vertex, including both sides of a true opening.
       const tips = [...nodes.values()].filter(list=>list.length===1 && !reserved.has(list[0].face)).flat();
+      const clip = svg.querySelector?.('clipPath#district > circle');
+      const frame = clip && {x:+clip.getAttribute('cx'),y:+clip.getAttribute('cy'),r:+clip.getAttribute('r')};
+      const seamPairs = new Map();
+      if (frame?.r>0) {
+        for (const a of tips) {
+          const pair=seamPartner(a,tips,frame,interiorArms);
+          if (pair) { seamPairs.set(a,pair); seamPairs.set(pair[1],null); }
+        }
+      }
       const neighbours = new Map(tips.map(a => [a,tips.filter(b=>a.group!==b.group &&
         a.group.parentNode===b.group.parentNode && Math.hypot(a.p.x-b.p.x,a.p.y-b.p.y)<.03)]));
       const paired = new Set();
@@ -763,7 +856,8 @@
         else if (ends.length===1) {
           const a=ends[0];
           if (paired.has(a)) continue;
-          pair=tJunction([...interiorArms(a),a]);
+          if (seamPairs.has(a) && !seamPairs.get(a)) continue;
+          pair=seamPairs.get(a) || tJunction([...interiorArms(a),a]);
           const mates=neighbours.get(a);
           if (!pair && mates?.length===1) {
             const b=mates[0];
@@ -792,20 +886,29 @@
           : .115;
         const pts = [a.at(reach),a.at(.08),u,p,v,b.at(.08),b.at(reach)];
         const joint = document.createElementNS('http://www.w3.org/2000/svg','g');
+        const band=seamPairs.has(ends[0]) && seamBand(svg,ends[0],b);
+        if (band) joint.setAttribute('data-kerb-seam-band','');
         joint.setAttribute('data-kerb-joint',k);
         joint.setAttribute('pointer-events','none');
         for (const [stroke,width] of [['#74736c','.15'],['#bcb9ae','.134']]) {
           const path = document.createElementNS(joint.namespaceURI,'path');
-          path.setAttribute('d','M'+pts.map(coords).join(' L'));
-          path.setAttribute('fill','none');
-          path.setAttribute('stroke',stroke);
-          path.setAttribute('stroke-width',width);
-          path.setAttribute('stroke-linejoin','round');
+          if (band) {
+            path.setAttribute('d',band(width==='.15'?0:.008));
+            path.setAttribute('fill',stroke);
+          } else {
+            path.setAttribute('d','M'+pts.map(coords).join(' L'));
+            path.setAttribute('fill','none');
+            path.setAttribute('stroke',stroke);
+            path.setAttribute('stroke-width',width);
+            path.setAttribute('stroke-linejoin','round');
+          }
           joint.appendChild(path);
         }
-        if (paired.has(b)) joint.setAttribute('data-kerb-bridge','');
+        if (seamPairs.has(ends[0])) joint.setAttribute('data-kerb-seam-join','');
+        else if (paired.has(b)) joint.setAttribute('data-kerb-bridge','');
         else if (ends.length !== 2) joint.setAttribute('data-kerb-tee','');
-        ends[ends.length-1].group.after(joint);
+        if (seamPairs.has(ends[0])) svg.appendChild(joint);
+        else ends[ends.length-1].group.after(joint);
         finished.add(capKey(ends[0].p));
       }
       // Retire mismatched seam density on old solid ribbons at overview.

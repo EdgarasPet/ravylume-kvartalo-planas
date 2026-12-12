@@ -173,6 +173,15 @@ def _rect(frame, x0, y0, x1, y1):
     return [frame(x0, y0), frame(x1, y0), frame(x1, y1), frame(x0, y1)]
 
 
+def _parking_strips(frame, count, width, depth, line_width):
+    """Ordered outer and inner strips, then the back. All paint is inside the row."""
+    x0, x1, y0, y1 = -count * width / 2, count * width / 2, -depth / 2, depth / 2
+    for i in range(count + 1):
+        left = x0 if i == 0 else x1 - line_width if i == count else x0 + i * width - line_width / 2
+        yield _points(_rect(frame, left, y0, left + line_width, y1), "parking marking", polygon=True)
+    yield _points(_rect(frame, x0, y0, x1, y0 + line_width), "parking marking", polygon=True)
+
+
 def _fmt(number):
     return str(int(number)) if number.is_integer() else repr(number)
 
@@ -299,6 +308,9 @@ def make_request(repo: Path, spec: dict) -> dict:
     if any(not isinstance(key, str) for key in spec):
         raise DrawingError("Drawing spec field names must be strings")
     shape = spec.get("type")
+    if shape == "cycle-corridor":
+        from .auto_corridor import make_request as make_corridor
+        return make_corridor(repo, spec)
     fields = {
         "wall-threshold": {"building", "wall_start", "wall_end", "offset", "width", "opening_type"},
         "polygon": {"points", "material_id", "stroke", "stroke_width"},
@@ -367,14 +379,8 @@ def make_request(repo: Path, spec: dict) -> dict:
                 raise DrawingError("Parking row does not fit the supplied footprint; count and dimensions were not changed")
             fill = _material(registry, svg, spec.get("material_id", "parking-pavers"))
             _polygon(group, points, fill, stroke="none")
-            # Filled marking strips keep their full physical width inside the
-            # row. They do not gain extra width from stroke joins or caps.
-            for i in range(count + 1):
-                left = x0 if i == 0 else x1 - line_width if i == count else x0 + i * width - line_width / 2
-                marking = _points(_rect(frame, left, y0, left + line_width, y1), "parking marking", polygon=True)
+            for marking in _parking_strips(frame, count, width, depth, line_width):
                 _polygon(group, marking, PAINT, stroke="none")
-            rear = _points(_rect(frame, x0, y0, x1, y0 + line_width), "parking marking", polygon=True)
-            _polygon(group, rear, PAINT, stroke="none")
             for key, value in {"count": count, "bay-width": width, "bay-depth": depth,
                                "line-width": line_width, "angle": angle}.items():
                 group.set("data-proposal-" + key, str(value))

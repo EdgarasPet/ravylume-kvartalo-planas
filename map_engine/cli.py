@@ -83,6 +83,11 @@ def _without_geometry(value):
 def run(args):
     repo = Path(args.repo).resolve()
     command = args.command
+    if command == "automate":
+        from .automation import run as automate
+        if args.zone and not args.draft:
+            raise ValueError("--zone is a validation boundary for --draft, not a scan filter")
+        return automate(repo, draft=args.draft, check=args.check, zone=args.zone)
     if command == "topology":
         from .topology import Topology
         graph = Topology((repo / "planas/map.svg").read_bytes(), read_json(repo / "map_engine/registry.json"))
@@ -143,7 +148,7 @@ def run(args):
             "checkpoint_matches_map": checkpoint == catalog["map_hash"] if checkpoint else None,
             "engine_acceptance": {"passed": passed, "total": len(gates), "percent": round(100 * passed / len(gates)) if gates else None, "scope": "Engine workflow; not real-world map accuracy"},
             "work": state,
-            "commands": ["find", "inspect", "context", "zones", "materials", "make", "validate", "draft", "diff", "check", "approve", "apply", "history", "rollback", "export", "index", "work"],
+            "commands": ["find", "inspect", "context", "zones", "materials", "make", "automate", "validate", "draft", "diff", "check", "approve", "apply", "history", "rollback", "export", "index", "work"],
         }
     if command == "find":
         matches = find_objects(catalog, query=args.query, zone=args.zone, bbox=args.bbox, limit=args.limit)
@@ -249,6 +254,11 @@ def parser():
     p.add_argument("--output-json", help="Write the result as JSON instead of printing it")
     sub = p.add_subparsers(dest="command", required=True)
     sub.add_parser("status")
+    auto = sub.add_parser("automate", help="Inspect repairable geometry and uncertain joins across the plan")
+    modes = auto.add_mutually_exclusive_group()
+    modes.add_argument("--draft", action="store_true", help="Preview a validated repair batch, only if needed")
+    modes.add_argument("--check", action="store_true", help="Fail on outstanding repairs or unreviewed exceptions")
+    auto.add_argument("--zone", help="Existing exact boundary to validate the draft against")
     topology = sub.add_parser("topology", help="Index shared metric edges of the current drawing")
     topology.add_argument("--remnant-request", action="store_true", help="Prepare a draft request for isolated walk slivers")
     quality = sub.add_parser("quality", help="Audit the drawing or a pending candidate")

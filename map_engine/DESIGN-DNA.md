@@ -410,3 +410,26 @@ D publikavimo priėmimas užbaigtas: vieši SVG baitai ir gyvas Chrome sutampa s
 ## Dviračių tako atšakos
 
 Ortofotografija ir atlasas padeda nustatyti gatvės angą, kliūtis ir važiavimo kryptis. Tikslią projektuojamo posūkio formą apskaičiuojame pagal tako plotį ir gretimų trasų kryptis. Prie pervažos ašis statmena angai, o įsiliejimo gale jos liestinė sutampa su pagrindinio tako važiavimo kryptimi. Abiejų kraštų posūkyje reikia tiek vietos, kad jie nesusikirstų. Ties gatvės briauna matuojamas plotis statmenai judėjimui. Jei vietos trūksta, generatorius pažymi konfliktą peržiūrai. [Vakarinės atšakos pavyzdys](reviews/K38-2026-12-11/README.md).
+
+## K63 · Dviračių takas ir šaligatvis pagal vieną ašį
+
+`make` priima `cycle-corridor` pasiūlymą. Žemiau pateikti bandymo taškai metrais.
+
+```json
+{
+  "type": "cycle-corridor",
+  "id": "auto-track",
+  "name": "Bandymas",
+  "source": "Bandymas",
+  "points": [[0, 0], [20, 0], [20, 20], [40, 20]],
+  "cycle_width": 2.5,
+  "walk_width": 2.0,
+  "walk_side": "right",
+  "radius": 6.0
+}
+```
+
+- Ašies kryptį nustato taškų tvarka. SVG koordinačių sistemoje Y didėja žemyn. `right` reiškia dešinę judant ašimi, `left` reiškia kairę. `placement` numatytai yra `district`, o naujai teritorijai už pradinio kontūro naudojama `extension`. Jungtis tarp abiejų sluoksnių reikia patikrinti atskirai.
+- Tiesės ir liestiniai lankai lemia abi dangas, tris bortų ašis bei ženklinimo ritmą. Bendras kraštas turi sutapti. Galai lieka atviri. Pilnų 0,8 m brūkšnių žingsnis yra 4 m. Per ankštas spindulys ar susikirtimas atmetamas. Tai projekto parametrai.
+- `cycle-corridor-v1` saugo ašį, matmenis ir sugeneruoto objekto kontrolinį kodą. Galima atkurti trūkstamą numeruotą brūkšnį ir mažą iki 75 mm tos pačios struktūros taškų nuokrypį. Nauja anga, pakitusi struktūra, rankinis stilius ar saugomas sluoksnis reikalauja peržiūros. Istorinių takų geometrija vertinama jų esamomis taisyklėmis.
+- Stovėjimo ženklinimą generuok iš to paties `parking-row-v1` profilio, kurį naudoja brėžinio patikra. Vien tik laisvas plotas negali pagrįsti naujos vietos. K63 iš jau nubraižytų eilių gali automatiškai atkurti dvi mažojo kiemo eiles su atskirai sunumeruotais langeliais.

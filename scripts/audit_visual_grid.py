@@ -79,6 +79,19 @@ def sample_pixels(array, pose, frame, background):
                                                     left[cols.max()], top[rows.max()])]}
 
 
+def is_new_gap(sector, key, issue):
+    """Only the previously reviewed roof seam can keep its own small AA allowance."""
+    # K62-2026-12-12/grid.json: Windows 72 px, Linux 71 px and x_min +0.020 m.
+    # Keep the reference fixed; a previous run is never a new acceptance baseline.
+    if sector != "district" or key != "r02c11":
+        return True
+    left, top, right, bottom = issue["bounds"]
+    margin = .04
+    return not (0 < issue["pixels"] <= 72 + 3
+                and 132.247 - margin <= left <= right <= 132.448 + margin
+                and 157.365 - margin <= top <= bottom <= 157.586 + margin)
+
+
 def folder(name):
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]*", name):
         raise ValueError("Use a folder name within .map-work")
@@ -221,12 +234,14 @@ def main():
     parser.add_argument("--out", default="visual-grid", type=folder)
     parser.add_argument("--compare", type=folder)
     parser.add_argument("--max-background", type=int, help="Fail above this number of background pixels")
+    parser.add_argument("--check-new-gaps", action="store_true",
+                        help="Reject any exposed background outside the reviewed K62 roof seam")
     parser.add_argument("--sector", choices=("all", "district", "west"), default="all")
     args = parser.parse_args()
     frame = district()
     jobs = []
     if args.sector != "west":
-        jobs.append((args.out, cameras(*frame), frame, args.compare))
+        jobs.append(("district", args.out, cameras(*frame), frame, args.compare))
     if args.sector != "district":
         if ET.parse(ROOT / "planas/map.svg").find('.//*[@data-object-id="k62-west-lawn"]') is None:
             if args.sector == "west":
@@ -239,14 +254,19 @@ def main():
             if previous and not standalone:
                 # The K61 baseline predates the additional area.
                 previous = previous / "west" if (previous / "west").is_dir() else None
-            jobs.append((out, poses, mask, previous))
+            jobs.append(("west", out, poses, mask, previous))
     failed = False
-    for output, poses, mask, previous in jobs:
+    for sector, output, poses, mask, previous in jobs:
         report = capture(output, poses, mask, previous)
         print(f"{report['frames']} frames, {len(report['gaps'])} for review, "
               f"{report['review_pixels']} background pixels. {output / 'report.json'}")
         for key, issue in report["gaps"].items():
             print(f"{key} {issue['pixels']} px, bounds {issue['bounds']}")
+            if args.check_new_gaps and is_new_gap(sector, key, issue):
+                failed = True
+                view = ",".join(map(str, poses[key]))
+                print(f"New gap in {sector}/{key}, inspect {output / (key + '.jpg')} "
+                      f"https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view={view}")
         if report["finishes"]["failures"]:
             print(report["finishes"]["failures"][:10])
             failed = True

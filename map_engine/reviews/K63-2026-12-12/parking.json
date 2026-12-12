@@ -1,0 +1,29 @@
+{
+  "source_hash": "0ceb625c21b17acb495b31cf57fa9922b12f333134cdeb6afef8becd7f78eb62",
+  "verified_plan_hash": "24f202f3d7a24224206c88ecdd1aa2ea15916ab08760cc35ac425348b77c214c",
+  "induced_faults": {
+    "court-redesign-row-west": "parking",
+    "court-redesign-row-east": "parking"
+  },
+  "restoration_operations": 2,
+  "draft": "validated",
+  "second_pass_repairs": {},
+  "second_pass_unreviewed": 0,
+  "source_unchanged": true,
+  "cameras": [
+    [
+      68,
+      281.6,
+      8,
+      8
+    ],
+    [
+      80,
+      272,
+      8,
+      8
+    ]
+  ],
+  "zone_id": "small-courtyard",
+  "missing": "data-boundary=1"
+}
