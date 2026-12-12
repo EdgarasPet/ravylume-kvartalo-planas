@@ -143,6 +143,8 @@
       errors.push([id,'drift']);
     for (const p of g.children) {
       if (p.hasAttribute('data-kerb-face')) {
+        if ((p.getTotalLength() < .75 || g.dataset.kind === 'surface-restoration') &&
+            getComputedStyle(p).strokeDasharray !== 'none') errors.push([id,'notched-kerb-joint']);
         const size = p.getTotalLength();
         if (!(size > 0) || p.getAttribute('d') !== p.previousElementSibling?.getAttribute('d'))
           errors.push([id,'mismatched-pair']);

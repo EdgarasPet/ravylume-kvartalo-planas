@@ -356,6 +356,44 @@
       const nodes = new Map();
       const colours = new Set(['#bcb9ae', 'rgb(188, 185, 174)', 'rgb(225, 207, 173)', 'rgb(201, 186, 161)']);
       const key = p => [Math.fround(p.x), Math.fround(p.y)].join(',');
+      // Apply the same module rules to the original paths and to every
+      // return that changes length while the kerbs are being joined.
+      const fitSeams = (face,group,d,length,seams) => {
+        const solid = () => {
+          face.style.strokeDasharray='none';
+          face.style.strokeDashoffset='0';
+        };
+        // A cut unit or a corner cover over two arms is one piece. A gap
+        // through its mitre would expose the dark backing as a notch.
+        if (seams?.getAttribute('stroke')==='#807e75' &&
+            (seams.getAttribute('d')||'').split('M').length>2) {
+          seams.setAttribute('data-kerb-seams','');
+          return solid();
+        }
+        if (length < .75 || group.getAttribute('data-kind') === 'surface-restoration')
+          return solid();
+        const pitch = length / Math.max(1, Math.round(length));
+        face.style.strokeDasharray = (pitch - .018) + ' .018';
+        face.style.strokeDashoffset = String((pitch - .018) / 2);
+        if (/^M[-.\d\s]+(?:L[-.\d\s]+){2,16}$/.test(d)) {
+          const points=d.slice(1).split('L').map(v=>v.trim().split(/\s+/).map(Number));
+          const gaps=[];
+          let base=0;
+          for (let i=1;i<points.length;i++) {
+            const [x,y]=points[i], [u,v]=points[i-1];
+            const span=Math.hypot(x-u,y-v), n=Math.max(1,Math.round(span));
+            if (span>=.75) for (let j=0;j<n;j++) gaps.push(base+span*(j+.5)/n);
+            base+=span;
+          }
+          if (Math.abs(base-length)<.001) {
+            if (!gaps.length) return solid();
+            const pattern=gaps.flatMap((s,i)=>[s-(gaps[i-1]??-.009)-.018,.018]);
+            pattern.push(length-gaps[gaps.length-1],1);
+            face.style.strokeDasharray=pattern.join(' ');
+            face.style.strokeDashoffset='0';
+          }
+        }
+      };
       for (const group of svg.querySelectorAll?.('g[data-object-id]') || []) {
         if (group.closest('[transform],defs,clipPath,mask,[data-kind="reference-line"]')) continue;
         // Mixed groups can contain grass, pavers and several independent
@@ -373,42 +411,15 @@
           if (rim.getAttribute('d') !== d || !/^M[^MmZz]+$/.test(d)) continue;
           const length = face.getTotalLength();
           if (!(length > 0)) continue;
-          // Fit whole modules between ends, keeping the narrow transverse seam
-          // away from corners. A short cut stone needs no extra seam.
-          const pitch = length / Math.max(1, Math.round(length));
           face.setAttribute('data-kerb-face','');
-          face.style.strokeDasharray = pitch > .35 ? (pitch - .018) + ' .018' : 'none';
-          face.style.strokeDashoffset = String((pitch - .018) / 2);
-          // Authored cross joints already split the concrete. A second
-          // repeating dash can land on a vertex or beside an existing joint.
           const seams = group.children[offset+2];
-          if (seams?.getAttribute('stroke')==='#807e75' &&
-              (seams.getAttribute('d')||'').split('M').length>2) {
-            seams.setAttribute('data-kerb-seams','');
-            face.style.strokeDasharray='none';
-          } else if (/^M[-.\d\s]+(?:L[-.\d\s]+){2,16}$/.test(d)) {
-            const points=d.slice(1).split('L').map(v=>v.trim().split(/\s+/).map(Number));
-            const gaps=[];
-            let base=0;
-            for (let i=1;i<points.length;i++) {
-              const [x,y]=points[i], [u,v]=points[i-1];
-              const span=Math.hypot(x-u,y-v), n=Math.max(1,Math.round(span));
-              if (span>.35) for (let j=0;j<n;j++) gaps.push(base+span*(j+.5)/n);
-              base+=span;
-            }
-            if (Math.abs(base-length)<.001 && gaps.length) {
-              const pattern=gaps.flatMap((s,i)=>[s-(gaps[i-1]??-.009)-.018,.018]);
-              pattern.push(length-gaps[gaps.length-1],1);
-              face.style.strokeDasharray=pattern.join(' ');
-              face.style.strokeDashoffset='0';
-            }
-          }
+          fitSeams(face,group,d,length,seams);
           rim.style.strokeLinecap = face.style.strokeLinecap = 'butt';
           for (const start of [true,false]) {
             const p = face.getPointAtLength(start ? 0 : length);
             const k = key(p);
             if (!nodes.has(k)) nodes.set(k, []);
-            nodes.get(k).push({p,rim,face,group,length,start});
+            nodes.get(k).push({p,rim,face,group,length,start,seams});
           }
         }
       }
@@ -522,9 +533,7 @@
       const update = (arm,d) => {
         for (const part of [arm.rim,arm.face]) part.setAttribute('d',d);
         const measured = arm.face.getTotalLength();
-        const pitch = measured / Math.max(1,Math.round(measured));
-        arm.face.style.strokeDasharray = pitch > .35 ? (pitch-.018)+' .018' : 'none';
-        arm.face.style.strokeDashoffset = String((pitch-.018)/2);
+        fitSeams(arm.face,arm.group,d,measured,arm.seams);
         for (const list of nodes.values()) for (const e of list)
           if (e.face===arm.face) e.length = measured;
       };
@@ -757,11 +766,18 @@
         }
         if (!pair) continue;
         const [a,b] = pair, p = a.p;
-        const point = (e,s) => e.at(s);
         const coords = q => q.x+' '+q.y;
-        const pts = [.115,.08,.04].map(s=>point(a,s)).concat(p,[.04,.08,.115].map(s=>point(b,s)));
-        const u = pts[2], v = pts[4];
-        if ((u.x-p.x)*(v.x-p.x)+(u.y-p.y)*(v.y-p.y) > .0012) continue;
+        const u = a.at(.04), v = b.at(.04);
+        const dot = (u.x-p.x)*(v.x-p.x)+(u.y-p.y)*(v.y-p.y);
+        if (dot > .0012) continue;
+        // An acute inner mitre reaches further along both arms than a
+        // right angle does. Cover the actual rim intersection (r cot θ/2)
+        // without bridging an opening or changing a T junction.
+        const cosine = Math.min(.75,dot / (.04*.04));
+        const reach = ends.length===2 && cosine>0
+          ? Math.max(.115,Math.min(a.length,b.length,.075*Math.sqrt((1+cosine)/(1-cosine))+.01))
+          : .115;
+        const pts = [a.at(reach),a.at(.08),u,p,v,b.at(.08),b.at(reach)];
         const joint = document.createElementNS('http://www.w3.org/2000/svg','g');
         joint.setAttribute('data-kerb-joint',k);
         joint.setAttribute('pointer-events','none');

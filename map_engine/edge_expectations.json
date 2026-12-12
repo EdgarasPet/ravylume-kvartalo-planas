@@ -2,7 +2,7 @@
   "allowed_local_routes": ["door-081E37ED"],
   "minimum_coverage": {
     "viewer.junctions": 208,
-    "viewer.paired": 259,
+    "viewer.paired": 260,
     "quality.edge.pairs": 255,
     "quality.walk_profiles": 126,
     "quality.mounted_openings": 11,
@@ -19,10 +19,10 @@
     "quality.routes_no_steps.to_crossing": 6,
     "quality.routes_no_steps.landings": 6,
     "quality.parking.marked_rows": 13,
-    "quality.parking.separators": 162,
+    "quality.parking.separators": 157,
     "quality.curves.junctions": 191,
-    "quality.corridors.road_dashes": 44,
-    "quality.corridors.road_intervals": 40,
+    "quality.corridors.road_dashes": 46,
+    "quality.corridors.road_intervals": 42,
     "quality.corridors.zebra_bars": 24,
     "quality.corridors.zebra_approaches": 6,
     "quality.corridors.cycle_dashes": 42,
@@ -94,6 +94,7 @@
     "liepojos-cycle-profile-v1"
   ],
   "required_pairs": [
+    "k61-north-grass-median",
     "court-redesign-east-garden",
     "k17-house2-turf"
   ]

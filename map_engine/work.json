@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K60 · Želdiniai. 60 įrašų, 29 lajos, 8 rūšys, 2 vejos, 1 bendroji lajų grupė ties perėja. Vaizdai ir atranka map_engine/reviews/K60-2026-12-12.",
+  "current_task": "K61 · Liepojos stotelė. 3 išilginės vietos ir tiesus prieigos kraštas, įkrovimas šešioms vietoms, apvali skiriamoji veja. Bortų ir ženklinimo patikros. Vaizdai map_engine/reviews/K61-2026-12-12.",
   "current_zone": "whole-district",
-  "next_action": "K61 · Patikrinti 38898 ties taku pagal papildomą gatvės rakursą ir 38737 grupės aukštį. Iš K59 lieka rytinio stogo sandūra, trys slenksčiai ir stotelės borto aukštis.",
-  "checkpoint_map_hash": "a685dcb1f4d3585a1dce94342e411e3ec3c74ee84280620ec21d47f6cb72e258",
+  "next_action": "K62 · Tikslinti praėjimą už įkroviklių ir borto aukštį prie stotelės pagal gatvės vaizdą. Liko trys slenksčiai, rytinio stogo sandūra, 38898 ties taku ir 38737 grupės aukštis. SW 11–19 patikrinti atskiru modeliu su numanomomis manevrų zonomis. Plečiant kvartalą perkelti salelę į tikrą vietą.",
+  "checkpoint_map_hash": "21485d8202b50fcf53f48afb95273cccad7eee547782f296dc86fcaf75fc5822",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,

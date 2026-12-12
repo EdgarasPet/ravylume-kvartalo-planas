@@ -41,6 +41,23 @@ class TreeSupport(unittest.TestCase):
         self.assertTrue(s.visible[1].contains(Point(8.1, 8.1)))
         self.assertEqual(s.locate(8.1, 8.1).kind, "lawn")
 
+    def test_numerical_lawn_seam_is_not_a_barrier_but_a_physical_gap_is(self):
+        def adjacent(gap):
+            root = sample()
+            left = root.find('./{*}g/{*}path')
+            left.set("d", "M0 0L10 0L10 20L0 20Z")
+            start = 10 + gap
+            ET.SubElement(root.find('./{*}g'), left.tag,
+                          d=f"M{start} 0L20 0L20 20L{start} 20Z", fill=left.get("fill"))
+            return build(root)
+
+        for s in (adjacent(0), adjacent(6e-11)):
+            self.assertGreater(s.locate(9.95, 10).clearance, 5)
+            self.assertTrue(s.lawn.contains(Point(10, 10)))
+        split = adjacent(.001)
+        self.assertAlmostEqual(split.locate(9.95, 10).clearance, .05)
+        self.assertEqual(split.locate(10.0005, 10).kind, "blocked")
+
     def test_barriers_split_the_crown_and_never_move_a_point_across_a_kerb(self):
         s = build(sample(), barriers=[box(9, 0, 11, 20)])
         self.assertEqual(s.locate(10, 10).kind, "blocked")

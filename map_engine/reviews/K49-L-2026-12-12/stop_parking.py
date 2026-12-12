@@ -198,21 +198,54 @@ def openings(root, data, surfaces, common):
     return other
 
 
-def trials(model):
+def trials(model, footprints):
     # Reuse the checked K48 controls, but compute all body envelopes anew.
     old = json.loads((K48 / "parking48-both-verify.json").read_bytes())
     for item in old["maneuvers"]:
         ident = item["id"]
         kind, n = ident.split("-")
-        frame, base = {"SW": (k.SW, -5), "NE": (k.NE, -1), "N": (k.OLD_NORTH, 0)}[kind]
-        yield ident, frame, base + int(n), item["start_xy_rad"], item["controls_m_inv_m"]
+        if kind == "NE":
+            # The stop-facing row now has parallel bays. Replay their own turns below.
+            continue
+        frame, base = {"SW": (k.SW, -5), "N": (k.OLD_NORTH, 0)}[kind]
+        j = base + int(n)
+        target = k.stall(frame, j * 2.50, (j + 1) * 2.50, 5.10)
+        yield ident, frame, j, target, item["start_xy_rad"], item["controls_m_inv_m"]
     radius = model["minimum_rear_axle_radius_m"]
     for j in range(17):
         sign = -1 if j in (4, 5) else 1
         h = 3.08 if j < 15 else 3.50
         start = k.world(k.SW, 1.25 + 2.50 * j + sign * radius, h, 0 if sign == 1 else pi)
         controls = [(-radius * pi / 2, -sign / radius), (0.30 - h, 0)]
-        yield f"SW-{j + 5}", k.SW, j, start, controls
+        target = k.stall(k.SW, j * 2.50, (j + 1) * 2.50, 5.10)
+        yield f"SW-{j + 5}", k.SW, j, target, start, controls
+
+    # K61. Anchor the three parallel slots to the existing 20 m stop kerb.
+    # Their aisle face continues the end of the perpendicular row across
+    # the pedestrian inlet. Facing the last car SW keeps it inside the map.
+    face = S.LineString([k.NE[0], k.world(k.NE, 23, 0)[:2]])
+    depth = face.distance(S.Point(k.SW[1]))
+    pitch = 20 / 3
+    frame = tuple(k.world(k.NE, x, -depth)[:2] for x in (20, 0))
+    require(abs(footprints[k.NE].area - 20 * depth) < 1e-6, "Stop row depth")
+    for j in range(3):
+        target = k.stall(frame, j * pitch, (j + 1) * pitch, depth)
+        sign = 1 if j < 2 else -1
+        x = j * pitch + (1.98 if sign == 1 else pitch - 1.98)
+        parked = k.world(frame, x, -1.32, 0 if sign == 1 else pi)
+        # Ease out, reverse at opposite lock, then follow a pair of
+        # counter-arcs into the aisle. Arrival reverses the complete path.
+        turn = sign / radius
+        exit_controls = [
+            (0.60, turn),
+            (-1.10, -turn),
+            (radius - 1.70, turn),
+            (radius, -turn),
+            (1.0, 0),
+        ]
+        start = k.path_data(parked, exit_controls, radius)[-1, :3]
+        controls = [(-d, c) for d, c in reversed(exit_controls)]
+        yield f"NE-{j + 1}", k.NE, j, target, start, controls
 
 
 def turns(data, common, footprints, current):
@@ -233,9 +266,8 @@ def turns(data, common, footprints, current):
     radius = model["minimum_rear_axle_radius_m"]
     extra = []
     seen = set()
-    for name, frame, j, start, controls in trials(model):
+    for name, frame, j, target, start, controls in trials(model, footprints):
         row = footprints[frame]
-        target = k.stall(frame, j * 2.50, j * 2.50 + 2.50, 5.10)
         require((frame, j) not in seen and row.buffer(1e-7).covers(target), name + " footprint")
         seen.add((frame, j))
         poses = k.path_data(start, controls, radius)
@@ -259,8 +291,11 @@ def turns(data, common, footprints, current):
         S.prepare(zone)
         if not S.covers(zone, arrival).all():
             extra.append(name)
-    require(len(seen) == 35, "Missing D manoeuvres")
-    print("D: 35 local arrivals, 35 retraced exits. Outside F endpoint windows:", extra)
+    expected = {(k.SW, j) for j in range(-4, 17)}
+    expected.update((k.OLD_NORTH, j) for j in range(1, 7))
+    expected.update((k.NE, j) for j in range(3))
+    require(seen == expected, f"Unexpected D manoeuvres: {seen ^ expected}")
+    print(f"D: {len(seen)} local arrivals and retraced exits. Outside F endpoint windows:", extra)
 
 
 def update_fronts(root, network, common, blockers):

@@ -536,6 +536,20 @@ test('Kerb T junctions preserve the crossbar and ignore gaps, forks and crossing
   assert.deepEqual(mixed.children.map(p=>p.hasAttribute('data-kerb-face')),
     [false,false,true,false,false,true,false]);
   assert.equal(repair.children[2].hasAttribute('data-kerb-face'),false);
+  // A cut kerb and a single authored corner cover must not split at the mitre.
+  const elbow = group(pair(0,.428,'M0 0 L.15 .15 L.30 0'));
+  const overlay = group(pair(2,3.2,'M2 0 L2.4 .4 L2.8 0'));
+  overlay.attrs['data-kind']='surface-restoration';
+  const unit = group(pair(5,5.58));
+  const bevel = group(pair(12,13,'M12 0 L12.4 .3 L12.8 0'));
+  const run = group(pair(6,11));
+  finish({querySelectorAll:q=>q==='g[data-object-id]'?[elbow,overlay,unit,bevel,run]:[]});
+  for (const tile of [elbow,overlay,unit,bevel]) {
+    assert.equal(tile.children[1].style.strokeDasharray,'none');
+    assert.equal(tile.children[1].style.strokeDashoffset,'0');
+    assert.ok(tile.children[1].hasAttribute('data-kerb-face'));
+  }
+  assert.equal(run.children[1].style.strokeDasharray,'0.982 .018');
   const short = group(pair(0,2,'M0 0 Q1 0 2 0'));
   const shortRun = [group(pair(-4,0)),short,group(pair(2,6))];
   finish({querySelectorAll:q=>q==='g[data-object-id]'?shortRun:[]});
@@ -555,13 +569,19 @@ test('Kerb T junctions preserve the crossbar and ignore gaps, forks and crossing
         ...element(), attrs:{d:'M'+x+' '+y+' L'+X+' '+Y,fill:'none',stroke},
         getTotalLength:()=>length, getPointAtLength:s=>({x:x+(X-x)*s/length,y:y+(Y-y)*s/length})
       }));
-      return {children,parentNode:parent,closest:()=>null,after:j=>joins.push(j)};
+      return {...element(),children,parentNode:parent,closest:()=>null,after:j=>joins.push(j)};
     });
     const svg={querySelector:()=>joins[0],querySelectorAll:q=>q==='g[data-object-id]'?groups:[]};
     finish(svg);
     finish(svg);
     return joins.filter(j=>j.hasAttribute(attribute));
   }
+  const jointReach = (dx,dy) => {
+    const [joint]=draw([[0,0,2,0],[0,0,dx,dy]],'data-kerb-joint');
+    return parseFloat(joint.children[0].attrs.d.slice(1));
+  };
+  assert.equal(jointReach(0,2),.115);
+  assert.ok(jointReach(2,2)>.18);
   const bar=[-2,0,2,0], side=[0,.001,0,2];
   const result=draw([bar,side]);
   assert.equal(result.length,1);

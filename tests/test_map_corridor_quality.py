@@ -37,6 +37,18 @@ class CorridorTests(unittest.TestCase):
         self.assertIn("marking.lane_size", check(markings([0, 2, 4], .24))[1])
         self.assertEqual(check(markings([0]))[0]["road_dashes"], 0)
 
+    def test_short_parking_dividers_are_not_road_dashes(self):
+        row = ('<g data-kind="parking" data-object-id="old-row">'
+               '<path fill="tan" d="M0 0H20V3H0Z"/></g>')
+        separators = ''.join(bar(x, .09, 2.85, .12, True) for x in (.06, 6.66, 13.33, 19.94))
+        counts, issues = check(row + separators)
+        self.assertEqual((counts["road_dashes"], issues), (0, []))
+        for dash in (bar(21, 0, 2.85, .12, True), bar(3, 1, 2.85, .12),
+                     bar(4, .1, 1.85, .12, True)):
+            counts, issues = check(row + separators + dash)
+            self.assertEqual(counts["road_dashes"], 1)
+            self.assertIn("marking.lane_size", issues)
+
     def test_crossing_reach_and_missing_bar(self):
         walks = ('<g data-kind="walk" data-object-id="walk">'
                  '<path fill="tan" d="M0 -2H2V-.7H0Z M0 4.65H2V6H0Z"/></g>')

@@ -241,6 +241,25 @@ def _stripes(group):
                 yield _stripe_type(bar), bar
 
 
+def _without_bay_dividers(bars, parking):
+    """Short separators across parallel bays can look just like lane dashes.
+
+    Only defer to parking QA for a transverse bar which spans the depth
+    of a rectangular row. A lane dash on the adjacent road still counts.
+    """
+    for b in bars:
+        for i in parking.query(b.polygon):
+            row = parking.geometries[i]
+            if row.intersection(b.polygon).area < .9 * b.polygon.area:
+                continue
+            axis, length, depth = _rect(row)
+            if (row.area >= .97 * length * depth and
+                    abs((axis/b.axis).real) < .05 and .9*depth <= b.length <= 1.03*depth):
+                break
+        else:
+            yield b
+
+
 def scan(root, emit):
     counts = dict(cycle_profiles=0, cycle_sections=0, cycle_dashes=0, cycle_intervals=0,
                   road_dashes=0, road_intervals=0, zebras=0, zebra_bars=0, zebra_approaches=0)
@@ -266,6 +285,8 @@ def scan(root, emit):
         sheets = list(_sheets(root, []))
         road = union_all([s.shape for s in sheets if s.kind in {"road", "drive"}])
         walk = union_all([s.shape for s in sheets if s.kind == "walk"])
+        parking = STRtree([s.shape for s in sheets if s.kind == "parking"])
+        lanes = {pitch: list(_without_bay_dividers(bars, parking)) for pitch, bars in lanes.items()}
         _zebras(zebras, walk, counts, emit)
         for pitch, bars in list(lanes.items()) + [(2, bay) for bay in bays]:
             _rhythm(bars, pitch, counts, emit)

@@ -188,8 +188,11 @@ def build(root, barriers=(), registry=None):
     masks.extend(line.buffer(.075, cap_style="flat") for _, line in _lines(root))
     masks.extend(g for _, _, g in obstacles(root, registry))
     clear = disk.difference(union_all(masks))
-    lawn = union_all(surveyed + plain).intersection(clear)
-    backed = union_all(surveyed).intersection(clear)
+    # The order of cascaded unions can change when a distant lawn is
+    # added. Reconcile only the lawn edges at 10 nm so microscopic cracks
+    # cannot truncate a crown. Apply actual barriers at full precision.
+    lawn = union_all(surveyed + plain, grid_size=1e-8).intersection(clear)
+    backed = union_all(surveyed, grid_size=1e-8).intersection(clear)
     visible = _cuts((k, g.intersection(backed)) for k, g in rounded.items())
     supported = _cuts((k, g.intersection(raw[k])) for k, g in visible.items())
     return Support(disk, lawn, backed, raw, visible, supported)
