@@ -64,6 +64,10 @@ def _expected(group, generated):
         and len(group)
     )
     surface = _quad(group[0])
+    # Base paint survives unchanged in the copied row. Its visible opacity
+    # does not define the grid. A hidden or unresolved base is ambiguous.
+    _require(0 < float(group[0].get("fill-opacity", "1")) <= 1)
+    surface_keys = group[0].attrib.keys() - {"fill-opacity"}
     frame = draw._frame(list(surface.centroid.coords[0]), angle)
     half, span = count * width / 2, depth / 2
     rectangle = (-half, -span, half, span) if generated else (-span, -half, span, half)
@@ -75,7 +79,7 @@ def _expected(group, generated):
         _require(
             group[0].get("fill") == "url(#court-bond)"
             and group[0].get("stroke") == "none"
-            and group[0].attrib.keys() == {"points", "fill", "stroke"}
+            and surface_keys == {"points", "fill", "stroke"}
         )
         return list(draw._parking_strips(frame, count, width, depth, line))
 
@@ -84,7 +88,7 @@ def _expected(group, generated):
     _require(
         group[0].get("data-part") == "parking-surface"
         and group[0].get("fill") == "url(#court-bond)"
-        and group[0].attrib.keys() == {"d", "fill", "data-part"}
+        and surface_keys == {"d", "fill", "data-part"}
         and group.get("data-rear-line") == "none"
         and len(group) > count
     )

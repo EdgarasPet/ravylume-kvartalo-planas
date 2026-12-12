@@ -190,6 +190,26 @@ class ParkingRepairTests(unittest.TestCase):
             group[1].set("data-lock", "manual")
             self.assertFalse(propose(svg(group))["operations"])
 
+    def test_visible_base_opacity_is_preserved_and_not_a_geometry_change(self):
+        tree = ET.parse(ROOT / "planas/map.svg")
+        for group in (
+            row(),
+            tree.find('.//*[@data-object-id="court-redesign-row-west"]'),
+        ):
+            group[0].set("fill-opacity", "0.99")
+            self.assertFalse(propose(svg(group))["review"])
+            self.assertFalse(propose(svg(group))["operations"])
+            index = (
+                2 if group.get("data-proposal-profile") else int(group.get("data-bay-count")) + 1
+            )
+            del group[index]
+            restored = ET.fromstring(repair(svg(group)))
+            self.assertEqual(restored[0][0].get("fill-opacity"), "0.99")
+            for value in ("0", "nan", "unset", "1.1"):
+                group[0].set("fill-opacity", value)
+                self.assertFalse(propose(svg(group))["operations"])
+                self.assertTrue(propose(svg(group))["review"])
+
     def test_both_rows_with_live_protected_neighbours(self):
         registry = json.loads((ROOT / "map_engine/registry.json").read_bytes())
         protected = _locked(registry)
