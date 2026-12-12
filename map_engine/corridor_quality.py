@@ -245,25 +245,34 @@ def scan(root, emit):
     counts = dict(cycle_profiles=0, cycle_sections=0, cycle_dashes=0, cycle_intervals=0,
                   road_dashes=0, road_intervals=0, zebras=0, zebra_bars=0, zebra_approaches=0)
     lanes = {4: [], 8: []}
+    bays = []
     zebras = []
     for group in _striped_groups(root):
         if any(n.get("fill") == RED for n in group):
             _cycle(group, counts, emit)
-        for kind, bar in _stripes(group):
+        stripes = list(_stripes(group))
+        # A bay is a compound stripe with a row of short, broad dashes.
+        # Never mix these with a through lane, a zebra or a single arrow.
+        short = [b for kind, b in stripes if kind is None and
+                 .75 < b.length < 1.25 and .16 < b.width < .27]
+        if len(short) >= 3 and len(short) >= len(stripes)-1:
+            bays.append(short)
+        for kind, bar in stripes:
             if kind == "zebra":
                 zebras.append(bar)
             elif kind == "lane":
                 lanes[8 if bar.length < 2.5 else 4].append(bar)
-    if zebras or any(lanes.values()):
+    if zebras or bays or any(lanes.values()):
         sheets = list(_sheets(root, []))
         road = union_all([s.shape for s in sheets if s.kind in {"road", "drive"}])
         walk = union_all([s.shape for s in sheets if s.kind == "walk"])
         _zebras(zebras, walk, counts, emit)
-        for pitch, bars in lanes.items():
+        for pitch, bars in list(lanes.items()) + [(2, bay) for bay in bays]:
             _rhythm(bars, pitch, counts, emit)
             counts["road_dashes"] += len(bars)
+            length, width = {2: (1, .20), 4: (3, .12), 8: (2, .12)}[pitch]
             for b in bars:
-                if abs(b.length-(2 if pitch == 8 else 3)) > .05 or abs(b.width-.12) > .02:
+                if abs(b.length-length) > .05 or abs(b.width-width) > .02:
                     emit("marking.lane_size", [b.key], b.center.real, b.center.imag,
                          "Gatvės brūkšnio matmenys neatitinka eilės žymėjimo.")
                 if not road.is_empty and b.polygon.difference(road).area > .005:

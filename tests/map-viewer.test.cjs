@@ -399,6 +399,45 @@ test('real build embeds safely escaped metadata in its checksum and preserves au
   } finally { fs.rmSync(temporary, { recursive: true, force: true }); }
 });
 
+test('A pending camera save cannot rewind a newer link before hashchange', async () => {
+  const f = fixture([manifest(oldHash)]);
+  await settle();
+  f.location.hash = '#view=-4,161,18,18';
+  f.flushViewLink();
+  assert.equal(f.location.hash, '#view=-4,161,18,18');
+  f.actions.hashchange();
+  assert.equal(f.root.dataset.viewSpan, '18');
+  assert.equal(f.root.dataset.viewCenter, '5,170');
+});
+
+test('A compound curb ends at the verge only on a retired crossing of the same drive', () => {
+  const code = source.slice(source.indexOf('const supportedArc ='), source.indexOf('const finishMouths ='));
+  const fit = vm.runInNewContext(code+'; supportedArc');
+  const d='M1 1 Q2 3 4 4 Q6 3 7 1';
+  const edges=[{drive:new Set(['1 1','4 4','7 1']),verge:new Set(['4 4'])}];
+  assert.equal(fit(d,new Set(['1 1']),edges),'M4 4 Q6 3 7 1');
+  assert.equal(fit(d,new Set(['7 1']),edges),'M1 1 Q2 3 4 4');
+  assert.equal(fit(d,new Set(),edges),undefined);
+  assert.equal(fit(d,new Set(['1 1','7 1']),edges),undefined);
+  assert.equal(fit(d,new Set(['1 1']),[{drive:new Set(['4 4']),verge:new Set(['4 4'])}]),undefined);
+  assert.equal(fit('M1 1 L4 4 L7 1',new Set(['1 1']),edges),undefined);
+});
+
+test('A stair bed fits a single continuous paver boundary in either direction', () => {
+  const code = source.slice(source.indexOf('const fitStairBed ='), source.indexOf('const finishStairs ='));
+  const fit = vm.runInNewContext(code+'; fitStairBed');
+  const corners = [[0,0],[3,0],[3,2],[0,2]].map(([x,y])=>({x,y}));
+  const walk = [{x:-4,y:0}, corners[0], corners[3], {x:0,y:4}, {x:3,y:4}, corners[2], corners[1], {x:7,y:0}];
+  walk[1] = {x:-.05,y:0};
+  assert.equal(fit(corners,[walk])[0].x,-.05);
+  assert.equal(fit(corners,[[...walk].reverse()])[0].x,-.05);
+  assert.equal(fit(corners,[walk,walk]),null);
+  assert.equal(fit(corners,[walk.slice(0,3),walk.slice(3)]),null);
+  assert.equal(fit(corners,[[walk[0],walk[1],walk[3],walk[2],...walk.slice(4)]]),null);
+  walk[1] = {x:-.08,y:0};
+  assert.equal(fit(corners,[walk]),null);
+});
+
 test('Survey turf keeps local shadows clipped, preserves holes and falls back outside the source tile', () => {
   const code = source.slice(source.indexOf('const prepareTurf ='), source.indexOf('const prepareDrawing ='));
   const prepare = vm.runInNewContext(code+'; prepareTurf');

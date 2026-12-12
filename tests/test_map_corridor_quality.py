@@ -25,6 +25,18 @@ def track(outline, center=1.25):
 
 @unittest.skipUnless(importlib.util.find_spec("shapely"), "Install Shapely to run spatial QA")
 class CorridorTests(unittest.TestCase):
+    def test_compound_bay_keeps_its_own_pitch_and_checks_missing_strokes(self):
+        def markings(stations, width=.2):
+            rings = " ".join(f"M{x} 0h1v{width}h-1Z" for x in stations)
+            return f'<g data-object-id="paint-bay"><path fill="white" d="{rings}"/></g>'
+
+        counts, issues = check(markings([0, 2, 4, 6, 8]))
+        self.assertEqual((counts["road_dashes"], counts["road_intervals"]), (5, 4))
+        self.assertEqual(issues, [])
+        self.assertIn("marking.lane_pitch", check(markings([0, 2, 6, 8]))[1])
+        self.assertIn("marking.lane_size", check(markings([0, 2, 4], .24))[1])
+        self.assertEqual(check(markings([0]))[0]["road_dashes"], 0)
+
     def test_crossing_reach_and_missing_bar(self):
         walks = ('<g data-kind="walk" data-object-id="walk">'
                  '<path fill="tan" d="M0 -2H2V-.7H0Z M0 4.65H2V6H0Z"/></g>')

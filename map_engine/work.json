@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K49–K57 ir L · stotelės jungtis, 164 manevrai, bendros kraštinės, kvartalo auditas ir 80 m bandomoji gatvė",
+  "current_task": "K58 · Visų 169 persidengiančių kadrų vizualus auditas, dangų siūlės, vejos, šešėliai, EV vietos ir stotelės įvažos ženklinimas.",
   "current_zone": "whole-district",
-  "next_action": "Patikrinti stotelės bortų aukščius bei trijų įėjimų slenksčius gatvės nuotraukose. Tik radus naują šaltinį keisti techninio pastato jungtį per gatvę.",
-  "checkpoint_map_hash": "1f88556093cd02dea86f1bd12498b199b7220a3909a28b2073a6a39d6aec86ab",
+  "next_action": "K59 · Nauju rakursu patikrinti stotelės bortų aukščius bei įėjimų slenksčius, rytų stogų sandūrą ir techninio pastato jungtį per gatvę. Prieš ir po keitimo pakartoti vizualinį tinklelį.",
+  "checkpoint_map_hash": "e064d2ea67e922419577f9cea919d551064f5d754f11a70a46331cf73e7b98b7",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,

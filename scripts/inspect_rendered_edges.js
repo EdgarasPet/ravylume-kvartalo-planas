@@ -3,6 +3,50 @@
 (() => {
   const groups = [...canvas.querySelectorAll('g[data-object-id]')];
   const lines = [], ribbons = [], errors = [], openings = [];
+  // The decorative paths can change only within the surveyed lawn. A
+  // replaced shadow without a corresponding clipped layer is a lost tree.
+  const canopies = new Set();
+  for (const flight of canvas.querySelectorAll('g[data-court-stairs] > rect[fill="url(#walkway-bond)"]')) {
+    if (!flight.hasAttribute('data-rv-bedded') ||
+        !flight.parentElement.previousElementSibling?.hasAttribute('data-rv-stair-bed'))
+      errors.push([flight.closest('[data-object-id]')?.dataset.objectId, 'open-stair-bed']);
+  }
+  const verge = canvas.querySelector('[data-object-id="k58-centre-west-lawn"] path');
+  if (verge) {
+    const tip = verge.getPointAtLength(0);
+    const found = [...canvas.querySelectorAll('path[data-rv-verge-end]')].some(path =>
+      [0,path.getTotalLength()].some(distance => {
+        const p = path.getPointAtLength(distance);
+        return Math.hypot(p.x-tip.x,p.y-tip.y) < .002;
+      }));
+    if (!found) errors.push(['k58-centre-west-lawn','kerb-past-verge']);
+  }
+  for (const patch of canvas.querySelectorAll('path[data-restoration-part="opaque-asphalt-base"]')) {
+    const join = patch.parentElement.querySelector('[data-restoration-part="original-main-road-pattern"]');
+    const material = node => getComputedStyle(node).fill.split(') ')[0].replace(/\)$/, '');
+    if (join && material(patch) !== material(join))
+      errors.push([patch.parentElement.dataset.objectId, 'asphalt-overlay-colour']);
+  }
+  for (const layer of canvas.querySelectorAll('g[data-rv-canopy]')) {
+    const lawn = layer.previousElementSibling;
+    const owner = lawn?.closest('[data-object-id]')?.dataset.objectId;
+    const clipId = layer.getAttribute('clip-path')?.match(/^url\(#([^)]+)\)$/)?.[1];
+    const border = clipId && document.getElementById(clipId)?.firstElementChild;
+    if (!lawn?.hasAttribute('data-rv-turf') || !border ||
+        border.getAttribute('d') !== lawn.getAttribute('d') ||
+        border.getAttribute('clip-rule') !== (lawn.getAttribute('fill-rule') || 'nonzero')) {
+      errors.push([owner, 'canopy-clip']);
+    }
+    const crowns = layer.querySelectorAll('[data-rv-crown]');
+    if (crowns.length) canopies.add(owner);
+    if (crowns.length !== layer.querySelectorAll('[data-rv-shadow]').length ||
+        [...crowns].some(path => !path.getAttribute('d').includes('Q') || !path.getTotalLength())) {
+      errors.push([owner, 'canopy-shape']);
+    }
+  }
+  for (const group of groups.filter(g => g.querySelector('[data-rv-replaced-shade]'))) {
+    if (!canopies.has(group.dataset.sourceReceiver)) errors.push([group.dataset.objectId,'canopy-missing']);
+  }
   // Measure the frame that Chrome actually placed, including nested SVG
   // transforms. Convert back to the same metre grid used by the source audit.
   const world = canvas.getCTM().inverse();

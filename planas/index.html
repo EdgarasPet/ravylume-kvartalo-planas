@@ -26,7 +26,16 @@
     #rv-plan-canvas #walkway-bond path { stroke-width:.006; stroke:#948d7c; }
     #rv-simple-plan[data-fine-bond="false"] #rv-plan-canvas #walkway-bond path { stroke-width:.010; }
     #rv-plan-canvas pattern[id^="site-finish-lawn-"] path { opacity:.36; }
-    #rv-plan-canvas [data-rv-canopy] path { stroke-width:.045; stroke-opacity:.58; fill-opacity:.45; }
+    /* Two legacy RGB lawn swatches predate the material patterns. Keep
+       the original hue as fallback and the planted facade above it. */
+    #rv-plan-canvas g[data-object-id] > path[fill="rgb(133, 157, 119)"] { fill:url(#site-finish-lawn-_23859d77) #859d77; }
+    #rv-plan-canvas g[data-object-id] > path[fill="rgb(133, 155, 120)"] { fill:url(#site-finish-lawn-_23859c76) #859b78; }
+    #rv-plan-canvas [data-rv-canopy] path { stroke:none; fill-opacity:.47; }
+    #rv-plan-canvas [data-rv-canopy] [data-rv-crown] { fill:#69886a; fill-opacity:.87; }
+    #rv-plan-canvas [data-rv-canopy] [data-rv-leaves] { fill:url(#rv-leaves); fill-opacity:.65; }
+    #rv-simple-plan:is([data-moving="true"],[data-material-detail="district"]) [data-rv-leaves] { display:none; }
+    #rv-plan-canvas [data-rv-canopy] [data-rv-shadow] { fill:#345942; fill-opacity:.29; }
+    #rv-plan-canvas [data-rv-replaced-shade] { display:none; }
     #rv-plan-canvas [data-part="crown-shadow"] { opacity:.17; }
     #rv-plan-canvas [data-part="tree-crown"] { fill:url(#k10-existing-leaf-light) #69866c; }
     #rv-plan-canvas [data-part^="canopy-foliage-"][fill="#7d9877"] { fill:url(#k10-existing-leaf-light) #7d9877; }
@@ -36,7 +45,7 @@
       & [fill="url(#court-bond)"] { fill:#b3aa99; }
       & [fill="url(#court-weave)"] { fill:#858784; }
       & [fill="url(#walkway-bond)"] { fill:#c8bfaa; }
-      & [fill="url(#site-finish-pavement-_2362717a)"] { fill:#62717a; }
+      & :is([fill="url(#site-finish-pavement-_2362717a)"],[fill="rgb(96, 110, 116)"]) { fill:#62717a; }
       & [fill="url(#site-finish-pavement-_234c5c64)"] { fill:#4c5c64; }
       & [fill="url(#site-finish-pavement-_23df846c)"] { fill:#df846c; }
       & [fill^="url(#site-finish-lawn-"] { fill:#819a78; }
@@ -61,6 +70,18 @@
       stroke: rgb(99, 115, 125);
       stroke-width: .06;
       stroke-linejoin: round;
+    }
+    /* A filled legacy access drive had a permanent black screen-space
+       outline even where it meets the exact same asphalt. Keep only a
+       fine material underlap for antialiasing at both zoom levels. */
+    #rv-plan-canvas path[fill="rgb(96, 110, 116)"] { fill:url(#site-finish-pavement-_2362717a) #62717a; }
+    #rv-plan-canvas g[data-object-id]:has(> path:first-child[fill="none"][stroke="rgb(24, 38, 33)"] + path:last-child[fill="rgb(96, 110, 116)"][vector-effect="non-scaling-stroke"]) > path {
+      stroke:none;
+      &:last-child {
+        stroke:#62717a;
+        stroke-width:.018;
+        vector-effect:none;
+      }
     }
     /* K16. Only legacy pairs of open strokes, never filled polygons. */
     #rv-plan-canvas g[data-object-id]:not([data-kind="reference-line"]):has(> path:last-child:nth-of-type(2)[fill="none"][vector-effect="non-scaling-stroke"]:is([stroke="rgb(225, 207, 173)"],[stroke="rgb(201, 186, 161)"])) > path[fill="none"] {
@@ -777,6 +798,80 @@
       const boxes = trees.map(extent);
       if (boxes.some(box => !box)) return;
       const make = tag => svg.ownerDocument.createElementNS(svg.namespaceURI,tag);
+      // Round only the artwork in this surveyed pattern. The limit of
+      // midpoint quadratic spans gives a smooth ring without subdividing
+      // the entire district on each zoom. Keep long edges and every hole.
+      const crown = (path, reach) => {
+        const d = path.getAttribute('d');
+        if (!d || path.hasAttribute('transform') || !/^(?:\s*M[\d.,\s-]+(?:L[\d.,\s-]+)+Z\s*)+$/.test(d)) return null;
+        const xy = p => p.map(n => +n.toFixed(4)).join(' ');
+        const result = [];
+        for (const ring of d.trim().split(/Z\s*/).slice(0,-1)) {
+          const v = ring.match(/-?\d+(?:\.\d+)?/g)?.map(Number);
+          if (!v || v.length % 2 || v.length < 8) return null;
+          const vertices = [];
+          for (let i=0;i<v.length;i+=2) vertices.push([v[i],v[i+1]]);
+          // Soften the half-metre sampling grid before fitting the spans.
+          // Cap the drift of a survey vertex even on a long straight side.
+          const p=vertices.map(([x,y],i) => {
+            const a=vertices[(i+vertices.length-1)%vertices.length], b=vertices[(i+1)%vertices.length];
+            const dx=(a[0]+b[0])/2-x, dy=(a[1]+b[1])/2-y;
+            const f=Math.min(.48,reach*.24/Math.hypot(dx,dy));
+            return [x+dx*f,y+dy*f];
+          });
+          const along = (a,b) => {
+            const dx=b[0]-a[0], dy=b[1]-a[1];
+            const f=Math.min(.5,reach/Math.hypot(dx,dy));
+            return [a[0]+f*dx,a[1]+f*dy];
+          };
+          const cut = p.map((a,i) => {
+            const b=p[(i+1)%p.length];
+            return [xy(along(a,b)),xy(along(b,a))];
+          });
+          result.push('M'+cut.at(-1)[1]);
+          p.forEach((a,i) => {
+            const [out,next]=cut[i];
+            result.push('Q'+xy(a)+' '+out);
+            if (next!==out) result.push('L'+next);
+          });
+          result.push('Z');
+        }
+        return result.join('');
+      };
+      const smooth = new Map(trees.map(tree => [tree,crown(tree,1.8)]));
+      // One small shared vector texture, with no filters or per-leaf nodes.
+      const leaves = () => {
+        if (svg.querySelector('#rv-leaves')) return;
+        const pattern=make('pattern');
+        pattern.setAttribute('id','rv-leaves');
+        pattern.setAttribute('patternUnits','userSpaceOnUse');
+        pattern.setAttribute('width','3.8');
+        pattern.setAttribute('height','3.8');
+        let seed=9103;
+        const random=() => (seed=seed*16807%2147483647)/2147483647;
+        for (const [fill,opacity] of [['#c3d89a',.26],['#264c37',.24]]) {
+          const strokes=make('path');
+          let d='';
+          for(let i=0;i<36;i++) {
+            const x=.14+random()*3.52, y=.14+random()*3.52;
+            for(let j=0;j<1+i%3;j++) {
+              const s=.032+random()*.048, t=(j%2?1:-1)*s;
+              d+='M'+(x+.063*j).toFixed(3)+' '+(y-.039*j).toFixed(3)+
+                'q'+[t*.82,-s,t,-s*.7,-t*.2,s*.69,-t,s*.7].map(n=>n.toFixed(3)).join(' ')+'Z';
+            }
+          }
+          strokes.setAttribute('d',d);
+          strokes.setAttribute('fill',fill);
+          strokes.setAttribute('opacity',opacity);
+          pattern.appendChild(strokes);
+        }
+        tile.parentNode.appendChild(pattern);
+      };
+      const artwork = new Map();
+      for (const g of svg.querySelectorAll('g[data-kind="vegetation-graphic"][data-source-receiver]')) {
+        const key = g.getAttribute('data-source-receiver');
+        if (key) artwork.set(key,g);
+      }
       svg.querySelectorAll('path[fill="url(#surveyed-turf-819a78)"]').forEach((lawn,index) => {
         const rect = extent(lawn);
         if (!rect || rect.l<x || rect.r>x+w || rect.t<y || rect.b>y+h) return;
@@ -796,13 +891,164 @@
         group.setAttribute('pointer-events','none');
         group.setAttribute('opacity',lawn.getAttribute('fill-opacity') || '1');
         group.setAttribute('data-rv-canopy','');
-        for (const tree of local) group.appendChild(tree.cloneNode(false));
+        const owner = lawn.closest?.('[data-object-id]');
+        const detail = artwork.get(owner?.getAttribute('data-object-id'));
+        const paired = new Set();
+        if (detail && !detail.hasAttribute('transform') && !owner.hasAttribute('transform') &&
+            owner.querySelectorAll('[data-rv-turf],path[fill="url(#surveyed-turf-819a78)"]').length===1) {
+          for (const part of detail.children) {
+            const tree=tile.children[Number(part.getAttribute('data-source-canopy-path'))];
+            if (!smooth.get(tree) || !local.includes(tree) || part.hasAttribute('transform')) continue;
+            const role=part.getAttribute('data-part') || '';
+            if (role==='existing-canopy-base' || role==='canopy-lower-shade') {
+              // These are pre-cut copies of the same blocky silhouette.
+              // Replace the pair only when its source is on this very lawn.
+              part.setAttribute('data-rv-replaced-shade','');
+              paired.add(tree);
+            } else if (role.startsWith('canopy-foliage-')) {
+              const light=crown(part,.65);
+              if (light) part.setAttribute('d',light);
+            }
+          }
+        }
+        for (const tree of local) {
+          const shape=tree.cloneNode(false);
+          if (smooth.get(tree)) shape.setAttribute('d',smooth.get(tree));
+          if (paired.has(tree)) {
+            const shadow=shape.cloneNode(false);
+            shadow.setAttribute('data-rv-shadow','');
+            shadow.setAttribute('transform','translate(.14 .32)');
+            shape.setAttribute('data-rv-crown','');
+            group.appendChild(shadow);
+          }
+          group.appendChild(shape);
+          if (paired.has(tree)) {
+            leaves();
+            const texture=make('path');
+            texture.setAttribute('data-rv-leaves','');
+            texture.setAttribute('d',smooth.get(tree));
+            group.appendChild(texture);
+          }
+        }
         lawn.after(group);
       });
     };
 
+    // A rotated stair frame can be a few cm smaller than the surveyed
+    // opening. Match two full landing edges on one continuous walk.
+    // No bridge across a gap, path end, another material or an ambiguous fit.
+    const fitStairBed = (corners, rings) => {
+      const matches=[];
+      for (const ring of rings) {
+        if (ring.length<4) continue;
+        const ids=corners.map(c=>ring.flatMap((p,i)=>Math.hypot(c.x-p.x,c.y-p.y)<=.065?[i]:[]));
+        if (ids.some(a=>a.length!==1)) continue;
+        const [a,b,c,d]=ids.flat();
+        if (new Set([a,b,c,d]).size!==4) continue;
+        const next=i=>(i+1)%ring.length;
+        if ((next(a)===d && next(c)===b) || (next(d)===a && next(b)===c))
+          matches.push([ring[a],ring[b],ring[c],ring[d]]);
+      }
+      return matches.length===1 ? matches[0] : null;
+    };
+    const finishStairs = svg => {
+      const frames=svg.querySelectorAll?.('g:is([data-court-stairs],[data-entry-stairs]) > rect[fill="url(#walkway-bond)"]');
+      if (!frames?.length) return;
+      const rings=[];
+      for (const walk of svg.querySelectorAll('path[fill="url(#walkway-bond)"]')) {
+        if (walk.closest('defs,[transform],[mask],[clip-path]:not(#map-drawing),[visibility="hidden"]')) continue;
+        for (const ring of (walk.getAttribute('d') || '').split('Z').slice(0,-1)) {
+          if (!/^\s*M[-.\d\s,]+(?:L[-.\d\s,]+){3,}$/.test(ring)) continue;
+          const points=ring.trim().slice(1).split('L').map(pair=>{
+            const [x,y]=pair.trim().split(/[,\s]+/).map(Number);
+            return {x,y};
+          });
+          if (points[0].x===points.at(-1).x && points[0].y===points.at(-1).y) points.pop();
+          rings.push(points);
+        }
+      }
+      for (const frame of frames) {
+        const flight=frame.parentElement;
+        if (frame.hasAttribute('transform') || frame.hasAttribute('data-rv-bedded') ||
+            flight.parentElement.closest('defs,[transform],[mask]')) continue;
+        const {x,y,width:w,height:h}=frame.getBBox();
+        const matrix=new DOMMatrix();
+        const list=flight.transform.baseVal;
+        for(let i=0;i<list.numberOfItems;i++) matrix.multiplySelf(list.getItem(i).matrix);
+        if (!matrix.is2D || Math.abs(matrix.a*matrix.d-matrix.b*matrix.c-1)>.0001) continue;
+        const corners=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]].map(([x,y])=>matrix.transformPoint({x,y}));
+        const points=fitStairBed(corners,rings);
+        if (!points) continue;
+        const bed=svg.ownerDocument.createElementNS(svg.namespaceURI,'polygon');
+        bed.setAttribute('data-rv-stair-bed','');
+        bed.setAttribute('points',points.map(p=>p.x+','+p.y).join(' '));
+        bed.setAttribute('fill',frame.getAttribute('fill'));
+        bed.setAttribute('stroke',frame.getAttribute('fill'));
+        bed.setAttribute('stroke-width','.018');
+        bed.setAttribute('pointer-events','none');
+        flight.before(bed);
+        frame.setAttribute('data-rv-bedded','');
+      }
+    };
+    // At a restored vehicle opening an old double arc may run past its
+    // verge to an explicitly retired survey line. Keep the supported arc.
+    // Require all three surveyed anchors, never shorten a generic corner.
+    const supportedArc = (d,retired,edges) => {
+      if (!/^M[-.\d\s]+Q[-.\d\s]+Q[-.\d\s]+$/.test(d)) return;
+      const v=d.match(/-?\d+(?:\.\d+)?/g)?.map(Number);
+      if (v?.length!==10) return;
+      const at=i=>v.slice(i,i+2).join(' ');
+      const a=at(0), joint=at(4), b=at(8);
+      if (retired.has(a)===retired.has(b)) return;
+      const old=retired.has(a)?a:b;
+      if (!edges.some(e=>e.verge.has(joint) && e.drive.has(old) && !e.verge.has(old))) return;
+      return old===a ? 'M'+joint+' Q'+at(6)+' '+b : 'M'+a+' Q'+at(2)+' '+joint;
+    };
+    const finishMouths = svg => {
+      const paths=selector=>[...(svg.querySelectorAll?.(selector)||[])].filter(p=>
+        !p.closest('defs,[transform],[mask],[clip-path]:not(#map-drawing)'));
+      const retired=new Set();
+      for (const p of paths('g[data-physical-role="nonphysical-historical-line"] > path')) {
+        const d=p.getAttribute('d') || '';
+        if (/^M[-.\d\s]+L[-.\d\s]+$/.test(d))
+          for (const xy of d.slice(1).split('L')) retired.add(xy.trim().split(/\s+/).map(Number).join(' '));
+      }
+      if (!retired.size) return;
+      const vertices=p=>{
+        const d=(p.getAttribute('d')||'').trim();
+        if (!/^M[-.\d\s]+(?:L[-.\d\s]+){2,}Z$/.test(d)) return [];
+        return d.slice(1,-1).split('L').map(pair=>pair.trim().split(/\s+/).map(Number).join(' '));
+      };
+      const edgeKey=(a,b)=>a<b ? a+'|'+b : b+'|'+a;
+      const lawnEdges=new Set(), edges=[];
+      for (const lawn of paths('g[data-kind="lawn"] > path[fill^="url(#surveyed-turf-"]')) {
+        const ring=vertices(lawn);
+        ring.forEach((v,i)=>lawnEdges.add(edgeKey(v,ring.at(i-1))));
+      }
+      for (const p of paths('path[fill="rgb(96, 110, 116)"][vector-effect="non-scaling-stroke"]')) {
+        const run=vertices(p), verge=new Set();
+        run.forEach((v,i)=>{
+          if (lawnEdges.has(edgeKey(v,run.at(i-1)))) verge.add(v).add(run.at(i-1));
+        });
+        if (verge.size) edges.push({drive:new Set(run),verge});
+      }
+      if (!edges.length) return;
+      for (const face of paths('g[data-object-id] > path[fill="none"][stroke="#bcb9ae"]')) {
+        const rim=face.previousElementSibling, d=face.getAttribute('d') || '';
+        if (rim?.getAttribute('stroke')!=='#74736c' || rim.getAttribute('d')!==d) continue;
+        const arc=supportedArc(d,retired,edges);
+        if (!arc) continue;
+        for (const part of [rim,face]) {
+          part.setAttribute('d',arc);
+          part.setAttribute('stroke-linecap','butt');
+        }
+        face.setAttribute('data-rv-verge-end','');
+      }
+    };
     const prepareDrawing = svg => {
+      finishMouths(svg);
       finishKerbs(svg);
+      finishStairs(svg);
       prepareTurf(svg);
       drawOpenings(svg);
       for (const title of svg.querySelectorAll?.('title') || []) {
@@ -1190,7 +1436,12 @@
       root.dataset.viewCenter = [camera.x, camera.y].join(',');
       root.dataset.viewSpan = String(camera.span);
       clearTimeout(viewLinkTimer);
-      viewLinkTimer = setTimeout(writeViewLink, 180);
+      // The URL changes before hashchange is dispatched. A delayed save of
+      // the previous camera must not overwrite a newly opened view link.
+      const requestedHash = location.hash;
+      viewLinkTimer = setTimeout(() => {
+        if (location.hash === requestedHash) writeViewLink();
+      }, 180);
       zoomIn.disabled = camera.span <= minSpan + 1e-8;
       zoomOut.disabled = camera.span >= maxSpan - 1e-8;
     };
