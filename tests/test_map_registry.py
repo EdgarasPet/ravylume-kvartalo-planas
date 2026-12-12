@@ -266,17 +266,24 @@ class MapRegistryTests(unittest.TestCase):
     def test_new_and_removed_objects_do_not_require_a_frozen_count(self):
         svg = copy.deepcopy(self.svg)
         namespace = self.svg.tag.split("}", 1)[0] + "}"
-        new = ET.SubElement(svg, namespace + "g", {
+        new = ET.Element(namespace + "g", {
             "data-object-id": "registry-test-new-object", "data-name": "New test path",
             "data-kind": "walk", "data-source-status": "proposal", "data-source": "user request",
         })
+        # A new underlay may precede the entire historical drawing.
+        svg.insert(0, new)
         self.assertIn("registry-test-new-object", validate_live_metadata(svg, self.registry))
         new.attrib.pop("data-name")
         with self.assertRaisesRegex(ValueError, "Missing name"):
             validate_live_metadata(svg, self.registry)
         svg.remove(new)
+        active = validate_live_metadata(svg, self.registry)
+        self.assertNotIn("registry-test-new-object", active)
         parents = {child: parent for parent in svg.iter() for child in parent}
-        removed_id, removed = next(iter(live_objects(svg).items()))
+        historical = active.keys() & self.registry["objects"].keys()
+        self.assertTrue(historical, "The fixture needs an active historical object")
+        removed_id = min(historical)
+        removed = active[removed_id]
         parents[removed].remove(removed)
         current = validate_live_metadata(svg, self.registry)
         self.assertNotIn(removed_id, current)
