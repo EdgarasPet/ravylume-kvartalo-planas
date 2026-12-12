@@ -60,6 +60,63 @@ def folder(name):
     return ROOT / ".map-work" / name
 
 
+def review_finishes(page):
+    """Check material bindings in an idle, high-detail browser frame, including offscreen objects."""
+    return page.locator("#rv-plan-canvas").evaluate(r"""svg => {
+      const all = selector => [...svg.querySelectorAll(selector)];
+      const failures = [];
+      const check = (ok, node, rule) => {
+        if (!ok) failures.push({rule, id:node.closest('[data-object-id]')?.dataset.objectId || node.id});
+      };
+      const lawns = all('pattern[id^="site-finish-lawn-"]');
+      for (const lawn of lawns) {
+        const texture = lawn.querySelector('[data-rv-tufts]');
+        check(texture && getComputedStyle(texture).fill.includes('#rv-tufts')
+          && getComputedStyle(texture).display !== 'none', lawn, 'lawn-tile');
+      }
+      const crowns = all('[data-rv-crown],[data-part="tree-crown"]');
+      const leaves = all('[data-rv-leaves]');
+      const leafPaths = new Set(leaves.map(node => node.getAttribute('d')));
+      for (const crown of crowns) {
+        check(leafPaths.has(crown.getAttribute('d')), crown, 'foliage-shape');
+      }
+      for (const leaf of leaves) {
+        const style = getComputedStyle(leaf);
+        check(style.fill.includes('#rv-leaves') && style.display !== 'none', leaf, 'foliage-paint');
+      }
+      const doors = all('g[data-door-axis]');
+      for (const door of doors) {
+        const symbols = door.querySelectorAll('[data-door-symbol]');
+        const [x,y,a,b] = door.dataset.doorAxis.trim().split(/\s+/).map(Number);
+        const width = Math.hypot(a-x,b-y);
+        const frame = symbols[0]?.querySelector('rect');
+        check(symbols.length === 1 && symbols[0].dataset.doorSymbol === door.dataset.doorProfile
+          && frame && Math.abs(frame.width.baseVal.value-width) < .00001, door,'opening-frame');
+      }
+      const banks = all('g[data-object-id] > path[fill="url(#court-bond)"]')
+        .filter(p=>!p.closest('defs,[transform]') && ['', 'parking'].includes(p.parentNode.dataset.kind || ''));
+      for (const bank of banks) {
+        const angle = +bank.dataset.rvBondAngle;
+        const id = 'rv-bank-' + Math.round(100*angle);
+        const tile = svg.querySelector('#'+id);
+        check(Number.isFinite(angle) && tile?.getAttribute('href') === '#court-bond'
+          && tile.getAttribute('patternTransform') === 'rotate('+angle+')'
+          && getComputedStyle(bank).fill.includes('#'+id+'"'),bank,'parking-grid');
+      }
+      const lines = all('path[data-paint-id^="paint-east-paver-"][fill="none"]:not([data-part])');
+      for (const line of lines) {
+        check(getComputedStyle(line).strokeLinecap === 'butt', line, 'parking-end');
+      }
+      const roofs = all('pattern[data-finish-note]');
+      for (const roof of roofs) {
+        check(all('[fill="url(#'+roof.id+')"]').some(n=>getComputedStyle(n).fill.includes('#'+roof.id)),
+          roof, 'roof-material');
+      }
+      return {lawns:lawns.length, crowns:crowns.length, leaves:leaves.length, roofs:roofs.length,
+        doors:doors.length, parking_panels:banks.length, square_ends:lines.length, failures};
+    }""")
+
+
 def capture(output, poses, frame, baseline=None):
     import numpy as np
     from PIL import Image
@@ -103,6 +160,8 @@ def capture(output, poses, frame, baseline=None):
               }
               throw Error('Camera failed to settle '+box+' actual '+el.dataset.viewBox+' '+location.hash);
             }""", box)
+            if index == 0:
+                finishes = review_finishes(page)
             # Inspect the lossless frame. JPEG blocks can mimic missing paint.
             photo = Image.open(BytesIO(page.screenshot())).convert("RGB")
             issue = sample_pixels(np.asarray(photo), box, frame, background)
@@ -124,7 +183,7 @@ def capture(output, poses, frame, baseline=None):
     if errors:
         raise RuntimeError(errors)
     report = {"map_hash": current, "viewer_hash": version["viewer_hash"], "frames": len(actual),
-              "background": background, "gaps": gaps, "review_pixels": sum(g["pixels"] for g in gaps.values()),
+              "finishes": finishes, "background": background, "gaps": gaps, "review_pixels": sum(g["pixels"] for g in gaps.values()),
               "changed_pixels": dict(sorted(changed.items(), key=lambda p: -p[1]))}
     sheet.save(output / "overview.jpg", quality=96)
     for name, data in [("poses", poses), ("actual", actual), ("report", report)]:
@@ -144,6 +203,9 @@ def main():
           f"{report['review_pixels']} background pixels. {args.out / 'report.json'}")
     for key, issue in report["gaps"].items():
         print(f"{key} {issue['pixels']} px, bounds {issue['bounds']}")
+    if report["finishes"]["failures"]:
+        print(report["finishes"]["failures"][:10])
+        return 1
     return int(args.max_background is not None and report["review_pixels"] > args.max_background)
 
 

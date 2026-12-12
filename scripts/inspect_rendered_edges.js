@@ -5,7 +5,7 @@
   const lines = [], ribbons = [], errors = [], openings = [];
   // The decorative paths can change only within the surveyed lawn. A
   // replaced shadow without a corresponding clipped layer is a lost tree.
-  const canopies = new Set();
+  const canopies = new Map();
   for (const flight of canvas.querySelectorAll('g[data-court-stairs] > rect[fill="url(#walkway-bond)"]')) {
     if (!flight.hasAttribute('data-rv-bedded') ||
         !flight.parentElement.previousElementSibling?.hasAttribute('data-rv-stair-bed'))
@@ -38,14 +38,32 @@
       errors.push([owner, 'canopy-clip']);
     }
     const crowns = layer.querySelectorAll('[data-rv-crown]');
-    if (crowns.length) canopies.add(owner);
+    for (const crown of crowns) {
+      // A detached infill is replaceable only when separate lawn cuts
+      // actually render the same full survey silhouette, each with its own clip.
+      const key = crown.dataset.rvCrown;
+      if (!canopies.has(key)) canopies.set(key,new Map());
+      const shape = crown.getAttribute('d');
+      const layers = canopies.get(key);
+      if (layers.has(owner) || [...layers.values()].some(d => d !== shape))
+        errors.push([owner,'canopy-source-conflict']);
+      if (owner && border && getComputedStyle(crown).display !== 'none') layers.set(owner,shape);
+    }
     if (crowns.length !== layer.querySelectorAll('[data-rv-shadow]').length ||
         [...crowns].some(path => !path.getAttribute('d').includes('Q') || !path.getTotalLength())) {
       errors.push([owner, 'canopy-shape']);
     }
   }
   for (const group of groups.filter(g => g.querySelector('[data-rv-replaced-shade]'))) {
-    if (!canopies.has(group.dataset.sourceReceiver)) errors.push([group.dataset.objectId,'canopy-missing']);
+    const owner = group.dataset.sourceReceiver;
+    const replaced = [...group.querySelectorAll('[data-rv-replaced-shade]')];
+    const keys = new Set(replaced.map(n=>n.dataset.sourceCanopyPath));
+    for (const key of keys) {
+      const layers = canopies.get(key);
+      const joined = !owner && group.dataset.newPlantings === '0' && keys.size === 1
+        && group.dataset.physicalFootprintChange === 'none' && layers?.size >= 2;
+      if (!joined && !layers?.has(owner)) errors.push([group.dataset.objectId,'canopy-missing']);
+    }
   }
   // Measure the frame that Chrome actually placed, including nested SVG
   // transforms. Convert back to the same metre grid used by the source audit.

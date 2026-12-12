@@ -28,7 +28,14 @@ def require(ok, detail):
 def roof_patterns(svg, registry):
     definitions = {node.get("id"): node for node in ET.fromstring(svg).iter() if node.get("id")}
     materials = {m["id"]: m for m in registry["materials"]}
-    for key in ("roof-grain-main", "roof-grain-east"):
+    checked = {m["definition_ids"][0]: key for key, m in materials.items()
+               if key == "maxima-roof" or key.startswith("roof-")}
+    finished = {k for k, tile in definitions.items()
+                if tile.tag.endswith("}pattern") and tile.get("data-finish-note")}
+    require({"maxima-roof", "roof-grain-main", "roof-grain-east"} <= set(checked.values()),
+            "Missing registered roof materials")
+    require(finished == set(checked), f"Roof inventory drift: {finished ^ set(checked)}")
+    for key in checked.values():
         item = materials[key]
         props = item["properties"]
         tile = definitions[item["definition_ids"][0]]

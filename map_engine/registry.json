@@ -15756,23 +15756,26 @@
         "maxima-seams"
       ],
       "properties": {
-        "usage": "Stogo paviršiaus siūlės; ne naujas pastato kontūras.",
+        "usage": "Stogo siūlių grafika pagal esamas plokštumos ribas. Apdaila vietoje nepatvirtinta.",
         "pattern_units": "userSpaceOnUse",
         "repeat_m": [
           5.8,
           2.9
         ],
         "colors": [
-          "#959b98",
-          "#b9bcb9"
+          "#344748",
+          "#354847",
+          "#b9bcb9",
+          "#eaf1ed",
+          "#f7fff7"
         ],
         "pattern_transform": "rotate(4)"
       },
-      "status": "user-drawing",
+      "status": "proposal",
       "source": {
         "type": "svg-pattern",
         "path": "planas/map.svg",
-        "snapshot_sha256": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b"
+        "snapshot_sha256": "bd67c36f118118e745facf152b7c0a0f601f168ffc868a1a7f66bf6558253c9f"
       }
     },
     {
@@ -16051,25 +16054,27 @@
         "grain-roof-ce1-finish"
       ],
       "properties": {
-        "usage": "Stogo paviršiaus grūdėtumas.",
+        "usage": "Stogo siūlių grafika pagal esamas plokštumos ribas. Apdaila vietoje nepatvirtinta.",
         "pattern_units": "userSpaceOnUse",
         "repeat_m": [
           1.2,
           6
         ],
         "colors": [
+          "#17262b",
+          "#273638",
           "#777c7c",
-          "#465052",
-          "#c2c7c2",
-          "#c1c6bd"
+          "#c1c6bd",
+          "#eef4e9",
+          "#f6fff4"
         ],
         "pattern_transform": "rotate(4.8)"
       },
-      "status": "user-drawing",
+      "status": "proposal",
       "source": {
         "type": "svg-pattern",
         "path": "planas/map.svg",
-        "snapshot_sha256": "c28467b1d6aac31db1ea8cce0b505d2cb990085aa160983c91bb1a9bbc8f94cf"
+        "snapshot_sha256": "bd67c36f118118e745facf152b7c0a0f601f168ffc868a1a7f66bf6558253c9f"
       }
     },
     {
@@ -16079,25 +16084,259 @@
         "grain-roof-ce1-east"
       ],
       "properties": {
-        "usage": "Esamas stogo faktūros variantas.",
+        "usage": "Stogo siūlių grafika pagal esamas plokštumos ribas. Apdaila vietoje nepatvirtinta.",
         "pattern_units": "userSpaceOnUse",
         "repeat_m": [
           1.2,
           6
         ],
         "colors": [
+          "#17262b",
+          "#273638",
           "#7e8284",
-          "#465052",
-          "#c2c7c2",
-          "#c1c6bd"
+          "#c1c6bd",
+          "#eef4e9",
+          "#f6fff4"
         ],
         "pattern_transform": "rotate(4.8)"
       },
-      "status": "user-drawing",
+      "status": "proposal",
       "source": {
         "type": "svg-pattern",
         "path": "planas/map.svg",
-        "snapshot_sha256": "c28467b1d6aac31db1ea8cce0b505d2cb990085aa160983c91bb1a9bbc8f94cf"
+        "snapshot_sha256": "bd67c36f118118e745facf152b7c0a0f601f168ffc868a1a7f66bf6558253c9f"
+      }
+    },
+    {
+      "id": "roof-north-covered",
+      "name": "Šiaurės dengto praėjimo stogas",
+      "definition_ids": [
+        "north-covered-roof-d2-20261209"
+      ],
+      "properties": {
+        "usage": "Stogo siūlių grafika pagal esamas plokštumos ribas. Apdaila vietoje nepatvirtinta.",
+        "pattern_units": "userSpaceOnUse",
+        "repeat_m": [
+          0.42,
+          4
+        ],
+        "colors": [
+          "#17262b",
+          "#273638",
+          "#5d6e7c",
+          "#eef4e9",
+          "#f6fff4"
+        ],
+        "pattern_transform": "rotate(4.935)"
+      },
+      "status": "proposal",
+      "source": {
+        "type": "svg-pattern",
+        "path": "planas/map.svg",
+        "snapshot_sha256": "bd67c36f118118e745facf152b7c0a0f601f168ffc868a1a7f66bf6558253c9f"
+      }
+    },
+    {
+      "id": "roof-i-field",
+      "name": "Kvartalo stogai · pagrindinė plokštuma",
+      "definition_ids": [
+        "roof-surface-i-field-20261210"
+      ],
+      "properties": {
+        "usage": "Stogo siūlių grafika pagal esamas plokštumos ribas. Apdaila vietoje nepatvirtinta.",
+        "pattern_units": "userSpaceOnUse",
+        "repeat_m": [
+          6,
+          1.2
+        ],
+        "colors": [
+          "#17262b",
+          "#273638",
+          "#858889",
+          "#eef4e9",
+          "#f6fff4"
+        ],
+        "pattern_transform": "rotate(4.8)"
+      },
+      "status": "proposal",
+      "source": {
+        "type": "svg-pattern",
+        "path": "planas/map.svg",
+        "snapshot_sha256": "bd67c36f118118e745facf152b7c0a0f601f168ffc868a1a7f66bf6558253c9f"
+      }
+    },
+    {
+      "id": "roof-i-mid",
+      "name": "Kvartalo stogai · vidutinis tonas",
+      "definition_ids": [
+        "roof-surface-i-mid-20261210"
+      ],
+      "properties": {
+        "usage": "Stogo siūlių grafika pagal esamas plokštumos ribas. Apdaila vietoje nepatvirtinta.",
+        "pattern_units": "userSpaceOnUse",
+        "repeat_m": [
+          6,
+          1.2
+        ],
+        "colors": [
+          "#17262b",
+          "#273638",
+          "#797e7e",
+          "#eef4e9",
+          "#f6fff4"
+        ],
+        "pattern_transform": "rotate(4.8)"
+      },
+      "status": "proposal",
+      "source": {
+        "type": "svg-pattern",
+        "path": "planas/map.svg",
+        "snapshot_sha256": "bd67c36f118118e745facf152b7c0a0f601f168ffc868a1a7f66bf6558253c9f"
+      }
+    },
+    {
+      "id": "roof-i-low",
+      "name": "Kvartalo stogai · apatinė plokštuma",
+      "definition_ids": [
+        "roof-surface-i-low-20261210"
+      ],
+      "properties": {
+        "usage": "Stogo siūlių grafika pagal esamas plokštumos ribas. Apdaila vietoje nepatvirtinta.",
+        "pattern_units": "userSpaceOnUse",
+        "repeat_m": [
+          6,
+          1.2
+        ],
+        "colors": [
+          "#17262b",
+          "#273638",
+          "#6b7172",
+          "#eef4e9",
+          "#f6fff4"
+        ],
+        "pattern_transform": "rotate(4.8)"
+      },
+      "status": "proposal",
+      "source": {
+        "type": "svg-pattern",
+        "path": "planas/map.svg",
+        "snapshot_sha256": "bd67c36f118118e745facf152b7c0a0f601f168ffc868a1a7f66bf6558253c9f"
+      }
+    },
+    {
+      "id": "roof-i-warm",
+      "name": "Kvartalo stogai · šiltas tonas",
+      "definition_ids": [
+        "roof-surface-i-warm-20261210"
+      ],
+      "properties": {
+        "usage": "Stogo siūlių grafika pagal esamas plokštumos ribas. Apdaila vietoje nepatvirtinta.",
+        "pattern_units": "userSpaceOnUse",
+        "repeat_m": [
+          6,
+          1.2
+        ],
+        "colors": [
+          "#17262b",
+          "#273638",
+          "#74797a",
+          "#eef4e9",
+          "#f6fff4"
+        ],
+        "pattern_transform": "rotate(4.8)"
+      },
+      "status": "proposal",
+      "source": {
+        "type": "svg-pattern",
+        "path": "planas/map.svg",
+        "snapshot_sha256": "bd67c36f118118e745facf152b7c0a0f601f168ffc868a1a7f66bf6558253c9f"
+      }
+    },
+    {
+      "id": "roof-i-light",
+      "name": "Kvartalo stogai · šviesus tonas",
+      "definition_ids": [
+        "roof-surface-i-light-20261210"
+      ],
+      "properties": {
+        "usage": "Stogo siūlių grafika pagal esamas plokštumos ribas. Apdaila vietoje nepatvirtinta.",
+        "pattern_units": "userSpaceOnUse",
+        "repeat_m": [
+          6,
+          1.2
+        ],
+        "colors": [
+          "#17262b",
+          "#273638",
+          "#818686",
+          "#eef4e9",
+          "#f6fff4"
+        ],
+        "pattern_transform": "rotate(4.8)"
+      },
+      "status": "proposal",
+      "source": {
+        "type": "svg-pattern",
+        "path": "planas/map.svg",
+        "snapshot_sha256": "bd67c36f118118e745facf152b7c0a0f601f168ffc868a1a7f66bf6558253c9f"
+      }
+    },
+    {
+      "id": "roof-i-high",
+      "name": "Kvartalo stogai · viršutinė plokštuma",
+      "definition_ids": [
+        "roof-surface-i-high-20261210"
+      ],
+      "properties": {
+        "usage": "Stogo siūlių grafika pagal esamas plokštumos ribas. Apdaila vietoje nepatvirtinta.",
+        "pattern_units": "userSpaceOnUse",
+        "repeat_m": [
+          6,
+          1.2
+        ],
+        "colors": [
+          "#17262b",
+          "#273638",
+          "#8c908e",
+          "#eef4e9",
+          "#f6fff4"
+        ],
+        "pattern_transform": "rotate(4.8)"
+      },
+      "status": "proposal",
+      "source": {
+        "type": "svg-pattern",
+        "path": "planas/map.svg",
+        "snapshot_sha256": "bd67c36f118118e745facf152b7c0a0f601f168ffc868a1a7f66bf6558253c9f"
+      }
+    },
+    {
+      "id": "roof-i-deep",
+      "name": "Kvartalo stogai · tamsus tonas",
+      "definition_ids": [
+        "roof-surface-i-deep-20261210"
+      ],
+      "properties": {
+        "usage": "Stogo siūlių grafika pagal esamas plokštumos ribas. Apdaila vietoje nepatvirtinta.",
+        "pattern_units": "userSpaceOnUse",
+        "repeat_m": [
+          6,
+          1.2
+        ],
+        "colors": [
+          "#17262b",
+          "#273638",
+          "#5d6365",
+          "#eef4e9",
+          "#f6fff4"
+        ],
+        "pattern_transform": "rotate(4.8)"
+      },
+      "status": "proposal",
+      "source": {
+        "type": "svg-pattern",
+        "path": "planas/map.svg",
+        "snapshot_sha256": "bd67c36f118118e745facf152b7c0a0f601f168ffc868a1a7f66bf6558253c9f"
       }
     }
   ],
@@ -16920,17 +17159,48 @@
     "seam_id": "f7333572-7a38-4ef9-a66c-a70ec214fefd",
     "walk_id": "fb9a0582-ec81-4dbc-925e-c34b358653b5",
     "leaves": {
-      "fb9a0582-ec81-4dbc-925e-c34b358653b5": [0],
-      "f7333572-7a38-4ef9-a66c-a70ec214fefd": [0],
-      "64c3bc0f-fbb3-4684-b6a4-e4db969dceea": [0, 1],
-      "c727e6a8-d451-4e90-9a67-b84b684af639": [0, 1],
-      "188ef93e-6d73-4fbc-b415-6d4e097e91bf": [0],
-      "e433bc4c-565a-401f-b545-dc2fc7ca830d": [0],
-      "court-contour-south-lawn": [45],
-      "h-foliage-court-co-a": [0, 1, 3],
-      "k2-court-canopy-37-join-20261210": [0, 1],
-      "h-foliage-e433bc4c-outer": [0, 1],
-      "k18-court-tangent-edges": [0, 1, 2, 3]
+      "fb9a0582-ec81-4dbc-925e-c34b358653b5": [
+        0
+      ],
+      "f7333572-7a38-4ef9-a66c-a70ec214fefd": [
+        0
+      ],
+      "64c3bc0f-fbb3-4684-b6a4-e4db969dceea": [
+        0,
+        1
+      ],
+      "c727e6a8-d451-4e90-9a67-b84b684af639": [
+        0,
+        1
+      ],
+      "188ef93e-6d73-4fbc-b415-6d4e097e91bf": [
+        0
+      ],
+      "e433bc4c-565a-401f-b545-dc2fc7ca830d": [
+        0
+      ],
+      "court-contour-south-lawn": [
+        45
+      ],
+      "h-foliage-court-co-a": [
+        0,
+        1,
+        3
+      ],
+      "k2-court-canopy-37-join-20261210": [
+        0,
+        1
+      ],
+      "h-foliage-e433bc4c-outer": [
+        0,
+        1
+      ],
+      "k18-court-tangent-edges": [
+        0,
+        1,
+        2,
+        3
+      ]
     },
     "note": "Tik šioje poroje ir jos atšaukime tikrinamas paslinktas jungties pjūvis. Išoriniai galai ir darbo ribos nekinta. Kitoms pataisoms lieka įprasta jungties apsauga."
   },

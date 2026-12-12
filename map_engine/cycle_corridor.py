@@ -206,13 +206,13 @@ def glyph(axis, s, sign):
     v = np.array([-u[1], u[0]])
 
     def xy(x, y):
-        return p + 0.61 * v + x * v + y * u
+        return p + (WIDTH / 4 + x) * v + y * u
 
     def chain(*ps):
-        return LineString([xy(*q) for q in ps]).buffer(0.026)
+        return LineString([xy(*q) for q in ps]).buffer(0.029)
 
     parts = [
-        Point(xy(x, -0.20)).buffer(0.18).boundary.buffer(0.023) for x in (-0.30, 0.30)
+        Point(xy(x, -0.20)).buffer(0.18).boundary.buffer(0.028) for x in (-0.30, 0.30)
     ]
     parts.extend(
         [
@@ -229,6 +229,19 @@ def glyph(axis, s, sign):
         ]
     )
     return union_all(parts)
+
+
+def place_glyph(axis, station, direction, cover, markings):
+    """Keep the symbol in its own lane, allowing up to 75 cm along the axis."""
+    for offset in (0, -.25, .25, -.5, .5, -.75, .75):
+        s = station + offset
+        if not .5 <= s <= axis.length - .5:
+            continue
+        bike = glyph(axis, s, direction)
+        if (cover.contains(bike) and bike.distance(cover.boundary) >= .10
+                and (markings.is_empty or bike.distance(markings) >= .25)):
+            return bike
+    raise ValueError("No unobstructed bicycle symbol at this approach")
 
 
 def measurements(axis, poly, margin=2):
@@ -774,11 +787,16 @@ def proposal(data):
                     (axis.length - 8, 1),
                     (axis.length - 4, -1),
                 ]:
-                    markings = markings.union(glyph(axis, station, direction))
+                    bike = place_glyph(axis, station, direction, cover, markings)
+                    markings = markings.union(bike)
         else:
             axis = tracks[0][0]
             station = axis.project(Point(from_photo([(204, 332)])[0]))
-            markings = markings.union(glyph(axis, station, 1))
+            markings = markings.union(place_glyph(axis, station, 1, cover, markings))
+            # The opposite, west-facing stencil is also visible at the fork
+            # in the registered 2024 ortho. Its precise station is schematic.
+            branch = fork_axis(axis, tracks[0][2][2], WIDTH, towards_start=True)
+            markings = markings.union(place_glyph(branch, 1.0, -1, cover, markings))
         if not cover.buffer(0.001).contains(markings):
             raise ValueError("Paint outside cycle surface")
         elements.append(area(markings, PAINT))

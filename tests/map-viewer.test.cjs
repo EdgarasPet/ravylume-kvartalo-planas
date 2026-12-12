@@ -438,6 +438,22 @@ test('A stair bed fits a single continuous paver boundary in either direction', 
   assert.equal(fit(corners,[walk]),null);
 });
 
+test('Parking bond follows both sides of 45 degrees and rejects ambiguous inlays', () => {
+  const code = source.slice(source.indexOf('const parkingGrid ='), source.indexOf('const prepareBanks ='));
+  const angle = vm.runInNewContext(code+'; parkingGrid');
+  for (const degrees of [-51,-46,-44,0,3.625,44,46,52]) {
+    const c = Math.cos(degrees*Math.PI/180), s = Math.sin(degrees*Math.PI/180);
+    const p = [[0,0],[24,0],[24,5],[0,5]].map(([x,y])=>[x*c-y*s,x*s+y*c].join(' '));
+    for (const pts of [p,[...p].reverse()]) {
+      assert.ok(Math.abs(angle('M'+pts.join(' L')+' Z') - degrees) < .006);
+    }
+  }
+  for (const bad of ['M0 0L1 0L1 1L0 1Z','M0 0L5 0L4 2L5 5Z',
+    'M0 0L5 0L5 4L0 4','M0 0L5 0L5 4L0 4ZM0 0L2 2Z','M0 0L5 0Q1 2 5 4L0 4Z']) {
+    assert.equal(angle(bad),null);
+  }
+});
+
 test('Survey turf keeps local shadows clipped, preserves holes and falls back outside the source tile', () => {
   const code = source.slice(source.indexOf('const prepareTurf ='), source.indexOf('const prepareDrawing ='));
   const prepare = vm.runInNewContext(code+'; prepareTurf');
@@ -586,7 +602,14 @@ test('Door profiles share a metric frame, respect the axis and render once per m
     assert.equal(symbol.attrs.transform, 'translate(1 2) rotate(90)');
     assert.deepEqual(symbol.children.slice(0,4).map(n=>n.attrs.width), ['2','1.89','0.055','0.055']);
     assert.equal(symbol.children.filter(n=>n.tag==='path').length, {plain:0,sliding:2,covered:1,loading:1}[profile]);
-    if (profile==='covered') assert.ok(symbol.children.at(-1).attrs['stroke-dasharray']);
+    for (const {attrs} of symbol.children.filter(n=>n.tag==='rect')) {
+      assert.ok(Number(attrs.x)>=0 && Number(attrs.width)>0 && +attrs.x + +attrs.width <= 2+1e-10);
+    }
+    if (profile==='covered') {
+      const [ink,gap]=symbol.children.at(-1).attrs['stroke-dasharray'].split(' ').map(Number);
+      const repeats=(1.89+gap)/(ink+gap);
+      assert.ok(repeats>1 && Math.abs(repeats-Math.round(repeats))<1e-8);
+    }
     draw(svg);
     assert.equal(owner.children[0],symbol);
   }

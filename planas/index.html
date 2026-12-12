@@ -17,7 +17,7 @@
     /* Reuse the schematic finish of the other court roofs. */
     #rv-plan-canvas:has(#roof-surface-i-deep-20261210) g > path[fill="rgb(82, 81, 89)"]:has(+ path[data-court-roof="rim"]) { fill: url(#roof-surface-i-deep-20261210); stroke: none; }
     /* Keep split canopy overlays subordinate to the ground at the courtyard exit. */
-    #rv-plan-canvas [data-kind="vegetation-graphic"]:is([data-source-receiver="court-contour-south-lawn"], [data-source-receiver="court-redesign-walk-network"], [data-object-id="k2-court-canopy-37-join-20261210"], [data-object-id="h-foliage-e433bc4c-outer"]) { opacity: .27; }
+    #rv-plan-canvas [data-kind="vegetation-graphic"]:is([data-source-receiver="court-contour-south-lawn"], [data-source-receiver="court-redesign-walk-network"], [data-object-id="k2-court-canopy-37-join-20261210"], [data-object-id="h-foliage-e433bc4c-outer"]):not(:has([data-rv-leaves])) { opacity: .27; }
     /* A canopy fragment clipped to the old verge cannot follow its new boundary. */
     #rv-plan-canvas:has([data-part="west-planted-buffer"][fill="url(#site-finish-lawn-_23819a78)"]) [data-object-id="h-foliage-court-re-a"] { display: none; }
     #rv-simple-plan #rv-plan-canvas.rv-dragging { cursor: grabbing; }
@@ -31,16 +31,24 @@
     #rv-plan-canvas g[data-object-id] > path[fill="rgb(133, 157, 119)"] { fill:url(#site-finish-lawn-_23859d77) #859d77; }
     #rv-plan-canvas g[data-object-id] > path[fill="rgb(133, 155, 120)"] { fill:url(#site-finish-lawn-_23859c76) #859b78; }
     #rv-plan-canvas [data-rv-canopy] path { stroke:none; fill-opacity:.47; }
-    #rv-plan-canvas [data-rv-canopy] [data-rv-crown] { fill:#69886a; fill-opacity:.87; }
-    #rv-plan-canvas [data-rv-canopy] [data-rv-leaves] { fill:url(#rv-leaves); fill-opacity:.65; }
-    #rv-simple-plan:is([data-moving="true"],[data-material-detail="district"]) [data-rv-leaves] { display:none; }
+    #rv-plan-canvas [data-rv-canopy] [data-rv-crown] { fill:#52785e; fill-opacity:.65; }
+    #rv-plan-canvas [data-rv-leaves] { fill:url(#rv-leaves); fill-opacity:.94; stroke:none; pointer-events:none; }
+    #rv-simple-plan:is([data-moving="true"],[data-material-detail="district"]) :is([data-rv-leaves], [data-rv-tufts]) { display:none; }
     #rv-plan-canvas [data-rv-canopy] [data-rv-shadow] { fill:#345942; fill-opacity:.29; }
     #rv-plan-canvas [data-rv-replaced-shade] { display:none; }
     #rv-plan-canvas [data-part="crown-shadow"] { opacity:.17; }
-    #rv-plan-canvas [data-part="tree-crown"] { fill:url(#k10-existing-leaf-light) #69866c; }
-    #rv-plan-canvas [data-part^="canopy-foliage-"][fill="#7d9877"] { fill:url(#k10-existing-leaf-light) #7d9877; }
-    #rv-simple-plan[data-material-detail="district"] #rv-plan-canvas :is(
-      [data-part^="canopy-foliage-"], [data-part="canopy-lower-shade"]) { display:none; }
+    #rv-plan-canvas [data-part="tree-crown"] { fill:url(#rv-leaf-cool) #69866c; stroke:#4f7458; stroke-width:.015; }
+    #rv-plan-canvas :is([data-part="canopy-foliage-1"], [data-kind="vegetation"] circle[fill="#7d9877"]) {
+      fill:url(#rv-leaf-light) #7d9877; fill-opacity:.93;
+    }
+    #rv-plan-canvas :is([data-part="canopy-foliage-2"], [data-kind="vegetation"] circle[fill="#75916f"]) {
+      fill:url(#rv-leaf-light) #75916f; fill-opacity:.75;
+    }
+    #rv-plan-canvas :is([data-part="canopy-foliage-3"], [data-kind="vegetation"] circle[fill="#618365"]) {
+      fill:url(#rv-leaf-cool) #618365; fill-opacity:.64;
+    }
+    #rv-simple-plan[data-material-detail="district"] #rv-plan-canvas [data-part="canopy-lower-shade"] { display:none; }
+    #rv-simple-plan[data-material-detail="street"] #rv-plan-canvas [data-rv-tufts] { opacity:.48; }
     #rv-simple-plan:is([data-moving="true"],[data-material-detail="district"]) #rv-plan-canvas {
       & [fill="url(#court-bond)"] { fill:#b3aa99; }
       & [fill="url(#court-weave)"] { fill:#858784; }
@@ -53,6 +61,13 @@
     #rv-simple-plan[data-material-detail="street"] #rv-plan-canvas {
       & pattern[id^="site-finish-lawn-"] path, & pattern[id^="site-finish-pavement-"] circle { display:none; }
       & [fill="url(#walkway-bond)"] { fill:#c8bfaa; }
+    }
+    #rv-simple-plan:not([data-moving="true"]):not([data-material-detail="district"])
+      #rv-plan-canvas [data-rv-bond-angle] { fill:var(--rv-bond); }
+    /* Legacy paint is a stroke. Match the square ends of the polygon strips.
+       Keep the drawn centreline and avoid modifying ramps and pictograms. */
+    #rv-plan-canvas path[data-paint-id^="paint-east-paver-"][stroke="rgb(250, 244, 223)"][stroke-linecap="round"][fill="none"]:not([data-part]) {
+      stroke-linecap:butt;
     }
     /* Keep a continuous concrete face when a joint is too small to read. */
     #rv-simple-plan[data-kerb-detail="false"] #rv-plan-canvas [data-kerb-face] {
@@ -286,30 +301,45 @@
           for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
           group.appendChild(node);
         }
-        const ink = '#364b49';
+        const ink = '#283e3d';
         const jamb = Math.min(.055, width / 8);
         const inside = width - 2 * jamb;
-        const panel = profile === 'sliding' ? '#c1d9d4' : '#c1c6bb';
+        const panel = profile === 'sliding' ? '#99ccc9' : '#b7c4bd';
         // All widths include both jambs. The frame stays within the declared opening.
         part('rect', {x: 0, y: -.10, width, height: .20, fill: ink});
         part('rect', {x: jamb, y: -.062, width: inside, height: .124, fill: panel});
         for (const end of [0, width - jamb]) {
           part('rect', {x: end, y: -.133, width: jamb, height: .266, fill: ink});
         }
+        // Keep the bevel inside the measured frame, even on a short service door.
+        // No swing, handle side or extra opening is inferred from its width.
+        part('rect', {x: jamb, y: -.062, width: inside, height: .029, fill: '#eaf2eb'});
+        part('rect', {x: jamb, y: .039, width: inside, height: .023, fill: '#809891'});
+        for (const end of [0, width - jamb]) {
+          part('rect', {x: end + jamb*.29, y: -.106, width: jamb*.42, height: .212, fill: '#748582'});
+        }
         if (profile === 'sliding') {
+          for (const sign of [-1, 1]) {
+            const center = width/2 + sign * .25 * inside;
+            part('rect', {x: center - inside*.05, y: -.04, width: inside*.10, height: .078, fill: '#cae7df'});
+          }
           part('rect', {x: (width-jamb)/2, y: -.08, width: jamb, height: .16, fill: ink});
           const side = owner.getAttribute('data-door-arrow-side') === '-1' ? -1 : 1;
           const head = Math.min(.085, inside / 10);
-          const level = side * .22;
+          const level = side * .255;
           for (const sign of [-1, 1]) {
             const start = width/2 + sign * .10 * inside;
             const tip = width/2 + sign * .36 * inside;
             part('path', {d: `M${start} ${level}H${tip}m${-sign*head} ${-head*.55}l${sign*head} ${head*.55}l${-sign*head} ${head*.55}`,
-              fill: 'none', stroke: ink, 'stroke-width': .035, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'});
+              fill: 'none', stroke: ink, 'stroke-width': .041, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'});
           }
         } else if (profile === 'loading' || profile === 'covered') {
           const rail = {d: `M${jamb} 0H${width-jamb}`, fill: 'none', stroke: ink, 'stroke-width': .035};
-          if (profile === 'covered') rail['stroke-dasharray'] = '.12 .09';
+          if (profile === 'covered') {
+            const count = Math.max(1, Math.round((inside+.09)/.21));
+            const pitch = inside/(count - 3/7);
+            rail['stroke-dasharray'] = `${pitch*4/7} ${pitch*3/7}`;
+          }
           part('path', rail);
         }
         const title = owner.querySelector('title')?.textContent?.trim() || owner.getAttribute('data-name');
@@ -839,34 +869,55 @@
         return result.join('');
       };
       const smooth = new Map(trees.map(tree => [tree,crown(tree,1.8)]));
-      // One small shared vector texture, with no filters or per-leaf nodes.
-      const leaves = () => {
-        if (svg.querySelector('#rv-leaves')) return;
-        const pattern=make('pattern');
-        pattern.setAttribute('id','rv-leaves');
-        pattern.setAttribute('patternUnits','userSpaceOnUse');
-        pattern.setAttribute('width','3.8');
-        pattern.setAttribute('height','3.8');
-        let seed=9103;
-        const random=() => (seed=seed*16807%2147483647)/2147483647;
-        for (const [fill,opacity] of [['#c3d89a',.26],['#264c37',.24]]) {
-          const strokes=make('path');
-          let d='';
-          for(let i=0;i<36;i++) {
-            const x=.14+random()*3.52, y=.14+random()*3.52;
-            for(let j=0;j<1+i%3;j++) {
-              const s=.032+random()*.048, t=(j%2?1:-1)*s;
-              d+='M'+(x+.063*j).toFixed(3)+' '+(y-.039*j).toFixed(3)+
-                'q'+[t*.82,-s,t,-s*.7,-t*.2,s*.69,-t,s*.7].map(n=>n.toFixed(3)).join(' ')+'Z';
-            }
-          }
-          strokes.setAttribute('d',d);
-          strokes.setAttribute('fill',fill);
-          strokes.setAttribute('opacity',opacity);
-          pattern.appendChild(strokes);
+      // Each world-aligned turf bond keeps its own base hue. Reuse the
+      // same seamless tufts inside each tile, never across a lawn boundary.
+      const material = id => svg.querySelector('#'+id)?.getAttribute('data-vegetation-material')==='1';
+      if (material('rv-tufts')) {
+        const pitch = svg.querySelector('#rv-tufts');
+        for (const swatch of svg.querySelectorAll('pattern[id^="site-finish-lawn-"]')) {
+          const [ground,...oldMarks] = swatch.children;
+          if (ground?.localName!=='rect' || !oldMarks.length ||
+              oldMarks.some(p=>p.localName!=='path' || p.getAttribute('fill')!=='none') ||
+              swatch.getAttribute('patternUnits')!=='userSpaceOnUse' ||
+              ['width','height'].some(k=>swatch.getAttribute(k)!==pitch.getAttribute(k))) continue;
+          const tufts=ground.cloneNode(false);
+          tufts.setAttribute('fill','url(#rv-tufts)');
+          tufts.setAttribute('data-rv-tufts','');
+          swatch.replaceChildren(ground,tufts);
         }
-        tile.parentNode.appendChild(pattern);
+      }
+      const textured=material('rv-leaves');
+      const foliage = d => {
+        const texture=make('path');
+        texture.setAttribute('data-rv-leaves','');
+        texture.setAttribute('d',d);
+        return texture;
       };
+      // The small court trees use the same material as mature crowns.
+      // Keep trunk positions, crown outlines and clearance unchanged.
+      if (textured) {
+        for (const planting of svg.querySelectorAll('g[data-kind="vegetation"]')) {
+          if (planting.querySelector('[data-rv-leaves]')) continue;
+          for (const top of planting.querySelectorAll('path[data-part="tree-crown"]')) {
+            if (top.hasAttribute('transform')) continue;
+            const outline=crown(top,.15);
+            if (!outline) continue;
+            top.setAttribute('d',outline);
+            planting.appendChild(foliage(outline));
+          }
+        }
+      }
+      // A detached infill with the same survey key as two receiver
+      // fragments is an old split crown. Give both cuts a shared light
+      // origin instead of restarting the gradient on every fragment.
+      const infills=new Map();
+      if (textured && material('rv-leaf-cool')) {
+        for (const part of svg.querySelectorAll('g[data-kind="vegetation-graphic"][data-new-plantings="0"]:not([data-source-receiver]) > path[data-source-canopy-path]')) {
+          const key=part.getAttribute('data-source-canopy-path');
+          if (!infills.has(key)) infills.set(key,{parts:[],cuts:[]});
+          infills.get(key).parts.push(part);
+        }
+      }
       const artwork = new Map();
       for (const g of svg.querySelectorAll('g[data-kind="vegetation-graphic"][data-source-receiver]')) {
         const key = g.getAttribute('data-source-receiver');
@@ -918,20 +969,34 @@
             const shadow=shape.cloneNode(false);
             shadow.setAttribute('data-rv-shadow','');
             shadow.setAttribute('transform','translate(.14 .32)');
-            shape.setAttribute('data-rv-crown','');
+            const key=String(Array.prototype.indexOf.call(tile.children,tree));
+            shape.setAttribute('data-rv-crown',key);
             group.appendChild(shadow);
+            const split=infills.get(key);
+            if (split) split.cuts.push({detail,shape});
           }
           group.appendChild(shape);
-          if (paired.has(tree)) {
-            leaves();
-            const texture=make('path');
-            texture.setAttribute('data-rv-leaves','');
-            texture.setAttribute('d',smooth.get(tree));
-            group.appendChild(texture);
+          if (paired.has(tree) && textured) {
+            // Paint detail above the colour patches, with the original
+            // lawn clip, including holes. No extra nodes while panning.
+            const texture=foliage(smooth.get(tree));
+            texture.setAttribute('clip-path','url(#'+id+')');
+            texture.setAttribute('fill-rule',shape.getAttribute('fill-rule') || 'nonzero');
+            detail.appendChild(texture);
           }
         }
         lawn.after(group);
       });
+      for (const [key,{parts,cuts}] of infills) {
+        if (cuts.length < 2) continue;
+        for (const {detail,shape} of cuts) {
+          shape.style.fill='url(#rv-leaf-cool)';
+          for (const part of detail.children) {
+            if (part.getAttribute('data-source-canopy-path')===key) parts.push(part);
+          }
+        }
+        for (const part of parts) part.setAttribute('data-rv-replaced-shade','');
+      }
     };
 
     // A rotated stair frame can be a few cm smaller than the surveyed
@@ -1045,7 +1110,62 @@
         face.setAttribute('data-rv-verge-end','');
       }
     };
+    // A row can taper, have curved ends, or be split into individual bays.
+    // Estimate a common orthogonal grid modulo 90°, insensitive to winding.
+    // Ignore very short chords and reject an uncertain / non-rectangular grid.
+    const parkingGrid = d => {
+      if (!/^M[^MZ]*Z$/.test(d) || /[^\dMLZ\s+.,e-]/.test(d)) return null;
+      const pts = d.slice(1,-1).split('L').map(s => s.trim().split(/[,\s]+/).map(Number));
+      if (pts.length < 4 || pts.some(p => p.length !== 2 || !p.every(Number.isFinite))) return null;
+      let x = 0, y = 0, length = 0, area = 0, longest = 0, main = 0;
+      for (let i=0; i<pts.length; ++i) {
+        const [u,v] = pts[i], [a,b] = pts[(i+1) % pts.length];
+        area += u*b-v*a;
+        const span = Math.hypot(a-u,b-v), angle = Math.atan2(b-v,a-u);
+        if (span < .4) continue;
+        if (span > longest) { longest = span; main = angle; }
+        length += span;
+        x += span * Math.cos(4*angle);
+        y += span * Math.sin(4*angle);
+      }
+      if (!Number.isFinite(area) || Math.abs(area) < 12 || longest < 3 ||
+          Math.hypot(x,y) < .96*length) return null;
+      let angle = Math.atan2(y,x)/4;
+      // Along diagonal streets, lay long bricks along the bank, even when
+      // neighbours lie either side of 45 degrees. Keep other courts east-west.
+      if (Math.abs(angle) > Math.PI/6 && Math.abs(Math.sin(main-angle)) > .707)
+        angle += angle > 0 ? -Math.PI/2 : Math.PI/2;
+      return Math.round(angle * 18000 / Math.PI) / 100;
+    };
+    const prepareBanks = svg => {
+      const bond = svg.querySelector?.('pattern#court-bond');
+      if (!bond || bond.getAttribute('patternUnits') !== 'userSpaceOnUse') return;
+      const patterns = new Map();
+      for (const group of svg.querySelectorAll('g[data-object-id]')) {
+        const kind = group.getAttribute('data-kind');
+        if ((kind && kind !== 'parking') || group.closest('[transform],defs')) continue;
+        const panel = group.querySelector(':scope > path[fill="url(#court-bond)"]:not([data-part="bay-surface"])');
+        if (!panel || panel.hasAttribute('transform') || panel.hasAttribute('data-rv-bond-angle')) continue;
+        const angle = parkingGrid(panel.getAttribute('d')?.trim() || '');
+        if (angle === null) continue;
+        const id = 'rv-bank-' + Math.round(100*angle);
+        if (!patterns.has(id) && !svg.querySelector('#'+id)) {
+          const tile = document.createElementNS('http://www.w3.org/2000/svg', 'pattern');
+          tile.setAttribute('id',id);
+          tile.setAttribute('href','#court-bond');
+          tile.setAttribute('patternTransform','rotate('+angle+')');
+          bond.parentNode.appendChild(tile);
+          patterns.set(id, tile);
+        }
+        // Preserve the material identifier for the shared low-detail palette.
+        for (const path of group.querySelectorAll(':scope > path[fill="url(#court-bond)"]:not([transform])')) {
+          path.style.setProperty('--rv-bond','url(#'+id+')');
+          path.setAttribute('data-rv-bond-angle',angle);
+        }
+      }
+    };
     const prepareDrawing = svg => {
+      prepareBanks(svg);
       finishMouths(svg);
       finishKerbs(svg);
       finishStairs(svg);
