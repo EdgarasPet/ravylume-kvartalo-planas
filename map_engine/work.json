@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K59 · Visas kvartalas. 39 SVG operacijos, vejos, lajos, stogai, stogeliai ir angos, gatvių ir dviračių ženklinimas, stovėjimo dangos, krovos kiemas. 169 priartintų kadrų peržiūra. Pakartotinai tikrintos lajų ir ženklinimo jungtys r11c07 ir r06c01. Žr. map_engine/reviews/K59-2026-12-12.",
+  "current_task": "K60 · Želdiniai. 60 įrašų, 29 lajos, 8 rūšys, 2 vejos, 1 bendroji lajų grupė ties perėja. Vaizdai ir atranka map_engine/reviews/K60-2026-12-12.",
   "current_zone": "whole-district",
-  "next_action": "K60 · Įstrižas rytinių stogų sandūros vaizdas ties (132,35, 157,45), trijų įėjimų be laiptų ir stotelės bortų aukščių patikra. Išlaikyti nepakeistas atramas, kol nėra papildomo šaltinio.",
-  "checkpoint_map_hash": "37adf29429d1360eaf9904447f588757b179c8e1fc518ee9771fd14e11e6edef",
+  "next_action": "K61 · Patikrinti 38898 ties taku pagal papildomą gatvės rakursą ir 38737 grupės aukštį. Iš K59 lieka rytinio stogo sandūra, trys slenksčiai ir stotelės borto aukštis.",
+  "checkpoint_map_hash": "a685dcb1f4d3585a1dce94342e411e3ec3c74ee84280620ec21d47f6cb72e258",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,

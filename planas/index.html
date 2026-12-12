@@ -32,6 +32,9 @@
     #rv-plan-canvas g[data-object-id] > path[fill="rgb(133, 155, 120)"] { fill:url(#site-finish-lawn-_23859c76) #859b78; }
     #rv-plan-canvas [data-rv-canopy] path { stroke:none; fill-opacity:.47; }
     #rv-plan-canvas [data-rv-canopy] [data-rv-crown] { fill:#52785e; fill-opacity:.65; }
+    #rv-simple-plan:is([data-moving="true"],[data-material-detail="district"]) [data-spray] { display:none; }
+    #rv-plan-canvas [data-rv-understory] { opacity:.26; }
+    #rv-plan-canvas [data-rv-stand] { pointer-events:none; }
     #rv-plan-canvas [data-rv-leaves] { fill:url(#rv-leaves); fill-opacity:.94; stroke:none; pointer-events:none; }
     #rv-simple-plan:is([data-moving="true"],[data-material-detail="district"]) :is([data-rv-leaves], [data-rv-tufts]) { display:none; }
     #rv-plan-canvas [data-rv-canopy] [data-rv-shadow] { fill:#345942; fill-opacity:.29; }
@@ -886,6 +889,41 @@
           swatch.replaceChildren(ground,tufts);
         }
       }
+      // Detailed crowns are calculated once from the registered surveys.
+      // Reuse a single world-space drawing in all lawn fragments. Both
+      // cuts are required: the smoothed survey outline and its ground layer.
+      const stands = new Map(), standClips = new Map();
+      for (const stand of svg.querySelectorAll('#rv-registered-canopies > g[data-stand]')) {
+        if (stand.id) stands.set(stand.getAttribute('data-stand'), stand.id);
+      }
+      const addStand = (key, shape, group, detail) => {
+        if (!stands.has(key)) return;
+        if (!standClips.has(key)) {
+          const clip=make('clipPath'), edge=make('path');
+          clip.id='rv-stand-cut-'+key;
+          edge.setAttribute('d',shape.getAttribute('d'));
+          edge.setAttribute('clip-rule',shape.getAttribute('fill-rule') || 'nonzero');
+          clip.appendChild(edge);
+          tile.parentNode.appendChild(clip);
+          standClips.set(key,clip.id);
+        }
+        const use=make('use');
+        use.setAttribute('href','#'+stands.get(key));
+        use.setAttribute('clip-path','url(#'+standClips.get(key)+')');
+        use.setAttribute('data-rv-stand',key);
+        for (const part of detail?.children || []) {
+          if (part.getAttribute('data-source-canopy-path')!==key) continue;
+          if (!part.hasAttribute('data-rv-replaced-shade')) {
+            // Light from the old composite must stay below individual trees.
+            const understory=part.cloneNode(false);
+            understory.removeAttribute('id');
+            understory.setAttribute('data-rv-understory','');
+            group.appendChild(understory);
+            part.setAttribute('data-rv-replaced-shade','');
+          }
+        }
+        group.appendChild(use);
+      };
       const textured=material('rv-leaves');
       const foliage = d => {
         const texture=make('path');
@@ -965,15 +1003,23 @@
         for (const tree of local) {
           const shape=tree.cloneNode(false);
           if (smooth.get(tree)) shape.setAttribute('d',smooth.get(tree));
+          const key=String(Array.prototype.indexOf.call(tile.children,tree));
+          if (!detail && stands.has(key) && smooth.get(tree)) paired.add(tree);
           if (paired.has(tree)) {
             const shadow=shape.cloneNode(false);
             shadow.setAttribute('data-rv-shadow','');
             shadow.setAttribute('transform','translate(.14 .32)');
-            const key=String(Array.prototype.indexOf.call(tile.children,tree));
+            // A shared canopy may span a second lawn with no individually
+            // confirmed stems. Keep its relief continuous across the cut.
+            if (!detail && material('rv-leaf-cool')) {
+              shape.style.fill='url(#rv-leaf-cool)';
+              shape.style.fillOpacity='.94';
+            }
             shape.setAttribute('data-rv-crown',key);
             group.appendChild(shadow);
           }
           group.appendChild(shape);
+          if (paired.has(tree)) addStand(shape.getAttribute('data-rv-crown'),shape,group,detail);
           if (paired.has(tree) && textured) {
             // Paint detail above the colour patches, with the original
             // lawn clip, including holes. No extra nodes while panning.
@@ -982,7 +1028,7 @@
             texture.setAttribute('fill-rule',shape.getAttribute('fill-rule') || 'nonzero');
             const split=infills.get(shape.getAttribute('data-rv-crown'));
             if (split) split.cuts.push({detail,shape,group,texture});
-            detail.appendChild(texture);
+            (detail || group).appendChild(texture);
           }
         }
         lawn.after(group);
@@ -994,7 +1040,7 @@
           // A later path may cover some of the surveyed turf. Paint the
           // joined texture beside its crown, below those paving layers.
           group.appendChild(texture);
-          for (const part of detail.children) {
+          for (const part of detail?.children || []) {
             if (part.getAttribute('data-source-canopy-path')===key) parts.push(part);
           }
         }

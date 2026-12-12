@@ -25,6 +25,40 @@ def require(ok, detail):
         raise ValueError(detail)
 
 
+def tree_positions(source):
+    """Catch future ground edits that strand a previously accepted tree."""
+    from map_engine import tree_crowns, tree_support
+    from map_engine.geometry import parse_transform
+
+    root = ET.fromstring(source)
+    bank = root.find(f'.//*[@id="{tree_crowns.BANK}"]')
+    require(bank is not None, "Missing surveyed tree artwork")
+    support = tree_support.build(root)
+    keys, profiles = set(), set()
+    for stand in bank.findall('./*[@data-stand]'):
+        key = int(stand.get("data-stand"))
+        require(len(stand) and key in support.canopies, f"Lost canopy {key}")
+        for tree in stand:
+            if "data-canopy-relief" in tree.attrib:
+                require(tree.tag.endswith("}path") and tree.get("d", "").endswith("Z") and
+                        tree.get("data-canopy-relief") in {"0", "1", "2"}, "Invalid relief")
+                continue
+            identity = tree.get("data-tree-key")
+            profile = tree.get("data-tree-profile")
+            require(identity and identity not in keys, f"Duplicate tree {identity}")
+            require(profile and bank.find(f'./*[@id="rv-species-{profile}"]') is not None,
+                    f"Missing material for {identity}")
+            a, b, c, d, x, z = parse_transform(tree.get("transform"))
+            hit = support.locate(x, z)
+            # Coordinates are serialized in centimetres (up to 7.1 mm error).
+            require((a, b, c, d) == (1, 0, 0, 1) and hit.key == key and hit.clearance >= .192,
+                    f"Recheck tree {identity} in canopy {key} after ground edit")
+            keys.add(identity)
+            profiles.add(profile)
+    require(keys, "No supported trees")
+    return dict(crowns=len(keys), profiles=len(profiles))
+
+
 def roof_patterns(svg, registry):
     definitions = {node.get("id"): node for node in ET.fromstring(svg).iter() if node.get("id")}
     materials = {m["id"]: m for m in registry["materials"]}
@@ -111,7 +145,8 @@ def main():
     buildings = building_quality.audit(source, registry["objects"], report)
     require(buildings["ok"], buildings["issues"])
     print(json.dumps(dict(map_hash=digest, topology=shared_edit(source, registry),
-                          buildings=buildings["counts"], extension=extension())))
+                          buildings=buildings["counts"], trees=tree_positions(source),
+                          extension=extension())))
 
 
 if __name__ == "__main__":

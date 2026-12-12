@@ -64,6 +64,35 @@
       errors.push([owner, 'canopy-shape']);
     }
   }
+  // Every registered crown needs a real draw call and two live clips:
+  // the lawn above and the same smoothed canopy silhouette as its base.
+  const projected = new Set();
+  for (const stand of canvas.querySelectorAll('#rv-registered-canopies > g[data-stand]')) {
+    const key = stand.dataset.stand;
+    const uses = [...canvas.querySelectorAll('use[data-rv-stand]')].filter(u => u.dataset.rvStand === key);
+    const layers = new Set();
+    if (!uses.length || !canopies.has(key)) errors.push([stand.id,'stand-missing']);
+    for (const use of uses) {
+      const layer = use.parentElement;
+      const crown = [...layer.children].find(n => n.dataset.rvCrown === key);
+      const clipId = use.getAttribute('clip-path')?.match(/^url\(#([^)]+)\)$/)?.[1];
+      const cut = clipId && document.getElementById(clipId)?.firstElementChild;
+      const bounds = use.getBBox();
+      if (!layer.hasAttribute('data-rv-canopy') || layers.has(layer) ||
+          use.getAttribute('href') !== '#'+stand.id || !crown || !cut ||
+          cut.getAttribute('d') !== crown.getAttribute('d') ||
+          cut.getAttribute('clip-rule') !== (crown.getAttribute('fill-rule') || 'nonzero') ||
+          getComputedStyle(use).display === 'none' || !bounds.width || !bounds.height)
+        errors.push([stand.id,'stand-projection']);
+      layers.add(layer);
+    }
+    for (const tree of stand.querySelectorAll('g')) {
+      const id = tree.dataset.treeKey;
+      if (!id || projected.has(id) || !tree.dataset.treeProfile)
+        errors.push([stand.id,'stand-duplicate-or-unknown-tree']);
+      projected.add(id);
+    }
+  }
   for (const group of groups.filter(g => g.querySelector('[data-rv-replaced-shade]'))) {
     const owner = group.dataset.sourceReceiver;
     const replaced = [...group.querySelectorAll('[data-rv-replaced-shade]')];
