@@ -100,23 +100,30 @@ def propose(root):
                 ("grain-roof-ce1-", "roof-surface-i-", "north-covered-roof-"))):
             changes[key] = roof_pattern(n)
     groups = {g.get("data-object-id"): g for g in root.iter() if g.get("data-object-id")}
-    sliders = []
+    axes = []
     for door in groups.values():
-        if door.get("data-door-profile") == "sliding":
+        profile = door.get("data-door-profile")
+        if profile in {"plain", "sliding"}:
             x, y, xx, yy = map(float, door.get("data-door-axis").split())
             if _world(door, parents) != IDENTITY:
-                raise ValueError("Transformed sliding door needs a world axis")
-            sliders.append(LineString([(x, y), (xx, yy)]))
+                raise ValueError("Transformed door needs a world axis")
+            axes.append((profile, LineString([(x, y), (xx, yy)])))
     for key, group in groups.items():
         for i, face in enumerate(group):
             if "data-entry-canopy" not in face.attrib:
                 continue
             matrix = _world(face, parents)
             area = _shape(face, matrix, sample_curves=True)
-            matches = [a for a in sliders if area is not None and area.boundary.buffer(SEAM).covers(a)]
+            edge = area.boundary.buffer(SEAM) if area is not None else None
+            matches = [(p, a) for p, a in axes if edge is not None and edge.covers(a)]
             if len(matches) != 1 or matrix != IDENTITY:
                 raise ValueError(f"{key}: no unique matching canopy edge")
-            tile = _canopy_tile(matches[0], key)
+            profile, axis = matches[0]
+            # A surveyed single or unclassified opening has no known centre
+            # joint. Keep its original finish after checking both jambs.
+            if profile == "plain":
+                continue
+            tile = _canopy_tile(axis, key)
             name = tile.get("id")
             changes[name] = tile
             paint = {"fill": f"url(#{name})", "stroke": "#516562"}

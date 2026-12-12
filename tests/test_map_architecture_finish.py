@@ -53,6 +53,18 @@ class ArchitectureFinish(unittest.TestCase):
                 for a, b in zip(expected, point):
                     self.assertAlmostEqual(a, b)
 
+    def test_plain_opening_checks_the_full_edge_without_inventing_a_leaf_joint(self):
+        for axes in [["1 0 3 0"], ["1 1 3 1"], ["1 0 5 0"], ["1 0 3 0", "2 0 4 0"]]:
+            root = canopy(axes)
+            root[1].set("data-door-profile", "plain")
+            before = ET.tostring(root)
+            if axes == ["1 0 3 0"]:
+                self.assertEqual(propose(root)["operations"], [])
+            else:
+                with self.assertRaisesRegex(ValueError, "no unique"):
+                    propose(root)
+            self.assertEqual(ET.tostring(root), before)
+
     def test_refuse_detached_or_ambiguous_canopy(self):
         for axes in [[], ["1 1 3 1"], ["1 0 3 0", "2 0 4 0"]]:
             with self.assertRaisesRegex(ValueError, "no unique"):
