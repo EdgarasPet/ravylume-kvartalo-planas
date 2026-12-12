@@ -1,10 +1,12 @@
 # RAVYLUME — kvartalo užbaigimo planas iki vientiso 9/10 vaizdo
 
-2026-12-10. **Baigti 10 iš 12 etapų (83,3 % pagal etapų skaičių).** A–J paskelbti ir patikrinti. Kiekvieno etapo rezultatą jo apimtyje vertiname 9/10. Po I visas kvartalas įvertintas apie 8,6/10, po J – apie **8,7/10**. Likę K ir L etapai apima dangas, kontūrus, mastelį ir galutinį priėmimą.
+2026-12-12. **A–L etapai įgyvendinti šio kvartalo 2D etalono apimtimi.** [K49–K57 ir L rezultatų suvestinė, patikros ir ribos](reviews/K49-L-2026-12-12/README.md). Vaizdas įvertintas **9/10**. Du sujungti gatvės moduliai išbandyti atskirai. Naujai realiai teritorijai reikės jos kontūro ir patikimų atramų.
+
+## Ankstesnė eiga iki 2026-12-10
 
 G priimtas pagal tikrą Chrome bendrą vaizdą ir penkias jungčių peržiūras, tikslų viešo SVG baitų sutapimą ir sėkmingą publikavimą. H taip pat priimtas pagal tikrą bendrą ir keturis artimus Chrome vaizdus bei tikslų paskelbtą SVG. Po [I etapo peržiūros](reviews/I-stogai-2026-12-10.md) parengtas [įrangos inventorius](reviews/J-inventorius-2026-12-10.md) ir [priimtas J etapas](reviews/J-iranga-2026-12-10/README.md). [H galutinis priėmimas](reviews/H-vegetation-2026-12-09/README.md). Etapų skaičius nėra svertinis viso kvartalo baigtumo procentas. [G galutinis priėmimas](reviews/G-live-acceptance-2026-12-09/README.md), [A–C dabartinis įvertinimas](reviews/A-C-quality-recheck-2026-12-09/README.md). Ankstesnė D grąžinimo pataisoms istorija ir visi šaltinių ribojimai išsaugomi toliau.
 
-## Audito pagrindas ir dabartinė būsena
+## Pradinio audito pagrindas
 
 Peržiūrėtas visas `planas/map.svg`, jo artimi šiaurinės, rytinės, pietinės ir
 vakarinės dalių eksportai, aktyvus darbo checkpoint, registras bei dizaino
@@ -293,7 +295,7 @@ bei nesuderintus linijų storius. Išsaugoti prasmingus skirtingų dangų vaidme
 
 ### 12. Viso kvartalo priėmimas ir pakartotinis naudojimas
 
-Prieš pakartotinį naudojimą sutikrinti du istorinius registro aprašus `roof-grain-main` ir `roof-grain-east`. Dabartinio SVG raštai `grain-roof-ce1-finish` ir `grain-roof-ce1-east` kartojasi kas 1,2 × 6 m ir pasukti 4,8°. Registre saugomi ankstesnės versijos matmenys ir kampas.
+2026-12-12 sutikrinti ir atnaujinti `roof-grain-main` ir `roof-grain-east`. SVG raštai `grain-roof-ce1-finish` ir `grain-roof-ce1-east` kartojasi kas 1,2 × 6 m ir pasukti 4,8°. Registro ir SVG sutapimą tikrina `scripts/audit_district.py`.
 
 Patikrinti visų etapų kriterijus, pagrindines judėjimo grandines ir
 nepakeistas atramas, peržiūrėti galutinį vaizdą Chrome. Paskelbtas SVG turi

@@ -31,6 +31,10 @@ jobs:
       - run: python scripts/build_pages.py
       - name: Compare source rules with the rendered plan in Chrome
         run: python scripts/audit_rendered_edges.py
+      - name: Check district, shared boundaries and adjoining street sections
+        run: python scripts/audit_district.py
+      - name: Replay stop access and all occupied parking manoeuvres
+        run: python map_engine/reviews/K49-L-2026-12-12/stop_parking.py --all-turns
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

@@ -83,6 +83,14 @@ def _without_geometry(value):
 def run(args):
     repo = Path(args.repo).resolve()
     command = args.command
+    if command == "topology":
+        from .topology import Topology
+        graph = Topology((repo / "planas/map.svg").read_bytes(), read_json(repo / "map_engine/registry.json"))
+        if args.remnant_request:
+            return dict(title="K51 · likutinė pėsčiųjų danga",
+                        reason="Atskiri iki 20 mm pločio trikampiai visiškai virš važiuojamosios dangos. Patikrinti prieš taikymą.",
+                        operations=[dict(op="remove_object", object_id=row["object_id"]) for row in graph.stray_walks()])
+        return graph.report()
     if command == "quality":
         if args.cycle_request or args.cycle_profile:
             from .cycle_corridor import proposal
@@ -241,6 +249,8 @@ def parser():
     p.add_argument("--output-json", help="Write the result as JSON instead of printing it")
     sub = p.add_subparsers(dest="command", required=True)
     sub.add_parser("status")
+    topology = sub.add_parser("topology", help="Index shared metric edges of the current drawing")
+    topology.add_argument("--remnant-request", action="store_true", help="Prepare a draft request for isolated walk slivers")
     quality = sub.add_parser("quality", help="Audit the drawing or a pending candidate")
     modes = quality.add_mutually_exclusive_group()
     modes.add_argument("--draft", metavar="DRAFT_ID")

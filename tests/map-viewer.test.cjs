@@ -102,7 +102,8 @@ function fixture(responses, initial = {}) {
     }
   }
   const context = {
-    document, window: { addEventListener(event, callback) { addListener(actions, event, callback); } },
+    document, window: { requestAnimationFrame: initial.requestAnimationFrame,
+      addEventListener(event, callback) { addListener(actions, event, callback); } },
     sessionStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, String(value)) },
     history: { replaceState(_state, _title, value) { const next = new URL(value, location.href); Object.assign(location, { href: next.href, pathname: next.pathname, hash: next.hash }); } },
     location: Object.assign(location, { replace: url => { navigations.push(url); navRelease.push(storage.get('ravylume-simple-plan-release')); } }),
@@ -120,6 +121,7 @@ function fixture(responses, initial = {}) {
     control: key => controls['[data-zone-' + key + ']'],
     select(code) { const select = controls['[data-zone-select]']; select.value = code; select.listeners.change(); },
     resize(nextWidth, nextHeight) { width = nextWidth; height = nextHeight; onResize(); },
+    settleMotion() { for (const [id, timer] of [...timers]) if (timer.delay === 130) { timers.delete(id); timer.callback(); } },
     flushViewLink() { for (const [id, timer] of [...timers]) if (timer.delay === 180) { timers.delete(id); timer.callback(); } },
     get replaces() { return replaces; }, run: () => handler()
   };
@@ -292,6 +294,31 @@ test('a fresh viewer restores only camera preferences and resolves zone data fro
   assert.equal(removed.root.dataset.zoneCode, ''); assert.equal(removed.control('overlay').getAttribute('visibility'), 'hidden');
 });
 
+test('Wheel bursts keep every delta and pointer anchor but render once per frame, then restore detail', () => {
+  const frames = [];
+  const f = fixture([manifest(oldHash)], { url:'https://example.test/planas/#view=0,0,20,20',
+    requestAnimationFrame: callback => frames.push(callback) });
+  assert.equal(f.root.dataset.materialDetail,'detail');
+  f.resize(900,400);
+  assert.equal(f.root.dataset.materialDetail,'street');
+  f.resize(900,180);
+  assert.equal(f.root.dataset.materialDetail,'district');
+  f.resize(900,600);
+  const old = f.canvas.getAttribute('viewBox');
+  for (let i=0;i<4;i++) f.canvas.listeners.wheel({clientX:675,clientY:150,deltaY:-12,deltaMode:0,preventDefault(){}});
+  assert.equal(frames.length,1);
+  assert.equal(f.canvas.getAttribute('viewBox'),old);
+  assert.equal(f.root.dataset.moving,'true');
+  frames.shift()();
+  const [x,y,w,h] = f.canvas.getAttribute('viewBox').split(' ').map(Number);
+  close(h,20*Math.exp(-48*.0015));
+  close(x+.75*w,17.5);
+  close(y+.25*h,5);
+  f.settleMotion();
+  assert.equal(f.root.dataset.moving,'false');
+  assert.equal(f.root.dataset.materialDetail,'detail');
+});
+
 test('real build embeds safely escaped metadata in its checksum and preserves authoritative SVG bytes', () => {
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'ravylume-viewer-test-'));
   try {
@@ -372,6 +399,37 @@ test('real build embeds safely escaped metadata in its checksum and preserves au
   } finally { fs.rmSync(temporary, { recursive: true, force: true }); }
 });
 
+test('Survey turf keeps local shadows clipped, preserves holes and falls back outside the source tile', () => {
+  const code = source.slice(source.indexOf('const prepareTurf ='), source.indexOf('const prepareDrawing ='));
+  const prepare = vm.runInNewContext(code+'; prepareTurf');
+  const make = (localName, attrs={}) => ({
+    localName, attrs, children: [],
+    getAttribute(key) { return this.attrs[key]; }, hasAttribute(key) { return key in this.attrs; },
+    setAttribute(key,value) { this.attrs[key]=value; },
+    appendChild(n) { this.children.push(n); }, after(n) { this.layer=n; },
+    cloneNode() { return make(localName,{...attrs}); }
+  });
+  const tile = make('pattern',{x:0,y:0,width:20,height:20,viewBox:'0 0 20 20',patternUnits:'userSpaceOnUse'});
+  const bond='url(#site-finish-lawn-_23819a78)', sourceFill='url(#surveyed-turf-819a78)';
+  tile.children=[make('rect',{fill:bond}),make('path',{d:'M0 0L3 3L1 4Z'}),make('path',{d:'M17 17L18 17L18 18Z'})];
+  tile.parentNode=make('defs');
+  const lawn=make('path',{fill:sourceFill,d:'M0 0L5 0L5 5ZM3 1L4 2L4 1Z','fill-rule':'evenodd'});
+  const outside=make('path',{fill:sourceFill,d:'M-1 0L5 0L5 5Z'});
+  const curve=make('path',{fill:sourceFill,d:'M3 3Q1 2 4 5Z'});
+  const svg={querySelector:()=>tile,querySelectorAll:()=>[lawn,outside,curve].filter(p=>p.attrs.fill===sourceFill),
+    ownerDocument:{createElementNS:(_,tag)=>make(tag)}};
+  prepare(svg); prepare(svg);
+  assert.equal(lawn.attrs.fill,bond);
+  assert.equal(lawn.layer.children.length,1);
+  assert.equal(tile.parentNode.children.length,1);
+  const clip=tile.parentNode.children[0];
+  assert.equal(lawn.layer.attrs['clip-path'],'url(#'+clip.attrs.id+')');
+  assert.equal(clip.children[0].attrs.d,lawn.attrs.d);
+  assert.equal(clip.children[0].attrs['clip-rule'],'evenodd');
+  assert.equal(curve.attrs.fill,sourceFill);
+  assert.equal(outside.attrs.fill,sourceFill);
+});
+
 test('Kerb T junctions preserve the crossbar and ignore gaps, forks and crossings', () => {
   const code = source.slice(source.indexOf('const finishKerbs ='), source.indexOf('const prepareDrawing ='));
   const element = () => ({
@@ -434,7 +492,7 @@ test('Kerb T junctions preserve the crossbar and ignore gaps, forks and crossing
   assert.ok(Number(survey.getAttribute('data-kerb-profile'))>.003);
   assert.equal(survey.children[0].attrs.d,survey.children[1].attrs.d);
   assert.match(survey.children[0].attrs.d,/^M0 0 C/);
-  function draw(lines) {
+  function draw(lines,attribute='data-kerb-tee') {
     const parent={}, joins=[];
     const groups=lines.map(([x,y,X,Y]) => {
       const length=Math.hypot(X-x,Y-y);
@@ -447,7 +505,7 @@ test('Kerb T junctions preserve the crossbar and ignore gaps, forks and crossing
     const svg={querySelector:()=>joins[0],querySelectorAll:q=>q==='g[data-object-id]'?groups:[]};
     finish(svg);
     finish(svg);
-    return joins.filter(j=>j.hasAttribute('data-kerb-tee'));
+    return joins.filter(j=>j.hasAttribute(attribute));
   }
   const bar=[-2,0,2,0], side=[0,.001,0,2];
   const result=draw([bar,side]);
@@ -459,6 +517,12 @@ test('Kerb T junctions preserve the crossbar and ignore gaps, forks and crossing
   assert.equal(draw([bar,[0,-2,0,2]]).length,0);
   assert.equal(draw([[0,0,2,0],[0,0,-2,0],[0,0,0,1]]).length,1);
   assert.equal(draw([[0,0,2,0],[0,0,-1,2],[0,0,-1,-2]]).length,0);
+  const bridge = (...lines) => draw([[-2,0,0,0],...lines],'data-kerb-bridge').length;
+  assert.equal(bridge([.027,0,2,0]),1);
+  assert.equal(bridge([.031,0,2,0]),0);
+  assert.equal(bridge([.02,.01,2,.01]),0);
+  assert.equal(bridge([.02,0,2,0],[.021,.001,2,.001]),0);
+  assert.equal(bridge([.02,0,2,.5]),0);
 });
 
 

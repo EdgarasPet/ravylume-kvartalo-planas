@@ -773,6 +773,9 @@ def create_draft(repo: Path, request: dict) -> dict:
     repo = _repo(repo)
     original = _path(repo, SOURCE).read_bytes()
     request = json.loads(_json(request))
+    if isinstance(request, dict) and "shared_moves" in request:
+        from .topology import expand_request
+        request = expand_request(original, _registry(repo), request)
     candidate, changes = _build(original, request)
     draft_id = _identifier("draft")
     folder = _path(repo, ".map-work/drafts/" + draft_id)

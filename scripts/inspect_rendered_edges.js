@@ -58,9 +58,40 @@
       }
     }
   }
+  // The source may have a perfectly valid strip hidden by a later paving layer.
+  // Use Chromium hit testing at detail scale, retaining the real clips and stacking.
+  const tactile = [];
+  for (const g of groups.filter(g => g.hasAttribute('data-cycle-passage'))) {
+    const id = g.dataset.objectId;
+    const strips = [...g.querySelectorAll('path[fill*="warning-tile"]')];
+    if (strips.length !== 2) errors.push([id, 'missing-paired-warning']);
+    const style = document.createElement('style');
+    style.textContent = '#rv-plan-canvas * { pointer-events: visiblePainted !important }';
+    document.head.append(style);
+    for (const p of strips) {
+      const b = p.getBBox();
+      canvas.setAttribute('viewBox', [b.x-.2,b.y-.2,b.width+.4,b.height+.4].join(' '));
+      const matrix = p.getScreenCTM();
+      let total = 0, visible = 0;
+      for (let x = 0; x < 12; x++) for (let y = 0; y < 10; y++) {
+        const q = new DOMPoint(b.x+b.width*(x+.5)/12, b.y+b.height*(y+.5)/10);
+        if (!p.isPointInFill(q)) continue;
+        const pt = q.matrixTransform(matrix);
+        const stack = document.elementsFromPoint(pt.x, pt.y);
+        const top = stack.find(el =>
+          el instanceof SVGGeometryElement && canvas.contains(el) &&
+          el.closest('[data-object-id]') !== g);
+        if (stack.includes(p) && (!top || stack.indexOf(p) < stack.indexOf(top))) visible++;
+        total++;
+      }
+      tactile.push({id,total,visible});
+      if (total < 12 || visible < total*.95) errors.push([id, 'obscured-warning', visible, total]);
+    }
+    style.remove();
+  }
   document.body.replaceChildren();
   const output = document.createElement('pre');
   output.id = 'edge-observations';
-  output.textContent = JSON.stringify({lines,ribbons,errors,openings,groups:groups.length});
+  output.textContent = JSON.stringify({lines,ribbons,errors,openings,tactile,groups:groups.length});
   document.body.append(output);
 })();

@@ -263,6 +263,7 @@ def main():
     source = {k for k,_ in _lines(ET.fromstring(svg))}
     expected = json.loads((ROOT/'map_engine/edge_expectations.json').read_bytes())
     report = summarize(data,source,expected)
+    report["tactile_visibility"] = data["tactile"]
     quality = json.loads((folder / f"quality.{manifest['map_hash']}.json").read_bytes())
     report['errors'].extend(release_errors(report, quality, manifest, expected['minimum_coverage'],
                                            expected['allowed_local_routes']))

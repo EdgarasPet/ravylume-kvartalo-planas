@@ -16054,20 +16054,22 @@
         "usage": "Stogo paviršiaus grūdėtumas.",
         "pattern_units": "userSpaceOnUse",
         "repeat_m": [
-          0.86,
-          0.71
+          1.2,
+          6
         ],
         "colors": [
-          "#67666b",
-          "#ddd8cf"
+          "#777c7c",
+          "#465052",
+          "#c2c7c2",
+          "#c1c6bd"
         ],
-        "pattern_transform": "rotate(4)"
+        "pattern_transform": "rotate(4.8)"
       },
       "status": "user-drawing",
       "source": {
         "type": "svg-pattern",
         "path": "planas/map.svg",
-        "snapshot_sha256": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b"
+        "snapshot_sha256": "c28467b1d6aac31db1ea8cce0b505d2cb990085aa160983c91bb1a9bbc8f94cf"
       }
     },
     {
@@ -16080,20 +16082,22 @@
         "usage": "Esamas stogo faktūros variantas.",
         "pattern_units": "userSpaceOnUse",
         "repeat_m": [
-          0.86,
-          0.71
+          1.2,
+          6
         ],
         "colors": [
-          "#6f6e73",
-          "#ddd8cf"
+          "#7e8284",
+          "#465052",
+          "#c2c7c2",
+          "#c1c6bd"
         ],
-        "pattern_transform": "rotate(4)"
+        "pattern_transform": "rotate(4.8)"
       },
       "status": "user-drawing",
       "source": {
         "type": "svg-pattern",
         "path": "planas/map.svg",
-        "snapshot_sha256": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b"
+        "snapshot_sha256": "c28467b1d6aac31db1ea8cce0b505d2cb990085aa160983c91bb1a9bbc8f94cf"
       }
     }
   ],

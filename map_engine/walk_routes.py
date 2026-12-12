@@ -17,7 +17,7 @@ from shapely import (
     union_all,
 )
 
-from . import crossing_ports, edge_quality, route_obstacles
+from . import crossing_ports, cycle_passages, edge_quality, route_obstacles
 from .surface_quality import _polygons, _sheets
 
 RADIUS = .30
@@ -53,9 +53,10 @@ def ground(root, registry=None, *, layers=None):
     for _, role, geom in footprints:
         if role == "rail" and geom.intersects(decks):
             features.append(("ramp_rail", geom))
-    kerbs = union_all(masks + [line.buffer(.075, cap_style="flat") for _, line in edge_quality._lines(root)])
     fixed = union_all(barriers, grid_size=.0001)
-    free = union_all([g for _, g in walk], grid_size=.0001)
+    links, masks = cycle_passages.connect(root, sheets, masks, fixed)
+    kerbs = union_all(masks + [line.buffer(.075, cap_style="flat") for _, line in edge_quality._lines(root)])
+    free = union_all([g for _, g in walk] + links, grid_size=.0001)
     free = free.difference(fixed.union(kerbs))
     # A verified raised flight can pass above a ground-level kerb. It
     # cannot bypass a fixture or a railing, even on the first step.

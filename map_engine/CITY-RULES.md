@@ -37,4 +37,35 @@ K32 lygina realiai apdorotus naršyklės objektus su šaltinio tikrintuvu. Tikri
 | 4 | Pastatai ir stogeliai | Tas pats pastato kontūras valdo stogą, atitraukimus ir prieigas. Nežinomos vietos pažymėtos |
 | 5 | Didesnė teritorija | Vietinio ir pilno perskaičiavimo rezultatai sutampa. To paties įrenginio matavimai rodo, ar verta keisti atvaizdavimo technologiją |
 
-Ši seka yra plėtros planas. K32 įdiegė naršyklės patikrą ir mišrių grupių apdorojimą. Bendrų ribų modelis, priklausomybių perskaičiavimas ir viso miesto generavimas dar neįdiegti.
+K32 įdiegė naršyklės patikrą ir mišrių grupių apdorojimą. K55 prideda bendrų tiesių kraštinių grafą, L – parametrinę gatvės atkarpą. Viso miesto generavimas tebėra plėtros darbas.
+
+## Bendros ribos ir kartotinis naudojimas
+
+Kiekvieno bendrų ribų juodraščio grafą sudarome iš dabartinio SVG. Sutampančios tiesių atkarpų viršūnės jungiamos tik tada, kai sutampa ir visa atkarpa. Taškų artumas nesuteikia teisės pastumti gretimo tako. Kreivių, sudėtinių kontūrų ir transformacijų netiesiname. Neatpažintus elementus rodo `skipped`. Dėl papildomų sluoksnių ir laisvai stovinčių ženklų kandidatą visada vertiname ir naršyklėje.
+
+`topology --remnant-request` parengia pasiūlymą dėl senų šaligatvių likučių. Atrenkami tik pavieniai bent 0,60 m ilgio trikampiai iki 20 mm pločio, visiškai patekę ant važiuojamo paviršiaus. Saugomi objektai, jungtys su bortais ir gretimais takais paliekami. Tai šio brėžinio atrankos parametrai. Prieš pritaikymą reikia patikrinti radinį. Tuščias sąrašas reiškia, kad atitinkančių trikampių nerasta.
+
+```sh
+python -m map_engine.cli --output-json .map-work/edges.json topology
+python -m map_engine.cli draft .map-work/move.json
+```
+
+Pavyzdinė `move.json` užklausa atmintyje tikrinamai vietai
+
+```json
+{
+  "title": "Bendros ribos bandymas",
+  "reason": "Patikrinti, kad kartu pasislinktų veja, takas ir abu borto sluoksniai",
+  "shared_moves": [{
+    "object_id": "76e19cff-90e4-46bd-85da-134c83015e1a",
+    "from": [-20.697, 225.24],
+    "to": [-20.712, 225.24]
+  }]
+}
+```
+
+Užklausoje rinktis `shared_moves` arba įprastas `operations`. Vienos viršūnės pakeitimas įtraukiamas į visas susietas figūras. Jei pasikeistų stovėjimo eilės proporcijos, grafas pareikalauja visos eilės perskaičiavimo. Perkeliant visą eilę, kartu perkeliami toje pačioje grupėje esantys atpažinti dažai. Kaimynus prieš ir po pakeitimo atrenkame pagal abu kontūrus ir papildomą 0,2 m juostą. Po vietinės patikros lieka privaloma visa `diff`, `check`, peržiūros, leidimo ir `apply` seka.
+
+[PostGIS topologijos modelis](https://postgis.net/docs/Topology.html) padėjo pasirinkti bendras kraštines. Vietinei paieškai naudojamas [Shapely STRtree](https://shapely.readthedocs.io/en/2.1.2/strtree.html). [Gretimų plotų tikrinimą](https://shapely.readthedocs.io/en/2.1.2/reference/shapely.coverage_invalid_edges.html) taikome vieno aukščio bandomosioms atkarpoms. Esamo kvartalo pastatai, šešėliai ir takai po stogais skirtingo aukščio, todėl jų bendro persidengimo pagal vieną kriterijų netaisome.
+
+[Gatvės modulio parametrai ir pavyzdžiai](reviews/K49-L-2026-12-12/PILOT.md). Norint pakeisti visą skerspjūvį, atkarpą reikia sugeneruoti iš naujo su pakeistais pločiais.

@@ -21,6 +21,30 @@
     /* A canopy fragment clipped to the old verge cannot follow its new boundary. */
     #rv-plan-canvas:has([data-part="west-planted-buffer"][fill="url(#site-finish-lawn-_23819a78)"]) [data-object-id="h-foliage-court-re-a"] { display: none; }
     #rv-simple-plan #rv-plan-canvas.rv-dragging { cursor: grabbing; }
+    /* A 100 mm paver course becomes legible around three CSS pixels.
+       Keep the same bond and colours across lawns, pavement and parking. */
+    #rv-plan-canvas #walkway-bond path { stroke-width:.006; stroke:#948d7c; }
+    #rv-simple-plan[data-fine-bond="false"] #rv-plan-canvas #walkway-bond path { stroke-width:.010; }
+    #rv-plan-canvas pattern[id^="site-finish-lawn-"] path { opacity:.36; }
+    #rv-plan-canvas [data-rv-canopy] path { stroke-width:.045; stroke-opacity:.58; fill-opacity:.45; }
+    #rv-plan-canvas [data-part="crown-shadow"] { opacity:.17; }
+    #rv-plan-canvas [data-part="tree-crown"] { fill:url(#k10-existing-leaf-light) #69866c; }
+    #rv-plan-canvas [data-part^="canopy-foliage-"][fill="#7d9877"] { fill:url(#k10-existing-leaf-light) #7d9877; }
+    #rv-simple-plan[data-material-detail="district"] #rv-plan-canvas :is(
+      [data-part^="canopy-foliage-"], [data-part="canopy-lower-shade"]) { display:none; }
+    #rv-simple-plan:is([data-moving="true"],[data-material-detail="district"]) #rv-plan-canvas {
+      & [fill="url(#court-bond)"] { fill:#b3aa99; }
+      & [fill="url(#court-weave)"] { fill:#858784; }
+      & [fill="url(#walkway-bond)"] { fill:#c8bfaa; }
+      & [fill="url(#site-finish-pavement-_2362717a)"] { fill:#62717a; }
+      & [fill="url(#site-finish-pavement-_234c5c64)"] { fill:#4c5c64; }
+      & [fill="url(#site-finish-pavement-_23df846c)"] { fill:#df846c; }
+      & [fill^="url(#site-finish-lawn-"] { fill:#819a78; }
+    }
+    #rv-simple-plan[data-material-detail="street"] #rv-plan-canvas {
+      & pattern[id^="site-finish-lawn-"] path, & pattern[id^="site-finish-pavement-"] circle { display:none; }
+      & [fill="url(#walkway-bond)"] { fill:#c8bfaa; }
+    }
     /* Keep a continuous concrete face when a joint is too small to read. */
     #rv-simple-plan[data-kerb-detail="false"] #rv-plan-canvas [data-kerb-face] {
       stroke-dasharray: none !important;
@@ -649,12 +673,34 @@
         update(e,result.path);
         e.group.setAttribute('data-kerb-profile',result.drift.toFixed(5));
       }
+      // Join only mutually unambiguous nearly collinear concrete tips.
+      // Keep every original vertex, including both sides of a true opening.
+      const tips = [...nodes.values()].filter(list=>list.length===1 && !reserved.has(list[0].face)).flat();
+      const neighbours = new Map(tips.map(a => [a,tips.filter(b=>a.group!==b.group &&
+        a.group.parentNode===b.group.parentNode && Math.hypot(a.p.x-b.p.x,a.p.y-b.p.y)<.03)]));
+      const paired = new Set();
       for (const [k, ends] of nodes) {
         if (ends.some(e=>e.length<.24 || e.group.parentNode!==ends[0].group.parentNode)) continue;
         let pair;
         if (ends.length===2 && ends[0].group!==ends[1].group) pair=ends;
         else if (ends.length===3) pair=tJunction(ends);
-        else if (ends.length===1) pair=tJunction([...interiorArms(ends[0]),ends[0]]);
+        else if (ends.length===1) {
+          const a=ends[0];
+          if (paired.has(a)) continue;
+          pair=tJunction([...interiorArms(a),a]);
+          const mates=neighbours.get(a);
+          if (!pair && mates?.length===1) {
+            const b=mates[0];
+            if (neighbours.get(b)?.length!==1 || b.length<.24) continue;
+            const u=a.at(.15), v=b.at(.15);
+            const dx=(u.x-a.p.x)/.15, dy=(u.y-a.p.y)/.15;
+            if (dx*(v.x-b.p.x)+dy*(v.y-b.p.y)>-.149 ||
+                Math.abs(dx*(a.p.y-b.p.y)-dy*(a.p.x-b.p.x))>.008) continue;
+            const p={x:(a.p.x+b.p.x)/2,y:(a.p.y+b.p.y)/2};
+            pair=[{...a,p},b];
+            paired.add(b);
+          }
+        }
         if (!pair) continue;
         const [a,b] = pair, p = a.p;
         const point = (e,s) => e.at(s);
@@ -674,7 +720,8 @@
           path.setAttribute('stroke-linejoin','round');
           joint.appendChild(path);
         }
-        if (ends.length !== 2) joint.setAttribute('data-kerb-tee','');
+        if (paired.has(b)) joint.setAttribute('data-kerb-bridge','');
+        else if (ends.length !== 2) joint.setAttribute('data-kerb-tee','');
         ends[ends.length-1].group.after(joint);
         finished.add(capKey(ends[0].p));
       }
@@ -704,8 +751,59 @@
       }
     };
 
+    // A single district-sized pattern is rasterised as one blurry tile at
+    // street scale. Keep the existing grass bond and clip its survey shadows
+    // locally. Never reinterpret transformed, repeated or curved source data.
+    const prepareTurf = svg => {
+      const tile = svg.querySelector?.('pattern#surveyed-turf-819a78');
+      if (tile?.getAttribute?.('patternUnits') !== 'userSpaceOnUse' || tile.hasAttribute('patternTransform')) return;
+      const frame = ['x','y','width','height'].map(key => Number(tile.getAttribute(key)));
+      const [x,y,w,h] = frame;
+      const [base,...trees] = tile.children;
+      if (tile.getAttribute('viewBox') !== frame.join(' ') || base?.localName !== 'rect' ||
+          base.getAttribute('fill') !== 'url(#site-finish-lawn-_23819a78)') return;
+      const extent = path => {
+        const d = path.getAttribute('d');
+        if (!d || path.hasAttribute('transform') || !/^[MLZ\d.\s,-]+$/.test(d)) return null;
+        const v = d.match(/-?\d+(?:\.\d+)?/g)?.map(Number);
+        if (!v || v.length % 2) return null;
+        let l=Infinity, t=Infinity, r=-Infinity, b=-Infinity;
+        for (let i=0;i<v.length;i+=2) {
+          l=Math.min(l,v[i]); r=Math.max(r,v[i]);
+          t=Math.min(t,v[i+1]); b=Math.max(b,v[i+1]);
+        }
+        return {l,t,r,b};
+      };
+      const boxes = trees.map(extent);
+      if (boxes.some(box => !box)) return;
+      const make = tag => svg.ownerDocument.createElementNS(svg.namespaceURI,tag);
+      svg.querySelectorAll('path[fill="url(#surveyed-turf-819a78)"]').forEach((lawn,index) => {
+        const rect = extent(lawn);
+        if (!rect || rect.l<x || rect.r>x+w || rect.t<y || rect.b>y+h) return;
+        const local = trees.filter((_,i) => boxes[i].l<=rect.r && boxes[i].r>=rect.l &&
+          boxes[i].t<=rect.b && boxes[i].b>=rect.t);
+        lawn.setAttribute('fill',base.getAttribute('fill'));
+        lawn.setAttribute('data-rv-turf','');
+        if (!local.length) return;
+        const clip = make('clipPath'), boundary = make('path'), group = make('g');
+        const id = 'rv-turf-cut-'+index;
+        clip.setAttribute('id',id);
+        boundary.setAttribute('d',lawn.getAttribute('d'));
+        boundary.setAttribute('clip-rule',lawn.getAttribute('fill-rule') || 'nonzero');
+        clip.appendChild(boundary);
+        tile.parentNode.appendChild(clip);
+        group.setAttribute('clip-path','url(#'+id+')');
+        group.setAttribute('pointer-events','none');
+        group.setAttribute('opacity',lawn.getAttribute('fill-opacity') || '1');
+        group.setAttribute('data-rv-canopy','');
+        for (const tree of local) group.appendChild(tree.cloneNode(false));
+        lawn.after(group);
+      });
+    };
+
     const prepareDrawing = svg => {
       finishKerbs(svg);
+      prepareTurf(svg);
       drawOpenings(svg);
       for (const title of svg.querySelectorAll?.('title') || []) {
         const owner = title.parentElement;
@@ -1076,9 +1174,14 @@
 
     const draw = () => {
       movePin();
-      const { w, h } = dimensions();
+      const rect = bounds(), h = camera.span, w = h * rect.width / Math.max(1,rect.height);
       const box = [camera.x - w / 2, camera.y - h / 2, w, h];
-      const detail = String(bounds().width / w >= 100);
+      const ppm = rect.height / h;
+      const tier = ppm < 10 ? 'district' : ppm < 30 ? 'street' : 'detail';
+      if (root.dataset.materialDetail !== tier) root.dataset.materialDetail = tier;
+      const fineBond = String(ppm >= 52);
+      if (root.dataset.fineBond !== fineBond) root.dataset.fineBond = fineBond;
+      const detail = String(ppm >= 100);
       if (root.dataset.kerbDetail !== detail) root.dataset.kerbDetail = detail;
       canvas.setAttribute('viewBox', box.join(' '));
       zoneOverlay.setAttribute('viewBox', box.join(' '));
@@ -1092,9 +1195,12 @@
       zoomOut.disabled = camera.span >= maxSpan - 1e-8;
     };
     // Use the latest pointer position. Never queue a redraw for every input sample.
-    let pendingFrame = null;
+    let pendingFrame = null, settleTimer;
     const scheduleDraw = () => {
       if (typeof window.requestAnimationFrame !== 'function') return draw();
+      if (root.dataset.moving !== 'true') root.dataset.moving = 'true';
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => { root.dataset.moving = 'false'; },130);
       if (pendingFrame === null) pendingFrame = window.requestAnimationFrame(() => {
         pendingFrame = null;
         draw();
@@ -1150,15 +1256,14 @@
       if (!r.width || !r.height) return;
       const px = clientX == null ? 0 : (clientX - r.left) / r.width - .5;
       const py = clientY == null ? 0 : (clientY - r.top) / r.height - .5;
-      const old = dimensions();
       const span = clamp(camera.span * factor);
-      const width = span * aspect();
-      camera.x += px * (old.w - width);
-      camera.y += py * (old.h - span);
+      if (span === camera.span) return;
+      camera.x += px * (camera.span - span) * r.width / r.height;
+      camera.y += py * (camera.span - span);
       camera.span = span;
       isFull = false;
       isZoneFit = false;
-      draw();
+      if (clientX == null) draw(); else scheduleDraw();
     };
     const saveCamera = () => {
       try { sessionStorage.setItem(cameraKey, JSON.stringify({ ...camera, isFull,
