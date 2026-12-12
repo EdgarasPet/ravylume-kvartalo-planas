@@ -9,7 +9,7 @@ from shapely.affinity import rotate, translate
 
 from map_engine.cycle_corridor import NAME, PAINT, RED, place_glyph
 from map_engine.geometry import IDENTITY
-from map_engine.marking_approach import approach, proposal, triangle_row
+from map_engine.marking_approach import approach, linked_paint, proposal, triangle_row
 from map_engine.surface_quality import _shape
 
 
@@ -19,6 +19,19 @@ class MarkingTests(unittest.TestCase):
                  box(10.3, -.10, 30, .1), box(30.2, -.3, 30.8, .3),
                  box(-2, -2, 33, 2)]
         return [rotate(p, angle, origin=(0, 0)) for p in scene]
+
+    def test_clipped_paint_inherits_pending_source_and_rejects_ambiguous_frames(self):
+        src = ET.fromstring('<g><path data-paint-id="a" d="M1 1L4 2"/></g>')
+        copy = ET.fromstring('<g><path data-paint-id="a" data-source-object-id="a" '
+                             'clip-path="url(#mask)" d="M1 1L4 2"/></g>')
+        groups = {"a":src, "b":copy}
+        self.assertEqual(list(linked_paint(groups, [])), [])
+        change = dict(op="set_attributes", object_id="a", target=[0], attributes={"d":"M1 1L5 2"})
+        fix, = linked_paint(groups, [change])
+        self.assertEqual(fix, {**change, "object_id":"b"})
+        copy.set("transform","translate(3 5)")
+        with self.assertRaises(ValueError):
+            list(linked_paint(groups, []))
 
     def test_complete_run_to_original_terminal_station(self):
         for angle in (0, 44, -124):

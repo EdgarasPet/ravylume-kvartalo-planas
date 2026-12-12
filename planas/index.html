@@ -972,8 +972,6 @@
             const key=String(Array.prototype.indexOf.call(tile.children,tree));
             shape.setAttribute('data-rv-crown',key);
             group.appendChild(shadow);
-            const split=infills.get(key);
-            if (split) split.cuts.push({detail,shape});
           }
           group.appendChild(shape);
           if (paired.has(tree) && textured) {
@@ -982,6 +980,8 @@
             const texture=foliage(smooth.get(tree));
             texture.setAttribute('clip-path','url(#'+id+')');
             texture.setAttribute('fill-rule',shape.getAttribute('fill-rule') || 'nonzero');
+            const split=infills.get(shape.getAttribute('data-rv-crown'));
+            if (split) split.cuts.push({detail,shape,group,texture});
             detail.appendChild(texture);
           }
         }
@@ -989,8 +989,11 @@
       });
       for (const [key,{parts,cuts}] of infills) {
         if (cuts.length < 2) continue;
-        for (const {detail,shape} of cuts) {
+        for (const {detail,shape,group,texture} of cuts) {
           shape.style.fill='url(#rv-leaf-cool)';
+          // A later path may cover some of the surveyed turf. Paint the
+          // joined texture beside its crown, below those paving layers.
+          group.appendChild(texture);
           for (const part of detail.children) {
             if (part.getAttribute('data-source-canopy-path')===key) parts.push(part);
           }

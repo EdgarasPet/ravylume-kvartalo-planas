@@ -80,6 +80,26 @@ def triangle_row(triangles, crossing, *, pitch=1, width=.38, depth=.48):
     return out
 
 
+def linked_paint(groups, operations):
+    """Derive clipped paint from its uncut owner, including pending edits in this request."""
+    changes = {(op["object_id"], tuple(op["target"])): op["attributes"]["d"]
+               for op in operations if op["op"] == "set_attributes" and "d" in op["attributes"]}
+    for key, group in groups.items():
+        for i, copy in enumerate(group):
+            owner = copy.get("data-source-object-id")
+            if not owner or not copy.get("data-paint-id"):
+                continue
+            original = groups.get(owner)
+            if (owner != copy.get("data-paint-id") or original is None or len(original) != 1
+                    or original[0].get("data-paint-id") != owner or not original[0].get("d")
+                    or not copy.get("clip-path") or (key, (i,)) in changes
+                    or any(el.get("transform") for el in (original, original[0], group, copy))):
+                raise ValueError(f"Ambiguous paint projection {key} / {owner}")
+            d = changes.get((owner,(0,)), original[0].get("d"))
+            if copy.get("d") != d:
+                yield dict(op="set_attributes", object_id=key, target=[i], attributes={"d": d})
+
+
 def proposal(data):
     """Registered 2024 orthophoto, southbound approach and central driveway."""
     root = ET.fromstring(data)
@@ -132,4 +152,5 @@ def proposal(data):
         for group, piece in zip(refs, row):
             edit(group, [piece], "Klaipėdos 2024 m. ortofotografija. Trys trikampiai pagal "
                  "esamos perėjos kryptį ir eilės centrą. Projektinis žingsnis 1 m.")
+    ops.extend(linked_paint(groups, ops))
     return {"title": "Liepojos g. ženklinimo ritmas", "reason": note, "operations": ops}

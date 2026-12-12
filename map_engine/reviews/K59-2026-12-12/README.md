@@ -2,7 +2,18 @@
 
 [Prieš ir po](pair59.jpg) · [Stogai ir durys](arch59.md) · [Ženklinimas](ZENKLINIMAS.md) · [Patikrintos jungtys](joints.jpg) · [Matavimai](grid.json)
 
-Nuo `4ebc4bf` pritaikytos 38 SVG operacijos. Peržiūrėtas variantas `draft-20261212T093019Z-4f4cca641ffa4e54`, įrašas `event-20261212T093737Z-4cd1d1a4991346d5`. Pirminio ir pritaikyto brėžinio SHA-256 sumos saugomos matavimuose. Žiūryklė nekeičia originalių takų, stovėjimo vietų, medžių ir pastatų ribų.
+Nuo `4ebc4bf` pritaikytos 39 SVG operacijos dviem etapais. Pirmame buvo 38 operacijos. Peržiūrėtas variantas `draft-20261212T093019Z-4f4cca641ffa4e54`, įrašas `event-20261212T093737Z-4cd1d1a4991346d5`. Pirminio ir pritaikyto brėžinio SHA-256 sumos saugomos matavimuose. Žiūryklė nekeičia originalių takų, stovėjimo vietų, medžių ir pastatų ribų.
+
+## Pakartotinė peržiūra
+
+[Priartinti palyginimai](detail.jpg) · [Keturios kameros](detail.json)
+
+Visų 13 eilučių vaizdai peržiūrėti dalimis, įtartinos vietos dar kartą tikrintos 896 px raiška. [Antrasis variantas](grid.json) įtraukia šiuos du pataisymus.
+
+- `r06c01` pagalbinė apkirpta ištisinės juostos kopija turėjo seną kontūrą. Dėl to 12 cm linija ties įvaža pastorėdavo iki maždaug 21,6 cm. [Ženklinimo generatorius](../../marking_approach.py) tikrina visas tiesiogiai susietas kopijas ir įtraukia jų pataisas į tą pačią užklausą, išsaugodamas apkirpimą. Variantas `draft-20261212T095354Z-1d46bcf7109344db`, vienas veiksmas, įrašas `event-20261212T095645Z-5ad1767068ac4918`.
+- `r11c07` dviejų vejų lajos tekstūra dengė vėliau nutiestą įstrižą taką. Dabar kiekvieno pjūvio lapai lieka tame pačiame sluoksnyje kaip jų laja. [Naršyklės patikra](../../../scripts/inspect_rendered_edges.js) aptinka ir trūkstamą lajos dalį, ir lapijos sluoksnį ne savo vietoje.
+
+Skirtingos GEOS versijos kartais pradeda tą patį uždarą dviračio rato kontūrą nuo skirtingo taško. Prieš supaprastinimą suvienodinama viršūnių apėjimo kryptis ir pradžia. Sena pradžia naudojama tik tada, kai ta viršūnė tebėra naujame kontūre SVG tikslumu. Patikros paklaidos nepakeistos. [Testas](../../../tests/test_map_cycle_corridor.py) pakeičia taškų eilę ir atskirai patikrina, kad realus 1 cm poslinkis būtų aptiktas.
 
 ## Matomi pakeitimai
 
@@ -27,7 +38,7 @@ Krovos aikštelėje lygintos [2024 m. ortofotografija](../F-source-2026-12-09/or
 Po `python scripts/build_pages.py` paleisti `python scripts/audit_rendered_edges.py`, `python scripts/audit_district.py` ir `python scripts/audit_visual_grid.py --out k59 --max-background 240`. Palyginimui su kitu išsaugotu rinkiniu pridėti `--compare k58`, jei prieš pakeitimus jis buvo sukurtas su `--out k58`.
 
 - Visų 169 langų kameros sutapo. Priartintame naršyklės vaizde tikrinamos aktyvios dangos, raštų nuorodos, lajos, rėmų plotis ir linijų galai. Bandymų kopijoje tyčia pakeitus vejos matomumą, durų plotį ir trinkelių užpildą aptiktos visos trys klaidos.
-- Trys [geometrijos pastabos](../../quality_reviews.json) patikrintos iš arti. 0 kadre išorinis bortas lieka vientisas ir nekerta praėjimo. 1 kadre 4 cm persidengimas paslėptas po pietiniu stogeliu. 2 kadre takas uždengia apatinės dangos sandūrą. 3 kadre matyti vientisa pietinė laja.
+- Trys vietinėje patikroje gautos [geometrijos pastabos](../../quality_reviews.json) patikrintos iš arti. 0 kadre išorinis bortas lieka vientisas ir nekerta praėjimo. 1 kadre 4 cm persidengimas paslėptas po pietiniu stogeliu. 2 kadre takas uždengia apatinės dangos sandūrą. 3 kadre matyti vientisa pietinė laja.
 - Fono aptikimas abiejose versijose parodė tuos pačius 72 pikselius ties [rytinių stogų sandūra](https://edgaraspet.github.io/ravylume-kvartalo-planas/planas/#view=130.45,155.8,5.5,5.5). Šešėlis ortofotografijoje neleidžia pagrįsti stogų sujungimo.
 - Modelyje patikrinta 10 pėsčiųjų pradžios taškų, iš jų 7 turi patvirtintą kelią be pakopų. Dviejų papildomo pastato durų ir krovos kiemo darbuotojų durų maršrutai be laiptų lieka nepatvirtinti. Manevrų patikra taikoma išbandytoms trajektorijoms. Ji nenustato teisėto vietų skaičiaus.
 

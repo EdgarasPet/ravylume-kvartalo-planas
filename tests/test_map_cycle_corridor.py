@@ -17,6 +17,7 @@ from map_engine.cycle_corridor import (
     coords,
     dashes,
     fork_axis,
+    glyph,
     measurements,
     mouth,
     profile,
@@ -24,6 +25,8 @@ from map_engine.cycle_corridor import (
     rectangle,
     ribbon,
     same_finish,
+    stable_paint,
+    PAINT,
 )
 from map_engine.zones import _linear_paths
 
@@ -144,6 +147,28 @@ class CycleCorridorTests(unittest.TestCase):
                 # The SVG simplifies curves to 2 mm. Paint has a tighter bound.
                 limit = 1e-8 if node.get("fill") == RED else 0.0005
                 self.assertLess(shape.intersection(lawn).area, limit)
+
+    def test_bike_stencil_is_independent_of_geos_ring_starts(self):
+        from shapely import MultiPolygon, get_parts
+        from shapely.affinity import translate
+
+        axis = LineString([(0, 0), (10, 4)])
+        bike = glyph(axis, 3, 1)
+        old = ET.fromstring(area(bike, PAINT))
+
+        def shift(ring):
+            pts = list(ring.coords)[:-1][::-1]
+            return pts[3:] + pts[:3]
+
+        rotated = MultiPolygon([
+            Polygon(shift(p.exterior), [shift(r) for r in reversed(p.interiors)])
+            for p in reversed(get_parts(bike))
+        ])
+        for previous in (None, old):
+            first = area(stable_paint(bike, previous), PAINT)
+            self.assertEqual(first, area(stable_paint(rotated, previous), PAINT))
+        moved = ET.fromstring(area(stable_paint(translate(bike, xoff=.01), old), PAINT))
+        self.assertFalse(same_finish(old.attrib, moved.attrib))
 
     def test_rounding_an_acute_tip_does_not_export_a_retraced_edge(self):
         source = Polygon([(0, 0), (3, 0), (3, 2), (1.000001, 2), (1, 4), (1, 2), (0, 2)])

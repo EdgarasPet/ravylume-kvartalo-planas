@@ -21,6 +21,16 @@
       }));
     if (!found) errors.push(['k58-centre-west-lawn','kerb-past-verge']);
   }
+  // Identical markings may be repeated above a road restoration. A clip
+  // restricts visibility, but must never introduce a second paint outline.
+  const sourceById = new Map(groups.map(g=>[g.dataset.objectId,g]));
+  for (const layer of canvas.querySelectorAll('path[data-paint-id][data-source-object-id]')) {
+    const key = layer.dataset.sourceObjectId;
+    const source = sourceById.get(key)?.querySelectorAll('path[data-paint-id]');
+    if (source?.length !== 1 || source[0].dataset.paintId !== layer.dataset.paintId ||
+        source[0].getAttribute('d') !== layer.getAttribute('d') || !layer.hasAttribute('clip-path'))
+      errors.push([key, 'paint-projection-mismatch']);
+  }
   for (const patch of canvas.querySelectorAll('path[data-restoration-part="opaque-asphalt-base"]')) {
     const join = patch.parentElement.querySelector('[data-restoration-part="original-main-road-pattern"]');
     const material = node => getComputedStyle(node).fill.split(') ')[0].replace(/\)$/, '');
@@ -63,6 +73,18 @@
       const joined = !owner && group.dataset.newPlantings === '0' && keys.size === 1
         && group.dataset.physicalFootprintChange === 'none' && layers?.size >= 2;
       if (!joined && !layers?.has(owner)) errors.push([group.dataset.objectId,'canopy-missing']);
+      if (joined) {
+        // Each split crown needs exactly one matching texture in the same
+        // clipped layer. Painting a copy over a later walk leaks leaves.
+        const outline = layers.get(layers.keys().next().value);
+        const leaves = [...canvas.querySelectorAll('[data-rv-leaves]')]
+          .filter(node => node.getAttribute('d') === outline);
+        const parents = new Set(leaves.map(node => node.parentElement));
+        if (leaves.length !== layers.size || parents.size !== layers.size ||
+            [...parents].some(layer => !layer.hasAttribute('data-rv-canopy') ||
+              ![...layer.children].some(node => node.dataset.rvCrown === key)))
+          errors.push([group.dataset.objectId,'canopy-leaves-outside-layer']);
+      }
     }
   }
   // Measure the frame that Chrome actually placed, including nested SVG

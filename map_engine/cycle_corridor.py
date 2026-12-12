@@ -9,7 +9,9 @@ from math import ceil, dist, hypot
 from xml.etree import ElementTree as ET
 
 import numpy as np
-from shapely import LineString, Point, Polygon, get_parts, normalize, set_precision, union_all
+from shapely import (
+    LineString, MultiPolygon, Point, Polygon, get_parts, normalize, set_precision, union_all,
+)
 from shapely.ops import substring
 
 from .cycle_driveway import fit_boundary_end, fit_driveway, tangent_cubic
@@ -69,6 +71,33 @@ def same_finish(a, b):
         and left.boundary.buffer(tol).covers(right.boundary)
         and right.boundary.buffer(tol).covers(left.boundary)
     )
+
+
+def stable_paint(geometry, previous=None):
+    """Align the simplifier's start vertex without importing any old coordinates.
+
+    GEOS can rotate closed rings on union. A different first point changes
+    which vertices survive simplification on a wheel. Snap at SVG precision,
+    then canonicalize winding and order. For an existing stencil, prefer its
+    ring start only if that vertex is still present in the new geometry.
+    """
+    starts = set()
+    if previous is not None and previous.get("fill") == PAINT:
+        starts = {pts[0] for pts, closed in _linear_paths(previous.get("d", ""))
+                  if closed and pts}
+
+    def rotate(ring):
+        points = list(ring.coords)[:-1]
+        for i, (x, y) in enumerate(points):
+            if (round(x, 5), round(y, 5)) in starts:
+                return points[i:] + points[:i]
+        return points
+
+    paint = normalize(set_precision(geometry, 0.00001))
+    return MultiPolygon([
+        Polygon(rotate(p.exterior), [rotate(ring) for ring in p.interiors])
+        for p in get_parts(paint)
+    ])
 
 
 def area(geom, fill):
@@ -799,7 +828,9 @@ def proposal(data):
             markings = markings.union(place_glyph(branch, 1.0, -1, cover, markings))
         if not cover.buffer(0.001).contains(markings):
             raise ValueError("Paint outside cycle surface")
-        elements.append(area(markings, PAINT))
+        previous = groups.get(NAME, ())
+        old = previous[len(elements)] if len(previous) > len(elements) else None
+        elements.append(area(stable_paint(markings, old), PAINT))
     # Tallies and road obstacles are derived from the actual drawing.
 
     street_finish = union_all([t[1] for t in tracks]).intersection(road)
