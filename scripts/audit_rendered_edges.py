@@ -155,9 +155,13 @@ def _route_errors(quality, allowed_local, *, no_steps=False):
             errors.append([key, 'missing-route'])
             continue
         status, target = route.get('status'), route.get('target')
+        if no_steps:
+            unknown = frame.get('threshold_level') == 'unknown'
+            if unknown != (route.get('reason') == 'threshold_unknown') or (unknown and status != 'unresolved'):
+                errors.append([key, 'threshold-level-mismatch'])
         if no_steps and status == 'unresolved':
-            # A stair-only entrance still counts as a start. Its fallback
-            # must never expose an old, traversable-looking path.
+            # Stairs and unknown thresholds still count as starts. Never
+            # expose an old, traversable-looking path for a blocked route.
             if (route.get('points') != [] or route.get('via') != []
                     or any(name in route for name in ('length', 'target', 'lead_points'))):
                 errors.append([key, 'invalid-blocked-route'])
@@ -228,6 +232,8 @@ def release_errors(report, quality, manifest, minima, allowed_local=None):
             errors.append([key, 'door-frame-depth'])
         if not ref['mounted'] or ref['status'] != 'ok':
             errors.append([key, 'door-approach-unchecked'])
+        if symbol.get('threshold_level') != ref.get('threshold_level'):
+            errors.append([key, 'threshold-level-mismatch'])
     errors.extend([key, 'missing-door'] for key in frames)
     def has_routes(field, counter):
         return (counter in quality.get('coverage', {})

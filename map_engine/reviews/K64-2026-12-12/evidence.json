@@ -1,0 +1,1001 @@
+{
+  "address": "Liepojos g. 12, Klaipėda",
+  "official_address_id": 60145,
+  "building_id": "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc",
+  "map_hash_before": "24f202f3d7a24224206c88ecdd1aa2ea15916ab08760cc35ac425348b77c214c",
+  "local_xz": "x = E − 319522.4235013104, z = 6181425.058791141 − N, LKS-94 EPSG:3346",
+  "mesh_service": "https://maps.klaipeda.lt/arcgis/rest/services/Klaipeda_3D/SceneServer/layers/0",
+  "mesh_item": "b3ca9310a76640ecbd8b92a4daf7dcea",
+  "review_date": "2026-12-12",
+  "capture_date": null,
+  "use": "Vietinė peržiūra. Vaizdai ir tekstūros neplatinami. Matmenys ir pritaikymas prie esamų stogo briaunų yra įverčiai.",
+  "topo": {
+    "0": {
+      "request": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/0/query?f=json&where=1%3D1&geometry=319593%2C6181239%2C319658%2C6181277&geometryType=esriGeometryEnvelope&inSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true",
+      "sha256": "a8afd88f21222f043b0fc5ad9470caf2f4a15e258b9bb9d446da7f9a9adb9bbe",
+      "objects": [
+        {
+          "OBJECTID": 228977,
+          "Kodas": 2656,
+          "Medziaga": " ",
+          "xz": [
+            [
+              103.7677,
+              184.1183
+            ],
+            [
+              122.7677,
+              186.1183
+            ]
+          ]
+        },
+        {
+          "OBJECTID": 250758,
+          "Kodas": 2656,
+          "Medziaga": " ",
+          "xz": [
+            [
+              78.8436,
+              166.8181
+            ],
+            [
+              78.0068,
+              176.0517
+            ],
+            [
+              86.9858,
+              176.8655
+            ],
+            [
+              86.4416,
+              182.8679
+            ],
+            [
+              103.7676,
+              184.4386
+            ]
+          ]
+        }
+      ]
+    },
+    "1": {
+      "request": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/1/query?f=json&where=1%3D1&geometry=319593%2C6181239%2C319658%2C6181277&geometryType=esriGeometryEnvelope&inSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true",
+      "sha256": "70a9174976f63a7f6d20b83b86b95161cfe6c395651241eacb364f51cf734cf9",
+      "objects": [
+        {
+          "OBJECTID": 189347,
+          "Kodas": 2654,
+          "Medziaga": " ",
+          "DATA": null,
+          "xz": [
+            [
+              81.1482,
+              153.9617
+            ],
+            [
+              85.2992,
+              150.7465
+            ],
+            [
+              86.7274,
+              149.6403
+            ]
+          ]
+        },
+        {
+          "OBJECTID": 189531,
+          "Kodas": 2654,
+          "Medziaga": " ",
+          "DATA": null,
+          "xz": [
+            [
+              85.5963,
+              148.0404
+            ],
+            [
+              86.9345,
+              148.0582
+            ],
+            [
+              86.8665,
+              148.8081
+            ]
+          ]
+        },
+        {
+          "OBJECTID": 189532,
+          "Kodas": 2701,
+          "Medziaga": " ",
+          "DATA": null,
+          "xz": [
+            [
+              85.5963,
+              148.0404
+            ],
+            [
+              85.2992,
+              150.7465
+            ]
+          ]
+        },
+        {
+          "OBJECTID": 222243,
+          "Kodas": 2707,
+          "Medziaga": " ",
+          "DATA": null,
+          "xz": [
+            [
+              116.8344,
+              185.1166
+            ],
+            [
+              116.8638,
+              184.7679
+            ],
+            [
+              117.2126,
+              184.7972
+            ],
+            [
+              117.1832,
+              185.146
+            ],
+            [
+              116.8344,
+              185.1166
+            ]
+          ]
+        },
+        {
+          "OBJECTID": 222249,
+          "Kodas": 2707,
+          "Medziaga": " ",
+          "DATA": null,
+          "xz": [
+            [
+              119.8352,
+              185.4067
+            ],
+            [
+              119.8645,
+              185.058
+            ],
+            [
+              120.2133,
+              185.0873
+            ],
+            [
+              120.1839,
+              185.4361
+            ],
+            [
+              119.8352,
+              185.4067
+            ]
+          ]
+        },
+        {
+          "OBJECTID": 259187,
+          "Kodas": 2654,
+          "Medziaga": " ",
+          "DATA": null,
+          "xz": [
+            [
+              85.8116,
+              176.3239
+            ],
+            [
+              85.574,
+              178.9448
+            ],
+            [
+              85.9451,
+              178.9563
+            ],
+            [
+              85.8364,
+              180.4436
+            ],
+            [
+              87.1344,
+              180.5612
+            ],
+            [
+              87.2362,
+              179.4503
+            ]
+          ]
+        }
+      ]
+    },
+    "3": {
+      "request": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/3/query?f=json&where=1%3D1&geometry=319593%2C6181239%2C319658%2C6181277&geometryType=esriGeometryEnvelope&inSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true",
+      "sha256": "1bb6775ca703b11cd1751134fe10a17efb40ef0283d5bccadeb402069c3f73ca",
+      "objects": [
+        {
+          "OBJECTID": 49807,
+          "Kodas": 2601,
+          "Paskirtis": null,
+          "Medziaga": "mūr",
+          "DATA": null
+        },
+        {
+          "OBJECTID": 478899,
+          "Kodas": 2425,
+          "Paskirtis": "pėsč",
+          "Medziaga": "plyt",
+          "DATA": null
+        },
+        {
+          "OBJECTID": 184173,
+          "Kodas": 2422,
+          "Paskirtis": "pėsč",
+          "Medziaga": "bet",
+          "DATA": null,
+          "xz": [
+            [
+              87.2362,
+              179.4503
+            ],
+            [
+              87.1344,
+              180.5612
+            ],
+            [
+              85.8364,
+              180.4436
+            ],
+            [
+              85.9451,
+              178.9563
+            ],
+            [
+              85.574,
+              178.9448
+            ],
+            [
+              85.8116,
+              176.3239
+            ],
+            [
+              87.5054,
+              176.4775
+            ],
+            [
+              87.2362,
+              179.4503
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "area": "Vidinio kiemo vakarinis sparnas",
+      "frames": [
+        "courtyard_w",
+        "court_w2"
+      ],
+      "evidence": "Rytų pusėje matyti tamsi siaura anga iki dangos. Vaizdo staktos ir vieta apytikslės. Paskirtis ir atidarymas nenustatyti.",
+      "depth_samples": [
+        {
+          "frame": "courtyard_w",
+          "pixel_xy": [
+            [
+              600,
+              400
+            ],
+            [
+              675,
+              400
+            ]
+          ],
+          "xyz_m": [
+            [
+              99.066,
+              15.311,
+              158.861
+            ],
+            [
+              99.053,
+              15.368,
+              157.959
+            ]
+          ]
+        },
+        {
+          "frame": "court_w2",
+          "pixel_xy": [
+            [
+              585,
+              450
+            ],
+            [
+              695,
+              450
+            ]
+          ],
+          "xyz_m": [
+            [
+              99.067,
+              15.225,
+              158.864
+            ],
+            [
+              99.049,
+              15.179,
+              157.95
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "area": "Pietvakarinė įduba",
+      "frames": [
+        "sw_a",
+        "sw_b"
+      ],
+      "evidence": "Vakarinėje sienoje tamsi anga su šviesia žyma prie gretimo įstiklinimo. Sutampa su /1/259187 laiptų aikštelės kraštu ir /3/184173 betonine danga. Teikiama tik matomos angos vieta. Faktinis pakopų skaičius ir aukštis nežinomi.",
+      "depth_samples": [
+        {
+          "frame": "sw_a",
+          "pixel_xy": [
+            [
+              520,
+              280
+            ],
+            [
+              680,
+              280
+            ]
+          ],
+          "xyz_m": [
+            [
+              87.271,
+              16.594,
+              176.918
+            ],
+            [
+              87.549,
+              16.578,
+              178.494
+            ]
+          ]
+        },
+        {
+          "frame": "sw_b",
+          "pixel_xy": [
+            [
+              625,
+              200
+            ],
+            [
+              770,
+              200
+            ]
+          ],
+          "xyz_m": [
+            [
+              87.251,
+              16.791,
+              176.917
+            ],
+            [
+              87.545,
+              16.81,
+              178.535
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "area": "Šiaurinė prieiga",
+      "frames": [
+        "market_n",
+        "north_1",
+        "north_4"
+      ],
+      "evidence": "Ankstesnė paslėpta door-turgus žyma (84.340,154.191), kurios pastaboje minimas 2024 m. gatvės vaizdas. Matomas trikampis stogelis virš /1/189347 ir /3/478899. Atlaso šešėlis neleidžia įvertinti staktų ir pločio.",
+      "depth_samples": []
+    },
+    {
+      "area": "Rytinis kiemo tarpas",
+      "frames": [
+        "courtyard_e",
+        "court_e2"
+      ],
+      "evidence": "Apie 2,4 m tamsi niša. Varčios ir praėjimas nepatvirtinti.",
+      "depth_samples": [
+        {
+          "frame": "courtyard_e",
+          "pixel_xy": [
+            [
+              440,
+              330
+            ],
+            [
+              655,
+              330
+            ]
+          ],
+          "xyz_m": [
+            [
+              122.158,
+              16.32,
+              158.746
+            ],
+            [
+              122.421,
+              16.304,
+              161.179
+            ]
+          ]
+        },
+        {
+          "frame": "court_e2",
+          "pixel_xy": [
+            [
+              380,
+              330
+            ],
+            [
+              660,
+              330
+            ]
+          ],
+          "xyz_m": [
+            [
+              122.156,
+              16.316,
+              158.721
+            ],
+            [
+              122.424,
+              16.262,
+              161.223
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "area": "Vakarinė iškyša",
+      "frames": [
+        "w2",
+        "sw_c",
+        "sw_d",
+        "sw_e"
+      ],
+      "evidence": "Ties (78,4, 174,7) išsikišęs daiktas ir langų eilė. Durų funkcija nepatvirtinta.",
+      "depth_samples": []
+    },
+    {
+      "area": "Pietinė iškyša",
+      "frames": [
+        "south_e",
+        "south_1",
+        "south_2"
+      ],
+      "evidence": "Pietų pusėje matomos kolonų eilės ir dangos. Tarp kolonų atlaso tekstūra iškraipyta, prie (118,7, 185,7) atskira durų anga nepatvirtinta.",
+      "depth_samples": []
+    },
+    {
+      "area": "Kiti fasadai",
+      "frames": [
+        "tower_1",
+        "tower_2",
+        "tower_3",
+        "east_1",
+        "east_3",
+        "east_4",
+        "w_5",
+        "w_6",
+        "w_7",
+        "n_5",
+        "court_s2"
+      ],
+      "evidence": "Dalis sienų turi aukštus langus. Pavėsis ir fotogrametrijos iškraipymai riboja patikrą. Kita tiksli stakta nepatvirtinta.",
+      "depth_samples": []
+    }
+  ],
+  "poses": {
+    "courtyard_w": {
+      "eye_xyz": [
+        109,
+        17.5,
+        155
+      ],
+      "target_xyz": [
+        99,
+        15.8,
+        158.4
+      ],
+      "fov_y_deg": 42,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "55759359cb606ae99cf7d4e51c5561ce57980743515fa12f46fb3cbf5f65a5a0"
+    },
+    "court_w2": {
+      "eye_xyz": [
+        106,
+        16.2,
+        161
+      ],
+      "target_xyz": [
+        99,
+        15.9,
+        158.4
+      ],
+      "fov_y_deg": 41,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "8abb1eb9bb4f5bb77d0f1567107f7b5a8344e035630b1d5b120bfd09e09d914a"
+    },
+    "sw_a": {
+      "eye_xyz": [
+        81.6,
+        16.3,
+        180.7
+      ],
+      "target_xyz": [
+        86.6,
+        15.9,
+        178.5
+      ],
+      "fov_y_deg": 56,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "71a2ef85b7e6981016c26692962c42e922f9bc029a3f48f71d9241f2d90c31c4"
+    },
+    "sw_b": {
+      "eye_xyz": [
+        83.7,
+        16.9,
+        183
+      ],
+      "target_xyz": [
+        86.5,
+        15.7,
+        178.4
+      ],
+      "fov_y_deg": 50,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "a911a16eae1c6a16324716ed92998b2778551442ce104398e8ac4e3ffbb0b4d7"
+    },
+    "market_n": {
+      "eye_xyz": [
+        84,
+        18,
+        144
+      ],
+      "target_xyz": [
+        84,
+        16,
+        154
+      ],
+      "fov_y_deg": 40,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "f77c752979e6a1c6c2bfb5447f490fa6aa5ec7b57f7f773be54ffd62c90a95f7"
+    },
+    "north_1": {
+      "eye_xyz": [
+        79.6,
+        19.5,
+        150.5
+      ],
+      "target_xyz": [
+        85,
+        16.3,
+        152.6
+      ],
+      "fov_y_deg": 55,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "494f36853ac205bc4f83c78ec068a0261131e75b1eec5afb688f351bb9d8c216"
+    },
+    "north_4": {
+      "eye_xyz": [
+        84.3,
+        22,
+        146
+      ],
+      "target_xyz": [
+        84.3,
+        14,
+        152.3
+      ],
+      "fov_y_deg": 50,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "5b3260a93f87fa7fb9d9441dc24e88a8e870a22ac8a8fd711ce9c874b0783418"
+    },
+    "courtyard_e": {
+      "eye_xyz": [
+        111,
+        17,
+        161
+      ],
+      "target_xyz": [
+        122,
+        16,
+        161
+      ],
+      "fov_y_deg": 40,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "f226a6ae08db08f84be945cc3f2eed102281497fbf0762c4d2aa2d4571578187"
+    },
+    "court_e2": {
+      "eye_xyz": [
+        115,
+        16.8,
+        159.5
+      ],
+      "target_xyz": [
+        122.3,
+        16,
+        161
+      ],
+      "fov_y_deg": 48,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "e800b73525366af52d6b0446bf2d508af821d79c6e69fe9c47604de55c22cf6f"
+    },
+    "w2": {
+      "eye_xyz": [
+        70,
+        16.4,
+        172
+      ],
+      "target_xyz": [
+        78.9,
+        16,
+        173
+      ],
+      "fov_y_deg": 48,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "e4546638017878d9ff421241ef197174fb84be90539acedd9a7886bea43a2b42"
+    },
+    "sw_c": {
+      "eye_xyz": [
+        81,
+        18.3,
+        182
+      ],
+      "target_xyz": [
+        80,
+        15.8,
+        175.8
+      ],
+      "fov_y_deg": 50,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "20960f6ae5968e89edd061ca701f2c51cec793e88143af4a4c1ddc06c5a1c365"
+    },
+    "sw_d": {
+      "eye_xyz": [
+        74.5,
+        16.6,
+        174
+      ],
+      "target_xyz": [
+        78.4,
+        15.7,
+        174.8
+      ],
+      "fov_y_deg": 58,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "393453768f2eb3ac9df0c36dee87b846ad9ae2c92e27a291041c9fb0a1df875e"
+    },
+    "sw_e": {
+      "eye_xyz": [
+        74.5,
+        16.4,
+        172
+      ],
+      "target_xyz": [
+        78.4,
+        15.7,
+        174.8
+      ],
+      "fov_y_deg": 58,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "c23c1e362f3476d678bc744e1ea319c94a2e3dee488ee8164cf98916851c3a78"
+    },
+    "south_e": {
+      "eye_xyz": [
+        118,
+        18,
+        200
+      ],
+      "target_xyz": [
+        119,
+        16,
+        184
+      ],
+      "fov_y_deg": 44,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "78b47ad98c483f265e0ee2946b17fc2158385cbc776bf7db23de5ef184059d7d"
+    },
+    "south_1": {
+      "eye_xyz": [
+        118.6,
+        16.5,
+        189.5
+      ],
+      "target_xyz": [
+        118.7,
+        15.7,
+        185.6
+      ],
+      "fov_y_deg": 60,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "78bdeb03fea600908e973667136aa1b071e1ed4e86aa2338aba79ce9ae468aac"
+    },
+    "south_2": {
+      "eye_xyz": [
+        122,
+        17.4,
+        188.5
+      ],
+      "target_xyz": [
+        118,
+        15.9,
+        185.7
+      ],
+      "fov_y_deg": 50,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "01a209d28ab06cca5c1906f4d2f51668202d59a51d4dc330a47949acfad92f2b"
+    },
+    "tower_1": {
+      "eye_xyz": [
+        114,
+        17.4,
+        147.2
+      ],
+      "target_xyz": [
+        123.1,
+        16,
+        150.6
+      ],
+      "fov_y_deg": 50,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "37b6be3b5e52fa1575225cdcc09139d3033c32cf0752cbab3f0dc2b574789068"
+    },
+    "tower_2": {
+      "eye_xyz": [
+        118,
+        17,
+        150
+      ],
+      "target_xyz": [
+        122.6,
+        15.7,
+        155
+      ],
+      "fov_y_deg": 55,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "c2abff91d31f016d67f93603bec88b2d2292c2f624c77a315cb4ff3ec3bbc7a4"
+    },
+    "tower_3": {
+      "eye_xyz": [
+        117,
+        18.7,
+        158
+      ],
+      "target_xyz": [
+        123,
+        16,
+        154
+      ],
+      "fov_y_deg": 55,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "242c57465e30a4746236a92755eb6551310352b778ef2c596e38cbcd4ccc616c"
+    },
+    "east_1": {
+      "eye_xyz": [
+        142,
+        16.9,
+        158
+      ],
+      "target_xyz": [
+        134.3,
+        15.7,
+        161
+      ],
+      "fov_y_deg": 48,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "50877dd92b12a446debd84deac40c36073c2940dd593bfe13c69c7679944de93"
+    },
+    "east_3": {
+      "eye_xyz": [
+        131.6,
+        17.3,
+        186
+      ],
+      "target_xyz": [
+        129,
+        15.7,
+        180.8
+      ],
+      "fov_y_deg": 50,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "f8e72e48ec59ef34c53a115536709c24a33f2d4b94235d21b96f21dd0c81b799"
+    },
+    "east_4": {
+      "eye_xyz": [
+        130,
+        17,
+        186
+      ],
+      "target_xyz": [
+        123.9,
+        15.7,
+        182.5
+      ],
+      "fov_y_deg": 56,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "8383eb8e8788fd443e4af620a305654931993b8c986d2ae07de7f413061b5241"
+    },
+    "w_5": {
+      "eye_xyz": [
+        68,
+        16.5,
+        160
+      ],
+      "target_xyz": [
+        72,
+        15.9,
+        161
+      ],
+      "fov_y_deg": 72,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "a108169054c1256e958d447cc85f52982feda2a456f116637ee982139bcab44b"
+    },
+    "w_6": {
+      "eye_xyz": [
+        71.1,
+        16.9,
+        150.1
+      ],
+      "target_xyz": [
+        76,
+        15.6,
+        154
+      ],
+      "fov_y_deg": 58,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "7e6d53e47a9340cdffa682adff02d66311ad24b87e8533a3eefbbd092505b411"
+    },
+    "w_7": {
+      "eye_xyz": [
+        76.4,
+        16.8,
+        149.5
+      ],
+      "target_xyz": [
+        78,
+        15.9,
+        154
+      ],
+      "fov_y_deg": 67,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "3bd22cc37f137f061867cd64797b6f9e152e52efb16173d4aa02ea497251f6b6"
+    },
+    "n_5": {
+      "eye_xyz": [
+        91,
+        17.3,
+        143
+      ],
+      "target_xyz": [
+        92,
+        16,
+        149
+      ],
+      "fov_y_deg": 65,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "4c4d92410e2bac4a0c1bb89ea79c58ecd34714befce66f19de82571cb4dec956"
+    },
+    "court_s2": {
+      "eye_xyz": [
+        107,
+        16.6,
+        155
+      ],
+      "target_xyz": [
+        109,
+        16,
+        163
+      ],
+      "fov_y_deg": 50,
+      "pixels": [
+        1280,
+        720
+      ],
+      "sha256": "57bf6909d40e0daea93ff1f5f801be22ebe9c2ae6b7d136b1f07f662e361b60d"
+    }
+  },
+  "atlas_views": {
+    "nw": "https://maps.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A212.76323128288738%2C%22scale%22%3A155%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351907.305469232%2C%22y%22%3A7505327.056299334%2C%22z%22%3A16.9%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351891.501471277%2C%22y%22%3A7505351.613899749%2C%22z%22%3A23%7D%2C%22heading%22%3A147.23676871711262%2C%22tilt%22%3A69.66484122622886%7D%7D",
+    "north": "https://maps.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A171.77458589233373%2C%22scale%22%3A155%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351907.305469232%2C%22y%22%3A7505327.056299334%2C%22z%22%3A17.1%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351910.9723564647%2C%22y%22%3A7505352.423026256%2C%22z%22%3A21.8%7D%2C%22heading%22%3A188.22541410766627%2C%22tilt%22%3A71.967407933085%7D%7D",
+    "sw": "https://maps.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A316.20936329774815%2C%22scale%22%3A155%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351898.0833835984%2C%22y%22%3A7505293.249524419%2C%22z%22%3A16.8%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351883.890551754%2C%22y%22%3A7505278.444533855%2C%22z%22%3A23%7D%2C%22heading%22%3A43.79063670225183%2C%22tilt%22%3A61.80184348212182%7D%7D",
+    "yard": "https://maps.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A182.3690910815258%2C%22scale%22%3A155%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351953.225374661%2C%22y%22%3A7505316.863629227%2C%22z%22%3A18%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351951.6842235383%2C%22y%22%3A7505354.114677557%2C%22z%22%3A24%7D%2C%22heading%22%3A177.6309089184742%2C%22tilt%22%3A74.05460409907715%7D%7D",
+    "south": "https://maps.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A346.7430013371096%2C%22scale%22%3A155%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351970.4449277935%2C%22y%22%3A7505273.511957479%2C%22z%22%3A17%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351964.864367131%2C%22y%22%3A7505249.8251329325%2C%22z%22%3A22%7D%2C%22heading%22%3A13.25699866289041%2C%22tilt%22%3A69.96155065257646%7D%7D",
+    "east": "https://maps.klaipeda.lt/portal/apps/experiencebuilder/experience/?id=c95ca39425d2479aa717ea91c7f63c01&page=Realistinis-miestas#widget_1008=active_datasource_id:dataSource_14,viewpoint:%7B%22rotation%22%3A92.3788019111496%2C%22scale%22%3A155%2C%22targetGeometry%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2351996.514297649%2C%22y%22%3A7505299.116187056%2C%22z%22%3A17%7D%2C%22camera%22%3A%7B%22position%22%3A%7B%22spatialReference%22%3A%7B%22wkid%22%3A102100%2C%22latestWkid%22%3A3857%7D%2C%22x%22%3A2352017.755136938%2C%22y%22%3A7505299.998569698%2C%22z%22%3A26%7D%2C%22heading%22%3A267.6211980888504%2C%22tilt%22%3A53.13010235415598%7D%7D"
+  },
+  "candidate_hash": "7cf9a3cab4ad50cc409aefd696a903b54a6bce9546cc89b74e536af3eb3d6b19"
+}

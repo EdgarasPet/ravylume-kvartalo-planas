@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K63 · Automatinė juodraščių patikra, atpažįstamų bortų, ženklinimo ir stogų taisymas, bendras dviračių tako bei šaligatvio profilis ir dvi vakarų jungtys. Žr. map_engine/reviews/K63-2026-12-12.",
+  "current_task": "K64 · Liepojos g. 12 įėjimai, aikštelės, kiemo maršrutas ir viso kvartalo durų apskaita. Žr. map_engine/reviews/K64-2026-12-12.",
   "current_zone": "whole-district",
-  "next_action": "K64 · Patikrinti 12 senųjų stovėjimo eilių atramas, įvažas ir priskirti tinkamus profilius. Patikrinti SW 11–19 vietų atbulinių manevrų ribas. Tęsti alėją iki estrados prieigų ir patikslinti pervažą gatvės vaizdu. Atskirai tikslinti 38898 ties taku, 38737 grupės aukštį, rytinio stogo sandūrą, tris slenksčius ir stotelės borto aukštį. Plečiant kvartalą perkelti salelę į tikrą vietą.",
-  "checkpoint_map_hash": "24f202f3d7a24224206c88ecdd1aa2ea15916ab08760cc35ac425348b77c214c",
+  "next_action": "K65 · Prieš plėtrą tikrinti 6 kontūrus be pažymėtų įėjimų. Pirmas Kretingos g. 51 ir dvi šiaurinės laiptų prieigos. Patikslinti turgaus staktas ir slenksčių aukščius. Patikrinti 12 senųjų stovėjimo eilių atramas, įvažas ir priskirti tinkamus profilius, SW 11–19 atbulinius manevrus. Tikslinti 38898 ties taku, 38737 grupės aukštį, rytinio stogo sandūrą, tris ankstesnius slenksčius, pervažą gatvės vaizdu ir stotelės borto aukštį. Plėtrai atidėta alėja iki estrados ir salelės perkėlimas.",
+  "checkpoint_map_hash": "7cf9a3cab4ad50cc409aefd696a903b54a6bce9546cc89b74e536af3eb3d6b19",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,

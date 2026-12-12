@@ -13,6 +13,7 @@ project = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(project))
 from map_engine.validation import validate_map
 from map_engine.quality import run as audit_plan
+from map_engine.entrance_inventory import inventory
 from map_engine.zones import public_zones_payload
 
 report = validate_map(project)
@@ -94,6 +95,10 @@ plan_output = root / 'planas'
 plan_output.mkdir()
 if quality["map_hash"] != map_hash:
     raise SystemExit("Map changed during quality audit")
+# Missing evidence is a review queue, separate from verified geometry errors.
+registry = json.loads((project / 'map_engine/registry.json').read_bytes())
+access = inventory(map_bytes, registry)
+quality['entrance_review'] = access['review']
 (plan_output / f'quality.{map_hash}.json').write_text(
     json.dumps(quality, ensure_ascii=False, allow_nan=False), encoding="utf-8")
 (plan_output / f'map.{map_hash}.svg').write_bytes(map_bytes)

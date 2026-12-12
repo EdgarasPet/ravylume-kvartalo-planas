@@ -6,7 +6,7 @@ from shapely import LineString, Point, box, union_all
 
 from map_engine.entrance_quality import Approach
 from map_engine.route_obstacles import grade_limits
-from map_engine.walk_routes import Mesh, ground, profiles, routes
+from map_engine.walk_routes import Mesh, ground, profiles, routes, scan
 
 
 def slab(key, kind, x, y, w, h, extra=""):
@@ -179,6 +179,35 @@ class RouteTests(unittest.TestCase):
         self.assertEqual((local["status"], local["target"]), ("local", "linked"))
         self.assertTrue(walk[-1][1].covers(Point(local["points"][-1])))
 
+    def test_explicit_court_target_is_local_and_never_moves_across_a_barrier(self):
+        def check(extra="", reference="court"):
+            court = slab("court", "paved-surface", 0, 0, 12, 4)
+            door = ('<g data-object-id="door" data-door-axis="0 1 0 3" '
+                    f'data-local-walk="{reference}"/>')
+            root = ET.fromstring(f"<svg>{court}{extra}{door}</svg>")
+            opening = {"door": {}}
+            scan(root, [entry()], opening, {}, lambda *args: None)
+            return opening["door"]
+
+        row = check()
+        route = row["route"]
+        self.assertEqual((route["status"], route["target"]), ("local", "court"))
+        self.assertEqual(route["points"][-1], [6., 2.])
+        self.assertEqual(row["route_no_steps"], route)
+        for extra in (
+            slab("lawn", "lawn", 3, 0, .05, 4),
+            slab("wall", "building", 3, 0, .05, 4),
+            slab("cover", "road", 5, 0, 2, 4),
+            slab("court", "walk", 9, 0, 3, 4),
+        ):
+            blocked = check(extra)
+            self.assertEqual(blocked["route"]["status"], "unresolved")
+            self.assertEqual(blocked["route_no_steps"]["points"], [])
+        self.assertEqual(check(reference="missing")["route"]["status"], "unresolved")
+        stairs = check(slab("flight", "stairs", 3, 0, 1, 4))
+        self.assertEqual(stairs["route"]["via"], ["steps"])
+        self.assertEqual(stairs["route_no_steps"]["status"], "unresolved")
+
     def test_narrow_choke_cannot_be_crossed_even_along_a_clear_centre_line(self):
         for width, expected in ((.59, "unresolved"), (.80, "crossing")):
             with self.subTest(width=width):
@@ -187,6 +216,34 @@ class RouteTests(unittest.TestCase):
                 self.assertTrue(land.covers(LineString([(1, 2), (9, 2)])))
                 result = routes(land, [], [], [entry()], {"end": (9, 2)})["door"]
                 self.assertEqual(result["status"], expected)
+
+    def test_unknown_threshold_only_blocks_its_own_no_steps_trace(self):
+        doors = [entry(key) for key in ("first", "second", "third")]
+        groups = "".join(
+            f'<g data-object-id="{door.key}" data-door-axis="0 1 0 3" data-local-walk="court"/>'
+            for door in doors)
+        root = ET.fromstring("<svg>" + slab("court", "walk", 0, 0, 12, 4) + groups + "</svg>")
+
+        def run():
+            openings = {door.key: {} for door in doors}
+            direct, level, _ = scan(root, doors, openings, {}, self.fail)
+            self.assertEqual(direct["pedestrian_starts"], 3)
+            self.assertEqual(direct["linked"], 3)
+            self.assertEqual(level["pedestrian_starts"], 3)
+            return openings, level["linked"]
+
+        before, linked = run()
+        self.assertEqual(linked, 3)
+        for node in root[-2:]:
+            node.set("data-threshold-level", "unknown")
+        after, linked = run()
+        self.assertEqual(linked, 1)
+        self.assertEqual(after["first"], before["first"])
+        for key in ("second", "third"):
+            self.assertEqual(after[key]["route"], before[key]["route"])
+            self.assertEqual(after[key]["threshold_level"], "unknown")
+            self.assertEqual(after[key]["route_no_steps"], {
+                "status": "unresolved", "reason": "threshold_unknown", "points": [], "via": []})
 
     def test_detour_keeps_full_width_around_protected_lawn(self):
         land, walk, features = floor(

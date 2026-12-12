@@ -15,7 +15,7 @@ import shapely as S
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from map_engine import building_quality, patches
+from map_engine import building_quality, entrance_inventory, patches
 from map_engine.street_section import generate
 from map_engine.topology import GROUND, Topology
 
@@ -23,6 +23,47 @@ from map_engine.topology import GROUND, Topology
 def require(ok, detail):
     if not ok:
         raise ValueError(detail)
+
+
+# K64 drawing, independent of the regenerated quality report.
+# Preserve each mapped opening, its physical host, profile and any matched
+# entrance feature. These are drawing identities, not surveyed door counts.
+MAXIMA = "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f"
+CE1 = "auto-building-0682bbb0-a884-561b-8101-28094eec32c2"
+MARKET = "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc"
+PROTECTED_OPENINGS = {
+    "liepojos12-market-door": (MARKET, "plain", "northwest-projection-neutral-d2-20261209"),
+    "liepojos12-southwest-door": (MARKET, "plain", "liepojos12-southwest-landing"),
+    "liepojos12-courtyard-door": (MARKET, "plain", None),
+    "door-19": (MAXIMA, "plain", None),
+    "door-21": (MAXIMA, "plain", None),
+    "east-service-a-door": (MAXIMA, "plain", None),
+    "east-service-b-door": (MAXIMA, "plain", None),
+    "service-yard-staff-door": (MAXIMA, "plain", "service-yard-side-landing"),
+    "door-2": (MAXIMA, "sliding", "maxima-south-attached-canopy"),
+    "door-7": (MAXIMA, "sliding", "7c9519b5-bd0d-41f8-80ef-e5966073748b"),
+    "door-37": (MAXIMA, "loading", None),
+    "door-081E37ED": ("auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3", "plain", None),
+    "roof-ce1-access-east-door": (CE1, "covered", "roof-ce1-access-east"),
+    "roof-ce1-access-west-door": (CE1, "covered", "roof-ce1-access-west"),
+}
+
+
+def check_access(current, protected=PROTECTED_OPENINGS):
+    """Prevent lost or orphaned access while allowing new verified entrances."""
+    hosts = {key: row["id"] for row in current["footprints"]
+             for key in row["doors"] + row["loading_gates"]}
+    links = {(cue["id"], key) for cue in current["cues"] for key in cue["doors"]}
+    for key, (host, profile, cue) in protected.items():
+        require(hosts.get(key) == host and current["profiles"].get(key) == profile,
+                f"Lost or reclassified opening {key}, expected {profile} on {host}")
+        require(cue is None or (cue, key) in links, f"Lost entrance feature {cue} for {key}")
+    # A footprint alone does not establish a missing entrance. Explicit
+    # openings and attached entrance features do need a consistent link.
+    require(not current["unassigned_openings"], f"Unassigned openings: {current['unassigned_openings']}")
+    unmatched = [c["id"] for c in current["cues"] if not c["doors"]]
+    require(not unmatched, f"Review entrance features without matching doors: {unmatched}")
+    return current["counts"]
 
 
 def tree_positions(source):
@@ -142,10 +183,13 @@ def main():
     require(len(rendered["tactile_visibility"]) == 2*sum(
         "data-cycle-passage" in n.attrib for n in ET.fromstring(source).iter()) > 0, "Hidden cycle passage")
     roof_patterns(source, registry)
+    inventory = entrance_inventory.inventory(source, registry)
+    require(report.get("entrance_review") == inventory["review"], "Stale entrance review queue in viewer")
+    access = check_access(inventory)
     buildings = building_quality.audit(source, registry["objects"], report)
     require(buildings["ok"], buildings["issues"])
     print(json.dumps(dict(map_hash=digest, topology=shared_edit(source, registry),
-                          buildings=buildings["counts"], trees=tree_positions(source),
+                          buildings=buildings["counts"], access=access, trees=tree_positions(source),
                           extension=extension())))
 
 

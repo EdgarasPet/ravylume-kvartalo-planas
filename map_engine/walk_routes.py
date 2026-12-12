@@ -214,6 +214,26 @@ def _local_goals(mesh, walk, origin):
                 yield key, part.representative_point().coords[0]
 
 
+def _courtyard_goals(root, sheets):
+    """A reviewed door may open directly onto its named courtyard.
+
+    Choose the interior point on the original paving, before subtracting
+    obstacles. Clipping to the reachable side of a new barrier would move
+    that destination and hide a broken connection. A missing or ambiguous
+    reference leaves no local goal. It never creates a crossing landing.
+    """
+    goals = {}
+    for door in root.iter():
+        if "data-local-walk" not in door.attrib or not door.get("data-door-axis"):
+            continue
+        key, target = door.get("data-object-id"), door.get("data-local-walk")
+        goals[key] = ()
+        parts = [s.shape for s in sheets if s.key == target and s.kind == "walk"]
+        if len(parts) == 1 and parts[0].area >= 5 and not target.startswith("facade-paving-"):
+            goals[key] = ((target, parts[0].representative_point().coords[0]),)
+    return goals
+
+
 def _trace(mesh, free, start, goals):
     best = None
     for key, target in sorted(goals, key=lambda g: (dist(start, g[1]), g[0])):
@@ -230,7 +250,7 @@ def _trace(mesh, free, start, goals):
     return best
 
 
-def routes(free, walk, features, approaches, goals):
+def routes(free, walk, features, approaches, goals, courtyard_goals=None):
     """Only join a verified threshold lead to a path inside its component."""
     meshes = list(_components(free))
     prepare(free)
@@ -252,7 +272,15 @@ def routes(free, walk, features, approaches, goals):
         result = _trace(mesh, free, start, goals.items())
         status = "crossing"
         if result is None:
-            result = _trace(mesh, free, start, _local_goals(mesh, walk, start))
+            if courtyard_goals and access.key in courtyard_goals:
+                # The local destination must still be a distinct point on
+                # visible paving, in this very mesh and clear of all barriers.
+                local = ((k, p) for k, p in courtyard_goals[access.key]
+                         if dist(start, p) >= 2 and any(
+                             k == key and shape.covers(Point(p)) for key, shape in walk))
+            else:
+                local = _local_goals(mesh, walk, start)
+            result = _trace(mesh, free, start, local)
             status = "local"
         if result is None:
             continue
@@ -268,7 +296,7 @@ def routes(free, walk, features, approaches, goals):
     return output
 
 
-def _centre_turns(free, walk, features, pedestrians, landings, paths):
+def _centre_turns(free, walk, features, pedestrians, landings, paths, courtyard_goals):
     """Prefer a wider arc around ramp posts. Keep the original solution
     on narrow runs and never change destination to gain clearance.
     """
@@ -277,22 +305,23 @@ def _centre_turns(free, walk, features, pedestrians, landings, paths):
     if not affected or not rails:
         return
     room = free.difference(union_all(rails).buffer(.25))
-    for key, other in routes(room, walk, features, affected, landings).items():
+    for key, other in routes(room, walk, features, affected, landings, courtyard_goals).items():
         path = paths[key]
         if ("ramp" in other["via"] and path["via"] == other["via"]
                 and path["target"] == other["target"] and other["length"] <= path["length"] + 3):
             paths[key] = other
 
 
-def profiles(free, walk, features, pedestrians, landings):
+def profiles(free, walk, features, pedestrians, landings, courtyard_goals=None):
     """Compare two meshes. A flight at a doorway is part of the trip even
     if the route after that flight uses a ramp instead of further steps.
     """
-    direct = routes(free, walk, features, pedestrians, landings)
+    direct = routes(free, walk, features, pedestrians, landings, courtyard_goals)
     flights = union_all([g for role, g in features if role == "steps"])
     level = free.difference(flights) if not flights.is_empty else free
-    bypass = routes(level, walk, features, pedestrians, landings) if not flights.is_empty else direct
-    _centre_turns(level, walk, features, pedestrians, landings, bypass)
+    bypass = (routes(level, walk, features, pedestrians, landings, courtyard_goals)
+              if not flights.is_empty else direct)
+    _centre_turns(level, walk, features, pedestrians, landings, bypass, courtyard_goals)
     no_steps, stairs = {}, {}
     for access in pedestrians:
         key = access.key
@@ -328,10 +357,19 @@ def scan(root, approaches, openings, registry, emit):
             if port.key not in landings:
                 emit("access.landing_unresolved", [port.owner], *port.point,
                      "Prie pažymėtos perėjos nepavyko patvirtinti pėsčiųjų tako. Patikrinkite dangų sandūrą.")
-        traces, no_steps, stairs = profiles(*floor, pedestrians, landings)
+        traces, no_steps, stairs = profiles(*floor, pedestrians, landings, _courtyard_goals(root, sheets))
+        # A continuous 2D floor cannot resolve a possible change in level
+        # at a surveyed threshold. Keep the ordinary walking trace intact.
+        unknown = {n.get("data-object-id") for n in root.iter()
+                   if n.get("data-threshold-level") == "unknown" and n.get("data-door-axis")}
         for a in pedestrians:
             trace = traces[a.key]
+            if a.key in unknown:
+                no_steps[a.key] = {"status": "unresolved", "points": [], "via": [],
+                                   "reason": "threshold_unknown"}
             if a.key in openings:
+                if a.key in unknown:
+                    openings[a.key]["threshold_level"] = "unknown"
                 openings[a.key]["route"] = trace
                 openings[a.key]["route_no_steps"] = no_steps[a.key]
                 if a.key in stairs:

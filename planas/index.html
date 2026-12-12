@@ -1508,7 +1508,10 @@
         ['door-37','Kiemas · krovos vartai'],
         ['roof-ce1-access-east-door','Priestatas · rytų pusė'],
         ['roof-ce1-access-west-door','Priestatas · vakarų pusė'],
-        ['door-081E37ED','Techninis pastatas']
+        ['door-081E37ED','Techninis pastatas'],
+        ['liepojos12-market-door','Liepojos g. 12 · po stogeliu'],
+        ['liepojos12-southwest-door','Liepojos g. 12 · pietvakarių įduba'],
+        ['liepojos12-courtyard-door','Liepojos g. 12 · vidinis kiemas']
       ]);
       let data, items = [], position = 0, entrances = false, routing = false, loadId = 0, selectedDoor = '';
       // The stair-free choice must never fall back to the ordinary route.
@@ -1594,6 +1597,10 @@
           field('source').textContent = issue.source === 'historical-source'
             ? 'Istoriniai duomenys. Plotis apytikslis.'
             : 'Vieta ir plotis dar nepatvirtinti.';
+        } else if (picker.value === 'entrance-review') {
+          field('index').textContent = number + 'Tikrintinas pastatas';
+          message.textContent = issue.reason;
+          field('source').textContent = 'Žyma rodo pastatą. Tikslią įėjimo vietą dar reikia nustatyti.';
         } else {
           message.textContent = issue.message + (issue.note ? ' Peržiūrėta. ' + issue.note : '');
           field('index').textContent = number + data.categories[issue.category];
@@ -1613,7 +1620,9 @@
           } else {
             message.textContent = 'Plane nuo šių durų vientiso kelio nerasta.';
             if (stepChoice === '0') {
-              message.textContent = route?.reason === 'threshold_steps'
+              message.textContent = route?.reason === 'threshold_unknown'
+                ? 'Slenksčio aukštis nežinomas. Kelias be laiptų nepatvirtintas.'
+                : route?.reason === 'threshold_steps'
                 ? 'Prie durų yra laiptai. Plane kelio be laiptų nerasta.'
                 : 'Plane nuo šių durų kelio be laiptų nerasta.';
             }
@@ -1627,12 +1636,18 @@
         }
         auditPoint = issue;
         auditPin.hidden = false;
-        const span = clamp(Math.max(6, (issue.width || 0) * 2) / Math.min(1, aspect()));
+        // For an unserved building, show the full footprint around the pin.
+        const overview = !entrances && picker.value === 'entrance-review';
+        const [left, top, w, h] = overview ? issue.view.slice(6).split(',').map(Number) : [];
+        const span = overview
+          ? clamp(1.6 * Math.max(h, w / aspect()))
+          : clamp(Math.max(6, (issue.width || 0) * 2) / Math.min(1, aspect()));
         const {width, height} = bounds();
         const side = width >= 840 || (width >= 690 && height <= 500);
         const dx = side ? Math.min(width * .2, (auditPanel.offsetWidth + 12) / 2) : 0;
         const dy = side ? 0 : Math.max(0, (auditPanel.offsetHeight - 60) / 2);
-        camera = {x: issue.x + dx*span/height, y: issue.y - dy*span/height, span};
+        camera = {x: (overview ? left + w/2 : issue.x) + dx*span/height,
+                  y: (overview ? top + h/2 : issue.y) - dy*span/height, span};
         draw();
         saveCamera();
       };
@@ -1640,7 +1655,11 @@
         if (entrances) {
           position = Math.max(0, items.findIndex(item => item.id === picker.value));
         } else {
-          items = data.issues.filter(item => !picker.value || item.category === picker.value);
+          const review = picker.value === 'entrance-review';
+          items = review ? data.entrance_review : data.issues.filter(item => !picker.value || item.category === picker.value);
+          summary.textContent = review
+            ? 'Pastatai be pažymėtų durų · ' + items.length
+            : 'Objektų plane – ' + data.objects + '. Radinių – ' + data.issues.length + ', iš jų peržiūrėta – ' + data.issues.filter(p => p.note).length + '.';
           position = 0;
         }
         showItem(0);
@@ -1669,7 +1688,7 @@
           for (const [key, name] of [['','Visos sritys'], ...Object.entries(data.categories)]) {
             option(key, name + ' (' + data.issues.filter(p => !key || p.category === key).length + ')');
           }
-          summary.textContent = 'Objektų plane – ' + data.objects + '. Radinių – ' + data.issues.length + ', iš jų peržiūrėta – ' + data.issues.filter(p => p.note).length + '.';
+          if (data.entrance_review.length) option('entrance-review', 'Pastatai be pažymėtų durų (' + data.entrance_review.length + ')');
         }
         filter();
       };
@@ -1712,6 +1731,12 @@
           if (result.map_hash !== hash || !Array.isArray(result.issues) ||
               !result.issues.every(p => Number.isFinite(p.x) && Number.isFinite(p.y))) throw Error('version');
           data = result;
+          data.entrance_review = (Array.isArray(result.entrance_review) ? result.entrance_review : []).filter(p => {
+            if (p?.code !== 'access.no_mapped_door' || !Number.isFinite(p.x) || !Number.isFinite(p.y)
+                || typeof p.reason !== 'string' || !p.view?.startsWith?.('#view=')) return false;
+            const box = p.view.slice(6).split(',').map(Number);
+            return box.length === 4 && box.every(Number.isFinite) && box[2] > 0 && box[3] > 0;
+          });
           const order = [...labels.keys()];
           const rank = item => labels.has(item.id) ? order.indexOf(item.id) : order.length;
           const valid = Array.isArray(data.openings) && data.openings.every(p => p.id && profile[p.profile] &&

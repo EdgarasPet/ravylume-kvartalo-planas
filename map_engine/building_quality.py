@@ -86,7 +86,7 @@ def check_layers(root, registry, approaches, counts, issues):
     # An opening centre alone is insufficient if one jamb remains exposed.
     matched = set()
     for door in approaches:
-        if door.profile != "sliding" or not door.lead:
+        if door.profile not in {"sliding", "plain"} or not door.lead:
             continue
         node = groups[door.key]
         host = node.get("data-host-building")
@@ -95,7 +95,12 @@ def check_layers(root, registry, approaches, counts, issues):
         strip = Polygon([(x, y), (u, v), (u+dx, v+dy), (x+dx, y+dy)])
         covers = {k for k, (area, hosts) in canopies.items()
                   if host in hosts and area.buffer(SEAM).covers(strip)}
-        if not covers and any(host in hosts for _, hosts in canopies.values()):
+        # A plain opening may be uncovered on another side of this building.
+        # If its approach meets a canopy, both jambs still have to fit under it.
+        expects_cover = any(host in hosts and (
+            door.profile == "sliding" or area.intersection(strip).area > SEAM ** 2
+        ) for area, hosts in canopies.values())
+        if not covers and expects_cover:
             issues.append(f"{door.key}: canopy misses opening")
         matched.update(covers)
     counts["canopies"] = len(matched)

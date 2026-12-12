@@ -202,6 +202,24 @@ class RouteReleaseTests(unittest.TestCase):
                 self.rows[1]["route_no_steps"] = dict(status="unresolved", points=[], via=[]) | change
                 self.assertIn(["door-081E37ED", "invalid-blocked-route"], self.check())
 
+    def test_unknown_threshold_matches_visible_door_and_empty_no_steps_trace(self):
+        self.add_no_steps()
+        row = self.rows[1]
+        mismatch = [row["id"], "threshold-level-mismatch"]
+        row["threshold_level"] = "unknown"
+        self.assertIn(mismatch, self.check())
+        row["route_no_steps"]["reason"] = "threshold_unknown"
+        self.assertEqual(self.check(), [])
+        observed = [dict(frame) for frame in self.rows]
+        del observed[1]["threshold_level"]
+        self.assertIn(mismatch, release_errors({"openings": observed}, self.quality, self.manifest, {}))
+        del row["threshold_level"]
+        self.assertIn(mismatch, self.check())
+        row["threshold_level"] = "unknown"
+        row["route_no_steps"] = dict(self.local, via=[], reason="threshold_unknown")
+        self.quality["coverage"]["routes_no_steps"]["linked"] = 2
+        self.assertIn(mismatch, self.check())
+
     def test_no_steps_coverage_cannot_be_removed_or_attached_to_a_vehicle_gate(self):
         missing = ["quality.routes_no_steps", "missing-route-coverage"]
         self.assertIn(missing, self.check({"quality.routes_no_steps.linked": 1}))

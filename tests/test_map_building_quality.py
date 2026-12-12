@@ -32,6 +32,17 @@ class BuildingLayersTest(unittest.TestCase):
         self.assertTrue(self.layers(groups.replace('width="2"', 'width="1.5"'), [door]))
         self.assertTrue(self.layers(groups.replace('y="5"', 'y="5.2"'), [door]))
 
+    def test_plain_door_can_use_canopy_without_requiring_it_on_another_facade(self):
+        door = SimpleNamespace(key="d", x=1, y=5, lead=[(1, 5), (1, 6)], profile="plain")
+        other = SimpleNamespace(key="e", x=1, y=0, lead=[(1, 0), (1, -1)], profile="plain")
+        groups = self.building + (
+            '<g data-object-id="d" data-host-building="b" data-door-axis="0 5 2 5"/>'
+            '<g data-object-id="e" data-host-building="b" data-door-axis="0 0 2 0"/>'
+            '<g data-object-id="c"><rect data-entry-canopy="1" y="5" width="2" height="1"/></g>')
+        self.assertFalse(self.layers(groups, [door, other]))
+        self.assertIn("d: canopy misses opening", self.layers(groups.replace('width="2"', 'width="1.5"'), [door]))
+        self.assertIn("c: no matching opening", self.layers(groups, [other]))
+
 
 class ExportedRouteTest(unittest.TestCase):
     def setUp(self):

@@ -1,0 +1,363 @@
+{
+  "map_hash": "7cf9a3cab4ad50cc409aefd696a903b54a6bce9546cc89b74e536af3eb3d6b19",
+  "counts": {
+    "footprints": 10,
+    "with_doors": 4,
+    "without_doors": 6,
+    "pedestrian_doors": 13,
+    "loading_gates": 1,
+    "cues": 7,
+    "unmatched_cues": 0,
+    "unassigned_openings": 0
+  },
+  "profiles": {
+    "roof-ce1-access-east-door": "covered",
+    "roof-ce1-access-west-door": "covered",
+    "door-19": "plain",
+    "door-21": "plain",
+    "east-service-a-door": "plain",
+    "east-service-b-door": "plain",
+    "door-081E37ED": "plain",
+    "service-yard-staff-door": "plain",
+    "door-2": "sliding",
+    "door-7": "sliding",
+    "door-37": "loading",
+    "liepojos12-market-door": "plain",
+    "liepojos12-southwest-door": "plain",
+    "liepojos12-courtyard-door": "plain"
+  },
+  "footprints": [
+    {
+      "id": "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f",
+      "name": "Maxima — pagrindinis pastatas",
+      "x": 45.3027,
+      "y": 225.0885,
+      "view": "#view=19.8930,190.2660,75.2160,61.4900",
+      "doors": [
+        "door-19",
+        "door-21",
+        "east-service-a-door",
+        "east-service-b-door",
+        "service-yard-staff-door",
+        "door-2",
+        "door-7"
+      ],
+      "loading_gates": [
+        "door-37"
+      ],
+      "expected_doors": null,
+      "clipped": false,
+      "shared_walls": [],
+      "unmatched_cues": [],
+      "status": "mapped"
+    },
+    {
+      "id": "auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3",
+      "name": "Techninis pastatas šalia mažojo kiemo",
+      "x": 84.6553,
+      "y": 270.477,
+      "view": "#view=76.6250,264.6400,15.9950,11.7860",
+      "doors": [
+        "door-081E37ED"
+      ],
+      "loading_gates": [],
+      "expected_doors": null,
+      "clipped": false,
+      "shared_walls": [],
+      "unmatched_cues": [],
+      "status": "mapped"
+    },
+    {
+      "id": "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0",
+      "name": "Pastatas · f65ea6e2",
+      "x": 125.907,
+      "y": 153.3805,
+      "view": "#view=119.4240,144.6500,15.7970,17.9130",
+      "doors": [],
+      "loading_gates": [],
+      "expected_doors": null,
+      "clipped": true,
+      "shared_walls": [
+        "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc"
+      ],
+      "unmatched_cues": [],
+      "status": "review_no_door"
+    },
+    {
+      "id": "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
+      "name": "Pastatas · 432ae5ee",
+      "x": 5.9642,
+      "y": 282.1105,
+      "view": "#view=-4.1730,263.0560,22.7780,35.8230",
+      "doors": [],
+      "loading_gates": [],
+      "expected_doors": null,
+      "clipped": false,
+      "shared_walls": [
+        "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee"
+      ],
+      "unmatched_cues": [],
+      "status": "review_no_door"
+    },
+    {
+      "id": "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc",
+      "name": "Pastatas · c4a61484",
+      "x": 106.8095,
+      "y": 167.7405,
+      "view": "#view=68.4960,145.7430,69.6790,43.4130",
+      "doors": [
+        "liepojos12-market-door",
+        "liepojos12-southwest-door",
+        "liepojos12-courtyard-door"
+      ],
+      "loading_gates": [],
+      "expected_doors": null,
+      "clipped": true,
+      "shared_walls": [
+        "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0"
+      ],
+      "unmatched_cues": [],
+      "status": "mapped"
+    },
+    {
+      "id": "auto-building-0682bbb0-a884-561b-8101-28094eec32c2",
+      "name": "Pastatas · f6810d28",
+      "x": 80.9588,
+      "y": 232.454,
+      "view": "#view=67.1710,221.0570,23.7640,36.4450",
+      "doors": [
+        "roof-ce1-access-east-door",
+        "roof-ce1-access-west-door"
+      ],
+      "loading_gates": [],
+      "expected_doors": null,
+      "clipped": false,
+      "shared_walls": [],
+      "unmatched_cues": [],
+      "status": "mapped"
+    },
+    {
+      "id": "auto-building-37b9c739-532c-556a-8230-0181429f0756",
+      "name": "Pastatas · 3c1988ac",
+      "x": 36.9108,
+      "y": 313.685,
+      "view": "#view=28.4160,306.7070,18.2950,13.9370",
+      "doors": [],
+      "loading_gates": [],
+      "expected_doors": null,
+      "clipped": true,
+      "shared_walls": [
+        "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee"
+      ],
+      "unmatched_cues": [],
+      "status": "review_no_door"
+    },
+    {
+      "id": "74f21f99-48dd-4845-bbd0-9ed76a4af49f",
+      "name": "Pastatas · aaffbc1b",
+      "x": 112.8568,
+      "y": 284.728,
+      "view": "#view=92.1430,260.4120,32.5550,43.0990",
+      "doors": [],
+      "loading_gates": [],
+      "expected_doors": null,
+      "clipped": false,
+      "shared_walls": [],
+      "unmatched_cues": [],
+      "status": "review_no_door"
+    },
+    {
+      "id": "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee",
+      "name": "Pastatas · c99c09b6",
+      "x": 32.5826,
+      "y": 296.008,
+      "view": "#view=11.6390,277.5210,36.7520,35.9710",
+      "doors": [],
+      "loading_gates": [],
+      "expected_doors": null,
+      "clipped": false,
+      "shared_walls": [
+        "auto-building-37b9c739-532c-556a-8230-0181429f0756",
+        "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a"
+      ],
+      "unmatched_cues": [],
+      "status": "review_no_door"
+    },
+    {
+      "id": "auto-building-d345e56d-5ba2-5161-99c7-0bfe3e89935a",
+      "name": "Pastatas · 48a055b2",
+      "x": 110.8509,
+      "y": 298.002,
+      "view": "#view=103.0690,290.3180,17.7700,15.4340",
+      "doors": [],
+      "loading_gates": [],
+      "expected_doors": null,
+      "clipped": true,
+      "shared_walls": [],
+      "unmatched_cues": [],
+      "status": "review_no_door"
+    }
+  ],
+  "cues": [
+    {
+      "id": "roof-ce1-access-east",
+      "role": "recess",
+      "hosts": [
+        "auto-building-0682bbb0-a884-561b-8101-28094eec32c2"
+      ],
+      "doors": [
+        "roof-ce1-access-east-door"
+      ],
+      "x": 86.815,
+      "y": 230.391,
+      "view": "#view=82.7830,223.0250,8.0640,14.7320"
+    },
+    {
+      "id": "roof-ce1-access-west",
+      "role": "recess",
+      "hosts": [
+        "auto-building-0682bbb0-a884-561b-8101-28094eec32c2"
+      ],
+      "doors": [
+        "roof-ce1-access-west-door"
+      ],
+      "x": 71.4407,
+      "y": 243.5375,
+      "view": "#view=67.7360,237.9910,7.4090,11.0930"
+    },
+    {
+      "id": "northwest-projection-neutral-d2-20261209",
+      "role": "canopy",
+      "hosts": [
+        "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc"
+      ],
+      "doors": [
+        "liepojos12-market-door"
+      ],
+      "x": 85.7366,
+      "y": 151.817,
+      "view": "#view=78.8900,146.6140,11.2290,10.7490"
+    },
+    {
+      "id": "service-yard-side-landing",
+      "role": "landing",
+      "hosts": [
+        "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f"
+      ],
+      "doors": [
+        "service-yard-staff-door"
+      ],
+      "x": 61.078,
+      "y": 230.4925,
+      "view": "#view=56.8710,226.8960,8.4140,7.1940"
+    },
+    {
+      "id": "7c9519b5-bd0d-41f8-80ef-e5966073748b",
+      "role": "canopy",
+      "hosts": [
+        "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f"
+      ],
+      "doors": [
+        "door-7"
+      ],
+      "x": 24.6683,
+      "y": 207.07,
+      "view": "#view=20.6330,198.9780,13.8550,14.1140"
+    },
+    {
+      "id": "maxima-south-attached-canopy",
+      "role": "canopy",
+      "hosts": [
+        "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f"
+      ],
+      "doors": [
+        "door-2"
+      ],
+      "x": 22.3791,
+      "y": 239.9815,
+      "view": "#view=17.9860,230.7170,8.7420,18.5350"
+    },
+    {
+      "id": "liepojos12-southwest-landing",
+      "role": "landing",
+      "hosts": [
+        "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc"
+      ],
+      "doors": [
+        "liepojos12-southwest-door"
+      ],
+      "x": 86.3898,
+      "y": 177.8854,
+      "view": "#view=82.5740,173.7166,7.6100,9.8255"
+    }
+  ],
+  "unassigned_openings": [],
+  "review": [
+    {
+      "id": "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0",
+      "objects": [
+        "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0"
+      ],
+      "code": "access.no_mapped_door",
+      "reason": "Kontūre nepažymėtos pėsčiųjų durys. Patikrinti pastato paskirtį ir įėjimus pagal šaltinį. Yra bendra siena, galimas bendras įėjimas. Kontūras ties brėžinio riba.",
+      "x": 125.907,
+      "y": 153.3805,
+      "view": "#view=119.4240,144.6500,15.7970,17.9130"
+    },
+    {
+      "id": "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
+      "objects": [
+        "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a"
+      ],
+      "code": "access.no_mapped_door",
+      "reason": "Kontūre nepažymėtos pėsčiųjų durys. Patikrinti pastato paskirtį ir įėjimus pagal šaltinį. Yra bendra siena, galimas bendras įėjimas.",
+      "x": 5.9642,
+      "y": 282.1105,
+      "view": "#view=-4.1730,263.0560,22.7780,35.8230"
+    },
+    {
+      "id": "auto-building-37b9c739-532c-556a-8230-0181429f0756",
+      "objects": [
+        "auto-building-37b9c739-532c-556a-8230-0181429f0756"
+      ],
+      "code": "access.no_mapped_door",
+      "reason": "Kontūre nepažymėtos pėsčiųjų durys. Patikrinti pastato paskirtį ir įėjimus pagal šaltinį. Yra bendra siena, galimas bendras įėjimas. Kontūras ties brėžinio riba.",
+      "x": 36.9108,
+      "y": 313.685,
+      "view": "#view=28.4160,306.7070,18.2950,13.9370"
+    },
+    {
+      "id": "74f21f99-48dd-4845-bbd0-9ed76a4af49f",
+      "objects": [
+        "74f21f99-48dd-4845-bbd0-9ed76a4af49f"
+      ],
+      "code": "access.no_mapped_door",
+      "reason": "Kontūre nepažymėtos pėsčiųjų durys. Patikrinti pastato paskirtį ir įėjimus pagal šaltinį.",
+      "x": 112.8568,
+      "y": 284.728,
+      "view": "#view=92.1430,260.4120,32.5550,43.0990"
+    },
+    {
+      "id": "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee",
+      "objects": [
+        "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee"
+      ],
+      "code": "access.no_mapped_door",
+      "reason": "Kontūre nepažymėtos pėsčiųjų durys. Patikrinti pastato paskirtį ir įėjimus pagal šaltinį. Yra bendra siena, galimas bendras įėjimas.",
+      "x": 32.5826,
+      "y": 296.008,
+      "view": "#view=11.6390,277.5210,36.7520,35.9710"
+    },
+    {
+      "id": "auto-building-d345e56d-5ba2-5161-99c7-0bfe3e89935a",
+      "objects": [
+        "auto-building-d345e56d-5ba2-5161-99c7-0bfe3e89935a"
+      ],
+      "code": "access.no_mapped_door",
+      "reason": "Kontūre nepažymėtos pėsčiųjų durys. Patikrinti pastato paskirtį ir įėjimus pagal šaltinį. Kontūras ties brėžinio riba.",
+      "x": 110.8509,
+      "y": 298.002,
+      "view": "#view=103.0690,290.3180,17.7700,15.4340"
+    }
+  ]
+}
