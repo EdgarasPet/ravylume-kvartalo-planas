@@ -126,6 +126,19 @@
       stroke-linejoin: round;
       stroke-linecap: round;
     }
+    /* K62. The surveyed green guide is superseded by the continuous curb
+       along the extended promenade, including its flush cycle opening. */
+    #rv-plan-canvas:has(> g[data-object-id="k62-west-lawn"]) g[data-object-id="7b019244-b700-4ebf-a685-b844a9a10e74"] {
+      display: none;
+    }
+    /* The former drive under the two paver bands acts only as a subpixel
+       backing. Match it to the shared bond to avoid a dark hairline. */
+    #rv-plan-canvas:has(> g[data-object-id="k62-west-lawn"]) g[data-object-id="3453c0fe-c9e8-46e5-bf61-d45e75abd9e8"] > path:last-child {
+      fill: #c9c0ab;
+      stroke: #c9c0ab;
+      stroke-width: .035;
+      vector-effect: none;
+    }
     /* Retain the visible projections and parapets with a scale-aware rim. */
     #rv-plan-canvas g[data-object-id]:has(> path:last-child:nth-of-type(2)[fill="none"][vector-effect="non-scaling-stroke"]:is([stroke="#989b96"],[stroke="#b8bbb0"],[stroke="rgb(150, 159, 158)"])) > path[fill="none"] {
       vector-effect: none;
@@ -1295,9 +1308,7 @@
     let selectedZone = null;
     let boundaryVisible = true;
     let isZoneFit = false;
-    const full = { x: 52.879128461057256, y: 218.07452327299706, span: 208 };
     const minSpan = 5;
-    const maxSpan = 500;
     const cameraKey = 'ravylume-simple-plan-camera';
     let camera = { x: 91.9490295878069, y: 273.8105184532116, span: 64.44008663905527 };
     let isFull = false;
@@ -1307,6 +1318,23 @@
     const clamp = value => Math.max(minSpan, Math.min(maxSpan, value));
     const bounds = () => canvas.getBoundingClientRect();
     const aspect = () => { const r = bounds(); return r.width / Math.max(1, r.height); };
+    // The survey disk remains a clip for the original drawing only. Do not
+    // fit canvas.getBBox(), which includes source artwork hidden by that clip.
+    const fullFrame = () => {
+      const ratio = Math.max(.01, aspect());
+      if (!canvas.querySelector?.('[data-object-id="k62-west-lawn"]')) {
+        return { x: 52.879128461057256, y: 218.07452327299706, span: 208 / Math.min(1, ratio) };
+      }
+      const [left, top, right, bottom] = [-106, 113, 152.88, 318.08];
+      const margin = 4;
+      return { x: (left + right) / 2, y: (top + bottom) / 2,
+        span: Math.max(bottom - top + 2 * margin, (right - left + 2 * margin) / ratio) };
+    };
+    let full = fullFrame(), maxSpan = Math.max(500, full.span);
+    const refitFrame = () => {
+      full = fullFrame();
+      maxSpan = Math.max(500, full.span);
+    };
     const dimensions = () => ({ w: camera.span * aspect(), h: camera.span });
     const cameraUrl = () => {
       const { w, h } = dimensions();
@@ -1645,7 +1673,7 @@
     const showFull = () => {
       isFull = true;
       isZoneFit = false;
-      camera = { x: full.x, y: full.y, span: full.span / Math.min(1, aspect()) };
+      camera = { ...full };
       draw();
       status.textContent = 'Rodomas visas kvartalo planas.';
     };
@@ -1798,13 +1826,15 @@
       }
     });
     if (typeof ResizeObserver === 'function') new ResizeObserver(() => {
+      refitFrame();
       if (isFull) showFull(); else if (isZoneFit) fitZone(); else if (fitTrace) fitTrace(); else draw();
       beginGesture();
     }).observe(canvas);
     // Restore only the camera; the drawing always comes from the published release.
     try {
       const saved = JSON.parse(sessionStorage.getItem(cameraKey));
-      if (saved && [saved.x, saved.y, saved.span].every(Number.isFinite) && saved.span >= minSpan && saved.span <= maxSpan) {
+      if (saved && [saved.x, saved.y, saved.span].every(Number.isFinite) && saved.span >= minSpan &&
+          (saved.span <= maxSpan || saved.isFull === true)) {
         camera = { x: saved.x, y: saved.y, span: saved.span }; isFull = !!saved.isFull;
         selectedZone = zonesByCode.get(saved.zone) || null;
         boundaryVisible = saved.boundaryVisible !== false;
@@ -1818,7 +1848,11 @@
       const box = value ? value.split(',').map(Number) : [];
       // Older audit links describe a 6 × 4 m detail. Keep the centre even
       // when the requested view is closer than the camera can zoom.
-      const validView = box.length === 4 && box.every(Number.isFinite) && box[2] > 0 && box[3] > 0 && box[3] <= maxSpan;
+      // On a narrow phone the full plan can have a taller span than on the
+      // receiving screen. Refit a full link to this viewport on every load.
+      const requestedFull = fragment.get('full') === '1';
+      const validView = box.length === 4 && box.every(Number.isFinite) && box[2] > 0 && box[3] > 0 &&
+        (box[3] <= maxSpan || requestedFull);
       if (fragment.has('zone')) {
         const previousZone = selectedZone?.code;
         selectedZone = zonesByCode.get(fragment.get('zone')) || null;
@@ -1826,9 +1860,9 @@
         if (!selectedZone) isZoneFit = false;
       } else if (validView) selectedZone = null;
       renderZone();
-      if (validView) {
-        camera = { x: box[0] + box[2] / 2, y: box[1] + box[3] / 2, span: clamp(box[3]) };
-        isFull = fragment.get('full') === '1';
+      if (validView || requestedFull) {
+        if (!requestedFull) camera = { x: box[0] + box[2] / 2, y: box[1] + box[3] / 2, span: clamp(box[3]) };
+        isFull = requestedFull;
         isZoneFit = false;
       } else if (fragment.has('zone') && selectedZone) fitZone();
     };
@@ -1912,7 +1946,8 @@
         root.dataset.mapHash = activeMapHash;
         root.dataset.revision = release.revision;
         rememberRelease(release.build_time);
-        draw();
+        refitFrame();
+        if (isFull) showFull(); else draw();
         if (reloadRoute) auditButton.click();
         status.textContent = 'Planas atnaujintas. Priartinimas ir žiūrima vieta išsaugoti.';
       } catch (_) {

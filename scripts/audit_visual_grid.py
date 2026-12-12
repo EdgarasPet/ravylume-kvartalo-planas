@@ -31,18 +31,43 @@ def cameras(cx, cy, radius):
             for i in range(n) for j in range(n)}
 
 
+def western_grid(frame):
+    """Cover the rectangular extension plus a 50 cm overlap at the join."""
+    from shapely import Point, box
+
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from map_engine.west_approach import _extent
+
+    cx, cy, r = frame
+    footprint = _extent().difference(Point(cx, cy).buffer(r - .5, quad_segs=512))
+    poses = cameras(-26.5, 196, 80)
+    x, y = poses["r00c00"][:2]
+    reach = round(len(poses)**.5) * PITCH
+    margin = (SIZE - PITCH) / 2
+    coverage = box(x+margin, y+margin, x+margin+reach, y+margin+reach)
+    if not coverage.covers(footprint):
+        raise ValueError("Western outline has grown past its cameras")
+    return poses, footprint
+
+
 def sample_pixels(array, pose, frame, background):
-    """Count background strictly inside the circle, once per point, excluding AA edges."""
+    """Count background strictly inside the active footprint, once per point, excluding AA edges."""
     import numpy as np
     x, y, w, h = pose
-    cx, cy, r = frame
     height, width = array.shape[:2]
     dx, dy = w / width, h / height
     left = x + (np.arange(width) + .5) * dx
     top = y + (np.arange(height) + .5) * dy
     core = ((np.abs(left - x - w / 2) < PITCH / 2)[None, :] &
             (np.abs(top - y - h / 2) < PITCH / 2)[:, None])
-    inside = (left - cx) ** 2 + (top[:, None] - cy) ** 2 < (r - 2 * max(dx, dy)) ** 2
+    inset = 2 * max(dx, dy)
+    if isinstance(frame, tuple):
+        cx, cy, r = frame
+        inside = (left - cx) ** 2 + (top[:, None] - cy) ** 2 < (r - inset) ** 2
+    else:
+        from shapely import contains_xy
+        inside = contains_xy(frame.buffer(-inset), left, top[:, None])
     dark = inside & core
     for channel, value in enumerate(background):
         dark &= np.abs(array[:, :, channel].astype('int16') - value) <= 3
@@ -196,17 +221,38 @@ def main():
     parser.add_argument("--out", default="visual-grid", type=folder)
     parser.add_argument("--compare", type=folder)
     parser.add_argument("--max-background", type=int, help="Fail above this number of background pixels")
+    parser.add_argument("--sector", choices=("all", "district", "west"), default="all")
     args = parser.parse_args()
     frame = district()
-    report = capture(args.out, cameras(*frame), frame, args.compare)
-    print(f"{report['frames']} frames, {len(report['gaps'])} for review, "
-          f"{report['review_pixels']} background pixels. {args.out / 'report.json'}")
-    for key, issue in report["gaps"].items():
-        print(f"{key} {issue['pixels']} px, bounds {issue['bounds']}")
-    if report["finishes"]["failures"]:
-        print(report["finishes"]["failures"][:10])
-        return 1
-    return int(args.max_background is not None and report["review_pixels"] > args.max_background)
+    jobs = []
+    if args.sector != "west":
+        jobs.append((args.out, cameras(*frame), frame, args.compare))
+    if args.sector != "district":
+        if ET.parse(ROOT / "planas/map.svg").find('.//*[@data-object-id="k62-west-lawn"]') is None:
+            if args.sector == "west":
+                parser.error("No western extension in this drawing")
+        else:
+            poses, mask = western_grid(frame)
+            standalone = args.sector == "west"
+            out = args.out if standalone else args.out / "west"
+            previous = args.compare
+            if previous and not standalone:
+                # The K61 baseline predates the additional area.
+                previous = previous / "west" if (previous / "west").is_dir() else None
+            jobs.append((out, poses, mask, previous))
+    failed = False
+    for output, poses, mask, previous in jobs:
+        report = capture(output, poses, mask, previous)
+        print(f"{report['frames']} frames, {len(report['gaps'])} for review, "
+              f"{report['review_pixels']} background pixels. {output / 'report.json'}")
+        for key, issue in report["gaps"].items():
+            print(f"{key} {issue['pixels']} px, bounds {issue['bounds']}")
+        if report["finishes"]["failures"]:
+            print(report["finishes"]["failures"][:10])
+            failed = True
+        if args.max_background is not None and report["review_pixels"] > args.max_background:
+            failed = True
+    return int(failed)
 
 
 if __name__ == "__main__":

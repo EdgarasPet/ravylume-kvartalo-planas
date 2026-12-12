@@ -60,6 +60,8 @@ function fixture(responses, initial = {}) {
   };
   const canvas = node('svg');
   canvas.children = ['old'];
+  canvas.querySelector = selector => selector === '[data-object-id="k62-west-lawn"]' &&
+    (canvas.children[0] === 'old' ? initial.west : canvas.children[0]?.key === 'k62-west-lawn') ? {} : null;
   canvas.getBoundingClientRect = () => ({ left: 0, top: 0, width, height });
   canvas.replaceChildren = (...children) => { canvas.children = children; replaces++; };
   const controls = {
@@ -96,7 +98,8 @@ function fixture(responses, initial = {}) {
           : id === 'rv-plan-canvas' && text.includes('id="rv-plan-canvas"') ? {} : null };
       }
       return { querySelector: () => null, documentElement: {
-        localName: 'svg', namespaceURI: 'http://www.w3.org/2000/svg', childNodes: [{ key: 'new' }],
+        localName: 'svg', namespaceURI: 'http://www.w3.org/2000/svg',
+        childNodes: [{ key: text.includes('data-object-id="k62-west-lawn"') ? 'k62-west-lawn' : 'new' }],
         querySelector: selector => selector === '[data-object-id]' ? {} : null, querySelectorAll: () => []
       } };
     }
@@ -130,6 +133,51 @@ function fixture(responses, initial = {}) {
 const tests = [];
 const test = (name, callback) => tests.push({ name, callback });
 const close = (actual, expected, message) => assert.ok(Math.abs(actual - expected) < .00001, message || `${actual} != ${expected}`);
+
+test('Full plan fits the western extension in landscape and portrait, including a shared phone view', async () => {
+  const f = fixture([manifest(oldHash)], {west:true});
+  await settle();
+  f.controls['[data-map-action="full"]'].listeners.click();
+  const check = (v, span) => {
+    const [x,y,w,h] = v.root.dataset.viewBox.split(',').map(Number);
+    close(x + w/2, 23.44);
+    close(y + h/2, 215.54);
+    close(h, span);
+    assert.ok(x <= -109.99999 && y <= 109.00001 && x + w >= 156.87999 && y + h >= 322.07999);
+  };
+  check(f,213.08);
+  f.resize(360,820);
+  check(f,266.88*820/360);
+  f.flushViewLink();
+  const shared = fixture([manifest(oldHash)], {west:true,url:f.location.href});
+  await settle();
+  check(shared,213.08);
+  f.controls['[data-map-action="in"]'].listeners.click();
+  close(Number(f.root.dataset.viewSpan),266.88*820/360/1.5);
+  f.resize(900,600);
+  close(Number(f.root.dataset.viewSpan),266.88*820/360/1.5);
+});
+
+test('Live SVG replacement refits only full-plan cameras and restores the original disk on rollback', async () => {
+  const expanded = svg.replace('"new"', '"k62-west-lawn"');
+  const f = fixture([manifest(oldHash)], {url:'https://example.test/planas/#full=1'});
+  await settle();
+  const disk = f.root.dataset.viewBox;
+  close(Number(f.root.dataset.viewSpan),208);
+  f.responses.push(manifest(sha256(expanded),viewer,3000),asset(expanded));
+  await f.run();
+  close(Number(f.root.dataset.viewSpan),213.08);
+  f.responses.push(manifest(svgHash,viewer,4000),asset());
+  await f.run();
+  assert.equal(f.root.dataset.viewBox,disk);
+  f.controls['[data-map-action="in"]'].listeners.click();
+  const manual = f.root.dataset.viewBox;
+  f.responses.push(manifest(sha256(expanded),viewer,5000),asset(expanded));
+  await f.run();
+  assert.equal(f.root.dataset.viewBox,manual);
+  f.root.listeners.keydown({key:'Home',preventDefault(){}});
+  close(Number(f.root.dataset.viewSpan),213.08);
+});
 
 test('optional entrance notes survive a drawing refresh without moving the camera or changing the work boundary', async () => {
   const f = fixture([manifest(), asset()], { url: 'https://example.test/planas/#zone=KL-Z001&view=50,260,30,20' });

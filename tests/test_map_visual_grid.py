@@ -2,10 +2,24 @@
 import unittest
 from importlib.util import find_spec
 
-from scripts.audit_visual_grid import cameras, folder, sample_pixels
+from scripts.audit_visual_grid import cameras, folder, sample_pixels, western_grid
 
 
 class CameraGridTest(unittest.TestCase):
+    def test_west_mask_includes_join_but_excludes_blank_corner(self):
+        import numpy as np
+        poses, mask = western_grid((52.879, 218.075, 100))
+        self.assertEqual(len(poses), 100)
+        bg = [32, 43, 45]
+        image = np.full((180, 180, 3), 130, dtype="uint8")
+        image[25:28, 20:22] = bg
+        self.assertIsNone(sample_pixels(image, poses["r00c00"], mask, bg))
+        image[120:123, 130:132] = bg
+        self.assertEqual(sample_pixels(image, poses["r00c00"], mask, bg)["pixels"], 6)
+        image[:] = 130
+        image[90, 90] = bg
+        self.assertEqual(sample_pixels(image, [-56, 209, 18, 18], mask, bg)["pixels"], 1)
+
     def test_metric_coverage_and_neighbour_overlap(self):
         poses = cameras(52.879, 218.075, 100)
         self.assertEqual(len(poses), 169)

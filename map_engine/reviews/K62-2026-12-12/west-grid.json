@@ -1,0 +1,23 @@
+{
+  "map_hash": "24f202f3d7a24224206c88ecdd1aa2ea15916ab08760cc35ac425348b77c214c",
+  "viewer_hash": "1ed3775561d596b8e9fc62559cb9491869873cad1b48112f20c33776030d731f",
+  "frames": 100,
+  "finishes": {
+    "lawns": 3,
+    "crowns": 44,
+    "leaves": 48,
+    "roofs": 11,
+    "doors": 11,
+    "parking_panels": 27,
+    "square_ends": 36,
+    "failures": []
+  },
+  "background": [
+    32,
+    43,
+    45
+  ],
+  "gaps": {},
+  "review_pixels": 0,
+  "changed_pixels": {}
+}

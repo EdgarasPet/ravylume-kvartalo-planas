@@ -2,10 +2,10 @@
   "schema_version": 1,
   "engine_version": "1.1.0",
   "phase": "map_work",
-  "current_task": "K61 · Liepojos stotelė. 3 išilginės vietos ir tiesus prieigos kraštas, įkrovimas šešioms vietoms, apvali skiriamoji veja. Bortų ir ženklinimo patikros. Vaizdai map_engine/reviews/K61-2026-12-12.",
+  "current_task": "K62 · Vakarų jungtis prie Vasaros estrados. 1,13 ha, trinkelių alėja, P. Lideikio g. 2 įvaža su 3 patikrintais pjūviais, dviračių takas ir 37 medžiai. Žr. map_engine/reviews/K62-2026-12-12.",
   "current_zone": "whole-district",
-  "next_action": "K62 · Tikslinti praėjimą už įkroviklių ir borto aukštį prie stotelės pagal gatvės vaizdą. Liko trys slenksčiai, rytinio stogo sandūra, 38898 ties taku ir 38737 grupės aukštis. SW 11–19 patikrinti atskiru modeliu su numanomomis manevrų zonomis. Plečiant kvartalą perkelti salelę į tikrą vietą.",
-  "checkpoint_map_hash": "21485d8202b50fcf53f48afb95273cccad7eee547782f296dc86fcaf75fc5822",
+  "next_action": "K63 · Tęsti alėją iki estrados prieigų ir patikslinti pervažą gatvės vaizdu. Patikrinti devynių SW 11–19 vietų atbulinių manevrų ribas. Atskirai tikslinti 38898 ties taku, 38737 grupės aukštį, rytinio stogo sandūrą, tris slenksčius ir stotelės borto aukštį. Plečiant kvartalą perkelti salelę į tikrą vietą.",
+  "checkpoint_map_hash": "24f202f3d7a24224206c88ecdd1aa2ea15916ab08760cc35ac425348b77c214c",
   "bootstrap": {
     "original_map_hash": "7dcd4dc8b851a4c6485dda778406c1d1fdd3bce50095d34400d1081fd97ca63b",
     "geometry_changes_authorized": false,

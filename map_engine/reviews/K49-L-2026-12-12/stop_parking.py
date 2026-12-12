@@ -17,7 +17,7 @@ sys.path.insert(0, str(HERE.parents[2]))
 from map_engine import cycle_passages, walk_routes
 from map_engine import parking_quality as pq
 from map_engine.geometry import IDENTITY
-from map_engine.surface_quality import _shape
+from map_engine.surface_quality import _shape, court_bond_use
 
 K48 = HERE.parent / "K48-2026-12-12"
 spec = importlib.util.spec_from_file_location("parking48", K48 / "parking48-both-verify.py")
@@ -87,7 +87,7 @@ def rows(root):
             if part == "parking-surface" or (
                 not part
                 and node.get("fill") == "url(#court-bond)"
-                and group.get("data-kind") != "paved-surface"
+                and court_bond_use(group.get("data-kind"), part) == "parking"
             ):
                 for p in pq._parts(node):
                     if p.area > 6:

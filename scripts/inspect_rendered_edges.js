@@ -12,7 +12,44 @@
       errors.push([flight.closest('[data-object-id]')?.dataset.objectId, 'open-stair-bed']);
   }
   const verge = canvas.querySelector('[data-object-id="k58-centre-west-lawn"] path');
-  if (verge) {
+  if (canvas.querySelector('[data-object-id="k62-west-lawn"]')) {
+    // At K62 the old triangular tip is a two-ended flush cycle gate.
+    // The survey verge now comprises several patches further north. Check
+    // both actual kerb pairs at the gate and the entire clear crossing.
+    const faces = key => [...canvas.querySelectorAll(
+      `[data-object-id="${key}"] > path[stroke="#bcb9ae"]`)];
+    const inner = faces('k62-west-inner-edges');
+    const lip = faces('9a4323fa-6c5d-4d1a-9335-e5352f3bc4c9');
+    const street = faces('k62-west-edges');
+    const ends = lines => lines.flatMap(p => [p.getPointAtLength(0),p.getPointAtLength(p.getTotalLength())]);
+    const dist = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+    const joins = [];
+    for (const [edge,x,y] of [[street,-46.96,224.02],[lip,-44.85,225.45]]) {
+      const terminal = ends(edge).find(p => dist(p,{x,y}) < .10);
+      // A butt joint seats inside the 150 mm return.
+      if (!terminal || !ends(inner).some(p => dist(p,terminal) < .075))
+        errors.push(['k62-west-inner-edges','detached-cycle-return',x,y]);
+      else joins.push(terminal);
+    }
+    const land = [...canvas.querySelectorAll('[data-object-id="k58-centre-west-lawn"] path')];
+    const gate = [...canvas.querySelectorAll('[data-object-id="k62-west-flush-gates"] path')];
+    if (!land.length || joins.length !== 2 || Math.abs(dist(...joins)-2.5) > .10)
+      errors.push(['k62-west-flush-gates','missing-or-tapered-entrance']);
+    for (let i=-10;i<=10;i++) {
+      const t=i*.1;
+      const pt=new DOMPoint(-45.55+.86*t,224+.49*t);
+      if (!gate.some(p=>p.isPointInFill(pt)) || land.some(p=>p.isPointInFill(pt)))
+        errors.push(['k62-west-flush-gates','missing-landing',i]);
+    }
+    for (const p of [...inner,...lip,...street]) {
+      for (let i=0;i<=20;i++) {
+        const t=i/20;
+        for (const s of [-.9,0,.9])
+          if (p.isPointInStroke(new DOMPoint(-45.93-3.47*t+.748*s,224.82+3.91*t+.664*s)))
+            errors.push(['k62-west-edges','kerb-across-cycle-gate',i]);
+      }
+    }
+  } else if (verge) {
     const tip = verge.getPointAtLength(0);
     const found = [...canvas.querySelectorAll('path[data-rv-verge-end]')].some(path =>
       [0,path.getTotalLength()].some(distance => {
