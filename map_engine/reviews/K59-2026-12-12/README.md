@@ -13,7 +13,9 @@ Visų 13 eilučių vaizdai peržiūrėti dalimis, įtartinos vietos dar kartą t
 - `r06c01` pagalbinė apkirpta ištisinės juostos kopija turėjo seną kontūrą. Dėl to 12 cm linija ties įvaža pastorėdavo iki maždaug 21,6 cm. [Ženklinimo generatorius](../../marking_approach.py) tikrina visas tiesiogiai susietas kopijas ir įtraukia jų pataisas į tą pačią užklausą, išsaugodamas apkirpimą. Variantas `draft-20261212T095354Z-1d46bcf7109344db`, vienas veiksmas, įrašas `event-20261212T095645Z-5ad1767068ac4918`.
 - `r11c07` dviejų vejų lajos tekstūra dengė vėliau nutiestą įstrižą taką. Dabar kiekvieno pjūvio lapai lieka tame pačiame sluoksnyje kaip jų laja. [Naršyklės patikra](../../../scripts/inspect_rendered_edges.js) aptinka ir trūkstamą lajos dalį, ir lapijos sluoksnį ne savo vietoje.
 
-Skirtingos GEOS versijos kartais pradeda tą patį uždarą dviračio rato kontūrą nuo skirtingo taško. Prieš supaprastinimą suvienodinama viršūnių apėjimo kryptis ir pradžia. Sena pradžia naudojama tik tada, kai ta viršūnė tebėra naujame kontūre SVG tikslumu. Patikros paklaidos nepakeistos. [Testas](../../../tests/test_map_cycle_corridor.py) pakeičia taškų eilę ir atskirai patikrina, kad realus 1 cm poslinkis būtų aptiktas.
+Pakartotinai generuojant ženklinimą, kelio dangos riba tikrinama SVG tikslumu (0,00001 m). Prie pietinės įvažos skaičiavimuose buvo likusi siauresnė už šį žingsnį vidinė siūlė. Iki jos skaičiuotas 0 m tarpas nuo simbolio, iki matomos ribos toje pačioje bandomoje padėtyje lieka 11,4 cm. Dabar siūlė nekeičia ženklinimo. Pietinėje prieigoje išlaikyta peržiūrėta 3,5 m padėtis nuo įvažos, nes iki punktyro čia lieka apie 75 cm vietoje 33 cm. Tai brėžinio pasirinkimas, vietoje nematuota.
+
+Skirtingose GEOS aplinkose uždarų žiedų apėjimas gali skirtis. Dabar kontūras supaprastinamas tarp išlikusių viršūnių, kurių vieta sutampa su nauju skaičiavimu SVG tikslumu. Senos koordinatės neperkeliamos. [Patikros](../../../tests/test_map_cycle_corridor.py) atskiria skaičiavimo siūlę nuo 5 cm angos, aptinka ir 1 cm poslinkį, papildomą išlinkį bei naują skylę. Leistinos nuokrypių ribos nepakeistos.
 
 ## Matomi pakeitimai
 

@@ -74,35 +74,48 @@ def same_finish(a, b):
 
 
 def stable_paint(geometry, previous=None):
-    """Align the simplifier's start vertex without importing any old coordinates.
+    """Simplify the new stencil between matching SVG vertices.
 
-    GEOS can rotate closed rings on union. A different first point changes
-    which vertices survive simplification on a wheel. Snap at SVG precision,
-    then canonicalize winding and order. For an existing stencil, prefer its
-    ring start only if that vertex is still present in the new geometry.
+    Closed-ring simplification can choose a different subset of wheel vertices
+    on a different GEOS build. Use old points only as keys into the new ring.
+    Every span is regenerated, so new bends, holes and moved vertices survive.
     """
-    starts = set()
+    anchors = set()
     if previous is not None and previous.get("fill") == PAINT:
-        starts = {pts[0] for pts, closed in _linear_paths(previous.get("d", ""))
-                  if closed and pts}
+        anchors = {pt for pts, closed in _linear_paths(previous.get("d", ""))
+                   if closed for pt in pts}
 
-    def rotate(ring):
+    def simplify_ring(ring):
         points = list(ring.coords)[:-1]
-        for i, (x, y) in enumerate(points):
-            if (round(x, 5), round(y, 5)) in starts:
-                return points[i:] + points[:i]
-        return points
+        cuts = [i for i, (x, y) in enumerate(points)
+                if (round(x, 5), round(y, 5)) in anchors]
+        if len(cuts) < 3:
+            return ring.simplify(SIMPLIFY_M).coords
+        points.extend(points[:cuts[0] + 1])
+        result = []
+        for start, stop in itertools.pairwise(cuts + [len(points) - 1]):
+            span = points[start:stop + 1]
+            if len(span) > 2:
+                span = list(LineString(span).simplify(SIMPLIFY_M).coords)
+            result.extend(span[:-1])
+        return result
 
     paint = normalize(set_precision(geometry, 0.00001))
-    return MultiPolygon([
-        Polygon(rotate(p.exterior), [rotate(ring) for ring in p.interiors])
+    if not anchors:
+        return paint.simplify(SIMPLIFY_M)
+    simplified = MultiPolygon([
+        Polygon(simplify_ring(p.exterior), [simplify_ring(r) for r in p.interiors])
         for p in get_parts(paint)
     ])
+    if simplified.is_valid:
+        return simplified
+    # Close neighbours may need joint, topology-preserving simplification.
+    return paint.simplify(SIMPLIFY_M)
 
 
-def area(geom, fill):
+def area(geom, fill, *, simplify=True):
     pieces = []
-    simplified = geom.simplify(SIMPLIFY_M, preserve_topology=True)
+    simplified = geom.simplify(SIMPLIFY_M, preserve_topology=True) if simplify else geom
     if not set_precision(simplified, 0.00001, mode="pointwise").is_valid:
         simplified = set_precision(simplified, 0.00001)
     for poly in get_parts(simplified):
@@ -258,6 +271,11 @@ def glyph(axis, s, sign):
         ]
     )
     return union_all(parts)
+
+
+def paint_surface(cover):
+    """Use the drawable surface. A sub-grid cut is not a new kerb."""
+    return set_precision(cover, 0.00001)
 
 
 def place_glyph(axis, station, direction, cover, markings):
@@ -808,29 +826,32 @@ def proposal(data):
         cover = (
             tracks[0][1] if not i else union_all([bridge, tracks[1][1], tracks[2][1]])
         )
+        surface = paint_surface(cover)
         if i:
-            for axis, _, _ in tracks[1:]:
+            # At the south approach retain the reviewed 3.5 m layout. This
+            # leaves 75 cm to the dash instead of 33 cm at the default 4 m.
+            for (axis, _, _), end_inset in zip(tracks[1:], (3.5, 4), strict=True):
                 for station, direction in [
                     (4, 1),
                     (8, -1),
                     (axis.length - 8, 1),
-                    (axis.length - 4, -1),
+                    (axis.length - end_inset, -1),
                 ]:
-                    bike = place_glyph(axis, station, direction, cover, markings)
+                    bike = place_glyph(axis, station, direction, surface, markings)
                     markings = markings.union(bike)
         else:
             axis = tracks[0][0]
             station = axis.project(Point(from_photo([(204, 332)])[0]))
-            markings = markings.union(place_glyph(axis, station, 1, cover, markings))
+            markings = markings.union(place_glyph(axis, station, 1, surface, markings))
             # The opposite, west-facing stencil is also visible at the fork
             # in the registered 2024 ortho. Its precise station is schematic.
             branch = fork_axis(axis, tracks[0][2][2], WIDTH, towards_start=True)
-            markings = markings.union(place_glyph(branch, 1.0, -1, cover, markings))
+            markings = markings.union(place_glyph(branch, 1.0, -1, surface, markings))
         if not cover.buffer(0.001).contains(markings):
             raise ValueError("Paint outside cycle surface")
         previous = groups.get(NAME, ())
         old = previous[len(elements)] if len(previous) > len(elements) else None
-        elements.append(area(stable_paint(markings, old), PAINT))
+        elements.append(area(stable_paint(markings, old), PAINT, simplify=False))
     # Tallies and road obstacles are derived from the actual drawing.
 
     street_finish = union_all([t[1] for t in tracks]).intersection(road)

@@ -20,6 +20,8 @@ from map_engine.cycle_corridor import (
     glyph,
     measurements,
     mouth,
+    paint_surface,
+    place_glyph,
     profile,
     proposal,
     rectangle,
@@ -115,9 +117,28 @@ class CycleCorridorTests(unittest.TestCase):
             self.assertGreater(route["walk"]["samples"], 45)
             self.assertGreaterEqual(route["walk"]["min_m"], 1.50)
             self.assertGreaterEqual(route["after"][0], WIDTH - 0.001)
-        self.assertEqual(
-            [(op["object_id"], op.get("target")) for op in req["operations"]], []
-        )
+        # Report the location, not the entire SVG, if a platform diverges.
+        for op in req["operations"]:
+            target = op.get("target", [])
+            if op["object_id"] != NAME or not target or "d" not in op.get("attributes", {}):
+                self.fail(f"Unexpected {op['op']} on {op['object_id']} {target}")
+            old = ET.fromstring(svg).find(f".//*[@data-object-id='{NAME}']")[target[0]]
+            before = self.outline(old.get("d"))
+            after = self.outline(op["attributes"]["d"])
+            delta = before.symmetric_difference(after)
+            self.fail(f"{NAME} {target} differs at {delta.bounds}, "
+                      f"mean shift {delta.area / before.length:.7f} m, "
+                      f"max {before.boundary.hausdorff_distance(after.boundary):.7f} m, "
+                      f"parts {len(getattr(before, 'geoms', [before]))} -> "
+                      f"{len(getattr(after, 'geoms', [after]))}")
+
+    def outline(self, d):
+        result = Polygon()
+        for points, closed in _linear_paths(d):
+            ring = Polygon(points)
+            self.assertTrue(closed and ring.is_valid, f"Bad contour at {ring.bounds}")
+            result = result.symmetric_difference(ring)
+        return result
 
     def test_exported_cycle_finish_respects_each_lawn(self):
         svg = ET.parse(Path(__file__).resolve().parents[1] / "planas/map.svg")
@@ -165,10 +186,36 @@ class CycleCorridorTests(unittest.TestCase):
             for p in reversed(get_parts(bike))
         ])
         for previous in (None, old):
-            first = area(stable_paint(bike, previous), PAINT)
-            self.assertEqual(first, area(stable_paint(rotated, previous), PAINT))
-        moved = ET.fromstring(area(stable_paint(translate(bike, xoff=.01), old), PAINT))
+            first = area(stable_paint(bike, previous), PAINT, simplify=False)
+            self.assertEqual(first, area(stable_paint(rotated, previous), PAINT, simplify=False))
+        moved = ET.fromstring(area(stable_paint(translate(bike, xoff=.01), old), PAINT, simplify=False))
         self.assertFalse(same_finish(old.attrib, moved.attrib))
+
+    def test_subgrid_join_is_not_a_kerb_but_an_actual_opening_is(self):
+        axis = LineString([(0, 0), (12, 0)])
+        def surface(gap):
+            return paint_surface(Polygon([
+                (0, -1.25), (12, -1.25), (12, 1.25),
+                (6 + gap, 1.25), (6 + gap, 0), (6, 0), (6, 1.25), (0, 1.25),
+            ]))
+
+        expected = glyph(axis, 6, 1)
+        self.assertTrue(place_glyph(axis, 6, 1, surface(1e-10), Polygon()).equals(expected))
+        actual = surface(.05)
+        displaced = place_glyph(axis, 6, 1, actual, Polygon())
+        self.assertFalse(displaced.equals(expected))
+        self.assertGreaterEqual(displaced.distance(actual.boundary), .10)
+
+    def test_paint_reuses_only_surviving_vertices_and_preserves_new_bends(self):
+        old = ET.fromstring(area(Polygon([(0, 0), (1, 0), (2, 0), (2, 1), (0, 1)]),
+                                 PAINT, simplify=False))
+        aligned = Polygon([(2, 1), (2, 0), (1.5, 0), (1, 0), (0, 0), (0, 1)])
+        result = stable_paint(aligned, old)
+        self.assertIn((1, 0), list(result.geoms[0].exterior.coords))
+        self.assertNotIn((1.5, 0), list(result.geoms[0].exterior.coords))
+        new = Polygon([(0, 0), (1, .01), (1.5, -.01), (2, 0), (2, 1), (0, 1)],
+                      [[(.2, .2), (.4, .2), (.4, .4), (.2, .4)]])
+        self.assertTrue(stable_paint(new, old).equals(new))
 
     def test_rounding_an_acute_tip_does_not_export_a_retraced_edge(self):
         source = Polygon([(0, 0), (3, 0), (3, 2), (1.000001, 2), (1, 4), (1, 2), (0, 2)])
