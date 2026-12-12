@@ -1,4 +1,5 @@
 import unittest
+from xml.etree import ElementTree as ET
 
 from scripts.audit_rendered_edges import release_errors, summarize
 
@@ -79,6 +80,25 @@ class BrowserAuditTests(unittest.TestCase):
         self.assertIn(['a','door-frame-depth'], check(dict(door, depth=.15)))
         quality['openings'][0]['status'] = 'unsupported'
         self.assertIn(['a','door-approach-unchecked'], check(door))
+
+    def test_covered_frame_projection_is_checked_separately_from_route_axis(self):
+        manifest = dict(map_hash="ok")
+        door = dict(id='a', profile='covered', axis=[10,4,12,4], depth=.2)
+        ref = dict(door, mounted=True, status='ok', surfaces=['recess', 'landing', 'stairs'])
+        quality = dict(manifest, ok=True, openings=[ref])
+        attrs = {'data-door-projection':'1.5', 'data-flight-ref':'stairs', 'data-landing-ref':'landing'}
+
+        def check(axis, **changes):
+            return release_errors(dict(openings=[dict(door, axis=axis)]), quality, manifest, {},
+                                  door_sources={'a':ET.Element('g', dict(attrs, **changes))})
+
+        self.assertEqual(check([10,2.5,12,2.5]), [])
+        self.assertEqual(ref['axis'], [10,4,12,4])
+        for bad in ([10,4,12,4], [10,5.5,12,5.5], [10.01,2.5,12,2.5]):
+            self.assertIn(['a','door-frame-mismatch'], check(bad))
+        for changed in ({'data-flight-ref':'other'}, {'data-door-projection':'nan'},
+                        {'data-door-projection':'-1.5'}, {'data-door-projection':'bad'}):
+            self.assertIn(['a','door-frame-mismatch'], check([10,2.5,12,2.5], **changed))
 
     def test_release_requires_matching_notes_and_measurement_coverage(self):
         manifest = dict(map_hash="v1")

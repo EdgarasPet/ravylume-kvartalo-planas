@@ -15,7 +15,9 @@ import shapely as S
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from map_engine import building_quality, entrance_inventory, patches
+from map_engine import building_quality, entrance_inventory, patches, route_obstacles, walk_routes
+from map_engine.entrance_quality import SEAM, _entry_profile, _world
+from map_engine.surface_quality import _shape
 from map_engine.street_section import generate
 from map_engine.topology import GROUND, Topology
 
@@ -25,12 +27,13 @@ def require(ok, detail):
         raise ValueError(detail)
 
 
-# K64 drawing, independent of the regenerated quality report.
+# K65 drawing, independent of the regenerated quality report.
 # Preserve each mapped opening, its physical host, profile and any matched
 # entrance feature. These are drawing identities, not surveyed door counts.
 MAXIMA = "auto-building-4425e20f-9a10-596f-b64f-b106df9a1b4f"
 CE1 = "auto-building-0682bbb0-a884-561b-8101-28094eec32c2"
 MARKET = "auto-building-0ce1c1fd-227b-5385-9dda-389efd43a6dc"
+KR51 = "74f21f99-48dd-4845-bbd0-9ed76a4af49f"
 PROTECTED_OPENINGS = {
     "liepojos12-market-door": (MARKET, "plain", "northwest-projection-neutral-d2-20261209"),
     "liepojos12-southwest-door": (MARKET, "plain", "liepojos12-southwest-landing"),
@@ -46,6 +49,8 @@ PROTECTED_OPENINGS = {
     "door-081E37ED": ("auto-building-cf6d1711-42bc-528d-9bf4-4a081d1ea2a3", "plain", None),
     "roof-ce1-access-east-door": (CE1, "covered", "roof-ce1-access-east"),
     "roof-ce1-access-west-door": (CE1, "covered", "roof-ce1-access-west"),
+    "kr51-west-door": (KR51, "covered", "kr51-west-recess"),
+    "kr51-east-door": (KR51, "covered", "kr51-east-recess"),
 }
 
 
@@ -64,6 +69,85 @@ def check_access(current, protected=PROTECTED_OPENINGS):
     unmatched = [c["id"] for c in current["cues"] if not c["doors"]]
     require(not unmatched, f"Review entrance features without matching doors: {unmatched}")
     return current["counts"]
+
+
+# Preserve the assignment separately from the SVG. A different flight on
+# the same route cannot compensate for a missing one at the threshold.
+PROTECTED_FLIGHTS = {
+    f"kr51-{side}-door": (f"kr51-{side}-landing", f"kr51-{side}-stairs",
+                          f"kr51-{side}-left", f"kr51-{side}-right", "court-north-continuous-apron")
+    for side in ("west", "east")
+}
+
+
+def check_flights(root, registry, openings):
+    """Replay raised approaches against the steps and side walls used for routing."""
+    groups = {g.get("data-object-id"): g for g in root.iter() if g.get("data-object-id")}
+    parents = {child: node for node in root.iter() for child in node}
+    shapes = {(key, role): area for key, role, area in route_obstacles.obstacles(root, registry)}
+    rows = {row["id"]: row for row in openings}
+    for key, (landing, stairs, left, right, target) in PROTECTED_FLIGHTS.items():
+        door = groups.get(key)
+        row = rows.get(key, {})
+        require(door is not None and door.get("data-landing-ref") == landing
+                and door.get("data-flight-ref") == stairs and landing in groups
+                and row.get("surfaces", [])[:3] == [PROTECTED_OPENINGS[key][2], landing, stairs],
+                f"{key}: lost or exchanged landing or stairs")
+        # A visible symbol may be projected to the exposed part of a landing.
+        # Neither the jambs nor the route origin can move with the symbol.
+        x, y, a, b = map(float, door.get("data-door-axis").split())
+        frame = S.LineString([(x, y), (a, b)])
+        normal = ((b - y) / frame.length, (x - a) / frame.length)
+        offset = float(door.get("data-door-projection", 0))
+        glyph = S.LineString([(px + offset * normal[0], py + offset * normal[1])
+                              for px, py in frame.coords]).buffer(.133, cap_style="flat")
+        platform = _entry_profile(groups[landing], parents, flight=False)
+        outline = groups[PROTECTED_OPENINGS[key][2]].find(".//{*}path")
+        recess = _shape(outline, _world(outline, parents)) if outline is not None else None
+        require(recess is not None and recess.buffer(SEAM).covers(frame)
+                and platform is not None and glyph.disjoint(recess) and platform.buffer(SEAM).covers(glyph),
+                f"{key}: projected door symbol outside visible landing")
+        route, level = row.get("route", {}), row.get("route_no_steps", {})
+        points = route.get("points", [])
+        count = route.get("lead_points", 0)
+        require(route.get("status") == "local" and route.get("target") == target
+                and 2 <= count < len(points) and "steps" in route.get("via", []),
+                f"{key}: lost local stair approach")
+        require(level.get("status") == "unresolved" and level.get("reason") == "threshold_steps"
+                and level.get("points") == [], f"{key}: incorrect step-free route")
+
+        # Use the actual intersection, independent of how many intermediate
+        # vertices are exported. The tail may not double back onto this flight.
+        flight = shapes.get((stairs, "steps"))
+        require(flight is not None, f"Missing stairs {stairs}")
+        run = S.line_merge(S.LineString(points[:count]).intersection(flight), directed=True)
+        tail = S.LineString(points[count-1:])
+        require(run.geom_type == "LineString" and run.length > 2 * walk_routes.RADIUS
+                and tail.distance(flight) >= walk_routes.RADIUS - SEAM,
+                f"{key}: route misses its own flight")
+        # Probe both sides in the frame of the flight. A detached side wall
+        # still present elsewhere in the drawing cannot close this stair.
+        dx, dy = (b-a for a, b in zip(run.coords[0], run.coords[-1]))
+        for wall_id, sign in ((left, 1), (right, -1)):
+            wall = shapes.get((wall_id, "wall"))
+            require(wall is not None, f"Missing side wall {wall_id}")
+            reach = sign * flight.length / run.length
+            for fraction in (.2, .5, .8):
+                p = run.interpolate(fraction, normalized=True)
+                ray = S.LineString([(p.x, p.y), (p.x + dy*reach, p.y - dx*reach)])
+                section = ray.intersection(wall)
+                require(not section.is_empty and section.distance(ray.intersection(flight)) <= walk_routes.RADIUS,
+                        f"Detached side wall {wall_id}")
+    # This narrow tread strip has no door of its own. Preserve both the
+    # divider and outer edge so the paving below cannot become a shortcut.
+    aux = shapes.get(("kr51-west-aux-steps", "steps"))
+    require(aux is not None, "Missing kr51-west-aux-steps")
+    for wall_id in ("kr51-west-left", "kr51-west-divider"):
+        wall = shapes.get((wall_id, "wall"))
+        require(wall is not None and wall.distance(aux) <= SEAM, f"Missing or detached {wall_id}")
+    outer = shapes.get(("kr51-west-outer", "wall"))
+    require(outer is not None and outer.distance(shapes["kr51-west-divider", "wall"]) < walk_routes.RADIUS,
+            "Missing or detached kr51-west-outer")
 
 
 def tree_positions(source):
@@ -188,6 +272,7 @@ def main():
     access = check_access(inventory)
     buildings = building_quality.audit(source, registry["objects"], report)
     require(buildings["ok"], buildings["issues"])
+    check_flights(ET.fromstring(source), registry["objects"], report["openings"])
     print(json.dumps(dict(map_hash=digest, topology=shared_edit(source, registry),
                           buildings=buildings["counts"], access=access, trees=tree_positions(source),
                           extension=extension())))

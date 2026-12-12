@@ -311,7 +311,13 @@
         if (width <= 0 || owner.querySelector('[data-door-symbol]')) continue;
         const group = document.createElementNS(ns, 'g');
         group.setAttribute('data-door-symbol', profile);
-        group.setAttribute('transform', `translate(${x} ${y}) rotate(${Math.atan2(y2 - y, x2 - x) * 180 / Math.PI})`);
+        // A roof may obscure a recessed entrance. Only its plan symbol moves
+        // out to the visible landing. Routing keeps both actual jambs.
+        const projection = Number(owner.getAttribute('data-door-projection'));
+        const offset = profile === 'covered' && owner.getAttribute('data-flight-ref')
+          && Number.isFinite(projection) && projection > 0 ? projection / width : 0;
+        const sx = x + offset * (y2-y), sy = y - offset * (x2-x);
+        group.setAttribute('transform', `translate(${sx} ${sy}) rotate(${Math.atan2(y2 - y, x2 - x) * 180 / Math.PI})`);
         function part(tag, attrs) {
           const node = document.createElementNS(ns, tag);
           for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
@@ -1511,7 +1517,9 @@
         ['door-081E37ED','Techninis pastatas'],
         ['liepojos12-market-door','Liepojos g. 12 · po stogeliu'],
         ['liepojos12-southwest-door','Liepojos g. 12 · pietvakarių įduba'],
-        ['liepojos12-courtyard-door','Liepojos g. 12 · vidinis kiemas']
+        ['liepojos12-courtyard-door','Liepojos g. 12 · vidinis kiemas'],
+        ['kr51-west-door','Kretingos g. 51 · vakariniai laiptai'],
+        ['kr51-east-door','Kretingos g. 51 · rytiniai laiptai']
       ]);
       let data, items = [], position = 0, entrances = false, routing = false, loadId = 0, selectedDoor = '';
       // The stair-free choice must never fall back to the ordinary route.

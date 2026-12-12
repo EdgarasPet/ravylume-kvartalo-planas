@@ -1,0 +1,1076 @@
+{
+  "date_reviewed": "2026-12-12",
+  "site": {
+    "url": "https://maps.klaipeda.lt/arcgis/rest/services/Adresai/MapServer/0/query?f=json&where=1%3D1&geometry=319616%2C6181124%2C319646%2C6181163&geometryType=esriGeometryEnvelope&inSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=3346",
+    "sha256": "02653e6a35a0d0803f7bee348a840b3fc3e5bf46ef16773f75dfd60afbef9822",
+    "object_id": 60150,
+    "address": "Kretingos g. 51",
+    "xz": [
+      109.9663,
+      272.2412
+    ]
+  },
+  "plan_id": "74f21f99-48dd-4845-bbd0-9ed76a4af49f",
+  "local_axes": "LKS-94 EPSG:3346. x = E − E₀, z = N₀ − N, m.",
+  "origin_EN": [
+    319522.4235013104,
+    6181425.058791141
+  ],
+  "topo": {
+    "0": {
+      "url": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/0/query?f=json&where=1%3D1&geometry=319616%2C6181124%2C319646%2C6181163&geometryType=esriGeometryEnvelope&inSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=3346",
+      "sha256": "89a5a75101f63549a0dfdb4a4a5d5f7ce118a8f9aa4214b0d8d029ecdac09479"
+    },
+    "1": {
+      "url": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/1/query?f=json&where=1%3D1&geometry=319616%2C6181124%2C319646%2C6181163&geometryType=esriGeometryEnvelope&inSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=3346",
+      "sha256": "790fb558ba8f7b88f1da61177cba64513577feb59a89202538485ad643895868"
+    },
+    "3": {
+      "url": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/3/query?f=json&where=1%3D1&geometry=319616%2C6181124%2C319646%2C6181163&geometryType=esriGeometryEnvelope&inSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=3346",
+      "sha256": "6ead95b70cafe5fc78c3b9a7349ee95db874c12cabf0496294e13e56bd7ca277"
+    }
+  },
+  "geometry": {
+    "411597": {
+      "layer": 0,
+      "code": 2656,
+      "xz": [
+        [
+          111.3156,
+          263.6883
+        ],
+        [
+          112.866,
+          263.8241
+        ]
+      ]
+    },
+    "411598": {
+      "layer": 0,
+      "code": 2656,
+      "xz": [
+        [
+          108.2445,
+          263.7375
+        ],
+        [
+          110.7797,
+          263.9414
+        ]
+      ]
+    },
+    "411599": {
+      "layer": 0,
+      "code": 2683,
+      "xz": [
+        [
+          111.9499,
+          263.3965
+        ],
+        [
+          113.002,
+          263.5004
+        ]
+      ]
+    },
+    "411600": {
+      "layer": 0,
+      "code": 2683,
+      "xz": [
+        [
+          111.9705,
+          263.1403
+        ],
+        [
+          113.0248,
+          263.2445
+        ]
+      ]
+    },
+    "411601": {
+      "layer": 0,
+      "code": 2683,
+      "xz": [
+        [
+          111.9929,
+          262.8627
+        ],
+        [
+          113.0496,
+          262.9671
+        ]
+      ]
+    },
+    "411602": {
+      "layer": 0,
+      "code": 2683,
+      "xz": [
+        [
+          109.2094,
+          263.2591
+        ],
+        [
+          110.8918,
+          263.3944
+        ]
+      ]
+    },
+    "411603": {
+      "layer": 0,
+      "code": 2683,
+      "xz": [
+        [
+          109.2359,
+          262.9048
+        ],
+        [
+          110.9203,
+          263.0402
+        ]
+      ]
+    },
+    "411604": {
+      "layer": 0,
+      "code": 2683,
+      "xz": [
+        [
+          109.2624,
+          262.5504
+        ],
+        [
+          110.9488,
+          262.6861
+        ]
+      ]
+    },
+    "411605": {
+      "layer": 0,
+      "code": 2683,
+      "xz": [
+        [
+          109.289,
+          262.1961
+        ],
+        [
+          110.9773,
+          262.3319
+        ]
+      ]
+    },
+    "411606": {
+      "layer": 0,
+      "code": 2683,
+      "xz": [
+        [
+          108.573,
+          263.2118
+        ],
+        [
+          108.8835,
+          263.2351
+        ]
+      ]
+    },
+    "411607": {
+      "layer": 0,
+      "code": 2683,
+      "xz": [
+        [
+          108.5995,
+          262.8575
+        ],
+        [
+          108.91,
+          262.8808
+        ]
+      ]
+    },
+    "411608": {
+      "layer": 0,
+      "code": 2683,
+      "xz": [
+        [
+          108.6261,
+          262.5032
+        ],
+        [
+          108.9366,
+          262.5264
+        ]
+      ]
+    },
+    "531832": {
+      "layer": 1,
+      "code": 2654,
+      "xz": [
+        [
+          111.9222,
+          263.7414
+        ],
+        [
+          112.0165,
+          262.569
+        ]
+      ]
+    },
+    "531833": {
+      "layer": 1,
+      "code": 2654,
+      "xz": [
+        [
+          109.3143,
+          261.8585
+        ],
+        [
+          109.168,
+          263.8118
+        ]
+      ]
+    },
+    "531834": {
+      "layer": 1,
+      "code": 2654,
+      "xz": [
+        [
+          108.9896,
+          261.8178
+        ],
+        [
+          108.8423,
+          263.7856
+        ]
+      ]
+    },
+    "531835": {
+      "layer": 1,
+      "code": 2654,
+      "xz": [
+        [
+          108.6791,
+          261.7945
+        ],
+        [
+          108.5319,
+          263.7606
+        ]
+      ]
+    },
+    "531836": {
+      "layer": 1,
+      "code": 2654,
+      "xz": [
+        [
+          112.9723,
+          263.833
+        ],
+        [
+          113.0938,
+          262.4708
+        ],
+        [
+          113.1205,
+          262.1718
+        ],
+        [
+          113.3755,
+          262.1898
+        ],
+        [
+          113.2229,
+          263.8541
+        ]
+      ]
+    },
+    "531837": {
+      "layer": 1,
+      "code": 2654,
+      "xz": [
+        [
+          111.2415,
+          262.5065
+        ],
+        [
+          112.0165,
+          262.569
+        ],
+        [
+          112.0303,
+          262.5702
+        ],
+        [
+          112.0505,
+          262.3758
+        ],
+        [
+          113.0938,
+          262.4708
+        ]
+      ]
+    },
+    "531838": {
+      "layer": 1,
+      "code": 2654,
+      "xz": [
+        [
+          110.8731,
+          263.6273
+        ],
+        [
+          111.0059,
+          261.9757
+        ],
+        [
+          111.2872,
+          261.9951
+        ],
+        [
+          111.2415,
+          262.5065
+        ],
+        [
+          111.1389,
+          263.6486
+        ]
+      ]
+    },
+    "531840": {
+      "layer": 1,
+      "code": 2654,
+      "xz": [
+        [
+          107.9084,
+          263.6668
+        ],
+        [
+          108.0521,
+          261.7476
+        ],
+        [
+          108.2826,
+          261.7649
+        ],
+        [
+          108.1301,
+          263.6834
+        ]
+      ]
+    },
+    "493095": {
+      "layer": 3,
+      "code": 2601,
+      "material": "mūr",
+      "use": "daugb",
+      "storeys": 12,
+      "north_fragment_xz": [
+        [
+          105.5615,
+          263.8288
+        ],
+        [
+          107.3225,
+          263.9607
+        ],
+        [
+          107.3526,
+          263.6251
+        ],
+        [
+          107.9084,
+          263.6668
+        ],
+        [
+          108.1301,
+          263.6834
+        ],
+        [
+          108.2479,
+          263.6922
+        ],
+        [
+          108.0945,
+          265.7406
+        ],
+        [
+          110.6198,
+          265.9297
+        ],
+        [
+          110.8054,
+          263.6218
+        ],
+        [
+          110.8731,
+          263.6273
+        ],
+        [
+          111.1389,
+          263.6486
+        ],
+        [
+          111.3175,
+          263.663
+        ],
+        [
+          111.1452,
+          265.965
+        ],
+        [
+          112.697,
+          266.0812
+        ],
+        [
+          112.866,
+          263.8241
+        ],
+        [
+          112.9723,
+          263.833
+        ],
+        [
+          113.2229,
+          263.8541
+        ]
+      ]
+    },
+    "493348": {
+      "layer": 3,
+      "code": 2425,
+      "material": "plyt",
+      "use": "pėsč"
+    },
+    "493194": {
+      "layer": 3,
+      "code": 2422,
+      "material": "bet",
+      "use": "pėsč",
+      "xz": [
+        [
+          113.2229,
+          263.8541
+        ],
+        [
+          112.9723,
+          263.833
+        ],
+        [
+          112.866,
+          263.8241
+        ],
+        [
+          112.697,
+          266.0812
+        ],
+        [
+          111.1452,
+          265.965
+        ],
+        [
+          111.3175,
+          263.663
+        ],
+        [
+          111.1389,
+          263.6486
+        ],
+        [
+          110.8731,
+          263.6273
+        ],
+        [
+          110.8054,
+          263.6218
+        ],
+        [
+          110.6198,
+          265.9297
+        ],
+        [
+          108.0945,
+          265.7406
+        ],
+        [
+          108.2479,
+          263.6922
+        ],
+        [
+          108.1301,
+          263.6834
+        ],
+        [
+          107.9084,
+          263.6668
+        ],
+        [
+          108.0521,
+          261.7476
+        ],
+        [
+          108.2826,
+          261.7649
+        ],
+        [
+          108.307,
+          261.3988
+        ],
+        [
+          108.7065,
+          261.4288
+        ],
+        [
+          108.6791,
+          261.7945
+        ],
+        [
+          108.9896,
+          261.8178
+        ],
+        [
+          109.0165,
+          261.4588
+        ],
+        [
+          109.3403,
+          261.4831
+        ],
+        [
+          109.3143,
+          261.8585
+        ],
+        [
+          111.0059,
+          261.9757
+        ],
+        [
+          111.2872,
+          261.9951
+        ],
+        [
+          111.2415,
+          262.5065
+        ],
+        [
+          112.0165,
+          262.569
+        ],
+        [
+          112.0303,
+          262.5702
+        ],
+        [
+          112.0505,
+          262.3758
+        ],
+        [
+          113.0938,
+          262.4708
+        ],
+        [
+          113.1205,
+          262.1718
+        ],
+        [
+          113.3755,
+          262.1898
+        ],
+        [
+          113.2229,
+          263.8541
+        ]
+      ]
+    }
+  },
+  "geometry_note": "Vienas 493194 betoninės pėsčiųjų dangos kontūras ir dvi atskiros įdubos 493095. Šiaurinis fasadas seka 493194 poligono pirmus 14 taškų. 493348 žymi gretimą plytelių taką. 2656 žymi viršutinę iškyšą. 2654 yra laiptų arba aikštelės išoriniai kraštai, 2683 – pakopų arba nuovažos linijos. Laukas DATA tuščias arba nepateiktas. Šaltinio įrašo metai nenustato matavimo datos.",
+  "runs": {
+    "west": {
+      "back_wall_xz": [
+        [
+          108.0945,
+          265.7406
+        ],
+        [
+          110.6198,
+          265.9297
+        ]
+      ],
+      "wall_length_m": 2.5324,
+      "back_midpoint_xz": [
+        109.3571,
+        265.8351
+      ],
+      "projected_tread_axis_on_back_wall_xz": [
+        109.8529,
+        265.8723
+      ],
+      "axis_offset_from_first_point_m": 1.7633,
+      "overhang": 411598,
+      "main_step_lines_north_to_south": [
+        411605,
+        411604,
+        411603,
+        411602
+      ],
+      "main_line_widths_m": [
+        1.6938,
+        1.6919,
+        1.6898,
+        1.6878
+      ],
+      "spacing_m": [
+        0.3553,
+        0.3553,
+        0.3553
+      ],
+      "sample_crossline_xz": [
+        [
+          109.3143,
+          261.8585
+        ],
+        [
+          111.0059,
+          261.9757
+        ]
+      ],
+      "u_range_m": [
+        0.15,
+        1.48
+      ],
+      "samples_h_m": [
+        [
+          -0.35,
+          0,
+          8,
+          13.39,
+          13.43,
+          13.45,
+          [
+            2,
+            12
+          ]
+        ],
+        [
+          0,
+          0.33,
+          8,
+          13.53,
+          13.565,
+          13.6,
+          [
+            1,
+            12
+          ]
+        ],
+        [
+          0.33,
+          0.69,
+          7,
+          13.67,
+          13.69,
+          13.7,
+          [
+            1,
+            12
+          ]
+        ],
+        [
+          0.69,
+          1.04,
+          7,
+          13.83,
+          13.84,
+          13.86,
+          [
+            1,
+            12
+          ]
+        ],
+        [
+          1.04,
+          1.4,
+          3,
+          13.92,
+          13.99,
+          14.0,
+          [
+            12
+          ]
+        ],
+        [
+          1.4,
+          1.9,
+          0,
+          null,
+          null,
+          null,
+          []
+        ]
+      ],
+      "higher_returns_m": [
+        0,
+        2.1,
+        18,
+        17.54,
+        17.59,
+        17.71,
+        [
+          6,
+          12
+        ]
+      ],
+      "narrow_parallel_lines": [
+        411608,
+        411607,
+        411606
+      ],
+      "observation": "Aiški kilimo seka į pietus. Pakopų plotis ir staktos plotis nėra tapatūs. 0,31 m pločio gretimų linijų grupės funkcija nežinoma."
+    },
+    "east": {
+      "back_wall_xz": [
+        [
+          111.1452,
+          265.965
+        ],
+        [
+          112.697,
+          266.0812
+        ]
+      ],
+      "wall_length_m": 1.5561,
+      "back_midpoint_xz": [
+        111.9211,
+        266.0231
+      ],
+      "projected_tread_axis_on_back_wall_xz": [
+        112.2552,
+        266.0481
+      ],
+      "axis_offset_from_first_point_m": 1.1131,
+      "overhang": 411597,
+      "main_step_lines_north_to_south": [
+        411601,
+        411600,
+        411599
+      ],
+      "main_line_widths_m": [
+        1.0618,
+        1.0594,
+        1.0572
+      ],
+      "spacing_m": [
+        0.2785,
+        0.257
+      ],
+      "sample_crossline_xz": [
+        [
+          112.0505,
+          262.3758
+        ],
+        [
+          113.0938,
+          262.4708
+        ]
+      ],
+      "u_range_m": [
+        0.05,
+        0.8
+      ],
+      "samples_h_m": [
+        [
+          -0.5,
+          0,
+          9,
+          13.44,
+          13.47,
+          13.5,
+          [
+            2,
+            12
+          ]
+        ],
+        [
+          0,
+          0.49,
+          4,
+          13.38,
+          13.445,
+          13.5,
+          [
+            2,
+            12
+          ]
+        ],
+        [
+          0.49,
+          0.765,
+          3,
+          13.3,
+          13.31,
+          13.42,
+          [
+            2,
+            12
+          ]
+        ],
+        [
+          0.765,
+          1.1,
+          1,
+          13.15,
+          13.15,
+          13.15,
+          [
+            12
+          ]
+        ],
+        [
+          1.1,
+          1.45,
+          1,
+          13.13,
+          13.13,
+          13.13,
+          [
+            12
+          ]
+        ]
+      ],
+      "higher_returns_m": [
+        0,
+        2.1,
+        9,
+        17.58,
+        17.65,
+        17.7,
+        [
+          6,
+          12
+        ]
+      ],
+      "observation": "Žemesni grįžtantys atspindžiai leidžia spėti apie nusileidimą į pietus. Giliausioje imtyje vos vienas atspindys. Nenurodoma rūsio paskirtis ar durų kryptis."
+    }
+  },
+  "projection": {
+    "concrete_area_m2": 17.9105,
+    "under_drawn_roof_m2": 5.4919,
+    "outside_drawn_roof_m2": 12.4186,
+    "under_roof_parts_xz": [
+      [
+        [
+          108.0945,
+          265.7406
+        ],
+        [
+          110.6198,
+          265.9297
+        ],
+        [
+          110.7265,
+          264.603
+        ],
+        [
+          108.202,
+          264.3051
+        ]
+      ],
+      [
+        [
+          111.1452,
+          265.965
+        ],
+        [
+          112.697,
+          266.0812
+        ],
+        [
+          112.7895,
+          264.8464
+        ],
+        [
+          111.2426,
+          264.6639
+        ]
+      ]
+    ],
+    "note": "Stogo projekcija virš abiejų nišų. Antžeminis kontūras 493095 nesikerta su aikštele plotu. Saugomas naudotojo stogo kontūras."
+  },
+  "lidar": {
+    "credit": "Lidar_DR_LT © Nacionalinė žemės tarnyba prie Aplinkos ministerijos, 2022. RAVYLUME apskaičiavo aukščių medianas laiptų pjūviuose.",
+    "source": "https://www.geoportal.lt/",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "project_reference": "map_engine/reviews/K60-2026-12-12/README.md",
+    "file": "23_56_20.laz",
+    "sha256": "35799abbefff6f94ab5b0edc71ebe799be9717a29f325675e1c4e55097ada8cf",
+    "sample": "u – atstumas nuo skersinės atkarpos pradžios išilgai jos, v – statmenai į pastato pusę. Imtys [v0, v1), metrai. Naudoti visi 12–15 m aukščio lazerio atspindžiai tarp nurodytų u ribų. Tai skirtingų klasių taškai, įskaitant persidengiančią juostą (12). Pateikti skaičiai nėra nepriklausomų matavimų kiekis. Aukštesnė 17–18 m imtis apima stogelio viršų.",
+    "columns": [
+      "v0",
+      "v1",
+      "n",
+      "min_h",
+      "median_h",
+      "max_h",
+      "classes"
+    ]
+  },
+  "atlas": {
+    "service": "https://maps.klaipeda.lt/arcgis/rest/services/Klaipeda_3D/SceneServer/layers/0",
+    "item": "b3ca9310a76640ecbd8b92a4daf7dcea",
+    "capture_date": null,
+    "resolution_px": [
+      1280,
+      720
+    ],
+    "axes": "[x, aukštis, z], m. Vertikalus matymo kampas laipsniais.",
+    "poses": {
+      "kr_a": {
+        "eye": [
+          110.8,
+          17.1,
+          251.2
+        ],
+        "target": [
+          110.3,
+          15.7,
+          265
+        ],
+        "fov_y_deg": 40,
+        "sha256": "554a6cc43451951c5f79950833e8aba1e54b70fdad58a596f5551e48b761989b"
+      },
+      "kr_b": {
+        "eye": [
+          104,
+          17.5,
+          257
+        ],
+        "target": [
+          109.9,
+          15.9,
+          265
+        ],
+        "fov_y_deg": 45,
+        "sha256": "f8374eb33816f5b179d121f024d6e4376080552545bf3bf1749a6e01cac54efc"
+      },
+      "kr_c": {
+        "eye": [
+          115.6,
+          17.4,
+          258.3
+        ],
+        "target": [
+          110,
+          15.6,
+          265
+        ],
+        "fov_y_deg": 48,
+        "sha256": "dc2880343a86042b56dfab10fe52cb94940a89b9e40b32c9235b1010f1148a72"
+      },
+      "kr_d": {
+        "eye": [
+          110,
+          16.9,
+          258
+        ],
+        "target": [
+          109.5,
+          15.8,
+          265
+        ],
+        "fov_y_deg": 43,
+        "sha256": "38564fcb8849e84fb33a99303ef0aa7b7681b852561b2ba5d376244a4ab8aff5"
+      }
+    },
+    "observation": "Mūrinis stogelis ir atskiros laiptų prieigos. Nišos šešėlyje. Nėra pagrindo nustatyti varčių, slenksčių aukščio ir tikslių durų vietų. Nurodytos ašys yra geometriniai įverčiai. Vaizdai naudojami tik vietinei peržiūrai.",
+    "oblique_check": {
+      "crs": "EPSG:3857",
+      "position": [
+        2351970.278,
+        7505144.681,
+        17.4
+      ],
+      "target": [
+        2351960.857,
+        7505132.385,
+        14.4
+      ],
+      "heading_deg": 217.457,
+      "tilt_deg": 71.045,
+      "observation": "Pavėsyje staktų ribų įžiūrėti nepavyko."
+    }
+  },
+  "plan_estimates": {
+    "kr51-west-door": {
+      "axis": [
+        109.365262,
+        265.835757,
+        110.362471,
+        265.910431
+      ],
+      "width": 1.0,
+      "source": "needs-verification",
+      "surfaces": [
+        "kr51-west-recess",
+        "kr51-west-landing",
+        "kr51-west-stairs",
+        "a851f9a6-cf2a-449a-8802-b460b4f1b665"
+      ],
+      "lead_xz": [
+        [
+          109.87133,
+          265.77337
+        ],
+        [
+          109.9657,
+          264.5132
+        ],
+        [
+          110.02517,
+          263.71905
+        ],
+        [
+          110.1601,
+          261.9171
+        ],
+        [
+          110.2161,
+          261.16919
+        ]
+      ]
+    },
+    "kr51-east-door": {
+      "axis": [
+        111.794527,
+        266.013622,
+        112.642154,
+        266.077093
+      ],
+      "width": 0.85,
+      "source": "needs-verification",
+      "surfaces": [
+        "kr51-east-recess",
+        "kr51-east-landing",
+        "kr51-east-stairs",
+        "a851f9a6-cf2a-449a-8802-b460b4f1b665"
+      ],
+      "lead_xz": [
+        [
+          112.22581,
+          265.94564
+        ],
+        [
+          112.31233,
+          264.79013
+        ],
+        [
+          112.38782,
+          263.78202
+        ],
+        [
+          112.49012,
+          262.41583
+        ],
+        [
+          112.54613,
+          261.66792
+        ]
+      ]
+    }
+  }
+}

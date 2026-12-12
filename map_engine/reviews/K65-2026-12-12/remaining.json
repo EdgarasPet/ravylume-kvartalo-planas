@@ -1,0 +1,206 @@
+{
+  "date_reviewed": "2026-12-12",
+  "local_axes": "x = E − E₀, z = N₀ − N, LKS-94 EPSG:3346, m",
+  "origin_EN": [319522.4235013104, 6181425.058791141],
+  "clip_center_xz": [52.879128461057256, 218.07452327299706],
+  "radius_m": 100,
+  "atlas_service": "https://maps.klaipeda.lt/arcgis/rest/services/Klaipeda_3D/SceneServer/layers/0",
+  "atlas_capture_date": null,
+  "atlas_comment": "Vietinės peržiūros. Pasukimai pagal tą patį fotogrametrinį modelį. Matmenys yra įverčiai. Vaizdai neplatinami.",
+  "prior_evidence": "map_engine/reviews/E-source-2026-12-09/README.md",
+  "additional_sources": {
+    "ne_Adresai/MapServer/0": {
+      "url": "https://maps.klaipeda.lt/arcgis/rest/services/Adresai/MapServer/0/query?f=json&where=1%3D1&geometry=319644,6181264,319678,6181299&geometryType=esriGeometryEnvelope&inSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=3346",
+      "sha256": "e8976462a1fbdb314df9dd4fbff38964a485a37f5ff2eb66cec7475df0f2c16e"
+    },
+    "ne_TOPO_sedr/MapServer/1": {
+      "url": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/1/query?f=json&where=1%3D1&geometry=319644,6181264,319678,6181299&geometryType=esriGeometryEnvelope&inSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=3346",
+      "sha256": "56e971829121c4078987760406dff4feff728832835f35f472437b530e470d12"
+    },
+    "ne_TOPO_sedr/MapServer/3": {
+      "url": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/3/query?f=json&where=1%3D1&geometry=319644,6181264,319678,6181299&geometryType=esriGeometryEnvelope&inSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=3346",
+      "sha256": "36957a42db15a7573983e1534fca9da32913a02067769f002d1d33b2802dcf17"
+    },
+    "se_Adresai/MapServer/0": {
+      "url": "https://maps.klaipeda.lt/arcgis/rest/services/Adresai/MapServer/0/query?f=json&where=1%3D1&geometry=319625,6181108,319651,6181134&geometryType=esriGeometryEnvelope&inSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=3346",
+      "sha256": "a462ce62c25ecd738605bc1667a6d958c9d33676f7e0d4b92980b375729bb127"
+    },
+    "se_TOPO_sedr/MapServer/1": {
+      "url": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/1/query?f=json&where=1%3D1&geometry=319625,6181108,319651,6181134&geometryType=esriGeometryEnvelope&inSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=3346",
+      "sha256": "52e5d65ba67e8ab3a05fe4a07ebfa8010e5d43b3df68332d5d7b7ecbd5b851c7"
+    },
+    "se_TOPO_sedr/MapServer/3": {
+      "url": "https://maps.klaipeda.lt/arcgis/rest/services/TOPO_sedr/MapServer/3/query?f=json&where=1%3D1&geometry=319625,6181108,319651,6181134&geometryType=esriGeometryEnvelope&inSR=3346&spatialRel=esriSpatialRelIntersects&outFields=%2A&returnGeometry=true&outSR=3346",
+      "sha256": "e8f595abfeb45f9ac234b154c6126956d9a47f6ab3425d74d4d56da4b8716a38"
+    }
+  },
+  "priorities": [
+    {
+      "object_id": "auto-building-89381321-bd1a-591b-bd1c-f6c179e9e60a",
+      "address": "Liepojos g. 2",
+      "address_object_id": 60174,
+      "topo_by_layer": {"3": [477773, 478907, 493193], "1": [517342, 531809]},
+      "views": ["l2sd", "l2se", "l2sf", "l2sa", "l2eg", "l2eh"],
+      "observed": "Pietuose matyti baltas įstiklintas fasadas. Tarp langų viena durų stakta iki aikštelės po viršlangiu. Priešais metalinė pakelta konstrukcija. Rytinėje aikštelėje slenkstis neišskiriamas.",
+      "recommendation": "Pirmiausia žymėti pietų duris, išsaugoti metalinės aikštelės kontūrą. Varčių kryptis ir viešas naudojimas nepatvirtinti.",
+      "door_samples": [
+        {
+          "view": "l2sd",
+          "pixel_xy": [[600, 300], [665, 300], [725, 300], [665, 174], [665, 450]],
+          "xyz_m": [[2.902, 16.935, 294.524], [3.365, 16.919, 294.559], [3.801, 16.905, 294.593], [3.343, 17.802, 294.61], [3.365, 15.773, 294.604]],
+          "span_m": 0.9021
+        },
+        {
+          "view": "l2se",
+          "pixel_xy": [[563, 300], [606, 300], [650, 300], [606, 170], [606, 420]],
+          "xyz_m": [[2.9, 16.769, 294.516], [3.353, 16.833, 294.556], [3.776, 16.893, 294.592], [3.412, 17.814, 294.618], [3.359, 15.854, 294.586]],
+          "span_m": 0.888
+        },
+        {
+          "view": "l2sf",
+          "pixel_xy": [[580, 300], [650, 300], [720, 300]],
+          "xyz_m": [[2.918, 17.134, 294.539], [3.357, 17.135, 294.566], [3.793, 17.136, 294.601]],
+          "span_m": 0.8772
+        },
+        {
+          "view": "l2sa",
+          "pixel_xy": [[600, 300], [637, 300], [674, 300]],
+          "xyz_m": [[2.903, 16.993, 294.53], [3.354, 17.001, 294.561], [3.798, 17.01, 294.597]],
+          "span_m": 0.8977
+        }
+      ],
+      "estimated_door": {
+        "width_m": 0.89,
+        "height_m": 2,
+        "facade_xz": [3.356, 294.56],
+        "roof_projection_xz": [3.2943, 295.2934],
+        "roof_segment_xz": [[0.982, 295.099], [10.258, 295.879]],
+        "roof_offset_from_start_m": 2.3205,
+        "distance_to_roof_edge_m": 0.736,
+        "note": "Stogelio kraštas ir įstiklinta siena nesutampa. Jei simbolis pririšamas prie stogo kontūro, tai grafinis poslinkis."
+      }
+    },
+    {
+      "object_id": "auto-building-89c269b2-d7d6-5235-ab08-84d950e3d1ee",
+      "address": "Liepojos g. 4",
+      "address_object_id": 60173,
+      "topo_by_layer": {
+        "3": [493089, 493087, 493184, 493185, 493186, 493187, 493188, 493189],
+        "1": [531655, 532074, 531676, 532072, 532073],
+        "0": [411640, 411641, 411642, 411643]
+      },
+      "views": ["l4na", "l4nb", "l4nc", "l4nd", "l4nf"],
+      "observed": "Šiaurinėje įduboje dengta laiptų aikštelė, šoninės sienelės ir atskira žemesnė dalis. Staktą užstoja šešėlis. 493185, 493187, 493188 atitinka sienų ar pamatų linijas.",
+      "recommendation": "Atkurti 493189 betoninį paviršių ir keturias pakopų linijas. 493186 skirtingo lygio. Be papildomo vaizdo nepažymėti tikslių durų ar papildomo pakopų skaičiaus.",
+      "main_stairs_xz": [
+        [34.8014, 278.6231],
+        [34.9037, 278.6316],
+        [34.497, 282.9562],
+        [31.7234, 282.7053],
+        [31.9355, 280.3605],
+        [31.9365, 280.3497],
+        [32.1127, 278.4025],
+        [32.6841, 278.4476],
+        [34.8014, 278.6231]
+      ],
+      "steps_north_to_south": {
+        "411643": [[32.6548, 278.7711], [34.871, 278.9795]],
+        "411641": [[32.6189, 279.168], [34.8337, 279.3764]],
+        "411642": [[32.574, 279.6637], [34.7871, 279.8718]],
+        "411640": [[32.5416, 280.0219], [34.7534, 280.2299]]
+      },
+      "back_wall_xz": [[31.7234, 282.7053], [34.497, 282.9562]],
+      "projected_axis_only_xz": [33.3955, 282.8566],
+      "lidar": {
+        "source": "Lidar_DR_LT © Nacionalinė žemės tarnyba prie Aplinkos ministerijos, 2022. Geoportal.lt, CC BY 4.0. RAVYLUME apskaičiavo aukščių medianas.",
+        "project_reference": "map_engine/reviews/K60-2026-12-12/README.md",
+        "file": "23_56_20.laz",
+        "sha256": "35799abbefff6f94ab5b0edc71ebe799be9717a29f325675e1c4e55097ada8cf",
+        "origin_xz": [32.684, 278.448],
+        "u": [0.9966, 0.0824],
+        "v": [-0.0824, 0.9966],
+        "description": "u į rytus, v į pastatą. Lazerio atspindžiai 12–17 m aukščio ruože, visos klasės. Stogelis slepia slenkstį. Mažos imtys riboja tikslumą.",
+        "rows": ["v0", "v1", "n", "median_h_m"],
+        "u_0.15_2": [
+          [-0.5, -0.25, 10, 14.315],
+          [-0.25, 0.0, 6, 14.375],
+          [0.0, 0.25, 10, 14.405],
+          [0.25, 0.5, 3, 14.46],
+          [0.5, 0.75, 8, 14.63],
+          [0.75, 1.0, 10, 14.725],
+          [1.0, 1.25, 1, 14.79]
+        ],
+        "u_2.65_4.05": [
+          [-0.5, -0.25, 3, 14.41],
+          [-0.25, 0.0, 8, 14.41],
+          [0.0, 0.25, 5, 14.38],
+          [0.25, 0.5, 8, 14.275],
+          [0.5, 0.75, 6, 14.14],
+          [0.75, 1.0, 2, 14.07],
+          [1.0, 1.25, 3, 13.96],
+          [1.25, 1.5, 3, 13.86]
+        ]
+      }
+    },
+    {
+      "object_id": "auto-building-37b9c739-532c-556a-8230-0181429f0756",
+      "address": "Liepojos g. 6",
+      "address_object_id": 60171,
+      "topo_by_layer": {"3": [493090, 493192], "1": [531822]},
+      "views": ["l6ea", "l6eb", "l6eg"],
+      "observed": "Rytinė betoninė aikštelė tęsiasi už apskritimo, dalis fasado šešėlyje. Nėra matomos staktos, kurią būtų galima patikimai pririšti prie matomos iškarpos.",
+      "recommendation": "Galima sutvarkyti tik į planą patenkančią 493192 dalį. Durų vietą tikslinti kitu šaltiniu.",
+      "landing_xz": [[42.9612, 325.1649], [43.7557, 313.8518], [45.7735, 313.9978], [44.8586, 325.3097], [42.9612, 325.1649]],
+      "landing_visible_m2": 7.6218,
+      "landing_total_m2": 22.2696
+    },
+    {
+      "object_id": "auto-building-d345e56d-5ba2-5161-99c7-0bfe3e89935a",
+      "address": "Kretingos g. 49",
+      "address_object_id": 60149,
+      "topo_by_layer": {"3": [493098, 493094, 493344], "1": [531851]},
+      "views": ["k49ea", "k49eb", "k49wa", "k49wb"],
+      "observed": "Rytinė laiptų prieiga už plano ribų. Vakarų jungties tamsi įduba prie plytelių tako 493344 nepatvirtina nei durų, nei laisvo praėjimo.",
+      "recommendation": "Nekeisti aprėpties. Durų prie už ribos esančių laiptų neperkelti į matomą fasadą.",
+      "stairs_edge_xz": [[121.5025, 308.7838], [121.9135, 303.9088], [121.6245, 303.8828], [121.8755, 300.5648], [119.8398, 300.4081]],
+      "stairs_distance_beyond_clip_m": 6.1252
+    },
+    {
+      "object_id": "auto-building-de3e0f58-71c1-566d-95f8-87360d7c4cb0",
+      "address": "Liepojos g. 14",
+      "address_object_id": 60166,
+      "topo_by_layer": {"3": [477784], "1": [517179]},
+      "views": ["l14sa", "l14sb", "l14wa", "l14wb"],
+      "observed": "Balta durų stakta ir laiptai aiškiai matomi pietų pusėje, už plano ribų. Vakaruose ties matoma iškarpa kita stakta nepatvirtinta.",
+      "recommendation": "Nekeisti aprėpties. Durų prie už ribos esančių laiptų neperkelti į matomą fasadą.",
+      "stairs_edge_xz": [[145.1025, 147.3548], [144.9665, 149.6438], [144.9085, 150.6088], [146.3195, 150.6938], [146.4965, 147.4788]],
+      "stairs_distance_beyond_clip_m": 14.1097
+    }
+  ],
+  "pose_fields": ["eye_xyz", "target_xyz", "fov_y_deg"],
+  "resolution_px": [1280, 720],
+  "poses": {
+    "l2sd": [[2, 18.3, 300], [3.3, 16.3, 294], 48],
+    "l2se": [[6.8, 18.2, 299.4], [3.3, 16.2, 294], 49],
+    "l2sf": [[3.2, 17.4, 300.6], [3.3, 16.7, 294], 41],
+    "l2sa": [[4.8, 17.8, 304], [3.3, 16.2, 294], 48],
+    "l2eg": [[19.1, 19.5, 277], [12.25, 15.2, 279], 52],
+    "l2eh": [[17.7, 18.5, 280], [12.2, 15.2, 279], 65],
+    "l4na": [[34.5, 17.4, 268], [33.5, 16.3, 282], 38],
+    "l4nb": [[27, 17, 273], [33.5, 16, 281.8], 50],
+    "l4nc": [[40.2, 17.8, 273], [33.5, 16, 281.8], 51],
+    "l4nd": [[34, 17, 274.5], [33.25, 15.8, 282], 46],
+    "l4nf": [[28.8, 18.9, 267.4], [34, 16, 281], 45],
+    "l6ea": [[54.5, 17.7, 318], [43.5, 16.3, 319], 51],
+    "l6eb": [[52, 17.7, 311], [43.5, 16.3, 319], 49],
+    "l6eg": [[48.4, 19.5, 314.5], [43.5, 15.1, 317.5], 57],
+    "k49ea": [[131.6, 17.2, 304], [120, 15.2, 304], 47],
+    "k49eb": [[129, 16.9, 297.8], [120, 15.5, 304], 46],
+    "k49wa": [[100.4, 17.4, 300.6], [107.5, 15.8, 298], 57],
+    "k49wb": [[101, 16.8, 294], [107.2, 15.3, 298], 47],
+    "l14sa": [[145.1, 17.8, 157.5], [145.9, 15.8, 147.4], 50],
+    "l14sb": [[152, 17.2, 153.4], [145.8, 16, 147.6], 50],
+    "l14wa": [[116, 17.7, 148], [122.5, 15.8, 154], 49],
+    "l14wb": [[118, 17.1, 154.1], [123.9, 15.8, 156], 52]
+  }
+}

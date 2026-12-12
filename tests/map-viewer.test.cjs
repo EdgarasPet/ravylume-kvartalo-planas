@@ -704,6 +704,16 @@ test('Door profiles share a metric frame, respect the axis and render once per m
     draw(svg);
     assert.equal(owner.children[0],symbol);
   }
+  for (const [profile, distance, stairs, expected] of [
+    ['covered','1.5','flight',2.5], ['covered','1.5','',1],
+    ['covered','NaN','flight',1], ['plain','1.5','flight',1]
+  ]) {
+    const owner=element('g', {'data-door-axis':'1 2 1 4','data-door-profile':profile,
+      'data-door-projection':distance,'data-flight-ref':stairs});
+    draw({querySelectorAll:()=>[owner]});
+    assert.equal(owner.children[0].attrs.transform, `translate(${expected} 2) rotate(90)`);
+    assert.equal(owner.getAttribute('data-door-axis'),'1 2 1 4');
+  }
   const invalid=element('g', {'data-door-axis':'0 0 0 0','data-door-profile':'plain'});
   draw({querySelectorAll:()=>[invalid]});
   assert.equal(invalid.children.length,0);

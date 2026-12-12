@@ -211,7 +211,28 @@ def _route_errors(quality, allowed_local, *, no_steps=False):
     return errors
 
 
-def release_errors(report, quality, manifest, minima, allowed_local=None):
+def _symbol_axis(ref, door):
+    """Project only a declared, linked stair label. Keep the route axis at the threshold."""
+    axis = ref['axis']
+    if door is None or 'data-door-projection' not in door.attrib:
+        return axis
+    references = (door.get('data-landing-ref'), door.get('data-flight-ref'))
+    if (ref['profile'] != 'covered' or not all(references)
+            or tuple(ref.get('surfaces', [])[1:3]) != references):
+        return None
+    try:
+        metres = float(door.get('data-door-projection'))
+    except ValueError:
+        return None
+    x, y, a, b = axis
+    width = hypot(a-x, b-y)
+    if not width or not 0 < metres < float('inf'):
+        return None
+    dx, dy = (b-y)*metres/width, (x-a)*metres/width
+    return [x+dx, y+dy, a+dx, b+dy]
+
+
+def release_errors(report, quality, manifest, minima, allowed_local=None, *, door_sources=None):
     """Block lost measurement coverage and unreviewed regressions in Pages."""
     errors = []
     if quality.get('map_hash') != manifest['map_hash'] or not quality.get('ok'):
@@ -224,9 +245,10 @@ def release_errors(report, quality, manifest, minima, allowed_local=None):
             errors.append([key, 'unexpected-door'])
             continue
         axis = symbol['axis']
-        if (symbol['profile'] != ref['profile'] or len(axis) != 4
+        expected = _symbol_axis(ref, (door_sources or {}).get(key))
+        if (expected is None or symbol['profile'] != ref['profile'] or len(axis) != 4
                 or not all(isinstance(v, (int, float)) and isfinite(v) for v in axis)
-                or any(hypot(axis[i]-ref['axis'][i], axis[i+1]-ref['axis'][i+1]) > .001 for i in (0, 2))):
+                or any(hypot(axis[i]-expected[i], axis[i+1]-expected[i+1]) > .001 for i in (0, 2))):
             errors.append([key, 'door-frame-mismatch'])
         if not isinstance(symbol['depth'], (int, float)) or not abs(symbol['depth'] - .2) < .0001:
             errors.append([key, 'door-frame-depth'])
@@ -266,13 +288,15 @@ def main():
     if sha256(svg).hexdigest() != manifest['map_hash']:
         raise ValueError('Rebuild Pages before measuring the viewer')
     data = observe((folder/'index.html').read_text(encoding='utf-8'))
-    source = {k for k,_ in _lines(ET.fromstring(svg))}
+    root = ET.fromstring(svg)
+    source = {k for k,_ in _lines(root)}
+    doors = {g.get('data-object-id'): g for g in root.iter() if 'data-door-axis' in g.attrib}
     expected = json.loads((ROOT/'map_engine/edge_expectations.json').read_bytes())
     report = summarize(data,source,expected)
     report["tactile_visibility"] = data["tactile"]
     quality = json.loads((folder / f"quality.{manifest['map_hash']}.json").read_bytes())
     report['errors'].extend(release_errors(report, quality, manifest, expected['minimum_coverage'],
-                                           expected['allowed_local_routes']))
+                                           expected['allowed_local_routes'], door_sources=doors))
     report['version'] = manifest
     target = ROOT/'.map-work/rendered-edges.json'
     target.parent.mkdir(exist_ok=True)

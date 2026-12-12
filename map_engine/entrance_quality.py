@@ -66,6 +66,73 @@ def _world(node, parents):
     return value
 
 
+def _entry_profile(group, parents, *, flight):
+    """The first filled profile owns the extent, never an inset tread."""
+    if group is None:
+        return None
+    kind = group.get("data-kind")
+    if flight:
+        if kind not in {"stairs", "steps"}:
+            return None
+    elif kind != "landing" and "data-entry-landing" not in group.attrib:
+        return None
+    body = next((p for p in group if local_name(p.tag) in {"path", "polygon", "rect"}), None)
+    if body is None or body.get("fill", group.get("fill")) in {"none", "transparent"}:
+        return None
+    node = body
+    while node is not None:
+        if (node.get("display") == "none" or node.get("visibility") == "hidden"
+                or node.get("opacity") == "0" or node.get("fill-opacity") == "0"
+                or local_name(node.tag) in {"defs", "mask", "symbol", "clipPath"}):
+            return None
+        node = parents.get(node)
+    try:
+        shape = _shape(body, _world(body, parents))
+    except (TypeError, ValueError):
+        return None
+    return shape if shape is not None and shape.geom_type == "Polygon" else None
+
+
+def _flight_run(at, half, frame, recess, landing, flight):
+    """Measure each seam at both sides and the centre of the passage.
+
+    The roof lip and stair ends can be oblique. Check the entire resulting
+    bands against their own profiles so underlying paving cannot fill a
+    missing piece. The lead exits only at the opposite end of the flight.
+    """
+    profiles = (recess, landing, flight)
+    reach = sum(part.length for part in profiles)
+    offsets = (-half, 0., half)
+    sections = []
+    for offset in offsets:
+        ray = LineString([at(0, offset), at(reach, offset)])
+        ends = [0.]
+        for i, part in enumerate(profiles):
+            span = ray.intersection(part)
+            if span.geom_type != "LineString" or span.is_empty:
+                return None
+            start, end = sorted(ray.project(Point(span.coords[n])) for n in (0, -1))
+            # A surveyed landing can include its sheltered part. The
+            # flight, however, must start at the outer edge of that landing.
+            if (start > ends[-1] + SEAM or end <= ends[-1] + SEAM
+                    or (i == 2 and start < ends[-1] - SEAM)):
+                return None
+            ends.append(end)
+        if ends[1] <= frame:
+            return None
+        sections.append(ends)
+
+    def seam(index, shift=0.):
+        return [at(ends[index] + shift, offset) for ends, offset in zip(sections, offsets)]
+
+    for i, part in enumerate(profiles):
+        strip = Polygon(seam(i) + seam(i+1)[::-1])
+        if strip.difference(part.buffer(SEAM)).area > 1e-6:
+            return None
+    # Continue the same band over the visible walk beyond the measured foot.
+    return sections[1][1:], Polygon(seam(3, SEAM) + seam(3, WALK_DEPTH)[::-1])
+
+
 def _yard_parts(root, parents, roles):
     for node in root.iter():
         part = node.get("data-yard-part")
@@ -206,6 +273,9 @@ def inspect_approaches(root):
         def band(start, end):
             return Polygon([at(start, -half), at(start, half), at(end, half), at(end, -half)])
 
+        explicit = "data-flight-ref" in door.attrib or "data-landing-ref" in door.attrib
+        if explicit and not covered:
+            return result("gap", "Prie susietų laiptų nenurodyta įėjimo įduba.")
         if covered:
             # Only the connected recess directly at this threshold counts.
             ray = LineString([at(0), at(wall.length)])
@@ -215,11 +285,25 @@ def inspect_approaches(root):
             start = section.length
             milestones.append(start)
             ids.append(link)
-            if band(0, start).difference(wall.buffer(SEAM)).area > 1e-6:
+            if not explicit and band(0, start).difference(wall.buffer(SEAM)).area > 1e-6:
                 return result("gap", "Įėjimo įduboje susiaurėja praėjimas.")
         depth = GATE_DEPTH if profile == "loading" else WALK_DEPTH
         raised = any(n.get("data-yard-part") == "threshold" for n in door.iter())
-        if raised:
+        if explicit:
+            deck_id, stair_id = door.get("data-landing-ref"), door.get("data-flight-ref")
+            deck = _entry_profile(groups.get(deck_id), parents, flight=False)
+            stair = _entry_profile(groups.get(stair_id), parents, flight=True)
+            if (deck is None or stair is None or raised or host.get("data-hidden-part") != "recess"
+                    or len({link, deck_id, stair_id}) != 3):
+                return result("gap", "Nerasta atskira įėjimo įduba, aikštelė arba laiptai.")
+            ids.extend((deck_id, stair_id))
+            run = _flight_run(at, half, frame, wall, deck, stair)
+            if run is None:
+                return result("gap", "Tarp įdubos, aikštelės ir laiptų nutrūksta praėjimas.")
+            ends, strip = run
+            milestones = [frame, *ends]
+            start = ends[-1]
+        elif raised:
             run = band(0, GATE_DEPTH)
             parts = [d for d in decks if d.shape.intersection(run).area > 1e-8]
             ids.extend(p.key for p in parts)
@@ -238,7 +322,8 @@ def inspect_approaches(root):
                 milestones.append(end)
             depth = .4
         # Two measured edges can each be off by one SEAM at a join.
-        strip = band(start + SEAM, start+depth)
+        if not explicit:
+            strip = band(start + SEAM, start+depth)
         allowed = {"drive", "road"} if profile == "loading" else {"walk"}
         missing, visible = _visible_support(strip, sheets, tree, allowed)
         ids.extend(visible)
@@ -268,7 +353,7 @@ def inspect_approaches(root):
                 break
         if not lead:
             return result("ok", "Danga vientisa, bet maršruto pradžia nepatvirtinta.")
-        if raised:
+        if raised or explicit:
             return result("ok", "Aikštelė, laiptai ir takas sujungti.", lead, "steps")
         if covered:
             via = "steps" if host.get("data-hidden-part") == "coveredStair" else "recess"
